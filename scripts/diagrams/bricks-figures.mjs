@@ -16,7 +16,7 @@ const tx = (x, y, s, cls = "dg-label", a = "middle") => `<text class="${cls}" x=
 const arrow = (x1, y1, x2, y2) => `<path class="dg-line" d="M${x1},${y1} L${x2},${y2}"/><path class="dg-line" d="M${x2 - 7},${y2 - 5} L${x2},${y2} L${x2 - 7},${y2 + 5}"/>`;
 
 const mode = process.argv[2] || "workflow";
-let body = "", title = "", desc = "", cap = "", id = "", H = 230;
+let body = "", title = "", desc = "", cap = "", id = "", H = 230, W = 640;
 
 if (mode === "workflow") {
   id = "bk1"; title = "A piece of work moves through the workflow";
@@ -84,6 +84,54 @@ if (mode === "workflow") {
     @keyframes hl{0%,10%{opacity:0}18%,30%{opacity:.35}40%,100%{opacity:0}}
     @media (prefers-reduced-motion: reduce){.fl,.hl{animation:none}}
   </style>`;
+} else if (mode === "graph") {
+  id = "bk5"; title = "The full graph, with the run details and the agent step"; H = 350; W = 800;
+  desc = "A workflow canvas in the style of a workflow editor. Six nodes run left to right: ticket, plan, build, check, review and human. The check can send the work back to the build, with a limit. A panel on the right first shows the details of the run. Then a cursor selects the build node, which is the coding agent, and the panel switches to the details of that agent step: its model, its container, its access, its time limit, its tools, its secrets, its skills and what it writes.";
+  cap = "The full graph. Select the coding agent step and its details open next to the run details.";
+  body += `<defs><pattern id="gp" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="var(--text-muted)" opacity=".35"/></pattern></defs>`;
+  body += `<rect x="4" y="4" width="540" height="342" rx="10" fill="url(#gp)" stroke="var(--text-muted)" stroke-opacity=".3"/>`;
+  const nodes = [["ticket", "trigger"], ["plan", "model"], ["build", "agent"], ["check", "code"], ["review", "model"], ["human", "approve"]];
+  nodes.forEach(([n, kind], i) => {
+    const x = 20 + i * 88, y = 120;
+    body += sk(x, y, 70, 56, i === 2 ? "dg-runtime sel" : "");
+    body += tx(x + 35, y + 33, n, i === 2 ? "dg-human-text" : "dg-label").replace('class="', 'font-size="12" class="');
+    body += `<text class="dg-sub" x="${x + 35}" y="${y + 74}" text-anchor="middle" font-size="10">${kind}</text>`;
+    body += `<circle cx="${x}" cy="${y + 28}" r="3.5" fill="var(--text-muted)"/><circle cx="${x + 70}" cy="${y + 28}" r="3.5" fill="var(--text-muted)"/>`;
+    if (i < 5) body += `<path class="dg-line dg-runtime fl" style="animation-delay:${i * 0.4}s" d="M${x + 74},${y + 28} L${x + 86},${y + 28}"/>`;
+  });
+  body += `<path class="dg-line dg-back" d="M283,204 C283,262 195,262 195,204"/><path class="dg-line dg-back" d="M189,212 L195,203 L201,212"/>`;
+  body += `<text class="dg-edge dg-edge-back" x="239" y="282" text-anchor="middle" font-size="11">back, with a limit</text>`;
+  body += sk(558, 10, 232, 330, "dg-runtime");
+  // run details panel
+  body += `<g class="p-run">`;
+  body += tx(674, 42, "Run details", "dg-human-text");
+  [["status", "done"], ["path", "ticket to human"], ["time", "within the limit"], ["retries", "within the limit"], ["cost", "low"], ["waiting on", "a human"]].forEach(([k, v], i) => {
+    body += `<text class="dg-sub" x="574" y="${86 + i * 40}" font-size="11">${k}</text>`;
+    body += `<text class="dg-label" x="574" y="${104 + i * 40}" font-size="12">${v}</text>`;
+  });
+  body += `</g>`;
+  // agent step panel
+  body += `<g class="p-agent">`;
+  body += tx(674, 42, "Agent step: build", "dg-human-text");
+  [["model", "a coding model"], ["runs in", "its own container"], ["access", "edit, or read only"], ["time", "limited"], ["tools", "read, post comments"], ["secrets", "named, never written out"], ["skills", "from folders"], ["writes", "notes and screenshots"]].forEach(([k, v], i) => {
+    body += `<text class="dg-sub" x="574" y="${72 + i * 33}" font-size="11">${k}</text>`;
+    body += `<text class="dg-label" x="574" y="${88 + i * 33}" font-size="11">${v}</text>`;
+  });
+  body += `</g>`;
+  body += `<path class="cur" d="M0,0 L0,18 L5,14 L9,22 L12,20 L8,13 L14,13 Z" fill="var(--text)" stroke="var(--bg,#111)" stroke-width="1"/>`;
+  body += `<style>
+    .fl{stroke-dasharray:6 6;animation:flow 1.6s linear infinite}
+    @keyframes flow{to{stroke-dashoffset:-24}}
+    .p-run{animation:prun 12s ease-in-out infinite}
+    .p-agent{opacity:0;animation:pagent 12s ease-in-out infinite}
+    @keyframes prun{0%,38%{opacity:1}44%,92%{opacity:0}98%,100%{opacity:1}}
+    @keyframes pagent{0%,40%{opacity:0}46%,90%{opacity:1}96%,100%{opacity:0}}
+    .sel{animation:selr 12s ease-in-out infinite}
+    @keyframes selr{0%,40%{stroke-width:2.6}46%,90%{stroke-width:5}96%,100%{stroke-width:2.6}}
+    .cur{animation:cur 12s ease-in-out infinite}
+    @keyframes cur{0%{transform:translate(500px,300px);opacity:0}8%{opacity:1}34%,60%{transform:translate(214px,160px);opacity:1}72%,100%{transform:translate(500px,300px);opacity:0}}
+    @media (prefers-reduced-motion: reduce){.fl,.p-run,.p-agent,.sel,.cur{animation:none}.p-run{opacity:0}.p-agent{opacity:1}.sel{stroke-width:5}.cur{transform:translate(214px,160px)}}
+  </style>`;
 } else if (mode === "entry") {
   id = "bk4"; title = "Three ways in"; H = 250;
   desc = "Three entry points on the left: the interface, the MCP server and a coding agent. Each has a line to the platform on the right, which holds the workflows, the skills, the files, the tools and the runs. All three can manage the same things.";
@@ -129,7 +177,7 @@ if (mode === "workflow") {
   </style>`;
 }
 console.log(`<figure class="diagram">
-<svg viewBox="0 0 640 ${H}" role="img" aria-labelledby="${id}-title ${id}-desc" preserveAspectRatio="xMidYMid meet">
+<svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="${id}-title ${id}-desc" preserveAspectRatio="xMidYMid meet">
   <title id="${id}-title">${title}</title>
   <desc id="${id}-desc">${desc}</desc>
   ${body}
