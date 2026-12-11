@@ -39,98 +39,55 @@ if (mode === "workflow") {
     @media (prefers-reduced-motion: reduce){.mover{animation:none;transform:translateX(260px)}}
   </style>`;
 } else if (mode === "files") {
-  id = "bk2"; title = "Every step of the workflow touches the same folder"; H = 350;
-  desc = "A workflow runs from top to bottom on the left: ticket, plan, build, check and human. On the right is one shared folder drawn as a file explorer tree, with a ticket folder, a plan folder, a notes folder with the build and review notes, and a memory folder. Every step has a line to and from the folder.";
-  cap = "Every step of the workflow reads and writes the same folder. The notes and the memory are saved in the same place.";
-  const names = ["ticket", "plan", "build", "check", "human"];
-  names.forEach((n, i) => {
-    const y = 18 + i * 66;
-    body += sk(20, y, 130, 44, i === 2 ? "dg-runtime" : "");
-    body += tx(85, y + 28, n, i === 2 ? "dg-human-text" : "dg-label");
-    if (i < 4) body += `<path class="dg-line" d="M85,${y + 48} L85,${y + 62}"/><path class="dg-line" d="M80,${y + 55} L85,${y + 63} L90,${y + 55}"/>`;
-    body += `<path class="dg-line dg-runtime fl" style="animation-delay:${i * 0.5}s" d="M158,${y + 22} L326,${y + 22}"/>`;
-    body += `<path class="dg-line dg-runtime" d="M164,${y + 16} L156,${y + 22} L164,${y + 28} M320,${y + 16} L328,${y + 22} L320,${y + 28}"/>`;
+  id = "bk2"; title = "Every step of the workflow touches the same folder"; H = 322;
+  desc = "Five workflow nodes sit in a row, in the style of a workflow editor: ticket, plan, build, check and human. Below them, in the center, a small file explorer tree shows one shared folder with a ticket folder, a plan folder, a notes folder with build and review files, and a memory folder. Each node has a line down to the folder, and as each step runs the file it touches is highlighted.";
+  cap = "Every step touches the same folder. As each step runs, the file it works on is highlighted.";
+  const nodes = [["ticket", "trigger"], ["plan", "model"], ["build", "agent"], ["check", "code"], ["human", "approve"]];
+  const files = [["ticket", 0], ["plan", 0], ["build", 0], ["review", 0], ["lessons", 0]];
+  const TX = 232, TW = 176, TY = 118;
+  const rowY = (n) => TY + 22 + n * 17;
+  nodes.forEach(([n, kind], i) => {
+    const x = 36 + i * 116, y = 10;
+    body += sk(x, y, 88, 46, i === 2 ? "dg-runtime" : "");
+    body += `<rect class="act a${i}" x="${x - 3}" y="${y - 3}" width="94" height="52" rx="8"/>`;
+    body += tx(x + 44, y + 29, n, i === 2 ? "dg-human-text" : "dg-label").replace('class="', 'font-size="12" class="');
+    body += `<circle cx="${x}" cy="${y + 23}" r="3.5" fill="var(--text-muted)"/><circle cx="${x + 88}" cy="${y + 23}" r="3.5" fill="var(--text-muted)"/>`;
+    body += `<text class="dg-sub" x="${x + 44}" y="${y + 68}" text-anchor="middle" font-size="10">${kind}</text>`;
+    if (i < 4) body += `<path class="dg-line" d="M${x + 92},${y + 23} L${x + 112},${y + 23}"/><path class="dg-line" d="M${x + 106},${y + 18} L${x + 112},${y + 23} L${x + 106},${y + 28}"/>`;
+    const tx2 = TX + 20 + i * 34;
+    body += `<path class="dg-line dg-runtime fl c${i}" d="M${x + 44},82 C${x + 44},104 ${tx2},96 ${tx2},${TY}"/>`;
   });
-  body += sk(334, 8, 296, 334, "dg-runtime");
-  const row = (n) => 36 + n * 29;
-  body += `<path class="dg-line" d="M352,${row(0) - 8} L364,${row(0) - 8} L358,${row(0)} Z" fill="currentColor"/>`;
-  body += `<path class="dg-box" d="M372,${row(0) - 13} L380,${row(0) - 13} L383,${row(0) - 10} L394,${row(0) - 10} L394,${row(0) + 1} L372,${row(0) + 1} Z"/>`;
-  body += tx(402, row(0), "shared folder", "dg-human-text", "start");
+  body += sk(TX, TY, TW, 192, "dg-runtime");
+  const ico = (x, y) => `<path class="dg-box" d="M${x},${y - 9} L${x + 6},${y - 9} L${x + 8},${y - 7} L${x + 15},${y - 7} L${x + 15},${y + 1} L${x},${y + 1} Z"/>`;
+  const doc = (x, y) => `<path class="dg-box" d="M${x},${y - 9} L${x + 6},${y - 9} L${x + 9},${y - 6} L${x + 9},${y + 1} L${x},${y + 1} Z"/>`;
+  body += `<path class="dg-line" d="M${TX + 8},${rowY(0) - 8} L${TX + 16},${rowY(0) - 8} L${TX + 12},${rowY(0) - 2} Z" fill="currentColor"/>`;
+  body += ico(TX + 20, rowY(0)) + tx(TX + 40, rowY(0), "shared folder", "dg-human-text", "start").replace('class="', 'font-size="11" class="');
   const tree = [["ticket", ["ticket.md"]], ["plan", ["plan.md"]], ["notes", ["build.md", "review.md"]], ["memory", ["lessons.md"]]];
   let r = 1, k = 0;
-  const top = row(1) - 12, rowsTotal = tree.reduce((n, [, f]) => n + 1 + f.length, 0);
-  body += `<path class="dg-line" d="M364,${row(0) + 8} L364,${row(rowsTotal) - 6}"/>`;
-  tree.forEach(([folder, files]) => {
-    body += `<path class="dg-line" d="M364,${row(r) - 5} L376,${row(r) - 5}"/>`;
-    body += `<path class="dg-box" d="M382,${row(r) - 13} L390,${row(r) - 13} L393,${row(r) - 10} L404,${row(r) - 10} L404,${row(r) + 1} L382,${row(r) + 1} Z"/>`;
-    body += tx(412, row(r), folder, "dg-label", "start");
-    const fy0 = r + 1;
-    body += `<path class="dg-line" d="M394,${row(r) + 6} L394,${row(fy0 + files.length - 1) - 6}"/>`;
-    files.forEach((f, i) => {
-      const y = row(fy0 + i);
-      body += `<path class="dg-line" d="M394,${y - 5} L406,${y - 5}"/>`;
-      body += `<rect class="hl h${k}" x="408" y="${y - 15}" width="170" height="22" rx="4"/>`;
-      body += `<path class="dg-box" d="M414,${y - 13} L423,${y - 13} L427,${y - 9} L427,${y + 1} L414,${y + 1} Z"/>`;
-      body += tx(434, y, f, "dg-sub", "start");
+  const total = tree.reduce((n, [, f]) => n + 1 + f.length, 0);
+  body += `<path class="dg-line" d="M${TX + 12},${rowY(0) + 5} L${TX + 12},${rowY(total) - 6}"/>`;
+  tree.forEach(([folder, fl]) => {
+    body += `<path class="dg-line" d="M${TX + 12},${rowY(r) - 3} L${TX + 20},${rowY(r) - 3}"/>`;
+    body += ico(TX + 24, rowY(r)) + tx(TX + 44, rowY(r), folder, "dg-label", "start").replace('class="', 'font-size="10" class="');
+    body += `<path class="dg-line" d="M${TX + 30},${rowY(r) + 5} L${TX + 30},${rowY(r + fl.length) - 6}"/>`;
+    fl.forEach((f, i) => {
+      const y = rowY(r + 1 + i);
+      body += `<path class="dg-line" d="M${TX + 30},${y - 3} L${TX + 38},${y - 3}"/>`;
+      body += `<rect class="hl h${k}" x="${TX + 40}" y="${y - 12}" width="${TW - 50}" height="15" rx="3"/>`;
+      body += doc(TX + 44, y) + tx(TX + 58, y, f, "dg-sub", "start").replace('class="', 'font-size="10" class="');
       k++;
     });
-    r += 1 + files.length;
+    r += 1 + fl.length;
   });
-  body += `<style>
-    .fl{stroke-dasharray:8 8;animation:flow 1.6s linear infinite}
-    @keyframes flow{to{stroke-dashoffset:-32}}
-    .hl{fill:#0d7377;opacity:0;animation:hl 7s ease-in-out infinite}
-    .h1{animation-delay:1.2s}.h2{animation-delay:2.4s}.h3{animation-delay:3.6s}.h4{animation-delay:4.8s}
-    @keyframes hl{0%,10%{opacity:0}18%,30%{opacity:.35}40%,100%{opacity:0}}
-    @media (prefers-reduced-motion: reduce){.fl,.hl{animation:none}}
-  </style>`;
-} else if (mode === "graph") {
-  id = "bk5"; title = "The full graph, with the run details and the agent step"; H = 350; W = 800;
-  desc = "A workflow canvas in the style of a workflow editor. Six nodes run left to right: ticket, plan, build, check, review and human. The check can send the work back to the build, with a limit. A panel on the right first shows the details of the run. Then a cursor selects the build node, which is the coding agent, and the panel switches to the details of that agent step: its model, its container, its access, its time limit, its tools, its secrets, its skills and what it writes.";
-  cap = "The full graph. Select the coding agent step and its details open next to the run details.";
-  body += `<defs><pattern id="gp" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="var(--text-muted)" opacity=".35"/></pattern></defs>`;
-  body += `<rect x="4" y="4" width="540" height="342" rx="10" fill="url(#gp)" stroke="var(--text-muted)" stroke-opacity=".3"/>`;
-  const nodes = [["ticket", "trigger"], ["plan", "model"], ["build", "agent"], ["check", "code"], ["review", "model"], ["human", "approve"]];
-  nodes.forEach(([n, kind], i) => {
-    const x = 20 + i * 88, y = 120;
-    body += sk(x, y, 70, 56, i === 2 ? "dg-runtime sel" : "");
-    body += tx(x + 35, y + 33, n, i === 2 ? "dg-human-text" : "dg-label").replace('class="', 'font-size="12" class="');
-    body += `<text class="dg-sub" x="${x + 35}" y="${y + 74}" text-anchor="middle" font-size="10">${kind}</text>`;
-    body += `<circle cx="${x}" cy="${y + 28}" r="3.5" fill="var(--text-muted)"/><circle cx="${x + 70}" cy="${y + 28}" r="3.5" fill="var(--text-muted)"/>`;
-    if (i < 5) body += `<path class="dg-line dg-runtime fl" style="animation-delay:${i * 0.4}s" d="M${x + 74},${y + 28} L${x + 86},${y + 28}"/>`;
-  });
-  body += `<path class="dg-line dg-back" d="M283,204 C283,262 195,262 195,204"/><path class="dg-line dg-back" d="M189,212 L195,203 L201,212"/>`;
-  body += `<text class="dg-edge dg-edge-back" x="239" y="282" text-anchor="middle" font-size="11">back, with a limit</text>`;
-  body += sk(558, 10, 232, 330, "dg-runtime");
-  // run details panel
-  body += `<g class="p-run">`;
-  body += tx(674, 42, "Run details", "dg-human-text");
-  [["status", "done"], ["path", "ticket to human"], ["time", "within the limit"], ["retries", "within the limit"], ["cost", "low"], ["waiting on", "a human"]].forEach(([k, v], i) => {
-    body += `<text class="dg-sub" x="574" y="${86 + i * 40}" font-size="11">${k}</text>`;
-    body += `<text class="dg-label" x="574" y="${104 + i * 40}" font-size="12">${v}</text>`;
-  });
-  body += `</g>`;
-  // agent step panel
-  body += `<g class="p-agent">`;
-  body += tx(674, 42, "Agent step: build", "dg-human-text");
-  [["model", "a coding model"], ["runs in", "its own container"], ["access", "edit, or read only"], ["time", "limited"], ["tools", "read, post comments"], ["secrets", "named, never written out"], ["skills", "from folders"], ["writes", "notes and screenshots"]].forEach(([k, v], i) => {
-    body += `<text class="dg-sub" x="574" y="${72 + i * 33}" font-size="11">${k}</text>`;
-    body += `<text class="dg-label" x="574" y="${88 + i * 33}" font-size="11">${v}</text>`;
-  });
-  body += `</g>`;
-  body += `<path class="cur" d="M0,0 L0,18 L5,14 L9,22 L12,20 L8,13 L14,13 Z" fill="var(--text)" stroke="var(--bg,#111)" stroke-width="1"/>`;
   body += `<style>
     .fl{stroke-dasharray:6 6;animation:flow 1.6s linear infinite}
     @keyframes flow{to{stroke-dashoffset:-24}}
-    .p-run{animation:prun 12s ease-in-out infinite}
-    .p-agent{opacity:0;animation:pagent 12s ease-in-out infinite}
-    @keyframes prun{0%,38%{opacity:1}44%,92%{opacity:0}98%,100%{opacity:1}}
-    @keyframes pagent{0%,40%{opacity:0}46%,90%{opacity:1}96%,100%{opacity:0}}
-    .sel{animation:selr 12s ease-in-out infinite}
-    @keyframes selr{0%,40%{stroke-width:2.6}46%,90%{stroke-width:5}96%,100%{stroke-width:2.6}}
-    .cur{animation:cur 12s ease-in-out infinite}
-    @keyframes cur{0%{transform:translate(500px,300px);opacity:0}8%{opacity:1}34%,60%{transform:translate(214px,160px);opacity:1}72%,100%{transform:translate(500px,300px);opacity:0}}
-    @media (prefers-reduced-motion: reduce){.fl,.p-run,.p-agent,.sel,.cur{animation:none}.p-run{opacity:0}.p-agent{opacity:1}.sel{stroke-width:5}.cur{transform:translate(214px,160px)}}
+    .act{fill:none;stroke:#0d7377;stroke-width:3;opacity:0;animation:act 10s ease-in-out infinite}
+    .hl{fill:#0d7377;opacity:0;animation:act2 10s ease-in-out infinite}
+    .a1,.h1{animation-delay:2s}.a2,.h2{animation-delay:4s}.a3,.h3{animation-delay:6s}.a4,.h4{animation-delay:8s}
+    @keyframes act{0%{opacity:0}2%,16%{opacity:1}20%,100%{opacity:0}}
+    @keyframes act2{0%{opacity:0}2%,16%{opacity:.35}20%,100%{opacity:0}}
+    @media (prefers-reduced-motion: reduce){.fl,.act,.hl{animation:none}}
   </style>`;
 } else if (mode === "entry") {
   id = "bk4"; title = "Three ways in"; H = 250;
