@@ -17,7 +17,7 @@ here is published.
 
 ## Licenses
 
-Four papers carry a Creative Commons license and are committed with credit
+Six papers carry a Creative Commons license and are committed with credit
 to their authors:
 
 | File | Paper | License |
@@ -26,6 +26,8 @@ to their authors:
 | `mixtral.pdf` | Jiang et al., Mixtral of Experts, 2024 | CC BY 4.0 |
 | `sentence-bert.pdf` | Reimers and Gurevych, Sentence-BERT, 2019 | CC BY-SA 4.0 |
 | `linguistic-regularities.pdf` | Mikolov, Yih and Zweig, Linguistic Regularities in Continuous Space Word Representations, NAACL 2013 | CC BY 4.0 |
+| `react.pdf` | Yao et al., ReAct: Synergizing Reasoning and Acting in Language Models, 2023 | CC BY 4.0 |
+| `swe-agent.pdf` | Yang et al., SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering, 2024 | CC BY 4.0 |
 
 The others are distributed under arXiv's or USENIX's own terms, which do not
 cover republishing them in a public repository. `fetch.sh` downloads them and
@@ -40,3 +42,4 @@ cover republishing them in a public repository. `fetch.sh` downloads them and
 | What is an embedding | `embeddings.md` | https://aymen.co/learn/embeddings/ |
 | The bricks of an agent platform | `agent-platform.md` | https://aymen.co/learn/agent-platform/ |
 | What is an LLM gateway | `llm-gateway.md` | https://aymen.co/learn/llm-gateway/ |
+| How a coding agent works | `coding-agent.md` | https://aymen.co/learn/coding-agent/ |

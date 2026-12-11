@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Downloads the papers behind the courses into sources/papers/.
-# The four with a Creative Commons license are committed. The others are under
+# The six with a Creative Commons license are committed. The others are under
 # arXiv's or USENIX's own terms, which do not allow republishing them in this
 # public repository, so they are fetched here and ignored by git.
 #   bash sources/fetch.sh
@@ -19,3 +19,5 @@ get paged-attention           https://arxiv.org/pdf/2309.06180
 get mixtral                   https://arxiv.org/pdf/2401.04088
 get linguistic-regularities   https://aclanthology.org/N13-1090.pdf
 get sentence-bert             https://arxiv.org/pdf/1908.10084
+get react                     https://arxiv.org/pdf/2210.03629
+get swe-agent                 https://arxiv.org/pdf/2405.15793
