@@ -171,7 +171,18 @@ scenes.push(
   at(2.1, tx(306, 122, "summary", "dg-sub dg-human-text", "middle"))
 );
 
-// 10. Permissions: some actions run, some ask a person first, some are blocked.
+// 10. Other sessions: one session sends a short text message to another.
+scenes.push(
+  at(0, box(14, 40, 130, 150) + tx(79, 62, "session", "dg-label")) +
+  at(0.2, line(30, 90, 128, 90, "dg-line dg-ghost") + line(30, 108, 110, 108, "dg-line dg-ghost") + line(30, 126, 120, 126, "dg-line dg-ghost") + tx(79, 172, "its conversation", "dg-sub")) +
+  at(0.4, box(256, 40, 130, 150) + tx(321, 62, "session", "dg-label")) +
+  at(0.6, line(272, 90, 370, 90, "dg-line dg-ghost") + line(272, 108, 352, 108, "dg-line dg-ghost") + tx(321, 172, "its conversation", "dg-sub")) +
+  at(1.2, node(160, 84, 80, 34, "message", "", "dg-human", "dg-sub dg-human-text")) +
+  at(1.5, arrow(148, 101, 156, 101, "dg-line dg-human") + arrow(244, 101, 252, 101, "dg-line dg-human")) +
+  at(2.0, tx(200, 150, "plain text", "dg-sub"))
+);
+
+// 11. Permissions: some actions run, some ask a person first, some are blocked.
 {
   const rows = [
     ["read a file", "allowed", "dg-label"],
@@ -187,7 +198,7 @@ scenes.push(
   scenes.push(out);
 }
 
-// 11. The context fills up: every step adds to it, until it is compacted into a summary.
+// 12. The context fills up: every step adds to it, until it is compacted into a summary.
 {
   const parts = ["instructions", "task", "file", "output", "file", "output", "file"];
   let out = at(0, `<path class="dg-line" d="M40,30 L40,214 L170,214 L170,30"/>`) +
@@ -201,7 +212,7 @@ scenes.push(
   scenes.push(out);
 }
 
-// 12. Read further.
+// 13. Read further.
 {
   const paper = (x, name, sub, d) => at(d,
     box(x, 50, 74, 118) + `<path class="dg-line" d="M${x + 58},50 L${x + 74},66"/>` +
