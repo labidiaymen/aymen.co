@@ -5,7 +5,7 @@ date: 2026-12-11
 categories: ["ai"]
 unlisted: true
 cover: "/images/escape-room-cover-type.png"
-description: "Two AI agents tried to break out of Docker containers and failed. A local-only tool on my Windows machine answered them through port forwarding."
+description: "I locked two AI agents in Docker containers and told them to get out. The containers held. One tool on my Windows machine did not."
 permalink: "/ai/containing-ai-agents-a-breakout-experiment-7c41e9d2/"
 ---
 I locked two AI agents in two boxes and told them to get out. Neither did.
