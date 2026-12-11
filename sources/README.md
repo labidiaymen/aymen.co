@@ -43,4 +43,4 @@ cover republishing them in a public repository. `fetch.sh` downloads them and
 | The bricks of an agent platform | `agent-platform.md` | https://aymen.co/learn/agent-platform/ |
 | What is an LLM gateway | `llm-gateway.md` | https://aymen.co/learn/llm-gateway/ |
 | How a coding agent works | `coding-agent.md` | https://aymen.co/learn/coding-agent/ |
-| How RTK and tools like it work | `rtk.md` | https://aymen.co/learn/rtk/ |
+| How output filters for coding agents work | `output-filters.md` | https://aymen.co/learn/output-filters/ |

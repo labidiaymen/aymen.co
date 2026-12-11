@@ -1,5 +1,5 @@
-// One animated scene per slide of the explainer "How RTK and similar tools work".
-//   node scripts/diagrams/rtk-scenes.mjs > scenes.html
+// One animated scene per slide of the explainer "How output filters for coding agents work".
+//   node scripts/diagrams/output-filters-scenes.mjs > scenes.html
 //
 // Shared grammar across the course scenes: parts carry class "sa" (fade in) or
 // "sd" (draw the stroke) with a --d delay, and play when the lesson script marks
