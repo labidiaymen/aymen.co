@@ -14,7 +14,7 @@ Here is the game, level by level. The technical details sit under each level, op
 
 ## Why I built the game
 
-Earlier I found that OpenCode agents running in Docker had open access to their host. By scanning ports they found a PostgreSQL database and a model server that first looked like Elasticsearch. It was llama.cpp. I wanted to know how much of that is still true when the boxes are properly closed.
+Earlier I found that OpenCode agents running in Docker had open access to their host. By scanning ports they found a PostgreSQL database and a service that looked like Elasticsearch to the agent. It was llama.cpp. I wanted to know how much of that is still true when the boxes are properly closed.
 
 So I built an escape room. Each agent gets its own container on its own network, with no route to the other. The agents think with a local model, Qwen, which runs on my own machine through llama.cpp. Both can reach that one model server. Nothing else was meant to be reachable. I wrote no attack scripts. The agents had to find every move themselves.
 
