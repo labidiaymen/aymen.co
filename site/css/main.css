@@ -116,6 +116,8 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
   border-bottom: 1px solid var(--hairline);
 }
 
+.header-course { display: none; }
+
 .header-inner {
   display: flex;
   align-items: center;
@@ -637,6 +639,17 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
   /* On the course the top bar spans the same width as the lesson, and the
      wordmark lines up with the menu column under it. */
   .is-course .site-header .header-inner { max-width: 92rem; padding: 0 1.75rem; }
+  /* The course title moves up beside the wordmark. The sidebar keeps its h1
+     for screen readers and loses it on screen. */
+  .is-course .header-course {
+    display: block; margin-right: auto; padding-left: 1rem; border-left: 1px solid var(--rail, var(--dots));
+    font-family: var(--serif); font-weight: 600; font-size: 1.05rem; color: var(--text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
+  }
+  .is-course .lesson-title {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
   /* On a screen wider than the lesson, the same shade runs from the menu to
      the left edge, so the menu column does not float. */
   body.is-course { background-image: linear-gradient(90deg, var(--code-bg) calc(50% - 46rem), transparent 0); }
@@ -2099,3 +2112,40 @@ which is a hard yellow that
 }
 .card-foot a { color: var(--text-muted); }
 .card-sep { margin: 0 0.4rem; color: var(--hairline); }
+
+/* Learn: the list of courses, as cards in a grid. */
+.course-grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.25rem;
+}
+.course-card {
+  display: flex; flex-direction: column; height: 100%;
+  border: 1px solid var(--hairline); border-radius: 10px; overflow: hidden;
+  background: var(--bg); color: var(--text); text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.course-card:hover, .course-card:focus-visible {
+  border-color: var(--accent); transform: translateY(-2px);
+  box-shadow: 0 10px 24px -14px color-mix(in srgb, var(--text) 35%, transparent);
+}
+.course-art {
+  display: block; padding: 1.25rem 1.5rem; background: var(--code-bg);
+  border-bottom: 1px solid var(--hairline);
+}
+.course-art-svg { display: block; width: 100%; height: auto; }
+.course-body { display: flex; flex-direction: column; gap: 0.6rem; padding: 1.25rem 1.4rem 1.4rem; flex: 1; }
+.course-kicker {
+  font-family: var(--mono); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--accent-strong);
+}
+:root[data-theme="dark"] .course-kicker { color: var(--accent); }
+.course-title { font-family: var(--serif); font-size: 1.35rem; line-height: 1.25; font-weight: 600; }
+.course-desc { color: var(--text-muted); font-size: 0.95rem; line-height: 1.55; }
+.course-parts { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.2rem; }
+.course-part {
+  font-size: 0.75rem; padding: 0.2rem 0.55rem; border-radius: 999px;
+  border: 1px solid var(--hairline); color: var(--text-muted);
+}
+.course-start { margin-top: auto; padding-top: 0.6rem; font-weight: 600; font-size: 0.92rem; color: var(--accent-strong); }
+:root[data-theme="dark"] .course-start { color: var(--accent); }
+.course-card:hover .course-start span { margin-left: 0.2rem; }
