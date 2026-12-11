@@ -514,11 +514,27 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
   text-transform: uppercase;
   color: var(--accent);
 }
-.lesson-card {
-  border: 1px solid var(--hairline);
-  border-radius: 10px;
-  background: var(--bg-elevated);
-  padding: 1.5rem 1.75rem 1.75rem;
+.lesson-card { margin-top: 0.5rem; }
+/* The slide list reuses the article contents menu: fixed to the right of the
+   text on wide screens. Narrower than that, the dots under the text do the job. */
+.lesson-menu[hidden] { display: none; }
+.lesson-menu button {
+  font: inherit; color: var(--text-muted); background: none; border: 0; padding: 0;
+  cursor: pointer; text-align: inherit;
+}
+.lesson-menu button:hover { color: var(--accent); }
+.lesson-menu button.is-seen { color: var(--text); opacity: 0.7; }
+.lesson-menu button.is-current { color: var(--text); opacity: 1; }
+.lesson-menu li { position: relative; }
+.lesson-menu button.is-current::after {
+  content: ""; position: absolute; top: 0.45em; right: -1.2rem;
+  width: 3px; height: 0.85em; background: var(--accent);
+}
+@media (max-width: 1279px) {
+  .lesson-menu { display: none; }
+}
+@media (min-width: 1280px) {
+  .lesson.is-live .lesson-dots { display: none; }
 }
 .lesson-figure { margin: 0; }
 .lesson-figure svg { display: block; width: 100%; height: auto; }
@@ -543,27 +559,8 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
   content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%;
   background: var(--hairline); transition: width 0.25s ease, background 0.25s ease;
 }
-.lesson-dots button.is-quiz::before { border-radius: 1px; transform: rotate(45deg); width: 0.45rem; height: 0.45rem; }
 .lesson-dots button.is-done::before { background: var(--dots); }
-.lesson-dots button.is-right::before { background: var(--accent); }
-.lesson-dots button.is-wrong::before { background: var(--fail); }
-.lesson-dots button.is-locked { cursor: default; opacity: 0.45; }
-.lesson-dots button.is-active::before { width: 1.2rem; height: 0.5rem; border-radius: 0.25rem; transform: none; background: var(--accent); }
-.lesson-score { margin-left: auto; font-family: var(--mono); font-size: 0.75rem; color: var(--text-muted); }
-.lesson-score + .lesson-count { margin-left: 0.75rem; }
-.lesson-q-kicker {
-  font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--accent); margin: 0 0 0.4rem;
-}
-.lesson-steps .lesson-q { margin-bottom: 0.9rem; }
-.lesson-choice:disabled { cursor: default; }
-.lesson-choice:disabled:not(.is-right):not(.is-wrong) { opacity: 0.5; }
-.lesson.is-live .lesson-answer { display: none; }
-.lesson:not(.is-live) .lesson-choices { display: none; }
-.lesson-answer { color: var(--text-muted); }
-.lesson-result { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--hairline); }
-.lesson-result[hidden] { display: none; }
-.lesson-result-score { font-family: var(--serif); font-size: 1.15rem; }
+.lesson-dots button.is-active::before { width: 1.2rem; border-radius: 0.25rem; background: var(--accent); }
 .lesson-count { min-width: 2.6rem; margin-left: auto; text-align: right; font-family: var(--mono); font-size: 0.75rem; color: var(--text-muted); }
 
 .lesson-steps {
@@ -609,10 +606,32 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 }
 .lesson.is-live .ls-edge.is-active .ls-march { animation: ls-march 0.9s linear infinite; }
 @keyframes ls-draw { to { stroke-dashoffset: 0; } }
+
+/* One scene per slide. Without JavaScript only the whole graph shows. */
+.ls-scenes { display: none; }
+.lesson.is-live .ls-scenes { display: grid; max-width: 34rem; margin: 0 auto; }
+.lesson.is-live .ls-overview,
+.lesson.is-live.is-last .ls-scenes { display: none; }
+.lesson.is-live.is-last .ls-overview { display: block; }
+.lesson-figure .ls-scene { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s; }
+.lesson-figure .ls-scene.is-on { opacity: 1; visibility: visible; }
+.ls-scene .sa { opacity: 0; }
+.ls-scene.is-on .sa { animation: ls-in 0.45s ease forwards; animation-delay: var(--d, 0s); }
+.ls-scene .sd { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ls-scene.is-on .sd { animation: ls-draw 0.5s ease forwards; animation-delay: calc(var(--d, 0s) + 0.05s); }
+.ls-scene .ls-dot { fill: var(--text); stroke: none; }
+.ls-scene .dg-label { font-size: 14px; }
+.ls-scene .dg-sub,
+.ls-scene .dg-edge { font-size: 12px; }
+.ls-scene.is-on .ls-wait { animation: ls-wait 1.2s ease-in-out infinite; }
+.ls-scene.is-on .ls-loop { animation: ls-march 0.9s linear infinite; }
+.ls-scene.is-on .ls-scan { animation: ls-scan 2.4s ease-in-out infinite; }
+@keyframes ls-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+@keyframes ls-wait { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+@keyframes ls-scan { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(118px); } }
 @keyframes ls-march { to { stroke-dashoffset: -18; } }
 
-.lesson-btn,
-.lesson-choice {
+.lesson-btn {
   font: inherit;
   font-family: var(--sans);
   font-size: 0.9rem;
@@ -623,27 +642,16 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
   padding: 0.5rem 0.95rem;
   cursor: pointer;
 }
-.lesson-btn:hover:not(:disabled),
-.lesson-choice:hover { border-color: var(--accent); color: var(--accent); }
+.lesson-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
 .lesson-btn:disabled { opacity: 0.4; cursor: default; }
 .lesson-btn-main { border-color: var(--accent); color: var(--accent); }
 
-.lesson-q { font-family: var(--serif); font-size: 1.2rem; margin: 0 0 1rem; }
-.lesson-choices { display: grid; gap: 0.6rem; max-width: 36rem; }
-.lesson-choice { text-align: left; line-height: 1.45; }
-.lesson-choice.is-right { border-color: var(--accent); color: var(--accent); }
-.lesson-choice.is-wrong { border-color: var(--fail); color: var(--fail); }
-.lesson-feedback { margin: 0.9rem 0 0; max-width: 36rem; color: var(--text-muted); }
-.lesson-feedback[hidden] { display: none; }
 
 /* A phone gets the tall drawing, and room for the longest step so the buttons
    never move while the text changes. */
 @media (max-width: 760px) {
   .lesson-figure .ls-svg-wide { display: none; }
   .lesson-figure .ls-svg-tall { display: block; max-width: 16.5rem; margin: 0 auto; transition: max-width 0.3s ease; }
-  /* On a question slide the drawing steps back so the answers fit on screen. */
-  .lesson.is-quiz .lesson-figure .ls-svg-tall { max-width: 10rem; }
-  .lesson-card { padding: 1rem 1rem 1.25rem; border-radius: 8px; }
   .lesson-steps { font-size: 1.05rem; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -653,6 +661,11 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
   .lesson.is-live .lesson-steps { transition: none; }
   .lesson.is-live .ls-edge.is-active .ls-draw,
   .lesson.is-live .ls-edge.is-active .ls-march { animation: none; stroke-dashoffset: 0; }
+  .ls-scene.is-on .sa { animation: none; opacity: 1; }
+  .ls-scene.is-on .sd { animation: none; stroke-dashoffset: 0; }
+  .ls-scene.is-on .ls-wait,
+  .ls-scene.is-on .ls-loop,
+  .ls-scene.is-on .ls-scan { animation: none; }
 }
 
 /* ---------- Post ---------- */
