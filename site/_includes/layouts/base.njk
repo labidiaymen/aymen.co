@@ -63,9 +63,11 @@
         {%- elif not avatar %}<span class="brand-name">A<span class="brand-dot">.</span></span>{% endif -%}
       </a>
       <nav class="site-nav" aria-label="Main">
-        {#- A course keeps only the way back to the list of courses: its own menu does the rest. #}
+        {#- A course keeps only the way back to the list of courses: its own menu does the rest.
+            While the courses are drafts, Learn shows only under /learn/. #}
+        {%- set inLearn = page.url.startsWith("/learn/") %}
         {%- for item in site.nav %}
-        {%- if bodyClass != "is-course" or item.url == "/learn/" %}
+        {%- if (bodyClass != "is-course" and item.url != "/learn/") or (bodyClass == "is-course" and item.url == "/learn/") or (inLearn and item.url == "/learn/") %}
         {#- Notes only appears once at least one note exists #}
         {%- if item.url != "/notes/" or collections.notes.length %}
         <a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a>

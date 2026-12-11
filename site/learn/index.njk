@@ -3,6 +3,8 @@ layout: layouts/base.njk
 title: "Learn"
 description: "Interactive lessons by Aymen Labidi, one slide at a time."
 permalink: /learn/
+# A draft while the courses are: linked only from the course pages.
+unlisted: true
 ---
 {#- Every page with `course: true` in its front matter, newest first. #}
 <section class="container page">
@@ -12,7 +14,7 @@ permalink: /learn/
   </header>
   <ul class="project-entries">
     {%- for item in collections.all | reverse %}
-    {%- if item.data.course and not item.data.unlisted %}
+    {%- if item.data.course %}
     <li class="project-entry">
       <h3><a href="{{ item.url }}">{{ item.data.title }}</a></h3>
       <p>{{ item.data.description }}</p>
