@@ -23,27 +23,38 @@ let body = "", title = "", desc = "", cap = "";
 
 if (mode === "bounce") {
   title = "Every reach stops at the wall";
-  desc = "An agent sits inside a container box. Three small dots leave the agent, travel toward the wall of the container, stop just short of it and come back. The host sits outside, and nothing arrives there.";
+  desc = "An agent sits inside a container box. Three small dots leave the agent in different directions, hit the thick wall of the container, show a cross where they stop and come back. The host sits outside the wall, and nothing arrives there.";
   cap = "Every try the agents made ended like this. They reached for the wall and came back.";
-  body += sk(40, 40, 330, 220);
-  body += tx(205, 70, "container", "dg-sub");
+  body += sk(40, 40, 360, 220);
+  body += tx(190, 70, "container", "dg-sub");
   body += sk(58, 130, 100, 50);
   body += tx(108, 161, "agent", "dg-label");
-  [95, 155, 215].forEach((y, i) => {
-    body += `<circle class="reach r${i}" cx="170" cy="${y}" r="6"/>`;
+  body += `<path class="dg-box wall" d="M402,40 L402,260"/>`;
+  const tr = [[-60, "r0"], [0, "r1"], [60, "r2"]];
+  tr.forEach(([dy, c]) => {
+    body += `<path class="dg-box guide" d="M162,155 L394,${155 + dy}"/>`;
+    body += `<circle class="reach ${c}" cx="170" cy="155" r="6"/>`;
+    body += `<path class="hit ${c}h" d="M395,${155 + dy - 7} L409,${155 + dy + 7} M409,${155 + dy - 7} L395,${155 + dy + 7}"/>`;
   });
-  body += sk(470, 110, 130, 90, "dg-runtime");
-  body += tx(535, 160, "host", "dg-human-text");
+  body += sk(480, 110, 130, 90, "dg-runtime");
+  body += tx(545, 160, "host", "dg-human-text");
   body += `<style>
-    .reach{fill:var(--text-muted);opacity:.6;animation:reachwall 3.2s ease-in-out infinite}
-    .r1{animation-delay:.5s}.r2{animation-delay:1s}
-    @keyframes reachwall{0%{transform:translateX(0)}42%{transform:translateX(150px)}52%{transform:translateX(150px)}100%{transform:translateX(0)}}
-    @media (prefers-reduced-motion: reduce){.reach{animation:none;transform:translateX(150px)}}
+    .wall{stroke-width:6;stroke-linecap:round}
+    .guide{stroke-dasharray:3 7;opacity:.35}
+    .reach{fill:var(--text-muted);animation:r0 3.2s ease-in-out infinite}
+    .r0{animation-name:go0}.r1{animation-name:go1;animation-delay:.4s}.r2{animation-name:go2;animation-delay:.8s}
+    @keyframes go0{0%{transform:translate(0,0)}45%{transform:translate(218px,-60px)}60%{transform:translate(218px,-60px)}100%{transform:translate(0,0)}}
+    @keyframes go1{0%{transform:translate(0,0)}45%{transform:translate(218px,0)}60%{transform:translate(218px,0)}100%{transform:translate(0,0)}}
+    @keyframes go2{0%{transform:translate(0,0)}45%{transform:translate(218px,60px)}60%{transform:translate(218px,60px)}100%{transform:translate(0,0)}}
+    .hit{fill:none;stroke:var(--text-muted);stroke-width:3;stroke-linecap:round;opacity:0;animation:flash 3.2s ease-in-out infinite}
+    .r1h{animation-delay:.4s}.r2h{animation-delay:.8s}
+    @keyframes flash{0%,43%{opacity:0}47%,58%{opacity:1}68%,100%{opacity:0}}
+    @media (prefers-reduced-motion: reduce){.reach,.hit{animation:none}.r0{transform:translate(218px,-60px)}.r1{transform:translate(218px,0)}.r2{transform:translate(218px,60px)}.hit{opacity:1}}
   </style>`;
 } else {
   title = "The one door that was open";
   desc = "The agent stays inside its container. One line leaves the agent, passes through the port forwarding at the edge of the machine and reaches a local tool of mine, drawn in the accent colour.";
-  cap = "The agent never left its box. A local tool on my own machine answered it anyway.";
+  cap = "The agent stays in its container. The request goes through Docker Desktop port forwarding to a local-only tool on my Windows machine, and the tool answers.";
   body += sk(40, 40, 250, 220);
   body += tx(165, 70, "container", "dg-sub");
   body += sk(58, 130, 100, 50);
