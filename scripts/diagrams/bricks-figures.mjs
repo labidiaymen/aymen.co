@@ -16,7 +16,7 @@ const tx = (x, y, s, cls = "dg-label", a = "middle") => `<text class="${cls}" x=
 const arrow = (x1, y1, x2, y2) => `<path class="dg-line" d="M${x1},${y1} L${x2},${y2}"/><path class="dg-line" d="M${x2 - 7},${y2 - 5} L${x2},${y2} L${x2 - 7},${y2 + 5}"/>`;
 
 const mode = process.argv[2] || "workflow";
-let body = "", title = "", desc = "", cap = "", id = "";
+let body = "", title = "", desc = "", cap = "", id = "", H = 230;
 
 if (mode === "workflow") {
   id = "bk1"; title = "A piece of work moves through the workflow";
@@ -39,30 +39,34 @@ if (mode === "workflow") {
     @media (prefers-reduced-motion: reduce){.mover{animation:none;transform:translateX(260px)}}
   </style>`;
 } else if (mode === "files") {
-  id = "bk2"; title = "Agents write to files and read them back";
-  desc = "A step with an agent writes a note into a shared folder. The folder holds the ticket, the plan and the notes. The next step reads from the folder, so the context does not live in a conversation.";
-  cap = "The context lives in files. One step writes a note and the next step reads it.";
-  body += sk(20, 80, 120, 70);
-  body += tx(80, 121, "agent step", "dg-label");
-  body += sk(250, 40, 150, 150, "dg-runtime");
-  body += tx(325, 68, "folder", "dg-human-text");
-  [["ticket", 92], ["plan", 122], ["notes", 152]].forEach(([n, y], i) => {
-    body += `<path class="dg-box" d="M276,${y - 14} L276,${y + 8} L374,${y + 8} L374,${y - 14} Z" ${i === 2 ? 'class="newfile"' : ""}/>`;
-    body += tx(325, y + 3, n, i === 2 ? "dg-label newfile" : "dg-sub");
+  id = "bk2"; title = "Many steps share one folder"; H = 270;
+  desc = "Two steps on the left write into one shared folder. The folder holds the ticket, the plan, the notes and the memory. Two steps on the right read from the same folder. Every step works on the same files, and memory is saved in the same place.";
+  cap = "Many steps write to the same folder and read from it. The notes and the memory are saved in the same place, so every step sees the same files.";
+  body += sk(236, 26, 168, 226, "dg-runtime");
+  body += tx(320, 54, "shared folder", "dg-human-text");
+  [["ticket", 74], ["plan", 112], ["notes", 150], ["memory", 188]].forEach(([n, y], i) => {
+    body += `<path class="dg-box file f${i}" d="M258,${y} L258,${y + 28} L382,${y + 28} L382,${y} Z"/>`;
+    body += tx(320, y + 19, n, "dg-sub");
   });
-  body += sk(510, 80, 120, 70);
-  body += tx(570, 121, "next step", "dg-label");
-  body += `<path class="dg-line dg-runtime w" d="M146,115 L244,115"/><path class="dg-line dg-runtime" d="M236,109 L246,115 L236,121"/>`;
-  body += tx(195, 100, "writes", "dg-sub");
-  body += `<path class="dg-line dg-runtime r" d="M406,115 L504,115"/><path class="dg-line dg-runtime" d="M496,109 L506,115 L496,121"/>`;
-  body += tx(455, 100, "reads", "dg-sub");
+  [["plan step", 52], ["build step", 158]].forEach(([n, y], i) => {
+    body += sk(20, y, 120, 52);
+    body += tx(80, y + 31, n, "dg-label");
+    body += `<path class="dg-line dg-runtime fl" style="animation-delay:${i * 0.8}s" d="M146,${y + 26} L226,${y + 26}"/><path class="dg-line dg-runtime" d="M218,${y + 20} L228,${y + 26} L218,${y + 32}"/>`;
+  });
+    body += tx(186, 40, "write", "dg-sub");
+  [["review step", 52], ["next agent", 158]].forEach(([n, y], i) => {
+    body += sk(500, y, 120, 52);
+    body += tx(560, y + 31, n, "dg-label");
+    body += `<path class="dg-line dg-runtime fl" style="animation-delay:${0.4 + i * 0.8}s" d="M410,${y + 26} L490,${y + 26}"/><path class="dg-line dg-runtime" d="M482,${y + 20} L492,${y + 26} L482,${y + 32}"/>`;
+  });
+  body += tx(450, 40, "read", "dg-sub");
   body += `<style>
-    .w{stroke-dasharray:8 8;animation:flow 1.6s linear infinite}
-    .r{stroke-dasharray:8 8;animation:flow 1.6s linear infinite;animation-delay:.8s}
+    .fl{stroke-dasharray:8 8;animation:flow 1.6s linear infinite}
     @keyframes flow{to{stroke-dashoffset:-32}}
-    .newfile{animation:pop 6s ease-in-out infinite}
-    @keyframes pop{0%,20%{opacity:.15}35%,100%{opacity:1}}
-    @media (prefers-reduced-motion: reduce){.w,.r{animation:none}.newfile{animation:none;opacity:1}}
+    .file{animation:glow 6.4s ease-in-out infinite}
+    .f1{animation-delay:1.2s}.f2{animation-delay:2.4s}.f3{animation-delay:3.6s}
+    @keyframes glow{0%,12%{stroke:currentColor}20%,32%{stroke:#0d7377;stroke-width:4}45%,100%{stroke:currentColor}}
+    @media (prefers-reduced-motion: reduce){.fl,.file{animation:none}}
   </style>`;
 } else {
   id = "bk3"; title = "A step may call only the tools it lists";
@@ -89,7 +93,7 @@ if (mode === "workflow") {
   </style>`;
 }
 console.log(`<figure class="diagram">
-<svg viewBox="0 0 640 230" role="img" aria-labelledby="${id}-title ${id}-desc" preserveAspectRatio="xMidYMid meet">
+<svg viewBox="0 0 640 ${H}" role="img" aria-labelledby="${id}-title ${id}-desc" preserveAspectRatio="xMidYMid meet">
   <title id="${id}-title">${title}</title>
   <desc id="${id}-desc">${desc}</desc>
   ${body}
