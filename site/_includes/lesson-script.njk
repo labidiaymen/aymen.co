@@ -11,6 +11,9 @@
   var prev = root.querySelector('[data-act="prev"]');
   var next = root.querySelector('[data-act="next"]');
   var figure = root.querySelector(".lesson-figure");
+  /* On the last slide, Next becomes a link to the next course in the loop. */
+  var onward = root.querySelector(".lesson-next");
+  var onwardTitle = root.querySelector(".lesson-next-title");
   var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var at = 0, heading = null, release = null;
 
@@ -70,6 +73,13 @@
     track.style.height = tallest + "px";
     prev.disabled = at === 0;
     next.disabled = at === steps.length - 1;
+    if (onward) {
+      var end = at === steps.length - 1;
+      next.hidden = end;
+      onward.hidden = !end;
+      onwardTitle.hidden = !end;
+      count.hidden = end;
+    }
     count.textContent = (at + 1) + " / " + steps.length;
     items.forEach(function (a, k) {
       a.classList.toggle("is-current", k === at);

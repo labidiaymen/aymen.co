@@ -1,0 +1,10 @@
+{#- The course after this one in _data/courseLoop.json, wrapping back to the
+    first. The slide script shows it in place of Next on the last slide. -#}
+{%- set at = courseLoop.indexOf(page.url) %}
+{%- if at != -1 %}
+{%- set nextUrl = courseLoop[(at + 1) % courseLoop.length] %}
+{%- for item in collections.all %}{% if item.url == nextUrl %}
+      <a class="lesson-btn lesson-btn-main lesson-next" href="{{ item.url }}" hidden>Next lesson <span aria-hidden="true">→</span></a>
+      <span class="lesson-next-title" hidden>{{ item.data.title }}</span>
+{%- endif %}{% endfor %}
+{%- endif %}

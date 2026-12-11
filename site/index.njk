@@ -68,6 +68,28 @@ layout: layouts/base.njk
 
 {#- Lines quoted verbatim from the posts. Each must exist word for word in
     the post it links to; nothing here is written for this page. #}
+{#- Courses in the order of _data/courseLoop.json. The section shows only once
+    a course is published: an unlisted course must never be linked from here. -#}
+{%- set liveCourses = [] %}
+{%- for url in courseLoop %}{% for item in collections.all %}{% if item.url == url and (not item.data.unlisted or previewLearn) %}{% set liveCourses = (liveCourses.push(item), liveCourses) %}{% endif %}{% endfor %}{% endfor %}
+{%- if liveCourses.length %}
+<section class="container home-section">
+  <h2 class="rule-heading">Learn</h2>
+  <ul class="home-courses">
+    {%- for item in liveCourses | limit(4) %}
+    <li>
+      <a class="home-course" href="{{ item.url }}">
+        <span class="home-course-art">{% include item.data.courseArt %}</span>
+        <span class="home-course-title">{{ item.data.title }}</span>
+        <span class="home-course-meta">{{ item.data.courseSlides }} slides</span>
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+  <p class="index-more"><a href="/learn/">All lessons →</a></p>
+</section>
+{%- endif %}
+
 <section class="container home-section">
   <h2 class="rule-heading">On record</h2>
   <ul class="post-list on-record">

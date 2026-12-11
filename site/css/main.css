@@ -795,6 +795,15 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .lesson-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
 .lesson-btn:disabled { opacity: 0.45; cursor: default; }
 .lesson-btn-main { border-color: var(--lesson-accent); color: var(--lesson-accent); font-weight: 600; }
+a.lesson-btn { text-decoration: none; display: inline-block; }
+.lesson-btn[hidden], .lesson-next-title[hidden], .lesson-count[hidden] { display: none; }
+/* The next course's title sits where the slide count was. */
+.lesson-next-title {
+  margin-left: auto; min-width: 0; text-align: right;
+  font-size: 0.8rem; line-height: 1.3; color: var(--text-muted);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+.lesson-next { white-space: nowrap; flex: none; }
 
 
 /* A phone gets the tall drawing, and room for the longest step so the buttons
@@ -2151,3 +2160,17 @@ which is a hard yellow that
 .course-card:hover .course-start span { margin-left: 0.2rem; }
 .lesson-sources { margin: 0.25rem 0 0; padding-left: 1.1rem; }
 .lesson-sources li { margin: 0.3rem 0; }
+
+/* ---------- Home: Learn ---------- */
+.home-courses { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.home-course { display: flex; flex-direction: column; gap: 0.35rem; text-decoration: none; color: inherit; }
+.home-course-art { display: block; border: 1px solid var(--rail); border-radius: 8px; overflow: hidden; background: var(--bg); }
+.home-course-art .course-art-svg { display: block; width: 100%; height: auto; }
+.home-course-title { font-family: var(--serif); font-weight: 600; font-size: 1.02rem; line-height: 1.3; }
+.home-course:hover .home-course-title { color: var(--accent); }
+.home-course:hover .home-course-art { border-color: var(--accent); }
+.home-course-meta { font-family: var(--mono); font-size: 0.72rem; color: var(--text-muted); }
+@media (max-width: 560px) {
+  .home-courses { gap: 0.75rem; }
+  .home-course-title { font-size: 0.92rem; }
+}
