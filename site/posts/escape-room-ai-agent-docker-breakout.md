@@ -4,7 +4,7 @@ seoTitle: "Containing AI agents: a Docker breakout experiment"
 date: 2026-12-11
 categories: ["ai"]
 unlisted: true
-cover: "/images/escape-room-cover.png"
+cover: "/images/escape-room-cover-type.png"
 description: "Two AI agents tried to break out of Docker containers and failed. A local-only tool on my Windows machine answered them through port forwarding."
 permalink: "/ai/containing-ai-agents-a-breakout-experiment-7c41e9d2/"
 ---
