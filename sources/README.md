@@ -39,3 +39,4 @@ cover republishing them in a public repository. `fetch.sh` downloads them and
 | What is a mixture of experts | `mixture-of-experts.md` | https://aymen.co/learn/mixture-of-experts/ |
 | What is an embedding | `embeddings.md` | https://aymen.co/learn/embeddings/ |
 | The bricks of an agent platform | `agent-platform.md` | https://aymen.co/learn/agent-platform/ |
+| What is an LLM gateway | `llm-gateway.md` | https://aymen.co/learn/llm-gateway/ |
