@@ -84,6 +84,26 @@ if (mode === "workflow") {
     @keyframes hl{0%,10%{opacity:0}18%,30%{opacity:.35}40%,100%{opacity:0}}
     @media (prefers-reduced-motion: reduce){.fl,.hl{animation:none}}
   </style>`;
+} else if (mode === "entry") {
+  id = "bk4"; title = "Three ways in"; H = 250;
+  desc = "Three entry points on the left: the interface, the MCP server and a coding agent. Each has a line to the platform on the right, which holds the workflows, the skills, the files, the tools and the runs. All three can manage the same things.";
+  cap = "A human, a client of the MCP server or a coding agent can manage the same platform.";
+  [["interface", 30], ["MCP server", 100], ["coding agent", 170]].forEach(([n, y], i) => {
+    body += sk(20, y, 150, 50, i === 2 ? "dg-runtime" : "");
+    body += tx(95, y + 31, n, i === 2 ? "dg-human-text" : "dg-label");
+    body += `<path class="dg-line dg-runtime fl" style="animation-delay:${i * 0.5}s" d="M178,${y + 25} C260,${y + 25} 290,125 366,125"/>`;
+    body += `<path class="dg-line dg-runtime" d="M358,119 L368,125 L358,131"/>`;
+  });
+  body += sk(374, 20, 246, 210, "dg-runtime");
+  body += tx(497, 50, "the platform", "dg-human-text");
+  ["workflows", "skills", "files", "tools", "runs"].forEach((n, i) => {
+    body += tx(497, 86 + i * 27, n, "dg-sub");
+  });
+  body += `<style>
+    .fl{stroke-dasharray:8 8;animation:flow 1.6s linear infinite}
+    @keyframes flow{to{stroke-dashoffset:-32}}
+    @media (prefers-reduced-motion: reduce){.fl{animation:none}}
+  </style>`;
 } else {
   id = "bk3"; title = "A step may call only the tools it lists";
   desc = "An agent step on the left. On the right a list of tools. Reading an issue and posting a comment are allowed, and lines reach them. Merging and deleting are not listed, and lines stop at a bar with a cross.";
