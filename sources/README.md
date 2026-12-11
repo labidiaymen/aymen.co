@@ -1,0 +1,41 @@
+# Sources for the courses
+
+Every claim on a course slide in `site/learn/` traces back to a passage in this
+folder. Before changing a slide, or writing a new course, read the course's
+file here and check the claim against the paper.
+
+This folder is not part of the site. Eleventy only reads `site/`, so nothing
+here is published.
+
+## Layout
+
+- `<course>.md`: one file per course. For each slide, the claim it makes, the
+  source, and the exact passage with its page. Slides that rest on an example
+  or a line of ours, and not on a source, are marked **ours**.
+- `papers/`: the PDFs. Page numbers in the notes are PDF pages.
+- `fetch.sh`: downloads every paper. Run it in a fresh checkout.
+
+## Licenses
+
+Four papers carry a Creative Commons license and are committed with credit
+to their authors:
+
+| File | Paper | License |
+|---|---|---|
+| `paged-attention.pdf` | Kwon et al., Efficient Memory Management for Large Language Model Serving with PagedAttention, 2023 | CC BY 4.0 |
+| `mixtral.pdf` | Jiang et al., Mixtral of Experts, 2024 | CC BY 4.0 |
+| `sentence-bert.pdf` | Reimers and Gurevych, Sentence-BERT, 2019 | CC BY-SA 4.0 |
+| `linguistic-regularities.pdf` | Mikolov, Yih and Zweig, Linguistic Regularities in Continuous Space Word Representations, NAACL 2013 | CC BY 4.0 |
+
+The others are distributed under arXiv's or USENIX's own terms, which do not
+cover republishing them in a public repository. `fetch.sh` downloads them and
+`.gitignore` keeps them out of git.
+
+## Courses
+
+| Course | Notes | Live draft |
+|---|---|---|
+| How a coding agent ships a change | `agent-ships-a-change.md` | https://aymen.co/learn/agent-ships-a-change/ |
+| What happens when you call a model | `inference.md` | https://aymen.co/learn/inference/ |
+| What is a mixture of experts | `mixture-of-experts.md` | https://aymen.co/learn/mixture-of-experts/ |
+| What is an embedding | `embeddings.md` | https://aymen.co/learn/embeddings/ |

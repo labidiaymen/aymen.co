@@ -2,3 +2,11 @@ node_modules/
 _site/
 .cache/
 .DS_Store
+# Papers fetched by sources/fetch.sh that may not be republished here.
+sources/papers/attention-is-all-you-need.pdf
+sources/papers/orca.pdf
+sources/papers/sparsely-gated-moe.pdf
+sources/papers/gshard.pdf
+sources/papers/switch-transformers.pdf
+sources/papers/word2vec.pdf
+sources/papers/rag.pdf

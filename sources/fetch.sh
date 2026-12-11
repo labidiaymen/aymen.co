@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Downloads the papers behind the courses into sources/papers/.
+# The four with a Creative Commons license are committed. The others are under
+# arXiv's or USENIX's own terms, which do not allow republishing them in this
+# public repository, so they are fetched here and ignored by git.
+#   bash sources/fetch.sh
+set -euo pipefail
+cd "$(dirname "$0")/papers"
+get() { [ -s "$1.pdf" ] || curl -sSL -o "$1.pdf" "$2"; echo "ok  $1.pdf"; }
+get attention-is-all-you-need https://arxiv.org/pdf/1706.03762
+get orca                      https://www.usenix.org/system/files/osdi22-yu.pdf
+get sparsely-gated-moe        https://arxiv.org/pdf/1701.06538
+get gshard                    https://arxiv.org/pdf/2006.16668
+get switch-transformers       https://arxiv.org/pdf/2101.03961
+get word2vec                  https://arxiv.org/pdf/1301.3781
+get rag                       https://arxiv.org/pdf/2005.11401
+# Committed, listed so a fresh checkout can re-download them too.
+get paged-attention           https://arxiv.org/pdf/2309.06180
+get mixtral                   https://arxiv.org/pdf/2401.04088
+get linguistic-regularities   https://aclanthology.org/N13-1090.pdf
+get sentence-bert             https://arxiv.org/pdf/1908.10084
