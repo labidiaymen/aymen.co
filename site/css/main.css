@@ -1639,11 +1639,6 @@ a.lesson-btn { text-decoration: none; display: inline-block; }
 }
 .on-record .note-compact:hover .on-record-source { color: var(--accent); }
 
-/* On a phone the Start here covers tripled the section's height; the titles
-   and ledes carry it alone there. */
-@media (max-width: 560px) {
-  .home-start .featured-cover-img { display: none; }
-}
 
 /* ---------- Search (Pagefind) ---------- */
 

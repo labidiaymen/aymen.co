@@ -20,7 +20,7 @@ A developer who is not convinced yet should not have to learn the setup. So we m
 
 ## We connected the tools they use
 
-Then we added a dashboard, a timer, and integrations with GitLab, Jira and the other tools that the developers use every day.
+Then we added a dashboard and integrations with GitLab, Jira and the other tools that the developers use every day.
 
 It was still not enough. The developers did not have the habit of opening the platform's site. They stayed in their coding agent.
 
