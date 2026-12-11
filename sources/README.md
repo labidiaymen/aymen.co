@@ -38,3 +38,4 @@ cover republishing them in a public repository. `fetch.sh` downloads them and
 | What happens when you call a model | `inference.md` | https://aymen.co/learn/inference/ |
 | What is a mixture of experts | `mixture-of-experts.md` | https://aymen.co/learn/mixture-of-experts/ |
 | What is an embedding | `embeddings.md` | https://aymen.co/learn/embeddings/ |
+| The bricks of an agent platform | `agent-platform.md` | https://aymen.co/learn/agent-platform/ |
