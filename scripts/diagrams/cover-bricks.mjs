@@ -1,7 +1,7 @@
 // Three alternate styles for the bricks cover. Writes bricks-cover-{a,b,c}.png.
 import sharp from "sharp";
 const F = "'DejaVu Sans Mono',monospace", S = "'DejaVu Sans',sans-serif", SE = "'DejaVu Serif',Georgia,serif";
-const names = ["skill", "workflow", "files", "agent", "check", "person"];
+const names = ["skill", "workflow", "files", "agent", "check", "human"];
 
 // A: a tower of colored blocks, one per brick, on warm cream.
 const colA = ["#ff6b4a", "#ffb02e", "#2fb67c", "#2f6fed", "#8a5cf6", "#1b1a18"];
