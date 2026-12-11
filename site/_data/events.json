@@ -3,18 +3,36 @@
     "name": "dotAI",
     "year": 2026,
     "role": "Attended",
-    "photo": "/images/event-dotai-2026.jpg"
+    "photos": [
+      "/images/event-dotai-2026-1.jpg",
+      "/images/event-dotai-2026-2.jpg",
+      "/images/event-dotai-2026-3.jpg",
+      "/images/event-dotai-2026-4.jpg",
+      "/images/event-dotai-2026-5.jpg"
+    ]
   },
   {
     "name": "AWS re:Invent",
     "year": 2025,
     "role": "Attended",
-    "photo": "/images/event-aws-reinvent-2025.jpg"
+    "photos": [
+      "/images/event-aws-reinvent-2025-1.jpg",
+      "/images/event-aws-reinvent-2025-2.jpg",
+      "/images/event-aws-reinvent-2025-3.jpg",
+      "/images/event-aws-reinvent-2025-4.jpg",
+      "/images/event-aws-reinvent-2025-5.jpg",
+      "/images/event-aws-reinvent-2025-6.jpg"
+    ]
   },
   {
     "name": "AI Engineer Paris",
     "year": 2025,
     "role": "Attended",
-    "photo": "/images/event-ai-engineer-paris-2025.jpg"
+    "photos": [
+      "/images/event-ai-engineer-paris-2025-1.jpg",
+      "/images/event-ai-engineer-paris-2025-2.jpg",
+      "/images/event-ai-engineer-paris-2025-3.jpg",
+      "/images/event-ai-engineer-paris-2025-4.jpg"
+    ]
   }
 ]

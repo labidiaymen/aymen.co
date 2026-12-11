@@ -194,7 +194,12 @@ unlisted: true
 
   prev.addEventListener("click", function () { go(at - 1); });
   next.addEventListener("click", function () { go(at + 1); });
-  root.addEventListener("keydown", function (e) {
+  /* The arrow keys move the slides from anywhere on the page, unless focus is
+     in a field or a modifier key is held. */
+  document.addEventListener("keydown", function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
     if (e.key === "ArrowRight") { e.preventDefault(); go(at + 1); }
     if (e.key === "ArrowLeft") { e.preventDefault(); go(at - 1); }
   });

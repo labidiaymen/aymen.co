@@ -29,15 +29,73 @@ More in [Writing](/blog/) and [Projects](/projects/).
 
 ## Events
 
-<ul class="event-cards">
-{%- for e in events %}
-<li class="event-card">
-{%- if e.photo %}<img class="event-photo" src="{{ e.photo }}" alt="Aymen Labidi at {{ e.name }} {{ e.year }}" loading="lazy">{% else %}<div class="event-photo event-photo-empty" aria-hidden="true"><span>{{ e.name }}</span></div>{% endif %}
-<p class="event-name">{{ e.name }} {{ e.year }}</p>
-<p class="event-role">{{ e.role }}</p>
-</li>
+<div class="events">
+{%- for e in events %}{% set label = e.name + " " + e.year %}{% set n = e.photos | length %}{% set gid = "gallery-" + loop.index %}
+<section class="event">
+<p class="event-name">{{ label }}</p>
+<p class="event-role">{{ e.role }} · {{ n }} photos</p>
+<ul class="event-grid">
+{%- for ph in e.photos %}
+<li><a class="event-thumb" href="{{ ph }}" data-gallery="{{ gid }}" data-index="{{ loop.index0 }}" aria-label="Open photo {{ loop.index }} of {{ n }} from {{ label }}"><img src="{{ ph }}" alt="{% if loop.first %}Aymen Labidi at {{ label }}{% else %}{{ label }}, photo {{ loop.index }} of {{ n }}{% endif %}" loading="lazy"></a></li>
 {%- endfor %}
 </ul>
+<dialog class="event-gallery" id="{{ gid }}" aria-label="Photos from {{ label }}">
+<div class="eg-stage">
+{%- for ph in e.photos %}
+<figure class="eg-slide" hidden><img src="{{ ph }}" alt="{% if loop.first %}Aymen Labidi at {{ label }}{% else %}{{ label }}, photo {{ loop.index }} of {{ n }}{% endif %}" loading="lazy"></figure>
+{%- endfor %}
+</div>
+<div class="eg-bar">
+<span class="eg-title">{{ label }}</span>
+<button type="button" class="eg-btn" data-eg="prev" aria-label="Previous photo">&larr;</button>
+<span class="eg-count" aria-live="polite">1 / {{ n }}</span>
+<button type="button" class="eg-btn" data-eg="next" aria-label="Next photo">&rarr;</button>
+<button type="button" class="eg-btn eg-close" data-eg="close" aria-label="Close">Close</button>
+</div>
+</dialog>
+</section>
+{%- endfor %}
+</div>
+
+<script>
+(function () {
+  /* Each photo opens the event's full-screen viewer at that photo. Without
+     JavaScript a photo is a plain link to the full image. */
+  document.querySelectorAll(".event-gallery").forEach(function (box) {
+    if (!box.showModal) return;
+    var slides = Array.prototype.slice.call(box.querySelectorAll(".eg-slide"));
+    var count = box.querySelector(".eg-count");
+    var at = 0;
+    function show(i) {
+      at = (i + slides.length) % slides.length;
+      slides.forEach(function (s, k) { s.hidden = k !== at; });
+      count.textContent = (at + 1) + " / " + slides.length;
+    }
+    document.querySelectorAll('[data-gallery="' + box.id + '"]').forEach(function (link) {
+      link.addEventListener("click", function (e) {
+        e.preventDefault();
+        show(+link.getAttribute("data-index"));
+        box.showModal();
+      });
+    });
+    box.querySelector('[data-eg="prev"]').addEventListener("click", function () { show(at - 1); });
+    box.querySelector('[data-eg="next"]').addEventListener("click", function () { show(at + 1); });
+    box.querySelector('[data-eg="close"]').addEventListener("click", function () { box.close(); });
+    box.addEventListener("click", function (e) { if (e.target === box || e.target.classList.contains("eg-stage") || e.target.classList.contains("eg-slide")) box.close(); });
+    box.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); show(at + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(at - 1); }
+    });
+    var x0 = null;
+    box.addEventListener("pointerdown", function (e) { x0 = e.clientX; });
+    box.addEventListener("pointerup", function (e) {
+      if (x0 === null) return;
+      var dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) show(at + (dx < 0 ? 1 : -1));
+    });
+  });
+})();
+</script>
 
 ## Elsewhere
 

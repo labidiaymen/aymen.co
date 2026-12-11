@@ -503,29 +503,56 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 }
 
 /* ---------- Events on the About page ---------- */
-/* A row of photo cards. An event without a photo yet shows its name on a
-   plain tile, so the row keeps its shape until the photo arrives. */
-.prose .event-cards {
-  list-style: none; padding: 0; margin: 1.25rem 0 0;
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem;
+/* Each event is a small gallery: the photo of me as a large tile, the rest as
+   square tiles beside it, every one cropped to fill its tile. */
+.events { margin-top: 1.25rem; }
+.event + .event { margin-top: 2.25rem; }
+.prose .event-name { margin: 0; font-weight: 600; font-size: 1.05rem; line-height: 1.3; }
+.prose .event-role { margin: 0.15rem 0 0.75rem; font-family: var(--mono); font-size: 0.75rem; color: var(--text-muted); }
+.prose .event-grid {
+  list-style: none; padding: 0; margin: 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem;
 }
+.prose .event-grid li { margin: 0; aspect-ratio: 1; }
+.prose .event-grid li:first-child { grid-column: span 2; grid-row: span 2; }
+.event-thumb { display: block; width: 100%; height: 100%; border-radius: 6px; overflow: hidden; }
+.event-thumb picture { display: contents; }
+.prose .event-thumb img {
+  display: block; width: 100%; height: 100%; max-width: none; margin: 0; object-fit: cover;
+  border: 0; border-radius: 0;
+  transition: transform 0.25s ease;
+}
+.prose .event-grid li:first-child img { object-position: 50% 12%; }
+.prose .event-thumb:hover img { transform: scale(1.03); }
+.event-thumb:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 560px) {
-  .prose .event-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .prose .event-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.35rem; }
 }
-.prose .event-card { margin: 0; padding: 0; }
-.prose .event-card::before { content: none; }
-.event-photo {
-  display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
-  border-radius: 8px; border: 1px solid var(--hairline); margin: 0;
-  /* Event photos are of people: keep the top of the frame, where the faces are. */
-  object-position: 50% 6%;
+/* The viewer: one photo at a time on a dark backdrop, the bar underneath. */
+.event-gallery {
+  width: 100vw; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; background: #0b0b0b; color: #f2f2f2;
 }
-.event-photo-empty {
-  display: grid; place-items: center; background: var(--bg-elevated);
-  font-family: var(--serif); font-size: 1.1rem; color: var(--text-muted); text-align: center; padding: 0 0.5rem;
+.event-gallery[open] { display: flex; flex-direction: column; }
+.event-gallery::backdrop { background: #0b0b0b; }
+.eg-stage { flex: 1 1 0; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 1.25rem; }
+.eg-slide { margin: 0; height: 100%; width: 100%; display: flex; align-items: center; justify-content: center; }
+.eg-slide[hidden] { display: none; }
+.eg-slide picture { display: contents; }
+.prose .eg-slide img { width: 100%; height: 100%; max-width: none; object-fit: contain; margin: 0; border: 0; border-radius: 0; box-shadow: none; background: none; }
+.eg-bar {
+  display: flex; align-items: center; gap: 0.6rem;
+  padding: 0.8rem 1.25rem calc(0.8rem + env(safe-area-inset-bottom));
+  font-family: var(--sans); font-size: 0.9rem;
 }
-.prose .event-name { margin: 0.6rem 0 0; font-weight: 600; font-size: 1rem; line-height: 1.3; }
-.prose .event-role { margin: 0.15rem 0 0; font-family: var(--mono); font-size: 0.75rem; color: var(--text-muted); }
+.eg-title { margin-right: auto; font-weight: 600; }
+.eg-count { font-family: var(--mono); font-size: 0.8rem; min-width: 3.2rem; text-align: center; color: #bdbdbd; }
+.eg-btn {
+  font: inherit; color: #f2f2f2; background: transparent; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 6px; padding: 0.45rem 0.85rem;
+}
+.eg-btn:hover { border-color: #fff; }
+.eg-close { margin-left: 0.6rem; }
 
 /* ---------- Lesson ---------- */
 /* An interactive lesson. Without JavaScript nothing is dimmed and every step
