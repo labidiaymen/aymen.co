@@ -1244,9 +1244,11 @@ a.lesson-btn { text-decoration: none; display: inline-block; }
 
 :root[data-theme="dark"] .featured-cover-img { filter: brightness(.92); }
 
+/* On a phone the cover shrinks to a thumbnail at the right of the title, so the
+   list stays short and the text leads. */
 @media (max-width: 560px) {
-  .featured-item:has(.featured-cover-img) { grid-template-columns: 1fr; }
-  .featured-cover-img { order: -1; }
+  .featured-item:has(.featured-cover-img) { grid-template-columns: 1fr 6.5rem; gap: 0.9rem; align-items: start; }
+  .featured-cover-img { border-radius: 6px; margin-top: 0.3rem; }
 }
 
 .featured-title {
