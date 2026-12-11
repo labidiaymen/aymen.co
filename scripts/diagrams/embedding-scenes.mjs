@@ -77,16 +77,6 @@ scenes.push(
   at(3.0, tx(200, 232, "close meaning, close point", "dg-sub"))
 );
 
-// 2. Close means similar: compare the angle between two vectors.
-scenes.push(
-  at(0, axes(40, 200, 330, 180)) +
-  at(0.4, arrow(40, 200, 300, 70, "dg-line dg-human") + tx(308, 66, "question", "dg-sub dg-human-text", "start")) +
-  at(0.9, arrow(40, 200, 290, 112) + tx(298, 116, "close", "dg-sub", "start")) +
-  at(1.4, arrow(40, 200, 120, 40, "dg-line dg-ghost") + tx(126, 38, "far", "dg-sub", "start")) +
-  at(2.0, `<path class="dg-line dg-human sd" pathLength="1" d="M150,145 Q157,153 156,161"/>` + tx(166, 186, "small angle", "dg-sub", "start")) +
-  at(2.6, tx(200, 230, "a small angle means a close meaning", "dg-sub"))
-);
-
 // 3. Learned from use: words used in the same places end up close.
 scenes.push(
   at(0, box(14, 34, 188, 34) + tx(108, 56, "the cat sat down", "dg-sub")) +

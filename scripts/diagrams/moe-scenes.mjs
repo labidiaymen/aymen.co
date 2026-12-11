@@ -51,21 +51,6 @@ const busy = (i) => `<circle class="ls-dot ls-wait" cx="${EX + 24}" cy="${expert
   `<circle class="ls-dot ls-wait" cx="${EX + 36}" cy="${expertMid(i)}" r="3" style="animation-delay:.2s"/>` +
   `<circle class="ls-dot ls-wait" cx="${EX + 48}" cy="${expertMid(i)}" r="3" style="animation-delay:.4s"/>`;
 
-// 0. A dense model: every part of the layer works on every token.
-{
-  let cells = "";
-  for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) {
-    cells += at(1.0 + (r * 4 + c) * 0.08, box(186 + c * 46, 58 + r * 40, 36, 28, "dg-human"));
-  }
-  scenes.push(
-    at(0, tok(20, 102, 66, "token")) +
-    at(0.4, arrow(92, 117, 166, 117)) +
-    at(0.6, box(172, 44, 196, 140) + tx(270, 206, "one large block", "dg-sub")) +
-    cells +
-    at(2.4, tx(200, 30, "every part works on every token", "dg-sub"))
-  );
-}
-
 // 1. Experts: the one large block becomes several smaller networks.
 {
   let ex = "";

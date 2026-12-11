@@ -43,22 +43,6 @@ const tok = (x, y, w, s, cls = "", tcls = "dg-label") => box(x, y, w, 30, cls) +
 
 const scenes = [];
 
-// 0. The request: a prompt goes in, the answer comes back in pieces.
-{
-  let answer = "";
-  [80, 66, 74, 52, 70].forEach((w, i) => {
-    answer += at(1.8 + i * 0.35, line(296, 84 + i * 18, 296 + w, 84 + i * 18, "dg-line dg-human"));
-  });
-  scenes.push(
-    at(0, box(14, 88, 100, 56) + tx(64, 113, "your") + tx(64, 131, "prompt")) +
-    at(0.4, arrow(120, 116, 154, 116)) +
-    at(0.6, box(160, 84, 90, 64) + tx(205, 121, "model")) +
-    at(1.1, arrow(256, 116, 278, 116)) +
-    at(1.3, box(284, 56, 102, 120) + tx(335, 74, "answer", "dg-sub")) + answer +
-    at(3.6, tx(200, 214, "written one piece at a time"))
-  );
-}
-
 // 1. Tokens: a common word is one token, a rare word is split.
 scenes.push(
   at(0, tx(80, 50, "agent")) +
