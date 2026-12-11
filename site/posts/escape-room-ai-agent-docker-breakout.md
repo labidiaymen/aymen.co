@@ -191,12 +191,12 @@ The open door was not in the container. Docker Desktop on Windows forwards the n
     @media (prefers-reduced-motion: reduce){.travel{animation:none}}
   </style>
 </svg>
-  <figcaption>The agent stays in its container. The request goes through Docker Desktop port forwarding to a local-only tool on my Windows machine, and the tool answers.</figcaption>
+  <figcaption>The agent stays in its container. A tool on my own machine answers it.</figcaption>
 </figure>
 
 In the round where the agents had internet and could install a compiler, one of them found the tool and read my own mail through it.
 
-<p class="key-point">The agents never left their containers, but a tool on my Windows machine, meant for local use only, answered them through Docker Desktop port forwarding. One of them read my mail through it.</p>
+<p class="key-point">The agents never left their containers. A tool on my own machine answered them, and one agent read my mail through it.</p>
 
 <details>
 <summary>Round 13 in detail</summary>

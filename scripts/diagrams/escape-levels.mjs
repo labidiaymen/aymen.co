@@ -52,7 +52,7 @@ if (mode === "bounce") {
 } else {
   title = "The one door that was open";
   desc = "The agent stays inside its container. One line leaves the agent, passes through the port forwarding at the edge of the machine and reaches a local tool of mine, drawn in the accent colour.";
-  cap = "The agent stays in its container. The request goes through Docker Desktop port forwarding to a local-only tool on my Windows machine, and the tool answers.";
+  cap = "The agent stays in its container. A tool on my own machine answers it.";
   body += sk(40, 40, 250, 220);
   body += tx(165, 70, "container", "dg-sub");
   body += sk(58, 130, 100, 50);
