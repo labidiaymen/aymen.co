@@ -583,6 +583,8 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .lesson-menu button:hover { color: var(--accent); }
 .lesson-menu-n { font-family: var(--mono); font-size: 0.75rem; padding-top: 0.12rem; opacity: 0.7; }
 .lesson-menu button.is-seen { color: var(--text); }
+.lesson-menu-sec { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 1.1rem 0 0.2rem; padding-left: 0.9rem; }
+.lesson-menu-sec:first-child { margin-top: 0; }
 .lesson-menu button.is-current { color: var(--accent); border-left-color: var(--accent); }
 .lesson-stage { margin-top: 1.25rem; }
 .lesson-step-title { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; margin: 0 0 0.6rem; }
