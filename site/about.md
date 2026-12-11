@@ -27,6 +27,18 @@ My work sits at the intersection of engineering and shipping: designing systems,
 
 More in [Writing](/blog/) and [Projects](/projects/).
 
+## Events
+
+<ul class="event-cards">
+{%- for e in events %}
+<li class="event-card">
+{%- if e.photo %}<img class="event-photo" src="{{ e.photo }}" alt="{{ e.name }} {{ e.year }}" loading="lazy">{% else %}<div class="event-photo event-photo-empty" aria-hidden="true"><span>{{ e.name }}</span></div>{% endif %}
+<p class="event-name">{{ e.name }} {{ e.year }}</p>
+<p class="event-role">{{ e.role }}</p>
+</li>
+{%- endfor %}
+</ul>
+
 ## Elsewhere
 
 - GitHub: [github.com/labidiaymen](https://github.com/labidiaymen)
