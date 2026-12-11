@@ -1,7 +1,7 @@
 // One animated scene per slide of the lesson "What happens when you call a model".
 //   node scripts/diagrams/inference-scenes.mjs > scenes.html
 //
-// Same grammar as lesson-scenes.mjs: parts carry class "sa" (fade in) or "sd"
+// Shared grammar across the course scenes: parts carry class "sa" (fade in) or "sd"
 // (draw the stroke) with a --d delay, and play when the lesson script marks the
 // scene "is-on". Seeded, so re-running prints byte-identical output.
 let seed = 20261214;

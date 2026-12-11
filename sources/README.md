@@ -35,7 +35,6 @@ cover republishing them in a public repository. `fetch.sh` downloads them and
 
 | Course | Notes | Live draft |
 |---|---|---|
-| How a coding agent ships a change | `agent-ships-a-change.md` | https://aymen.co/learn/agent-ships-a-change/ |
 | What happens when you call a model | `inference.md` | https://aymen.co/learn/inference/ |
 | What is a mixture of experts | `mixture-of-experts.md` | https://aymen.co/learn/mixture-of-experts/ |
 | What is an embedding | `embeddings.md` | https://aymen.co/learn/embeddings/ |
