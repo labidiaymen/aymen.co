@@ -62,7 +62,7 @@ const check = (x, y, cls = "dg-line dg-human") => `<path class="${cls} sd" pathL
     at(1.5, `<path class="dg-line dg-back sd" pathLength="1" d="M268,140 C252,182 210,182 196,140"/>` + head(196, 140, -1, -3, "dg-line dg-back") +
       tx(228, 198, "back, with a limit", "dg-edge dg-edge-back")) +
     at(2.2, `<circle class="ls-dot" cx="48" cy="66" r="5" style="fill:var(--accent)"/>`) +
-    at(2.6, tx(200, 40, "a path drawn by a human", "dg-sub"))
+    ""
   );
 }
 
@@ -73,8 +73,7 @@ scenes.push(
   at(0.6, box(30, 108, 158, 32, "dg-human") + tx(109, 129, "answer a review", "dg-sub dg-human-text")) +
   at(0.8, box(30, 150, 158, 32, "dg-ghost") + tx(109, 171, "...", "dg-sub")) +
   at(1.4, box(280, 96, 100, 52) + tx(330, 127, "agent")) +
-  at(2.0, arrow(194, 124, 272, 122, "dg-line dg-human")) +
-  at(2.6, tx(236, 222, "read only when the job needs it", "dg-sub"))
+  at(2.0, arrow(194, 124, 272, 122, "dg-line dg-human"))
 );
 
 // 2. The file system: the conversation forgets, the files keep the context.
@@ -85,13 +84,11 @@ scenes.push(
   });
   scenes.push(
     at(0, box(14, 34, 116, 150) + tx(72, 52, "conversation", "dg-sub")) + conv +
-    at(1.0, tx(72, 206, "the start gets lost", "dg-sub")) +
     at(1.5, arrow(136, 110, 196, 110) + tx(166, 98, "written", "dg-sub")) +
     at(1.8, box(202, 34, 184, 150, "dg-human") + tx(294, 52, "files", "dg-sub dg-human-text")) +
     at(2.1, box(218, 64, 74, 28) + tx(255, 83, "ticket", "dg-sub") + box(298, 64, 74, 28) + tx(335, 83, "plan", "dg-sub")) +
     at(2.4, box(218, 104, 74, 28) + tx(255, 123, "notes", "dg-sub") + box(298, 104, 74, 28) + tx(335, 123, "results", "dg-sub")) +
-    at(2.9, tx(294, 160, "each step reads", "dg-sub")) +
-    at(3.3, tx(294, 206, "the context belongs to the work", "dg-sub"))
+    ""
   );
 }
 
@@ -104,8 +101,7 @@ scenes.push(
   at(1.2, box(134, 124, 70, 40, "dg-human") + tx(169, 149, "agent", "dg-label dg-human-text")) +
   at(1.5, busy(240, 144, 10)) +
   at(2.0, arrow(294, 114, 316, 114)) +
-  at(2.2, box(320, 92, 70, 44) + tx(355, 113, "check") + tx(355, 128, "done?", "dg-sub")) +
-  at(2.8, tx(200, 218, "how it gets there is its own choice", "dg-sub"))
+  at(2.2, box(320, 92, 70, 44) + tx(355, 113, "check") + tx(355, 128, "done?", "dg-sub"))
 );
 
 // 4. The tools: a step gets only the operations it lists.
@@ -120,8 +116,7 @@ scenes.push(
   scenes.push(
     at(0, box(196, 24, 202, 196) + tx(297, 40, "the service", "dg-sub")) + list +
     at(1.2, box(14, 46, 120, 48) + tx(74, 67, "a step") + tx(74, 84, "that only reads", "dg-sub")) +
-    at(1.6, arrow(140, 68, 206, 66, "dg-line dg-human")) +
-    at(2.3, tx(74, 160, "reach as small", "dg-sub") + tx(74, 178, "as its job", "dg-sub"))
+    at(1.6, arrow(140, 68, 206, 66, "dg-line dg-human"))
   );
 }
 
@@ -133,8 +128,7 @@ scenes.push(
   at(1.2, arrow(262, 98, 284, 98)) +
   at(1.4, box(290, 70, 100, 56, "dg-human") + tx(340, 94, "review", "dg-label dg-human-text") + tx(340, 112, "model B", "dg-sub")) +
   at(2.0, box(152, 158, 104, 40, "dg-ghost") + tx(204, 183, "routine job", "dg-sub")) +
-  at(2.0, tx(320, 178, "cheaper model", "dg-sub")) +
-  at(2.6, tx(200, 40, "not graded by the one who did it", "dg-sub"))
+  at(2.0, tx(320, 178, "cheaper model", "dg-sub"))
 );
 
 // 6. The check: one question, yes or no, plain code.
@@ -143,8 +137,7 @@ scenes.push(
   at(0.4, arrow(110, 116, 140, 116)) +
   at(0.6, box(146, 82, 112, 68) + tx(202, 108, "check") + tx(202, 126, "plain code", "dg-sub") + tx(202, 140, "no model", "dg-sub")) +
   at(1.2, arrow(264, 104, 300, 70) + box(304, 50, 80, 36, "dg-human") + tx(344, 73, "yes", "dg-label dg-human-text")) +
-  at(1.6, arrow(264, 128, 300, 162) + box(304, 146, 80, 36, "dg-fail") + tx(344, 169, "no", "dg-label dg-fail-text")) +
-  at(2.4, tx(200, 222, "it measures, it does not ask", "dg-sub"))
+  at(1.6, arrow(264, 128, 300, 162) + box(304, 146, 80, 36, "dg-fail") + tx(344, 169, "no", "dg-label dg-fail-text"))
 );
 
 // 7. The limits: a loop that stops, and a place where errors go.
@@ -156,8 +149,7 @@ scenes.push(
   at(1.1, box(190, 36, 26, 26) + box(224, 36, 26, 26) + box(258, 36, 26, 26)) +
   at(1.4, cross(203, 49, 6)) + at(1.8, cross(237, 49, 6)) + at(2.2, cross(271, 49, 6)) +
   at(2.5, `<path class="dg-line dg-stop sd" pathLength="1" d="M300,28 L300,72"/>` + tx(330, 54, "limit", "dg-label", "start")) +
-  at(3.0, arrow(116, 160, 190, 178, "dg-line dg-fail") + box(196, 158, 132, 40) + tx(262, 183, "where errors go", "dg-sub")) +
-  at(3.5, tx(200, 226, "nothing is left hanging", "dg-sub"))
+  at(3.0, arrow(116, 160, 190, 178, "dg-line dg-fail") + box(196, 158, 132, 40) + tx(262, 183, "where errors go", "dg-sub"))
 );
 
 // 8. The human: the run pauses at a human step, who approves or rejects.
@@ -166,10 +158,8 @@ scenes.push(
   at(0.3, arrow(90, 114, 118, 114)) +
   at(0.5, box(124, 84, 104, 60, "dg-human") + tx(176, 112, "human", "dg-label dg-human-text") + tx(176, 130, "decides", "dg-sub")) +
   at(0.9, busy(176, 166)) +
-  at(1.0, tx(176, 192, "the run waits", "dg-sub")) +
   at(1.8, arrow(234, 102, 270, 72) + box(276, 52, 104, 36) + tx(328, 75, "approve")) +
-  at(2.2, arrow(234, 126, 270, 156) + box(276, 140, 104, 36) + tx(328, 163, "reject")) +
-  at(2.8, tx(200, 34, "the slowest node", "dg-sub"))
+  at(2.2, arrow(234, 126, 270, 156) + box(276, 140, 104, 36) + tx(328, 163, "reject"))
 );
 
 // 9. The entry points: the interface for a human, an MCP server for any client.
@@ -179,9 +169,8 @@ scenes.push(
   at(0.8, arrow(110, 60, 140, 92, "dg-line dg-human") + tx(60, 100, "interface", "dg-sub")) +
   at(1.4, box(290, 40, 100, 40) + tx(340, 65, "MCP client")) +
   at(1.7, arrow(290, 60, 260, 92) + tx(340, 100, "MCP server", "dg-sub")) +
-  at(2.3, box(262, 150, 130, 44, "dg-runtime") + tx(327, 170, "coding agent") + tx(327, 186, "builds and fixes", "dg-sub")) +
-  at(2.7, arrow(270, 150, 262, 144)) +
-  at(3.1, tx(110, 214, "the same actions, as tools", "dg-sub"))
+  at(2.3, box(262, 150, 130, 44, "dg-runtime") + tx(327, 177, "coding agent")) +
+  at(2.7, arrow(270, 150, 262, 144))
 );
 
 // 10. The whole graph: one graph, and a panel for the selected step.
@@ -214,8 +203,7 @@ scenes.push(
   scenes.push(
     proj(20, "project one", 0) + proj(214, "project two", 0.5) +
     at(1.2, line(103, 146, 103, 170, "dg-line dg-ghost") + line(297, 146, 297, 170, "dg-line dg-ghost")) +
-    bricks +
-    at(2.2, tx(200, 226, "the same bricks", "dg-sub"))
+    bricks
   );
 }
 
