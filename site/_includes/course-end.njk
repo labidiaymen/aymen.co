@@ -1,0 +1,31 @@
+{#- The courses around this one, in the order of _data/courseLoop.json: the
+    next one, wrapping back to the first, then the others. Set endPart to "art", "slide" or "button" before
+    including it. -#}
+{%- set endAt = courseLoop.indexOf(page.url) %}
+{%- set endNext = null %}
+{%- set endOthers = [] %}
+{%- if endAt != -1 %}
+{%- for k in range(1, courseLoop.length) %}
+{%- set url = courseLoop[(endAt + k) % courseLoop.length] %}
+{%- for item in collections.all %}{% if item.url == url %}
+{%- if k == 1 %}{% set endNext = item %}{% else %}{% set endOthers = (endOthers.push(item), endOthers) %}{% endif %}
+{%- endif %}{% endfor %}
+{%- endfor %}
+{%- endif %}
+{%- if endPart == "art" %}{%- if endNext %}
+      <a class="ls-overview lesson-end-art" href="{{ endNext.url }}" aria-label="{{ endNext.data.title }}">{% include endNext.data.courseArt %}</a>
+{%- endif %}
+{%- elif endPart == "slide" %}{%- if endNext %}
+      <li data-title="Next lesson" class="lesson-end">
+        <h2 class="lesson-step-title">Next lesson</h2>
+        <p><a class="lesson-end-title" href="{{ endNext.url }}">{{ endNext.data.title }}</a></p>
+        <p>{{ endNext.data.description }}</p>
+        {%- if endOthers.length %}
+        <p class="lesson-end-others">Other lessons: {% for item in endOthers %}<a href="{{ item.url }}">{{ item.data.title }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</p>
+        {%- endif %}
+      </li>
+{%- endif %}
+{%- elif endPart == "button" %}{%- if endNext %}
+      <a class="lesson-btn lesson-btn-main lesson-next" href="{{ endNext.url }}" hidden>Start it <span aria-hidden="true">→</span></a>
+{%- endif %}
+{%- endif %}

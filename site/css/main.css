@@ -796,14 +796,14 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .lesson-btn:disabled { opacity: 0.45; cursor: default; }
 .lesson-btn-main { border-color: var(--lesson-accent); color: var(--lesson-accent); font-weight: 600; }
 a.lesson-btn { text-decoration: none; display: inline-block; }
-.lesson-btn[hidden], .lesson-next-title[hidden], .lesson-count[hidden] { display: none; }
-/* The next course's title sits where the slide count was. */
-.lesson-next-title {
-  margin-left: auto; min-width: 0; text-align: right;
-  font-size: 0.8rem; line-height: 1.3; color: var(--text-muted);
-  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
-}
+.lesson-btn[hidden], .lesson-count[hidden] { display: none; }
 .lesson-next { white-space: nowrap; flex: none; }
+/* The closing slide: the next course's drawing in place of a scene. */
+.lesson-end-art { text-decoration: none; }
+.lesson:not(.is-live) .lesson-end-art { display: none; }
+.lesson-end-art .course-art-svg { width: 100%; height: 100%; }
+.lesson-end-title { font-family: var(--serif); font-weight: 600; font-size: 1.15rem; }
+.lesson-end-others { font-size: 0.92rem; color: var(--text-muted); }
 
 
 /* A phone gets the tall drawing, and room for the longest step so the buttons
