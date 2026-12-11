@@ -53,6 +53,10 @@
   }
   var scenes = Array.prototype.slice.call(root.querySelectorAll(".ls-scene"));
   function render() {
+    var want = at ? "#" + (at + 1) : "";
+    if (location.hash !== want && (want || /^#\d+$/.test(location.hash))) {
+      history.replaceState(null, "", location.pathname + location.search + want);
+    }
     /* Each slide plays its own scene. The last slide has none and shows the
        whole graph instead. */
     scenes.forEach(function (sc, k) { sc.classList.toggle("is-on", k === at); });
@@ -124,10 +128,20 @@
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     var t = e.target;
     if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-    if (e.key === "ArrowRight") { e.preventDefault(); go(at + 1); }
-    if (e.key === "ArrowLeft") { e.preventDefault(); go(at - 1); }
+    /* A presentation clicker sends Page Down and Page Up. */
+    if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); go(at + 1); }
+    if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(at - 1); }
   });
 
+  /* Each slide has its own link: #3 opens the third slide. The address follows
+     the slide without adding to the browser history. */
+  function fromHash() {
+    var m = /^#(\d+)$/.exec(location.hash);
+    return m ? Math.max(0, Math.min(steps.length - 1, parseInt(m[1], 10) - 1)) : 0;
+  }
+  addEventListener("hashchange", function () { var i = fromHash(); if (i !== at) go(i); });
+  at = fromHash();
   render();
+  track.scrollLeft = at * track.clientWidth;
 })();
 </script>
