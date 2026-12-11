@@ -70,12 +70,12 @@ scenes.push(
 scenes.push(
   at(0, node(14, 40, 90, 46, "model")) +
   at(0.4, arrow(108, 63, 136, 63)) +
-  at(0.6, node(140, 34, 120, 58, "read", "src/app.ts", "dg-human", H_)) +
+  at(0.6, node(140, 34, 120, 58, "run", "npm test", "dg-human", H_)) +
   at(0.6, tx(200, 24, "tool call", "dg-sub")) +
   at(1.1, arrow(264, 63, 292, 63)) +
   at(1.3, node(296, 40, 90, 46, "harness", "", "dg-runtime")) +
   at(1.8, arrow(330, 92, 266, 156, "dg-line dg-human")) +
-  at(2.0, node(140, 146, 120, 50, "result", "the file", "dg-human", H_)) +
+  at(2.0, node(140, 146, 120, 50, "result", "the output", "dg-human", H_)) +
   at(2.4, arrow(140, 160, 80, 92, "dg-line dg-human"))
 );
 
