@@ -32,7 +32,7 @@ More in [Writing](/blog/) and [Projects](/projects/).
 <ul class="event-cards">
 {%- for e in events %}
 <li class="event-card">
-{%- if e.photo %}<img class="event-photo" src="{{ e.photo }}" alt="{{ e.name }} {{ e.year }}" loading="lazy">{% else %}<div class="event-photo event-photo-empty" aria-hidden="true"><span>{{ e.name }}</span></div>{% endif %}
+{%- if e.photo %}<img class="event-photo" src="{{ e.photo }}" alt="Aymen Labidi at {{ e.name }} {{ e.year }}" loading="lazy">{% else %}<div class="event-photo event-photo-empty" aria-hidden="true"><span>{{ e.name }}</span></div>{% endif %}
 <p class="event-name">{{ e.name }} {{ e.year }}</p>
 <p class="event-role">{{ e.role }}</p>
 </li>

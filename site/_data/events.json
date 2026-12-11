@@ -1,5 +1,20 @@
 [
-  { "name": "dotAI", "year": 2026, "role": "Attended", "photo": null },
-  { "name": "AWS re:Invent", "year": 2025, "role": "Attended", "photo": null },
-  { "name": "AI Engineer", "year": 2025, "role": "Attended", "photo": null }
+  {
+    "name": "dotAI",
+    "year": 2026,
+    "role": "Attended",
+    "photo": null
+  },
+  {
+    "name": "AWS re:Invent",
+    "year": 2025,
+    "role": "Attended",
+    "photo": null
+  },
+  {
+    "name": "AI Engineer Paris",
+    "year": 2025,
+    "role": "Attended",
+    "photo": "/images/event-ai-engineer-paris-2025.jpg"
+  }
 ]
