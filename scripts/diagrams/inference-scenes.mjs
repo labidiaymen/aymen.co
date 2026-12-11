@@ -53,8 +53,7 @@ scenes.push(
   at(1.8, arrow(250, 62, 228, 92) + arrow(306, 62, 328, 92)) +
   at(2.1, tok(190, 100, 70, "token", "dg-human", "dg-label dg-human-text")) +
   at(2.4, tok(268, 100, 96, "ization", "dg-human", "dg-label dg-human-text")) +
-  at(2.8, tx(278, 158, "two tokens", "dg-sub")) +
-  at(3.3, tx(200, 214, "pieces of text, not letters"))
+  at(2.8, tx(278, 158, "two tokens", "dg-sub"))
 );
 
 // 2. One token at a time: read everything, predict the next, add it, again.
@@ -65,8 +64,7 @@ scenes.push(
   at(1.4, `<path class="dg-line dg-human sd" pathLength="1" d="M266,158 C312,158 238,104 230,72"/>` + head(230, 72, -2, -8, "dg-line dg-human")) +
   at(1.6, tx(296, 132, "next token", "dg-sub", "start")) +
   at(2.0, tok(204, 34, 50, "on", "dg-human", "dg-label dg-human-text")) +
-  at(2.6, box(262, 34, 50, 30, "dg-ghost") + tx(287, 54, "...", "dg-sub")) +
-  at(3.0, tx(200, 222, "add it, then predict again"))
+  at(2.6, box(262, 34, 50, 30, "dg-ghost") + tx(287, 54, "...", "dg-sub"))
 );
 
 // 3. Prefill: the whole prompt is read in one pass, then the first token.
@@ -97,9 +95,7 @@ scenes.push(
       box(x, 104, 36, 32, "dg-human") + line(x + 8, 120, x + 28, 120, "dg-line dg-human"));
   });
   scenes.push(
-    at(0, box(18, 88, 94, 64) + tx(65, 125, "model")) + out +
-    at(3.6, tx(250, 172, "each one needs the last", "dg-sub")) +
-    at(3.9, tx(200, 214, "one step per token"))
+    at(0, box(18, 88, 94, 64) + tx(65, 125, "model")) + out
   );
 }
 
@@ -116,8 +112,7 @@ scenes.push(
     at(0.9, arrow(114, 90, 170, 90) + tx(142, 80, "keeps", "dg-sub")) +
     at(1.0, `<path class="dg-line dg-ghost sd" pathLength="1" d="M170,116 L120,116"/>` + head(114, 116, -1, 0, "dg-line dg-ghost") +
       tx(142, 134, "reads", "dg-sub")) +
-    blocks +
-    at(3.6, tx(200, 196, "one more entry for every token"))
+    blocks
   );
 }
 
@@ -137,8 +132,7 @@ scenes.push(
     at(1.3, arrow(270, 98, 300, 98) + box(306, 82, 80, 32) + tx(346, 103, "done")) +
     at(2.1, box(14, 82, 96, 32, "dg-human") + tx(62, 103, "new", "dg-label dg-human-text")) +
     at(2.5, arrow(116, 98, 150, 98, "dg-line dg-human")) +
-    at(2.8, `<circle class="ls-dot" cx="170" cy="98" r="3.5" style="fill:var(--accent)"/>`) +
-    at(2.9, tx(205, 18, "requests share each step", "dg-sub"))
+    at(2.8, `<circle class="ls-dot" cx="170" cy="98" r="3.5" style="fill:var(--accent)"/>`)
   );
 }
 
@@ -155,7 +149,6 @@ scenes.push(
   scenes.push(
     at(0, line(20, base + 4, 310, base + 4, "dg-line dg-ghost") + tx(165, 222, "each call to the model", "dg-sub")) +
     bars +
-    at(2.9, tx(150, 30, "the prompt grows", "dg-label")) +
     at(3.2, box(318, 74, 18, 18, "dg-human") + tx(342, 88, "reused", "dg-sub", "start")) +
     at(3.4, box(318, 104, 18, 18) + tx(342, 118, "new", "dg-sub", "start"))
   );
@@ -171,8 +164,7 @@ scenes.push(
   scenes.push(
     paper(20, 46, "Attention", "the model", 0) +
     paper(148, 46, "Orca", "batching", 0.3) +
-    paper(276, 46, "vLLM", "the cache", 0.6) +
-    at(1.2, tx(200, 214, "the details, at the source"))
+    paper(276, 46, "vLLM", "the cache", 0.6)
   );
 }
 

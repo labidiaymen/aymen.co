@@ -73,8 +73,7 @@ scenes.push(
   at(1.2, pt(286, 146, "car") + pt(318, 170, "truck") + pt(262, 182, "bus")) +
   at(1.9, pt(300, 46, "invoice")) +
   at(2.4, `<ellipse class="dg-line dg-human sd" pathLength="1" cx="112" cy="88" rx="78" ry="38"/>` +
-    `<ellipse class="dg-line dg-human sd" pathLength="1" cx="300" cy="164" rx="80" ry="38"/>`) +
-  at(3.0, tx(200, 232, "close meaning, close point", "dg-sub"))
+    `<ellipse class="dg-line dg-human sd" pathLength="1" cx="300" cy="164" rx="80" ry="38"/>`)
 );
 
 // 3. Learned from use: words used in the same places end up close.
@@ -85,8 +84,7 @@ scenes.push(
   at(1.3, axes(236, 214, 150, 190)) +
   at(1.6, arrow(206, 51, 276, 84) + arrow(206, 109, 276, 100)) +
   at(2.2, pt(284, 86, "cat", "dg-human") + pt(284, 104, "dog", "dg-human")) +
-  at(2.6, arrow(206, 167, 314, 176, "dg-line dg-ghost") + pt(322, 178, "bus")) +
-  at(3.2, tx(108, 222, "used the same way, placed close", "dg-sub"))
+  at(2.6, arrow(206, 167, 314, 176, "dg-line dg-ghost") + pt(322, 178, "bus"))
 );
 
 // 4. Directions carry meaning: man to king points like woman to queen.
@@ -95,8 +93,7 @@ scenes.push(
   at(0.4, pt(90, 168, "man", "", "end") + pt(90, 82, "woman", "", "end")) +
   at(1.0, pt(260, 150, "king") + pt(260, 64, "queen", "dg-human")) +
   at(1.6, arrow(96, 166, 252, 151, "dg-line dg-human")) +
-  at(2.2, arrow(96, 80, 252, 65, "dg-line dg-human")) +
-  at(2.8, tx(200, 232, "king - man + woman lands near queen", "dg-sub"))
+  at(2.2, arrow(96, 80, 252, 65, "dg-line dg-human"))
 );
 
 // 5. Search by meaning: embed documents once, embed the question, take the nearest.
@@ -112,8 +109,7 @@ scenes.push(
     at(1.8, box(14, 160, 100, 34, "dg-human") + tx(64, 182, "question", "dg-label dg-human-text")) +
     at(2.2, arrow(120, 177, 312, 136, "dg-line dg-human")) +
     at(2.5, `<circle class="ls-dot" cx="318" cy="134" r="4.5" style="fill:var(--accent)"/>`) +
-    at(2.9, `<ellipse class="dg-line dg-human sd" pathLength="1" cx="318" cy="132" rx="30" ry="28"/>`) +
-    at(3.3, tx(306, 228, "the nearest come back", "dg-sub"))
+    at(2.9, `<ellipse class="dg-line dg-human sd" pathLength="1" cx="318" cy="132" rx="30" ry="28"/>`)
   );
 }
 
@@ -127,8 +123,7 @@ scenes.push(
   at(1.7, arrow(336, 84, 280, 132)) +
   at(1.9, box(130, 112, 144, 70) + tx(202, 134, "prompt", "dg-sub") + line(146, 150, 220, 150, "dg-line dg-human") + line(146, 166, 254, 166, "dg-line dg-ghost")) +
   at(2.5, arrow(126, 148, 98, 148)) +
-  at(2.7, box(14, 124, 80, 48) + tx(54, 153, "model")) +
-  at(3.2, tx(200, 222, "the answer starts from what was found", "dg-sub"))
+  at(2.7, box(14, 124, 80, 48) + tx(54, 153, "model"))
 );
 
 // 7. Limits: two models, two spaces that cannot be compared.
@@ -136,8 +131,7 @@ scenes.push(
   at(0, box(14, 30, 160, 150) + tx(94, 200, "model A", "dg-sub") + pt(60, 80, "cat")) +
   at(0.6, box(226, 30, 160, 150) + tx(306, 200, "model B", "dg-sub") + pt(330, 150, "cat", "", "end")) +
   at(1.2, `<path class="dg-line dg-fail sd" pathLength="1" d="M60,74 Q190,0 324,146"/>`) +
-  at(1.8, tx(200, 22, "not comparable", "dg-label dg-fail-text")) +
-  at(2.6, tx(200, 230, "similar is not the same as true", "dg-label"))
+  at(1.8, tx(200, 22, "not comparable", "dg-label dg-fail-text"))
 );
 
 // 8. Read further: the papers behind the slides.
@@ -151,8 +145,7 @@ scenes.push(
     paper(12, "word2vec", "words", 0) +
     paper(108, "Analogies", "directions", 0.25) +
     paper(204, "SBERT", "sentences", 0.5) +
-    paper(300, "RAG", "retrieval", 0.75) +
-    at(1.3, tx(200, 214, "the details, at the source"))
+    paper(300, "RAG", "retrieval", 0.75)
   );
 }
 

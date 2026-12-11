@@ -56,7 +56,7 @@ const gw = (d = 0, cls = "dg-human") => at(d, box(156, 74, 88, 98, cls) + tx(200
   [57, 121, 185].forEach((ya, i) => [57, 121, 185].forEach((yp, k) => {
     wires += at(0.8 + (i * 3 + k) * 0.08, line(88, ya, 302, yp, "dg-line dg-ghost"));
   }));
-  scenes.push(apps(0) + provs(0.3) + wires + at(1.9, tx(200, 228, "a key and a client for each one", "dg-sub")));
+  scenes.push(apps(0) + provs(0.3) + wires);
 }
 
 // 1. One endpoint: apps call the gateway, the gateway calls the provider.
@@ -74,8 +74,7 @@ scenes.push(
   at(1.0, box(14, 50, 90, 34) + tx(59, 72, "team key", "dg-sub") + arrow(108, 67, 136, 90)) +
   at(1.3, box(14, 104, 90, 34) + tx(59, 126, "team key", "dg-sub") + arrow(108, 121, 136, 121)) +
   at(1.6, box(14, 158, 90, 34) + tx(59, 180, "team key", "dg-sub") + arrow(108, 175, 136, 150)) +
-  at(2.2, arrow(268, 120, 300, 120) + box(304, 102, 84, 36) + tx(346, 125, "provider", "dg-sub")) +
-  at(2.8, tx(200, 224, "each key decides which models", "dg-sub"))
+  at(2.2, arrow(268, 120, 300, 120) + box(304, 102, 84, 36) + tx(346, 125, "provider", "dg-sub"))
 );
 
 // 3. Budgets: once the budget is spent, the next request stops at the gateway.
@@ -86,8 +85,7 @@ scenes.push(
   at(0.6, box(170, 186, 60, 16) + tx(200, 222, "budget", "dg-sub")) +
   at(1.0, box(172, 188, 18, 12, "dg-human")) + at(1.4, box(190, 188, 18, 12, "dg-human")) + at(1.8, box(208, 188, 20, 12, "dg-human")) +
   at(0.9, arrow(98, 108, 150, 108)) + at(1.3, arrow(98, 120, 150, 120)) +
-  at(2.3, arrow(98, 132, 150, 132, "dg-line dg-fail") + cross(124, 132, 7)) +
-  at(2.8, tx(200, 40, "blocked before the provider", "dg-label dg-fail-text"))
+  at(2.3, arrow(98, 132, 150, 132, "dg-line dg-fail") + cross(124, 132, 7))
 );
 
 // 4. Spend and logs: every request passes through, so every request is counted.
@@ -114,8 +112,7 @@ scenes.push(
   at(0.8, arrow(250, 100, 296, 66) + box(300, 44, 86, 40) + tx(343, 69, "model A")) +
   at(1.4, box(300, 44, 86, 40, "dg-fail") + tx(343, 100, "fails", "dg-sub dg-fail-text")) +
   at(2.0, arrow(250, 140, 296, 172, "dg-line dg-human") + box(300, 152, 86, 40, "dg-human") + tx(343, 177, "model B", "dg-label dg-human-text")) +
-  at(2.6, check(330, 202)) +
-  at(3.0, tx(110, 210, "the app changes nothing", "dg-sub"))
+  at(2.6, check(330, 202))
 );
 
 // 6. Load balancing: one model, several deployments, requests spread across them.
@@ -130,8 +127,7 @@ scenes.push(
     at(0.2, arrow(88, 118, 132, 118)) + gw(0.3) + dep +
     at(1.2, arrow(250, 96, 284, 60, "dg-line dg-human")) +
     at(1.6, arrow(250, 122, 284, 122, "dg-line dg-human")) +
-    at(2.0, arrow(250, 148, 284, 184, "dg-line dg-human")) +
-    at(2.6, tx(150, 214, "by load, latency or cost", "dg-sub"))
+    at(2.0, arrow(250, 148, 284, 184, "dg-line dg-human"))
   );
 }
 
@@ -145,8 +141,7 @@ scenes.push(
   at(1.3, arrow(300, 68, 246, 120) + tx(300, 100, "stored", "dg-sub", "start")) +
   at(2.0, box(14, 150, 92, 34, "dg-human") + tx(60, 172, "same again", "dg-sub dg-human-text")) +
   at(2.4, arrow(110, 160, 152, 140, "dg-line dg-human")) +
-  at(2.8, arrow(152, 146, 110, 176, "dg-line dg-human")) +
-  at(3.2, tx(200, 226, "no call to the model", "dg-sub"))
+  at(2.8, arrow(152, 146, 110, 176, "dg-line dg-human"))
 );
 
 // 8. Agents: many calls, one place to see them, cap them and switch them.
@@ -158,8 +153,7 @@ scenes.push(
     gw(0.3) +
     at(1.8, tx(262, 92, "seen", "dg-label", "start")) +
     at(2.2, tx(262, 124, "capped", "dg-label", "start")) +
-    at(2.6, tx(262, 156, "switched", "dg-label", "start")) +
-    at(3.0, tx(200, 214, "without touching the agent", "dg-sub"))
+    at(2.6, tx(262, 156, "switched", "dg-label", "start"))
   );
 }
 
@@ -174,8 +168,7 @@ scenes.push(
     paper(6, "LiteLLM", "the gateway", 0) +
     paper(104, "Keys", "budgets", 0.25) +
     paper(202, "Routing", "fallbacks", 0.5) +
-    paper(300, "Cloudflare", "another one", 0.75) +
-    at(1.3, tx(200, 214, "the details, at the source"))
+    paper(300, "Cloudflare", "another one", 0.75)
   );
 }
 

@@ -59,8 +59,7 @@ const busy = (i) => `<circle class="ls-dot ls-wait" cx="${EX + 24}" cy="${expert
     at(0, box(30, 50, 150, 136, "dg-ghost") + tx(105, 124, "one large block", "dg-sub")) +
     at(0.5, arrow(190, 118, 284, 118)) +
     ex +
-    at(2.1, tx(236, 104, "split into", "dg-sub")) +
-    at(2.4, tx(105, 222, "becomes many experts", "dg-label"))
+    at(2.1, tx(236, 104, "split into", "dg-sub"))
   );
 }
 
@@ -89,9 +88,7 @@ const busy = (i) => `<circle class="ls-dot ls-wait" cx="${EX + 24}" cy="${expert
   scenes.push(
     at(0, tok(12, 104, 60, "token") + arrow(78, 119, 100, 119) + box(104, 96, 74, 46) + tx(141, 124, "router")) +
     at(0, ex + arrow(178, 112, EX - 6, expertMid(2), "dg-line dg-human") + arrow(178, 128, EX - 6, expertMid(5), "dg-line dg-human")) +
-    at(0.8, busy(2) + busy(5)) +
-    at(1.6, tx(141, 196, "the others do nothing", "dg-sub")) +
-    at(2.4, tx(141, 30, "the work of a small model", "dg-label"))
+    at(0.8, busy(2) + busy(5))
   );
 }
 
@@ -105,7 +102,7 @@ const busy = (i) => `<circle class="ls-dot ls-wait" cx="${EX + 24}" cy="${expert
   });
   let ex = "";
   for (let i = 0; i < 8; i++) ex += expert(i);
-  scenes.push(at(0, ex) + out + at(2.8, tx(150, 234, "chosen per token, not per topic", "dg-sub")));
+  scenes.push(at(0, ex) + out);
 }
 
 // 5. Balance: without it, a few experts get most tokens; with it, an even spread.
@@ -136,8 +133,7 @@ const busy = (i) => `<circle class="ls-dot ls-wait" cx="${EX + 24}" cy="${expert
   }
   scenes.push(
     at(0, box(18, 40, 364, 150, "dg-runtime") + tx(200, 60, "GPU memory: every expert loaded", "dg-sub")) +
-    ex +
-    at(2.4, tx(200, 222, "saves compute, not memory"))
+    ex
   );
 }
 
@@ -149,8 +145,7 @@ const busy = (i) => `<circle class="ls-dot ls-wait" cx="${EX + 24}" cy="${expert
     at(0, box(16, 32, 112, 170) + tx(72, 222, "GPU one", "dg-sub") + box(272, 32, 112, 170) + tx(328, 222, "GPU two", "dg-sub")) +
     at(0.3, ex) +
     at(1.0, arrow(118, 66, 282, 134, "dg-line dg-human") + tx(200, 82, "goes over", "dg-sub")) +
-    at(1.8, arrow(282, 168, 118, 100, "dg-line dg-human") + tx(200, 166, "comes back", "dg-sub")) +
-    at(2.6, tx(200, 20, "traffic a dense model does not have", "dg-label"))
+    at(1.8, arrow(282, 168, 118, 100, "dg-line dg-human") + tx(200, 166, "comes back", "dg-sub"))
   );
 }
 
@@ -165,8 +160,7 @@ const busy = (i) => `<circle class="ls-dot ls-wait" cx="${EX + 24}" cy="${expert
     paper(12, "Sparse", "the idea", 0) +
     paper(108, "GShard", "many GPUs", 0.25) +
     paper(204, "Switch", "one expert", 0.5) +
-    paper(300, "Mixtral", "routing", 0.75) +
-    at(1.3, tx(200, 214, "the details, at the source"))
+    paper(300, "Mixtral", "routing", 0.75)
   );
 }
 
