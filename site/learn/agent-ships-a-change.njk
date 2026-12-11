@@ -40,7 +40,7 @@ unlisted: true
 
     <div class="lesson-panel">
     <ol class="lesson-steps" aria-live="polite">
-      <li data-show="" data-title="The first ticket">
+      <li data-show="" data-title="The first ticket" data-section="The ticket">
         <h2 class="lesson-step-title">The first ticket</h2>
         <p>The first ticket that our agent platform turned into a merge request looked good. The pipeline was green, and the agent had fixed some broken tests by itself.</p>
         <p>Then we reviewed the changes outside the platform. The agent had also changed other buttons, and nobody had asked for that. The pipeline was green, but the change was wrong.</p>
@@ -49,7 +49,7 @@ unlisted: true
         <h2 class="lesson-step-title">Intake and plan</h2>
         <p>When a ticket comes in, the intake step reads it and the plan step writes down what will change.</p>
       </li>
-      <li data-show="build" data-title="Build">
+      <li data-show="build" data-title="Build" data-section="The agent at work">
         <h2 class="lesson-step-title">Build</h2>
         <p>The build step then starts a coding agent in its own container, with a copy of the code. The agent works on a branch, pushes its changes and waits for the pipeline.</p>
       </li>
@@ -61,7 +61,7 @@ unlisted: true
         <h2 class="lesson-step-title">Retry, with a limit</h2>
         <p>When the pipeline fails, the build step tries again, but only a limited number of times. Without a limit, a flaky test and a model that keeps trying can run for a long time and cost a lot of money.</p>
       </li>
-      <li data-show="review draft" data-title="Review and draft">
+      <li data-show="review draft" data-title="Review and draft" data-section="The way out">
         <h2 class="lesson-step-title">Review and draft</h2>
         <p>A review step reads the changes, and the last step opens a draft merge request for me to review.</p>
       </li>
@@ -73,7 +73,7 @@ unlisted: true
         <h2 class="lesson-step-title">Needs info</h2>
         <p>Before the agent writes any code, a ticket can stop with the result "needs info", for example when no project fits. The ticket then goes to a person, and the run does not fail.</p>
       </li>
-      <li data-show="all" data-title="The whole run">
+      <li data-show="all" data-title="The whole run" data-section="The whole run">
         <h2 class="lesson-step-title">The whole run</h2>
         <p>The extra buttons from the first ticket passed every step of the platform, and only a review outside the platform found them.</p>
         <p>I still read every diff.</p>
@@ -111,6 +111,13 @@ unlisted: true
   track.removeAttribute("aria-live");
   var menu = root.querySelector(".lesson-menu");
   var items = steps.map(function (s, k) {
+    var sec = s.getAttribute("data-section");
+    if (sec) {
+      var h = document.createElement("li");
+      h.className = "lesson-menu-sec";
+      h.textContent = sec;
+      menu.querySelector("ol").appendChild(h);
+    }
     var li = document.createElement("li"), a = document.createElement("button");
     a.type = "button";
     a.innerHTML = '<span class="lesson-menu-n">' + (k < 9 ? "0" : "") + (k + 1) + "</span>";
