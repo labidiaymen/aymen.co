@@ -20,9 +20,9 @@ let body = "", title = "", desc = "", cap = "", id = "";
 
 if (mode === "workflow") {
   id = "bk1"; title = "A piece of work moves through the workflow";
-  desc = "A small dot starts at the ticket, moves to the plan, the build step where an agent works, the check made of plain code, and ends at a person. A dashed arrow from the check back to the build is limited.";
+  desc = "A small dot starts at the ticket, moves to the plan, the build step where an agent works, the check made of plain code, and ends at a human. A dashed arrow from the check back to the build is limited.";
   cap = "A piece of work moves step by step. The check can send it back to the build, but only with a limit.";
-  const names = [["ticket", ""], ["plan", ""], ["build", "agent"], ["check", "no model"], ["person", ""]];
+  const names = [["ticket", ""], ["plan", ""], ["build", "agent"], ["check", "no model"], ["human", ""]];
   names.forEach(([n, sub], i) => {
     const x = 10 + i * 130;
     body += sk(x, 80, 100, 60, i === 2 ? "dg-runtime" : "");
