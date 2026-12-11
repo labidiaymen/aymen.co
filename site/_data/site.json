@@ -1,8 +1,8 @@
 {
-  "title": "Labidi Aymen",
+  "title": "Aymen Labidi",
   "url": "https://aymen.co",
   "description": "Architect & Engineering Manager at Inetum, founder of Nuraly. Writing about AI agents in production, software architecture, and the web.",
-  "author": "Labidi Aymen",
+  "author": "Aymen Labidi",
   "role": "Architect & Engineering Manager @Inetum · Founder of Nuraly",
   "email": "labidi@aymen.co",
   "social": {
@@ -14,14 +14,6 @@
     {
       "label": "Writing",
       "url": "/blog/"
-    },
-    {
-      "label": "Notes",
-      "url": "/notes/"
-    },
-    {
-      "label": "Reading",
-      "url": "/reading/"
     },
     {
       "label": "Projects",

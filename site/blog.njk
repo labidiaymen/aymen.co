@@ -29,7 +29,7 @@ permalink: /blog/
         <a class="post-row-link" href="{{ item.first.url }}">
           <span class="post-row-title">{{ item.name }}</span>
           <span class="post-row-leader" aria-hidden="true"></span>
-          <span class="post-row-meta">{{ item.total }} parts</span>
+          <span class="post-row-meta">{{ item.total }} {{ "part" if item.total == 1 else "parts" }}</span>
         </a>
       </li>
       {%- endfor %}

@@ -287,7 +287,8 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("seriesList", (seriesMap) =>
     [...(seriesMap || new Map()).entries()]
       .map(([name, all]) => listed(all))
-      .filter((parts) => parts.length)
+      // A series needs two listed parts to count, as on the post page.
+      .filter((parts) => parts.length >= 2)
       .map((parts) => ({
         name: parts[0].data.series,
         total: parts.length,
@@ -335,6 +336,8 @@ module.exports = function (eleventyConfig) {
   // `pinned: true` holds a post at the top of the home page regardless of date.
   // The Writing archive stays strictly chronological, so a pinned post is not
   // pulled out of its year there.
+  eleventyConfig.addFilter("firstSentence", (text) => { const m = String(text || "").match(/^.*?[.!?](?=\s|$)/); return m ? m[0] : text; });
+  eleventyConfig.addFilter("byDateDesc", (posts) => [...(posts || [])].sort((a, b) => b.date - a.date));
   eleventyConfig.addFilter("pinnedFirst", (posts) =>
     [...(posts || [])].sort(
       (a, b) => (b.data.pinned ? 1 : 0) - (a.data.pinned ? 1 : 0) || b.date - a.date
