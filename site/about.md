@@ -16,9 +16,7 @@ templateEngineOverride: njk,md
 
 <img class="about-photo" src="/images/avatar.jpg" alt="Aymen Labidi" width="128" height="128">
 
-I'm **Aymen Labidi**, Architect & Engineering Manager at **[Inetum](https://www.inetum.com/)**, where I lead a team of 20, and founder of **Nuraly**. A Tunisian engineer who has been building for the web and starting things for over a decade.
-
-My work sits at the intersection of engineering and shipping: designing systems, leading a team of 20 engineers, and figuring out what it actually takes to run **AI agents in production**, beyond the demo. On the side I build languages and frameworks that favor speed and minimal dependencies: [Lumen](https://github.com/lumen-lang-org/lumen), a statically typed language with TypeScript syntax that compiles to native binaries and WebAssembly, and [Sustain](https://github.com/sustainland/sustain), a framework that barely uses dependencies.
+I'm **Aymen Labidi**, Architect & Engineering Manager at **[Inetum](https://www.inetum.com/)**, where I lead a team of 20, and founder of **Nuraly**. I work on what it actually takes to run **AI agents in production**, beyond the demo. On the side I build [Lumen](https://github.com/lumen-lang-org/lumen), a language that compiles TypeScript syntax to native binaries, and [Sustain](https://github.com/sustainland/sustain), a framework that barely uses dependencies.
 
 ## Events
 
@@ -26,7 +24,7 @@ My work sits at the intersection of engineering and shipping: designing systems,
 {%- for e in events %}{% set label = e.name + " " + e.year %}{% set n = e.photos | length %}{% set gid = "gallery-" + loop.index %}
 <section class="event">
 <p class="event-name">{{ label }}</p>
-<p class="event-role">{{ e.role }} · {{ n }} photos</p>
+<p class="event-role">{{ e.role }}{% if e.location %} in {{ e.location }}{% endif %} · {{ n }} photos</p>
 <ul class="event-grid">
 {%- for ph in e.photos %}
 <li><a class="event-thumb" href="{{ ph }}" data-gallery="{{ gid }}" data-index="{{ loop.index0 }}" aria-label="Open photo {{ loop.index }} of {{ n }} from {{ label }}"><img src="{{ ph }}" alt="{% if loop.first %}Aymen Labidi at {{ label }}{% else %}{{ label }}, photo {{ loop.index }} of {{ n }}{% endif %}" loading="lazy"></a></li>
