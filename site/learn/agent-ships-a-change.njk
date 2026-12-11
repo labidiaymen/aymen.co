@@ -147,7 +147,11 @@ unlisted: true
       g.classList.toggle("is-done", all || (seen.indexOf(id) !== -1 && now.indexOf(id) === -1));
     });
     steps.forEach(function (s, k) { s.setAttribute("aria-hidden", k === at ? "false" : "true"); });
-    track.style.height = steps[at].offsetHeight + "px";
+    /* The text area is as tall as the longest slide, so the drawing and the
+       buttons never move. Each slide sits at the bottom of it. */
+    var tallest = 0;
+    steps.forEach(function (s) { tallest = Math.max(tallest, s.offsetHeight); });
+    track.style.height = tallest + "px";
     prev.disabled = at === 0;
     next.disabled = at === steps.length - 1;
     count.textContent = (at + 1) + " / " + steps.length;

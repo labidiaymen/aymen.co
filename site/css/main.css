@@ -538,6 +538,19 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
   .lesson-menu { display: none; }
   .lesson.is-live .lesson-scenes,
   .lesson.is-live .ls-scenes { max-width: 26rem; }
+  /* One screen tall. The drawing gets whatever height the title, the text and
+     the buttons leave, and scales to fit it. */
+  .lesson.is-live {
+    display: flex; flex-direction: column;
+    height: calc(100svh - var(--header-h, 3.5rem)); padding-bottom: 0;
+  }
+  .lesson.is-live .lesson-stage { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+  .lesson.is-live .lesson-figure { flex: 1 1 0; min-height: 0; }
+  .lesson.is-live .lesson-panel { flex: none; }
+  .lesson.is-live .ls-scenes,
+  .lesson.is-live.is-last .ls-overview { height: 100%; }
+  .lesson.is-live .lesson-figure .ls-scene,
+  .lesson.is-live .lesson-figure .ls-svg-tall { width: 100%; height: 100%; max-width: none; }
   .lesson.is-live .lesson-controls {
     position: sticky; bottom: 0; z-index: 5;
     background: var(--bg);
@@ -567,14 +580,27 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
     height: calc(100vh - var(--header-h, 3.5rem)); overflow-y: auto;
     padding: 2.25rem 1.75rem; border-right: 1px solid var(--hairline);
   }
+  /* The drawing on top and the text under it, one column in the middle of the
+     screen. The drawing shrinks on a short screen so the text and the buttons
+     still fit under it. */
   .lesson-stage {
     margin: 0; padding: 2rem 3rem;
-    display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(19rem, 1fr);
-    gap: 3rem; align-items: center;
+    display: flex; flex-direction: column; justify-content: center; gap: 1.75rem;
   }
-  .lesson.is-live .lesson-stage { min-height: calc(100vh - var(--header-h, 3.5rem)); }
-  .lesson.is-live .lesson-dots { display: none; }
-  .lesson.is-live .ls-scenes { max-width: 40rem; }
+  .lesson-stage > .lesson-figure,
+  .lesson-stage > .lesson-panel { width: 100%; max-width: 46rem; margin: 0 auto; }
+  /* The slide area is exactly one screen tall: the drawing fills the space at
+     the top, the text and the buttons sit at the bottom. */
+  .lesson.is-live .lesson-stage {
+    height: calc(100vh - var(--header-h, 3.5rem));
+    justify-content: space-between; padding-bottom: 2.25rem;
+  }
+  .lesson.is-live .lesson-stage > .lesson-figure { flex: 1 1 0; min-height: 0; max-width: 42rem; }
+  .lesson.is-live .lesson-stage > .lesson-panel { flex: none; }
+  .lesson.is-live .ls-scenes { height: 100%; }
+  .lesson.is-live .lesson-figure .ls-scene { width: 100%; height: 100%; }
+  .lesson.is-live.is-last .ls-overview { height: 100%; display: flex; align-items: center; }
+  .lesson.is-live .lesson-steps { max-width: none; }
 }
 .lesson-figure { margin: 0; }
 .lesson-figure svg { display: block; width: 100%; height: auto; }
@@ -618,9 +644,8 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 /* Live, the steps are slides in a row that snaps one at a time. */
 .lesson.is-live .lesson-steps {
   list-style: none; padding-left: 0;
-  display: flex; align-items: flex-start;
+  display: flex; align-items: flex-end;
   overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
-  transition: height 0.3s ease;
   scrollbar-width: none;
 }
 .lesson.is-live .lesson-steps::-webkit-scrollbar { display: none; }
