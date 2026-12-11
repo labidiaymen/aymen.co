@@ -502,6 +502,117 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
   .project-proof-row { grid-template-columns: 1fr; gap: 0.25rem; }
 }
 
+/* ---------- Lesson ---------- */
+/* An interactive lesson as one card: the drawing, the controls, then the text
+   of the current step. Without JavaScript nothing is dimmed and every step
+   shows as a numbered list under the full drawing. */
+.lesson-kicker {
+  margin: 0 0 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.lesson-card {
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  padding: 1.5rem 1.75rem 1.75rem;
+}
+.lesson-figure { margin: 0; }
+.lesson-figure svg { display: block; width: 100%; height: auto; }
+.lesson-figure .ls-svg-tall { display: none; }
+
+.lesson-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.25rem 0 0;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--hairline);
+}
+.lesson-controls[hidden] { display: none; }
+.lesson-dots { display: flex; gap: 0.35rem; margin-left: auto; }
+.lesson-dots i { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--hairline); }
+.lesson-dots i.is-done { background: var(--dots); }
+.lesson-dots i.is-active { background: var(--accent); }
+.lesson-count { min-width: 2.6rem; text-align: right; font-family: var(--mono); font-size: 0.75rem; color: var(--text-muted); }
+
+.lesson-steps {
+  margin: 1.25rem 0 0;
+  padding-left: 1.2rem;
+  font-family: var(--serif);
+  font-size: 1.16rem;
+  line-height: 1.65;
+  max-width: 38rem;
+}
+.lesson-steps li + li { margin-top: 1.1rem; }
+.lesson-steps p { margin: 0 0 0.75rem; }
+.lesson-steps p:last-child { margin-bottom: 0; }
+.lesson.is-live .lesson-steps { list-style: none; padding-left: 0; }
+.lesson.is-live .lesson-steps li { margin: 0; }
+
+/* Live mode: steps not yet reached are faint, the current one is in the
+   accent, and the ones already walked stay in plain ink. */
+.lesson.is-live .ls-node,
+.lesson.is-live .ls-edge { opacity: 0.18; transition: opacity 0.35s ease; }
+.lesson.is-live .is-done { opacity: 0.9; }
+.lesson.is-live .is-active { opacity: 1; }
+.lesson.is-live .ls-node.is-active .dg-box { stroke: var(--accent); stroke-width: 2.2; }
+.lesson.is-live .ls-node.is-active .dg-label { fill: var(--accent); }
+.lesson.is-live .ls-edge.is-active .ls-draw {
+  stroke: var(--accent);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: ls-draw 0.7s ease forwards;
+}
+.lesson.is-live .ls-edge.is-active .ls-march { animation: ls-march 0.9s linear infinite; }
+@keyframes ls-draw { to { stroke-dashoffset: 0; } }
+@keyframes ls-march { to { stroke-dashoffset: -18; } }
+
+.lesson-btn,
+.lesson-choice {
+  font: inherit;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  padding: 0.5rem 0.95rem;
+  cursor: pointer;
+}
+.lesson-btn:hover:not(:disabled),
+.lesson-choice:hover { border-color: var(--accent); color: var(--accent); }
+.lesson-btn:disabled { opacity: 0.4; cursor: default; }
+.lesson-btn-main { border-color: var(--accent); color: var(--accent); }
+
+.lesson-check { margin-top: 3.5rem; }
+.lesson-q { font-family: var(--serif); font-size: 1.2rem; margin: 0 0 1rem; }
+.lesson-choices { display: grid; gap: 0.6rem; max-width: 36rem; }
+.lesson-choice { text-align: left; line-height: 1.45; }
+.lesson-choice.is-right { border-color: var(--accent); color: var(--accent); }
+.lesson-choice.is-wrong { border-color: var(--fail); color: var(--fail); }
+.lesson-feedback { margin: 1rem 0 0; max-width: 36rem; color: var(--text-muted); }
+
+/* A phone gets the tall drawing, and room for the longest step so the buttons
+   never move while the text changes. */
+@media (max-width: 760px) {
+  .lesson-figure .ls-svg-wide { display: none; }
+  .lesson-figure .ls-svg-tall { display: block; max-width: 16.5rem; margin: 0 auto; }
+  .lesson-card { padding: 1rem 1rem 1.25rem; border-radius: 8px; }
+  .lesson-dots { display: none; }
+  .lesson-count { margin-left: auto; }
+  .lesson-steps { font-size: 1.05rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lesson.is-live .ls-node,
+  .lesson.is-live .ls-edge { transition: none; }
+  .lesson.is-live .ls-edge.is-active .ls-draw,
+  .lesson.is-live .ls-edge.is-active .ls-march { animation: none; stroke-dashoffset: 0; }
+}
+
 /* ---------- Post ---------- */
 
 .post { padding: 2.75rem 1.25rem 3rem; }

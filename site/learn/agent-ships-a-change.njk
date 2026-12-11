@@ -1,0 +1,150 @@
+---
+layout: layouts/base.njk
+title: "How a coding agent ships a change"
+description: "One ticket, followed step by step through the workflow I run around our coding agent."
+permalink: /learn/agent-ships-a-change/
+# A draft: builds at its URL, asks not to be indexed, and is linked from nowhere.
+unlisted: true
+---
+{#- Every step caption is a sentence taken word for word from the workflow
+    article. The two drawings come from scripts/diagrams/lesson-ship-a-change.mjs
+    (wide for a desktop, tall for a phone). Only one shows at a time.
+    Without JavaScript the page is the full drawing and the steps as a list. #}
+<section class="container page lesson" data-lesson>
+  <header class="page-head">
+    <p class="lesson-kicker">Interactive lesson</p>
+    <h1>How a coding agent ships a change</h1>
+    <p class="page-lead">This lesson follows one ticket through the workflow I run around our coding agent. Every step quotes the article it comes from: <a href="/ai/the-workflow-around-our-coding-agent/">The workflow around our coding agent</a>.</p>
+  </header>
+
+  <div class="lesson-card">
+    <figure class="lesson-figure">
+      <svg class="ls-svg ls-svg-wide" viewBox="0 0 760 256" role="img" aria-labelledby="lsw-title lsw-desc" preserveAspectRatio="xMidYMid meet"><title id="lsw-title">From ticket to merge request</title><desc id="lsw-desc">A work item goes to intake, then plan, then a build step where an agent works in its own container. A verdict step with no model in it reads the pipeline. Red goes back to the build, a limited number of times. Green goes to review, then a draft merge request, then a person who merges or not. From intake, an edge marked needs info goes straight to the person.</desc><g class="ls-edge" data-node="intake"><path class="dg-line ls-draw" pathLength="1" d="M143,51 Q163,49.9 183,51"/><path class="dg-line" d="M176,56 L183,51 L176,46"/></g><g class="ls-edge" data-node="plan"><path class="dg-line ls-draw" pathLength="1" d="M313,51 Q333,52.1 353,51"/><path class="dg-line" d="M346,56 L353,51 L346,46"/></g><g class="ls-edge" data-node="build"><path class="dg-line ls-draw" pathLength="1" d="M483,51 Q503,51.7 523,51"/><path class="dg-line" d="M516,56 L523,51 L516,46"/></g><g class="ls-edge" data-node="verdict"><path class="dg-line ls-draw" pathLength="1" d="M566,81 Q567,128 566,175"/><path class="dg-line" d="M561,168 L566,175 L571,168"/></g><g class="ls-edge" data-node="review"><path class="dg-line ls-draw" pathLength="1" d="M523,205 Q503,205.9 483,205"/><path class="dg-line" d="M490,200 L483,205 L490,210"/></g><g class="ls-edge" data-node="draft"><path class="dg-line ls-draw" pathLength="1" d="M353,205 Q333,205.5 313,205"/><path class="dg-line" d="M320,200 L313,205 L320,210"/></g><g class="ls-edge" data-node="you"><path class="dg-line ls-draw" pathLength="1" d="M183,205 Q163,204 143,205"/><path class="dg-line" d="M150,200 L143,205 L150,210"/></g><g class="ls-edge" data-node="retry"><path class="dg-line dg-back ls-march" pathLength="1" d="M626,175 C636,145 636,111 626,81"/><path class="dg-line dg-back" d="M631,88 L626,81 L621,88"/><text class="dg-edge dg-edge-back" x="664" y="125" text-anchor="start">red: back</text><text class="dg-edge dg-edge-back" x="664" y="139" text-anchor="start">with a limit</text></g><g class="ls-edge" data-node="needsinfo"><path class="dg-line ls-draw" pathLength="1" d="M210,81 C210,127 88,129 88,175"/><path class="dg-line" d="M83,168 L88,175 L93,168"/><text class="dg-edge" x="219" y="111" text-anchor="start">needs info</text></g><g class="ls-node" data-node="work"><path class="dg-box " d="M14.4,22.9 C65.1,25.1 102.7,22.8 139.6,24.5 C140.2,48.4 138.8,63.7 137.8,77.9 C92.2,77.4 52.9,78.1 17.5,78.4 C16.7,55 15.9,41.3 16.6,22.1"/><path class="dg-box dg-box2 " d="M17.7,23.1 C65.4,22.2 101,23.6 140.9,23.1 C141.7,48.4 141.5,61.6 140.8,78.6 C90.2,78 51.9,77.1 16.1,79.3 C14.1,55.3 15.1,41.5 15.7,23.9"/><text class="dg-label" x="78" y="56" text-anchor="middle">work item</text></g><g class="ls-node" data-node="intake"><path class="dg-box " d="M185.3,25.4 C234.8,24.5 272.4,24.7 309.1,25.7 C310.3,50.1 311.4,62.8 308,77.2 C260.9,77.9 222.8,79.1 184.4,79.7 C187.7,56 187.7,39.6 186.2,23.8"/><path class="dg-box dg-box2 " d="M188.1,24.9 C237.8,23.3 271.9,25.4 310.4,22.3 C310,46.6 310.1,62.4 309.8,77.5 C260.9,77.4 223.3,78.9 184,77.4 C186.6,54.9 187.6,41.2 188,20.9"/><text class="dg-label" x="248" y="56" text-anchor="middle">intake</text></g><g class="ls-node" data-node="plan"><path class="dg-box " d="M357.9,22.2 C406.9,23.9 443.9,22.4 481.1,26.1 C479.1,48 481.1,62.7 479.2,77.9 C431.5,77.3 394.6,79.6 355,79.4 C354.5,55.9 356.2,40.9 358.2,20.7"/><path class="dg-box dg-box2 " d="M357,22.5 C404.1,22.4 443.8,23.6 482,23.6 C481.7,50 480.7,62.7 479.3,77.5 C430.8,77 393.6,76.5 356.5,79.7 C355.9,54.9 357.4,41.6 355,21.4"/><text class="dg-label" x="418" y="56" text-anchor="middle">plan</text></g><g class="ls-node" data-node="build"><path class="dg-box " d="M528.2,23.5 C574,22.8 610.7,25.4 651.5,24 C651.3,48.6 648.4,61.5 652,78.2 C599.5,76.8 563.8,78.9 524.7,77 C526.1,58 526.3,39.1 527.9,22.5"/><path class="dg-box dg-box2 " d="M526.4,22.6 C575,25.4 611.9,22.8 648.9,22.6 C650.8,48.3 649.8,63.4 648.9,77.8 C602.2,76 561.9,76.9 526.2,76.2 C527.8,55.8 528,40.6 527,22"/><text class="dg-label" x="588" y="47" text-anchor="middle">build</text><text class="dg-sub" x="588" y="64" text-anchor="middle">own container</text></g><g class="ls-node" data-node="verdict"><path class="dg-box " d="M525.7,177.2 C573.9,179.9 612,176.2 652,178.8 C649.4,201 649,214.8 651.2,233.4 C599.4,230.4 562.3,231 526.6,234.1 C526.3,210.6 525.9,194.5 524.6,177.6"/><path class="dg-box dg-box2 " d="M527.2,177.2 C577.2,176.2 614.5,180 651.1,179.3 C650.3,200.9 652.1,216.6 651.5,230.7 C601.1,230.7 563.1,229.9 524.8,230.9 C526.9,208.9 524,192.9 527.6,178"/><text class="dg-label" x="588" y="201" text-anchor="middle">verdict</text><text class="dg-sub" x="588" y="218" text-anchor="middle">no model in it</text></g><g class="ls-node" data-node="review"><path class="dg-box " d="M356.8,179.3 C403.5,178.3 443.8,177.9 481.4,175.8 C480.1,201.3 480.8,214.5 478.6,230.3 C430.7,233.2 392.6,230 356.5,230.5 C355,209.1 353.9,193.1 357.2,177.3"/><path class="dg-box dg-box2 " d="M354.5,178.8 C407.5,179.7 443.6,179.4 479.8,176.7 C481.1,201.7 481.2,215 481.2,232.5 C428.2,233.8 392.5,233.4 357.5,233.6 C356.3,208.9 354.2,194.3 355.2,175.3"/><text class="dg-label" x="418" y="210" text-anchor="middle">review</text></g><g class="ls-node" data-node="draft"><path class="dg-box " d="M186.5,178.2 C234.1,179.8 273.5,179.7 309.6,179.6 C311.1,200.7 308.6,215.8 309.5,232.9 C260.3,230.7 224.9,231.3 186,234.1 C187.5,209.9 185,192.4 185.3,178.6"/><path class="dg-box dg-box2 " d="M187.9,175.9 C237.2,176.3 274.1,179.8 311.3,176.6 C310.4,203.2 310.3,214.3 308.6,234 C262.1,233.6 221.9,231.7 186,233.9 C185.7,211.4 184,195 186.6,175.4"/><text class="dg-label" x="248" y="210" text-anchor="middle">draft MR</text></g><g class="ls-node" data-node="you"><path class="dg-box dg-human" d="M15.1,179.1 C67.5,179.3 103.7,176.5 141.3,177.6 C141,204.4 141.8,214.8 140.3,231.2 C88.7,231.6 52.1,230.2 16.7,232 C18,212.1 14.3,195.1 16.1,174.8"/><path class="dg-box dg-box2 dg-human" d="M17.2,179.9 C66.5,178.2 101.2,178 139.4,178.5 C139.9,201.5 140.4,215.6 140.1,231.7 C90.3,229.9 54.3,231.1 15.8,232.4 C17.8,210 15,193.9 16.4,177.4"/><text class="dg-label dg-human-text" x="78" y="201" text-anchor="middle">you</text><text class="dg-sub" x="78" y="218" text-anchor="middle">merge or not</text></g></svg>
+      <svg class="ls-svg ls-svg-tall" viewBox="0 0 440 618" role="img" aria-labelledby="lst-title lst-desc" preserveAspectRatio="xMidYMid meet"><title id="lst-title">From ticket to merge request</title><desc id="lst-desc">A work item goes to intake, then plan, then a build step where an agent works in its own container. A verdict step with no model in it reads the pipeline. Red goes back to the build, a limited number of times. Green goes to review, then a draft merge request, then a person who merges or not. From intake, an edge marked needs info goes straight to the person.</desc><g class="ls-edge" data-node="intake"><path class="dg-line ls-draw" pathLength="1" d="M210,64 Q210.3,76.5 210,89"/><path class="dg-line" d="M205,82 L210,89 L215,82"/></g><g class="ls-edge" data-node="plan"><path class="dg-line ls-draw" pathLength="1" d="M210,140 Q211.1,152.5 210,165"/><path class="dg-line" d="M205,158 L210,165 L215,158"/></g><g class="ls-edge" data-node="build"><path class="dg-line ls-draw" pathLength="1" d="M210,216 Q210.4,228.5 210,241"/><path class="dg-line" d="M205,234 L210,241 L215,234"/></g><g class="ls-edge" data-node="verdict"><path class="dg-line ls-draw" pathLength="1" d="M210,300 Q211.2,308.5 210,317"/><path class="dg-line" d="M205,310 L210,317 L215,310"/></g><g class="ls-edge" data-node="review"><path class="dg-line ls-draw" pathLength="1" d="M210,376 Q211.2,384.5 210,393"/><path class="dg-line" d="M205,386 L210,393 L215,386"/></g><g class="ls-edge" data-node="draft"><path class="dg-line ls-draw" pathLength="1" d="M210,444 Q209.4,456.5 210,469"/><path class="dg-line" d="M205,462 L210,469 L215,462"/></g><g class="ls-edge" data-node="you"><path class="dg-line ls-draw" pathLength="1" d="M210,520 Q210.5,532.5 210,545"/><path class="dg-line" d="M205,538 L210,545 L215,538"/></g><g class="ls-edge" data-node="retry"><path class="dg-line dg-back ls-march" pathLength="1" d="M302,347 C342,347 342,271 306,271"/><path class="dg-line dg-back" d="M312,266 L305,271 L312,276"/><text class="dg-edge dg-edge-back" x="342" y="305" text-anchor="start">red: back</text><text class="dg-edge dg-edge-back" x="342" y="319" text-anchor="start">with a limit</text></g><g class="ls-edge" data-node="needsinfo"><path class="dg-line ls-draw" pathLength="1" d="M118,115 C68,115 68,575 113,575"/><path class="dg-line" d="M107,580 L114,575 L107,570"/><text class="dg-edge" x="72" y="341" text-anchor="end">needs</text><text class="dg-edge" x="72" y="355" text-anchor="end">info</text></g><g class="ls-node" data-node="work"><path class="dg-box " d="M121.2,16.9 C191.2,17.5 245.7,16 299.4,14.5 C299.7,35.6 298.9,46.3 298.3,59.9 C226.3,60.6 174,63.5 119.8,60.4 C121,42.5 120.9,31.1 119.4,15.2"/><path class="dg-box dg-box2 " d="M118.7,18.1 C192.1,15.9 247,17.3 301.3,14.1 C298.1,35.9 300.5,47.2 299.7,61.6 C225.8,63.3 173.6,60.9 121.8,61.2 C119.9,44.6 121.3,28.4 119.3,13"/><text class="dg-label" x="210" y="44" text-anchor="middle">work item</text></g><g class="ls-node" data-node="intake"><path class="dg-box " d="M120.6,90.2 C192.8,93.8 245,92.4 300.5,94.1 C298.9,113.6 300.1,124.2 300.2,136 C228.1,138.2 174.3,136.9 118.5,138.3 C119.4,118.7 118.1,107.4 120.7,91.6"/><path class="dg-box dg-box2 " d="M120.4,91.3 C191.7,90 244.7,92.1 301.6,91.1 C299.9,113.2 301.7,125.4 298.7,139.6 C227.5,136.1 175.8,136.5 122.1,139.7 C120.6,118.1 120.1,104.6 122.1,89.9"/><text class="dg-label" x="210" y="120" text-anchor="middle">intake</text></g><g class="ls-node" data-node="plan"><path class="dg-box " d="M121.7,166.6 C189.9,168 245.4,169.9 300.5,165.9 C297.9,186.6 299.7,198.2 301.2,215.2 C226.2,212.9 173.3,213.5 118.3,216.2 C121.2,196.9 118.2,182.8 121.9,166.9"/><path class="dg-box dg-box2 " d="M121.4,167.3 C189.9,168.3 245.9,166.1 301.1,167.1 C300.6,190.6 298.7,199.6 302.2,216.2 C226.2,214.1 172.3,213.6 119.2,212.9 C118.8,194.9 121.8,182.3 120.3,166.6"/><text class="dg-label" x="210" y="196" text-anchor="middle">plan</text></g><g class="ls-node" data-node="build"><path class="dg-box " d="M118.6,243.4 C193.8,243.2 244.7,245 300.6,245.5 C301.2,266.3 298.9,282.9 300,298.2 C229.6,296.2 172.3,299.7 120,299.3 C120.6,274.9 118.6,258.8 119.3,240.5"/><path class="dg-box dg-box2 " d="M118,244.4 C191.6,246.1 245,244.7 301.5,245.7 C300.8,270.4 298.5,281.3 301,299.8 C227,298.2 172.1,297.9 118.7,296.7 C118.4,278.4 121.1,258.5 120.3,240.5"/><text class="dg-label" x="210" y="267" text-anchor="middle">build</text><text class="dg-sub" x="210" y="284" text-anchor="middle">own container</text></g><g class="ls-node" data-node="verdict"><path class="dg-box " d="M119.2,318.3 C193,321.2 246.7,318.8 298.6,318.6 C301.7,342.7 299.9,356.8 297.9,372.3 C226.8,375.7 172.8,373.4 117.9,373.3 C122.1,354.3 121.6,337.5 119.8,318.7"/><path class="dg-box dg-box2 " d="M119.3,320.3 C193.8,320.4 247.2,318.7 299.8,319.4 C300.3,342.4 298.4,357.5 298.5,375.3 C229.7,373.6 174.9,373.4 118,372 C120.5,350.4 119.3,337.3 117.9,317.8"/><text class="dg-label" x="210" y="343" text-anchor="middle">verdict</text><text class="dg-sub" x="210" y="360" text-anchor="middle">no model in it</text></g><g class="ls-node" data-node="review"><path class="dg-box " d="M121.2,394.4 C191.1,396.8 245.4,394.6 300.6,395.8 C299.8,418.3 301,426.3 298.1,442.2 C227.9,440 174.5,443.9 121.2,444.1 C119.9,424.4 119.6,409 121.4,393.9"/><path class="dg-box dg-box2 " d="M119.9,394.9 C189.8,398.1 243.9,395.9 297.9,397.7 C300.5,416.1 300.4,426 297.9,440.4 C226.4,443.3 173.4,440 121.5,440.4 C120.2,424.2 122.1,410.7 119.5,394.5"/><text class="dg-label" x="210" y="424" text-anchor="middle">review</text></g><g class="ls-node" data-node="draft"><path class="dg-box " d="M118.7,471.1 C193.9,471.6 247.6,471.2 298,470 C299.5,492.4 298.4,503.4 298.9,516.2 C228.7,519.9 174.4,517.6 120.1,519.2 C120.3,498.6 117.8,485.6 120,469.7"/><path class="dg-box dg-box2 " d="M118,473.2 C190.8,470.6 244.6,469.8 298.2,470.2 C298.9,493.8 298.2,505.3 300.6,519 C227.1,519.4 172.3,516.9 121.9,519.4 C118.5,501.7 122,484.7 120,470.3"/><text class="dg-label" x="210" y="500" text-anchor="middle">draft MR</text></g><g class="ls-node" data-node="you"><path class="dg-box dg-human" d="M120.4,547.3 C191.5,547.9 244.9,546.7 301.9,549.2 C300.8,570.5 298.1,584.5 298.4,600.5 C226.8,601.8 174.4,602.6 121.4,602 C120.8,579.8 120,563.8 119.3,545.8"/><path class="dg-box dg-box2 dg-human" d="M121.8,546.7 C192.6,547.5 248.1,548.1 299.8,549 C298,572.6 300.6,584.3 302.1,602.5 C226.2,600.9 174.6,601.2 119.4,601.4 C122.2,578.9 118,563.1 120.9,547.8"/><text class="dg-label dg-human-text" x="210" y="571" text-anchor="middle">you</text><text class="dg-sub" x="210" y="588" text-anchor="middle">merge or not</text></g></svg>
+    </figure>
+
+    <div class="lesson-controls" hidden>
+      <button type="button" class="lesson-btn" data-act="prev">Back</button>
+      <button type="button" class="lesson-btn" data-act="play" aria-pressed="false">Play</button>
+      <button type="button" class="lesson-btn lesson-btn-main" data-act="next">Next</button>
+      <span class="lesson-dots" aria-hidden="true"></span>
+      <span class="lesson-count" aria-hidden="true"></span>
+    </div>
+
+    <ol class="lesson-steps" aria-live="polite">
+      <li data-show="">
+        <p>The first ticket that our agent platform turned into a merge request looked good. The pipeline was green, and the agent had fixed some broken tests by itself.</p>
+        <p>Then we reviewed the changes outside the platform. The agent had also changed other buttons, and nobody had asked for that. The pipeline was green, but the change was wrong.</p>
+      </li>
+      <li data-show="work intake plan">
+        <p>When a ticket comes in, the intake step reads it and the plan step writes down what will change.</p>
+      </li>
+      <li data-show="build">
+        <p>The build step then starts a coding agent in its own container, with a copy of the code. The agent works on a branch, pushes its changes and waits for the pipeline.</p>
+      </li>
+      <li data-show="verdict">
+        <p>The build agent fixes the parts that fail, and then it reports that the pipeline is green. The verdict step ignores this report and checks the pipeline again with plain code, without a model.</p>
+      </li>
+      <li data-show="retry">
+        <p>When the pipeline fails, the build step tries again, but only a limited number of times. Without a limit, a flaky test and a model that keeps trying can run for a long time and cost a lot of money.</p>
+      </li>
+      <li data-show="review draft">
+        <p>A review step reads the changes, and the last step opens a draft merge request for me to review.</p>
+      </li>
+      <li data-show="you">
+        <p>I receive a draft merge request, the result of the pipeline, and a review, and I decide whether to merge it.</p>
+      </li>
+      <li data-show="needsinfo">
+        <p>Before the agent writes any code, a ticket can stop with the result "needs info", for example when no project fits. The ticket then goes to a person, and the run does not fail.</p>
+      </li>
+      <li data-show="all">
+        <p>The extra buttons from the first ticket passed every step of the platform, and only a review outside the platform found them.</p>
+        <p>I still read every diff.</p>
+      </li>
+    </ol>
+  </div>
+
+  <section class="lesson-check" aria-labelledby="check-title">
+    <h2 class="rule-heading" id="check-title">Check yourself</h2>
+    <p class="lesson-q">The build agent reports that the pipeline is green. What does the verdict step do?</p>
+    <div class="lesson-choices" role="group" aria-label="Answers">
+      <button type="button" class="lesson-choice" data-right="false">It trusts the report and sends the work to review.</button>
+      <button type="button" class="lesson-choice" data-right="true">It ignores the report and checks the pipeline again with plain code.</button>
+      <button type="button" class="lesson-choice" data-right="false">It asks a second model to confirm the result.</button>
+    </div>
+    <p class="lesson-feedback" aria-live="polite" hidden></p>
+    <noscript><p class="lesson-feedback">The answer: it ignores the report and checks the pipeline again with plain code, without a model.</p></noscript>
+  </section>
+</section>
+
+<script>
+(function () {
+  var root = document.querySelector("[data-lesson]");
+  if (!root) return;
+  var steps = Array.prototype.slice.call(root.querySelectorAll(".lesson-steps > li"));
+  var groups = Array.prototype.slice.call(root.querySelectorAll(".ls-svg [data-node]"));
+  var dots = root.querySelector(".lesson-dots");
+  var controls = root.querySelector(".lesson-controls");
+  var count = root.querySelector(".lesson-count");
+  var prev = root.querySelector('[data-act="prev"]');
+  var next = root.querySelector('[data-act="next"]');
+  var play = root.querySelector('[data-act="play"]');
+  var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var at = 0, timer = null;
+
+  root.classList.add("is-live");
+  controls.hidden = false;
+  steps.forEach(function () { dots.appendChild(document.createElement("i")); });
+
+  function shown(i) {
+    var v = steps[i].getAttribute("data-show");
+    return v ? v.split(" ") : [];
+  }
+  function render() {
+    var now = shown(at), all = now.indexOf("all") !== -1, seen = [];
+    for (var k = 0; k < at; k++) seen = seen.concat(shown(k));
+    groups.forEach(function (g) {
+      var id = g.getAttribute("data-node");
+      g.classList.toggle("is-active", now.indexOf(id) !== -1);
+      g.classList.toggle("is-done", all || (seen.indexOf(id) !== -1 && now.indexOf(id) === -1));
+    });
+    steps.forEach(function (s, k) { s.hidden = k !== at; });
+    prev.disabled = at === 0;
+    next.disabled = at === steps.length - 1;
+    count.textContent = (at + 1) + " / " + steps.length;
+    Array.prototype.forEach.call(dots.children, function (d, k) { d.className = k < at ? "is-done" : k === at ? "is-active" : ""; });
+  }
+  function go(i) { at = Math.max(0, Math.min(steps.length - 1, i)); render(); }
+  function stop() { clearInterval(timer); timer = null; play.setAttribute("aria-pressed", "false"); play.textContent = "Play"; }
+  function start() {
+    if (at === steps.length - 1) go(0);
+    play.setAttribute("aria-pressed", "true"); play.textContent = "Pause";
+    timer = setInterval(function () { if (at >= steps.length - 1) return stop(); go(at + 1); }, calm ? 6000 : 4200);
+  }
+  prev.addEventListener("click", function () { stop(); go(at - 1); });
+  next.addEventListener("click", function () { stop(); go(at + 1); });
+  play.addEventListener("click", function () { timer ? stop() : start(); });
+  root.addEventListener("keydown", function (e) {
+    if (e.target.closest(".lesson-check")) return;
+    if (e.key === "ArrowRight") { stop(); go(at + 1); }
+    if (e.key === "ArrowLeft") { stop(); go(at - 1); }
+  });
+
+  var feedback = root.querySelector(".lesson-feedback");
+  root.querySelectorAll(".lesson-choice").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var right = b.getAttribute("data-right") === "true";
+      root.querySelectorAll(".lesson-choice").forEach(function (o) {
+        o.classList.remove("is-right", "is-wrong");
+        if (o.getAttribute("data-right") === "true") o.classList.add("is-right");
+      });
+      if (!right) b.classList.add("is-wrong");
+      feedback.hidden = false;
+      feedback.textContent = (right ? "Right. " : "Not this one. ") +
+        "The verdict step ignores the agent's report and checks the pipeline again with plain code, without a model.";
+    });
+  });
+
+  render();
+})();
+</script>
