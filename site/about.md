@@ -20,13 +20,6 @@ I'm **Aymen Labidi**, Architect & Engineering Manager at **[Inetum](https://www.
 
 My work sits at the intersection of engineering and shipping: designing systems, leading a team of 20 engineers, and figuring out what it actually takes to run **AI agents in production**, beyond the demo. On the side I build languages and frameworks that favor speed and minimal dependencies: [Lumen](https://github.com/lumen-lang-org/lumen), a statically typed language with TypeScript syntax that compiles to native binaries and WebAssembly, and [Sustain](https://github.com/sustainland/sustain), a framework that barely uses dependencies.
 
-## Where to start
-{% for url in picks.startHere %}{% for post in collections.posts %}{% if post.url == url %}
-- [{{ post.data.title }}]({{ post.url }})
-{%- endif %}{% endfor %}{% endfor %}
-
-More in [Writing](/blog/) and [Projects](/projects/).
-
 ## Events
 
 <div class="events">
@@ -96,6 +89,13 @@ More in [Writing](/blog/) and [Projects](/projects/).
   });
 })();
 </script>
+
+## Where to start
+{% for url in picks.startHere %}{% for post in collections.posts %}{% if post.url == url %}
+- [{{ post.data.title }}]({{ post.url }})
+{%- endif %}{% endfor %}{% endfor %}
+
+More in [Writing](/blog/) and [Projects](/projects/).
 
 ## Elsewhere
 
