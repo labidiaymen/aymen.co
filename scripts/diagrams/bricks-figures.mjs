@@ -39,8 +39,8 @@ if (mode === "workflow") {
     @media (prefers-reduced-motion: reduce){.mover{animation:none;transform:translateX(260px)}}
   </style>`;
 } else if (mode === "files") {
-  id = "bk2"; title = "Every step of the workflow touches the same folder"; H = 280;
-  desc = "A workflow of five steps runs left to right: ticket, plan, build, check and human. Below it a single shared folder holds the ticket, the plan, the notes and the memory. Each step has a line to and from the folder, so every step reads and writes the same files.";
+  id = "bk2"; title = "Every step of the workflow touches the same folder"; H = 322;
+  desc = "A workflow of five steps runs left to right: ticket, plan, build, check and human. Below it a single shared folder, drawn as a file explorer tree, holds a ticket folder, a plan folder, a notes folder with the build and review notes, and a memory folder. Each step has a line to and from the folder, so every step reads and writes the same files.";
   cap = "Every step of the workflow reads and writes the same folder. The notes and the memory are saved in the same place.";
   const names = ["ticket", "plan", "build", "check", "human"];
   names.forEach((n, i) => {
@@ -51,20 +51,32 @@ if (mode === "workflow") {
     body += `<path class="dg-line dg-runtime fl" style="animation-delay:${i * 0.5}s" d="M${x + 50},80 L${x + 50},166"/>`;
     body += `<path class="dg-line dg-runtime" d="M${x + 44},88 L${x + 50},78 L${x + 56},88 M${x + 44},158 L${x + 50},168 L${x + 56},158"/>`;
   });
-  body += sk(10, 172, 620, 96, "dg-runtime");
-  body += tx(24, 192, "shared folder", "dg-human-text", "start");
-  ["ticket", "plan", "notes", "memory"].forEach((n, i) => {
-    const x = 44 + i * 148;
-    body += `<path class="dg-box file f${i}" d="M${x},206 L${x},248 L${x + 124},248 L${x + 124},206 Z"/>`;
-    body += tx(x + 62, 233, n, "dg-sub");
+  body += sk(10, 172, 620, 134, "dg-runtime");
+  body += `<path class="dg-line" d="M26,194 L38,194 L32,202 Z" fill="currentColor"/>`;
+  body += `<path class="dg-box" d="M46,189 L54,189 L57,192 L68,192 L68,203 L46,203 Z"/>`;
+  body += tx(76, 199, "shared folder", "dg-human-text", "start");
+  const cols = [["ticket", ["ticket.md"]], ["plan", ["plan.md"]], ["notes", ["build.md", "review.md"]], ["memory", ["lessons.md"]]];
+  let k = 0;
+  cols.forEach(([folder, files], c) => {
+    const x = 40 + c * 150;
+    body += `<path class="dg-line" d="M${x - 6},210 L${x - 6},${224 + files.length * 24}"/>`;
+    body += `<path class="dg-box" d="M${x},218 L${x + 8},218 L${x + 11},221 L${x + 22},221 L${x + 22},232 L${x},232 Z"/>`;
+    body += tx(x + 30, 229, folder, "dg-label", "start");
+    files.forEach((f, i) => {
+      const y = 240 + i * 24;
+      body += `<rect class="hl h${k}" x="${x + 10}" y="${y - 2}" width="124" height="20" rx="4"/>`;
+      body += `<path class="dg-box" d="M${x + 16},${y + 1} L${x + 25},${y + 1} L${x + 29},${y + 5} L${x + 29},${y + 15} L${x + 16},${y + 15} Z"/>`;
+      body += tx(x + 36, y + 13, f, "dg-sub", "start");
+      k++;
+    });
   });
   body += `<style>
     .fl{stroke-dasharray:8 8;animation:flow 1.6s linear infinite}
     @keyframes flow{to{stroke-dashoffset:-32}}
-    .file{animation:glow 6.4s ease-in-out infinite}
-    .f1{animation-delay:1.2s}.f2{animation-delay:2.4s}.f3{animation-delay:3.6s}
-    @keyframes glow{0%,12%{stroke:currentColor}20%,32%{stroke:#0d7377;stroke-width:4}45%,100%{stroke:currentColor}}
-    @media (prefers-reduced-motion: reduce){.fl,.file{animation:none}}
+    .hl{fill:#0d7377;opacity:0;animation:hl 7s ease-in-out infinite}
+    .h1{animation-delay:1.2s}.h2{animation-delay:2.4s}.h3{animation-delay:3.6s}.h4{animation-delay:4.8s}
+    @keyframes hl{0%,10%{opacity:0}18%,30%{opacity:.35}40%,100%{opacity:0}}
+    @media (prefers-reduced-motion: reduce){.fl,.hl{animation:none}}
   </style>`;
 } else {
   id = "bk3"; title = "A step may call only the tools it lists";
