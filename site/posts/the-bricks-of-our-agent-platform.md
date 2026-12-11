@@ -7,7 +7,7 @@ series: "Agent-native delivery"
 unlisted: true
 cover: "/images/bricks-cover.png"
 description: "An agent platform is built from a few simple pieces. Here they are, one by one."
-permalink: "/ai/the-bricks-of-our-agent-platform-3b8e5a17/"
+permalink: "/ai/the-bricks-of-an-agent-platform-3b8e5a17/"
 ---
 An agent platform is built from a few bricks. Here is each one, and what it does.
 
