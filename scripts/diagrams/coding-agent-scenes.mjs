@@ -126,7 +126,52 @@ scenes.push(
   at(3.0, check(194, 206))
 );
 
-// 6. Permissions: some actions run, some ask a person first, some are blocked.
+// 6. Hooks: code the harness runs at fixed points, every time.
+scenes.push(
+  at(0, node(14, 30, 90, 40, "model")) +
+  at(0.3, arrow(108, 50, 146, 50) + node(150, 30, 90, 40, "edit")) +
+  at(0.8, arrow(244, 50, 282, 50) + node(286, 30, 100, 48, "hook", "format", "dg-human", H_)) +
+  at(1.4, node(14, 140, 90, 40, "model")) +
+  at(1.7, arrow(108, 160, 146, 160) + node(150, 140, 90, 40, "command")) +
+  at(2.2, arrow(244, 160, 282, 160) + node(286, 136, 100, 48, "hook", "check", "dg-human", H_)) +
+  at(2.7, cross(336, 204, 6) + tx(336, 228, "blocked", "dg-sub dg-fail-text"))
+);
+
+// 7. Background work: a script watches the build, the model only runs at the ends.
+scenes.push(
+  at(0, tx(14, 48, "model", "dg-label", "start")) +
+  at(0.2, box(80, 34, 40, 22, "dg-human") + box(330, 34, 40, 22, "dg-human")) +
+  at(0.5, line(124, 45, 326, 45, "dg-line dg-ghost") + tx(225, 30, "no model call", "dg-sub")) +
+  at(0.8, tx(14, 112, "build", "dg-label", "start")) +
+  at(1.0, box(100, 96, 250, 28) + tx(225, 115, "runs in the background", "dg-sub")) +
+  at(1.5, tx(14, 172, "script", "dg-label", "start")) +
+  at(1.7, [130, 170, 210, 250, 290].map((x) => `<circle class="ls-dot" cx="${x}" cy="168" r="3.5"/>`).join("") + tx(210, 196, "polls the status", "dg-sub")) +
+  at(2.3, `<path class="dg-line dg-human sd" pathLength="1" d="M300,168 C380,160 384,90 354,62"/>` + head(354, 62, -12, -14, "dg-line dg-human")) +
+  at(2.6, arrow(14, 222, 386, 222) + tx(386, 214, "time", "dg-sub", "end"))
+);
+
+// 8. Timers: a scheduled prompt wakes the agent between turns.
+scenes.push(
+  at(0, `<circle class="dg-line" cx="56" cy="80" r="34" fill="none"/>` + line(56, 80, 56, 58) + line(56, 80, 72, 88)) +
+  at(0.3, tx(56, 140, "timer", "dg-sub")) +
+  at(0.6, arrow(14, 196, 386, 196) + tx(386, 214, "time", "dg-sub", "end")) +
+  at(1.0, node(120, 120, 70, 36, "check", "", "dg-human", "dg-sub dg-human-text") + line(155, 160, 155, 192, "dg-line dg-ghost")) +
+  at(1.5, node(220, 120, 70, 36, "check", "", "dg-human", "dg-sub dg-human-text") + line(255, 160, 255, 192, "dg-line dg-ghost")) +
+  at(2.0, node(320, 120, 66, 36, "check", "", "dg-human", "dg-sub dg-human-text") + line(353, 160, 353, 192, "dg-line dg-ghost")) +
+  at(2.4, tx(220, 230, "between turns", "dg-sub"))
+);
+
+// 9. Subagents: a side task in its own context, only a summary comes back.
+scenes.push(
+  at(0, node(14, 90, 110, 56, "agent", "main context")) +
+  at(0.5, arrow(128, 104, 222, 50) + tx(176, 64, "task", "dg-sub", "end")) +
+  at(0.7, node(226, 26, 160, 50, "subagent", "its own context", "dg-runtime")) +
+  at(1.0, arrow(128, 132, 222, 178) + node(226, 160, 160, 50, "subagent", "its own context", "dg-runtime")) +
+  at(1.8, arrow(222, 64, 132, 116, "dg-line dg-human") + arrow(222, 172, 132, 126, "dg-line dg-human")) +
+  at(2.1, tx(306, 122, "summary", "dg-sub dg-human-text", "middle"))
+);
+
+// 10. Permissions: some actions run, some ask a person first, some are blocked.
 {
   const rows = [
     ["read a file", "allowed", "dg-label"],
@@ -142,7 +187,7 @@ scenes.push(
   scenes.push(out);
 }
 
-// 7. The context fills up: every step adds to it, until it is compacted into a summary.
+// 11. The context fills up: every step adds to it, until it is compacted into a summary.
 {
   const parts = ["instructions", "task", "file", "output", "file", "output", "file"];
   let out = at(0, `<path class="dg-line" d="M40,30 L40,214 L170,214 L170,30"/>`) +
@@ -151,22 +196,24 @@ scenes.push(
     const y = 186 - i * 25;
     out += at(0.4 + i * 0.3, box(46, y, 118, 22, i > 1 ? "" : "dg-ghost") + tx(105, y + 15, p, "dg-sub"));
   });
-  out += at(2.8, arrow(178, 120, 266, 150, "dg-line dg-human")) + at(3.1, node(270, 140, 110, 44, "summary", "", "dg-human", H_));
+  out += at(2.8, arrow(178, 110, 236, 92)) + at(3.0, node(240, 62, 146, 50, "model", "summary prompt")) +
+    at(3.4, arrow(313, 116, 313, 146, "dg-line dg-human")) + at(3.6, node(258, 150, 110, 44, "summary", "", "dg-human", H_));
   scenes.push(out);
 }
 
-// 8. Read further.
+// 12. Read further.
 {
   const paper = (x, name, sub, d) => at(d,
-    box(x, 50, 90, 118) + `<path class="dg-line" d="M${x + 70},50 L${x + 90},70"/>` +
-    line(x + 12, 118, x + 74, 118, "dg-line dg-ghost") + line(x + 12, 134, x + 64, 134, "dg-line dg-ghost") +
-    line(x + 12, 150, x + 70, 150, "dg-line dg-ghost") +
-    tx(x + 45, 86, name) + tx(x + 45, 104, sub, "dg-sub"));
+    box(x, 50, 74, 118) + `<path class="dg-line" d="M${x + 58},50 L${x + 74},66"/>` +
+    line(x + 10, 118, x + 62, 118, "dg-line dg-ghost") + line(x + 10, 134, x + 52, 134, "dg-line dg-ghost") +
+    line(x + 10, 150, x + 58, 150, "dg-line dg-ghost") +
+    tx(x + 37, 86, name, "dg-sub") + tx(x + 37, 104, sub, "dg-sub"))
   scenes.push(
-    paper(6, "Agents", "Anthropic", 0) +
-    paper(104, "Claude", "Code docs", 0.25) +
-    paper(202, "ReAct", "reason, act", 0.5) +
-    paper(300, "SWE-agent", "interface", 0.75)
+    paper(4, "Agents", "Anthropic", 0) +
+    paper(83, "Claude", "Code", 0.2) +
+    paper(162, "Hooks", "subagents", 0.4) +
+    paper(241, "ReAct", "paper", 0.6) +
+    paper(320, "SWE-agent", "paper", 0.8)
   );
 }
 
