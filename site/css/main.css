@@ -634,6 +634,12 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
   .lesson-controls { margin-top: 1rem; }
 }
 @media (min-width: 1000px) {
+  /* On the course the top bar spans the same width as the lesson, and the
+     wordmark lines up with the menu column under it. */
+  .is-course .site-header .header-inner { max-width: 92rem; padding: 0 1.75rem; }
+  /* On a screen wider than the lesson, the same shade runs from the menu to
+     the left edge, so the menu column does not float. */
+  body.is-course { background-image: linear-gradient(90deg, var(--code-bg) calc(50% - 46rem), transparent 0); }
   .lesson {
     max-width: 92rem; padding: 0;
     display: grid; grid-template-columns: 17rem minmax(0, 1fr);
@@ -642,6 +648,8 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
     position: sticky; top: var(--header-h, 3.5rem); align-self: start;
     height: calc(100vh - var(--header-h, 3.5rem)); overflow-y: auto;
     padding: 2.25rem 1.75rem; border-right: 1px solid var(--dots);
+    /* A shade off the page so the menu reads as its own column. */
+    background: var(--code-bg);
   }
   /* The drawing on top and the text under it, one column in the middle of the
      screen. The drawing shrinks on a short screen so the text and the buttons
