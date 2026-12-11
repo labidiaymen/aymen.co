@@ -39,36 +39,42 @@ if (mode === "workflow") {
     @media (prefers-reduced-motion: reduce){.mover{animation:none;transform:translateX(260px)}}
   </style>`;
 } else if (mode === "files") {
-  id = "bk2"; title = "Every step of the workflow touches the same folder"; H = 322;
-  desc = "A workflow of five steps runs left to right: ticket, plan, build, check and human. Below it a single shared folder, drawn as a file explorer tree, holds a ticket folder, a plan folder, a notes folder with the build and review notes, and a memory folder. Each step has a line to and from the folder, so every step reads and writes the same files.";
+  id = "bk2"; title = "Every step of the workflow touches the same folder"; H = 350;
+  desc = "A workflow runs from top to bottom on the left: ticket, plan, build, check and human. On the right is one shared folder drawn as a file explorer tree, with a ticket folder, a plan folder, a notes folder with the build and review notes, and a memory folder. Every step has a line to and from the folder.";
   cap = "Every step of the workflow reads and writes the same folder. The notes and the memory are saved in the same place.";
   const names = ["ticket", "plan", "build", "check", "human"];
   names.forEach((n, i) => {
-    const x = 10 + i * 130;
-    body += sk(x, 16, 100, 56, i === 2 ? "dg-runtime" : "");
-    body += tx(x + 50, 50, n, i === 2 ? "dg-human-text" : "dg-label");
-    if (i < 4) body += arrow(x + 104, 44, x + 128, 44);
-    body += `<path class="dg-line dg-runtime fl" style="animation-delay:${i * 0.5}s" d="M${x + 50},80 L${x + 50},166"/>`;
-    body += `<path class="dg-line dg-runtime" d="M${x + 44},88 L${x + 50},78 L${x + 56},88 M${x + 44},158 L${x + 50},168 L${x + 56},158"/>`;
+    const y = 18 + i * 66;
+    body += sk(20, y, 130, 44, i === 2 ? "dg-runtime" : "");
+    body += tx(85, y + 28, n, i === 2 ? "dg-human-text" : "dg-label");
+    if (i < 4) body += `<path class="dg-line" d="M85,${y + 48} L85,${y + 62}"/><path class="dg-line" d="M80,${y + 55} L85,${y + 63} L90,${y + 55}"/>`;
+    body += `<path class="dg-line dg-runtime fl" style="animation-delay:${i * 0.5}s" d="M158,${y + 22} L326,${y + 22}"/>`;
+    body += `<path class="dg-line dg-runtime" d="M164,${y + 16} L156,${y + 22} L164,${y + 28} M320,${y + 16} L328,${y + 22} L320,${y + 28}"/>`;
   });
-  body += sk(10, 172, 620, 134, "dg-runtime");
-  body += `<path class="dg-line" d="M26,194 L38,194 L32,202 Z" fill="currentColor"/>`;
-  body += `<path class="dg-box" d="M46,189 L54,189 L57,192 L68,192 L68,203 L46,203 Z"/>`;
-  body += tx(76, 199, "shared folder", "dg-human-text", "start");
-  const cols = [["ticket", ["ticket.md"]], ["plan", ["plan.md"]], ["notes", ["build.md", "review.md"]], ["memory", ["lessons.md"]]];
-  let k = 0;
-  cols.forEach(([folder, files], c) => {
-    const x = 40 + c * 150;
-    body += `<path class="dg-line" d="M${x - 6},210 L${x - 6},${224 + files.length * 24}"/>`;
-    body += `<path class="dg-box" d="M${x},218 L${x + 8},218 L${x + 11},221 L${x + 22},221 L${x + 22},232 L${x},232 Z"/>`;
-    body += tx(x + 30, 229, folder, "dg-label", "start");
+  body += sk(334, 8, 296, 334, "dg-runtime");
+  const row = (n) => 36 + n * 29;
+  body += `<path class="dg-line" d="M352,${row(0) - 8} L364,${row(0) - 8} L358,${row(0)} Z" fill="currentColor"/>`;
+  body += `<path class="dg-box" d="M372,${row(0) - 13} L380,${row(0) - 13} L383,${row(0) - 10} L394,${row(0) - 10} L394,${row(0) + 1} L372,${row(0) + 1} Z"/>`;
+  body += tx(402, row(0), "shared folder", "dg-human-text", "start");
+  const tree = [["ticket", ["ticket.md"]], ["plan", ["plan.md"]], ["notes", ["build.md", "review.md"]], ["memory", ["lessons.md"]]];
+  let r = 1, k = 0;
+  const top = row(1) - 12, rowsTotal = tree.reduce((n, [, f]) => n + 1 + f.length, 0);
+  body += `<path class="dg-line" d="M364,${row(0) + 8} L364,${row(rowsTotal) - 6}"/>`;
+  tree.forEach(([folder, files]) => {
+    body += `<path class="dg-line" d="M364,${row(r) - 5} L376,${row(r) - 5}"/>`;
+    body += `<path class="dg-box" d="M382,${row(r) - 13} L390,${row(r) - 13} L393,${row(r) - 10} L404,${row(r) - 10} L404,${row(r) + 1} L382,${row(r) + 1} Z"/>`;
+    body += tx(412, row(r), folder, "dg-label", "start");
+    const fy0 = r + 1;
+    body += `<path class="dg-line" d="M394,${row(r) + 6} L394,${row(fy0 + files.length - 1) - 6}"/>`;
     files.forEach((f, i) => {
-      const y = 240 + i * 24;
-      body += `<rect class="hl h${k}" x="${x + 10}" y="${y - 2}" width="124" height="20" rx="4"/>`;
-      body += `<path class="dg-box" d="M${x + 16},${y + 1} L${x + 25},${y + 1} L${x + 29},${y + 5} L${x + 29},${y + 15} L${x + 16},${y + 15} Z"/>`;
-      body += tx(x + 36, y + 13, f, "dg-sub", "start");
+      const y = row(fy0 + i);
+      body += `<path class="dg-line" d="M394,${y - 5} L406,${y - 5}"/>`;
+      body += `<rect class="hl h${k}" x="408" y="${y - 15}" width="170" height="22" rx="4"/>`;
+      body += `<path class="dg-box" d="M414,${y - 13} L423,${y - 13} L427,${y - 9} L427,${y + 1} L414,${y + 1} Z"/>`;
+      body += tx(434, y, f, "dg-sub", "start");
       k++;
     });
+    r += 1 + files.length;
   });
   body += `<style>
     .fl{stroke-dasharray:8 8;animation:flow 1.6s linear infinite}
