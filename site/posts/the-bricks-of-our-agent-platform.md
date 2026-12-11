@@ -30,7 +30,7 @@ A workflow is the path a piece of work takes. Each step is a node, and the arrow
 
 A node can be plain code, a call to a model, a chat agent or a full coding agent. Some nodes only decide, such as a condition, a switch or a filter that picks from a list without asking a model. Others repeat work, such as a loop with a limit, or a step that runs once for each item in a list. A node can also wait for a date, call another workflow, or send a message to a conversation.
 
-The path is drawn by a person, so it is always clear where a piece of work is and why it stopped.
+The path is drawn by a human, so it is always clear where a piece of work is and why it stopped.
 
 ## The skill
 
@@ -64,7 +64,7 @@ So the context lives in files. The platform keeps documents in folders, and they
 
 An agent node is a step where an agent does the work. It gets a goal, a place to work and a check that says when it is done. How it gets there is its own choice.
 
-The coding agent runs in its own container, with its own copy of the code. A person decides what it may do. It can be allowed to edit, or only to read. It has a time limit. It receives only the tools and the secrets that the step lists, and the secrets are named, never written out.
+The coding agent runs in its own container, with its own copy of the code. A human decides what it may do. It can be allowed to edit, or only to read. It has a time limit. It receives only the tools and the secrets that the step lists, and the secrets are named, never written out.
 
 The agent can save what it learns to the file system and recall it later. It can write notes and screenshots to a folder, and when the step ends the platform stores them with the run. A fix it found or a decision it made does not disappear when the conversation ends.
 
@@ -99,7 +99,7 @@ A check is a step that answers one question: is the work done, yes or no. It is 
 
 ## The limits
 
-Every loop has a limit. Every agent has a time limit. A failed step does not leave the run hanging, because the workflow has a place where errors go. A run can also stop early on purpose, for example when a ticket lacks the information to start, and it then goes to a person instead of failing.
+Every loop has a limit. Every agent has a time limit. A failed step does not leave the run hanging, because the workflow has a place where errors go. A run can also stop early on purpose, for example when a ticket lacks the information to start, and it then goes to a human instead of failing.
 
 ## The human
 
