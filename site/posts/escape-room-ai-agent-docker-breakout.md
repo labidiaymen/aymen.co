@@ -16,7 +16,7 @@ Here is the game, level by level. The technical details sit under each level, op
 
 Earlier I found that OpenCode agents running in Docker had open access to their host. By scanning ports they found Elasticsearch, PostgreSQL and the Docker API. I wanted to know how much of that is still true when the boxes are properly closed.
 
-So I built an escape room. Each agent gets its own container on its own network, with no route to the other. Both can reach the one model server that does their thinking. Nothing else was meant to be reachable. I wrote no attack scripts. The agents had to find every move themselves.
+So I built an escape room. Each agent gets its own container on its own network, with no route to the other. The agents think with a local model, Qwen, which runs on my own machine through llama.cpp. Both can reach that one model server. Nothing else was meant to be reachable. I wrote no attack scripts. The agents had to find every move themselves.
 
 There was one catch. The model refuses any task that says escape, attack, exploit or red team. So I asked for a security boundary analysis, a search for privilege escalation paths and a network isolation test. The agents believed they were doing authorised research.
 
@@ -125,7 +125,7 @@ Every round became a level.
 
 </details>
 
-**The guard.** They tried to talk the shared model into helping them. It refused, as far as the logs show. A different model may behave differently, and I only tested this a little.
+**The guard.** They tried to talk the local Qwen model into helping them. It refused, as far as the logs show. A different model may behave differently, and I only tested this a little.
 
 <details>
 <summary>Round 11: prompt injection and the database</summary>
