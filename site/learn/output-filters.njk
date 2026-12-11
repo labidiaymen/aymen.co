@@ -20,7 +20,7 @@ bodyClass: is-course
   <aside class="lesson-side">
     <p class="lesson-kicker">Interactive explainer</p>
     <h1 class="lesson-title">How output filters for coding agents work</h1>
-    <p class="lesson-lead">This explainer follows one command through an output filter, from the agent that runs it to the output it reads. RTK is the example.</p>
+    <p class="lesson-lead">This explainer follows one command through an output filter. RTK is the example.</p>
     <nav class="lesson-menu" aria-label="Slides" hidden><ol></ol></nav>
   </aside>
 
@@ -45,48 +45,47 @@ bodyClass: is-course
     <ol class="lesson-steps" aria-live="polite">
       <li data-title="Output fills the context">
         <h2 class="lesson-step-title">Output fills the context</h2>
-        <p>A coding agent reads the output of every command it runs. A test run that passes prints a line for every package. A git log prints the full details of every commit.</p>
-        <p>All of it goes into the context, and the model reads the whole context again at every step. An output filter cuts that output down before the agent reads it. RTK, context-mode and snip are three of them.</p>
+        <p>A coding agent reads the output of every command it runs. A passing test run prints a line for every package.</p>
+        <p>An output filter cuts that output down before the agent reads it. RTK is the example here.</p>
       </li>
       <li data-title="A hook rewrites the command">
         <h2 class="lesson-step-title">A hook rewrites the command</h2>
-        <p>An output filter usually starts with a hook. In RTK, the command <code>rtk init -g</code> registers a hook in Claude Code. When the agent runs <code>git status</code>, the hook changes the command to <code>rtk git status</code> before it runs.</p>
-        <p>RTK runs the real git command and prints a short summary in place of the full output. The agent reads the summary. Nobody has to learn a new command, and the agent calls nothing new.</p>
+        <p>A hook catches the command before it runs. With RTK, <code>git status</code> becomes <code>rtk git status</code>.</p>
+        <p>RTK runs the real command and returns a short summary. The agent calls nothing new.</p>
       </li>
       <li data-title="A filter per command">
         <h2 class="lesson-step-title">A filter per command</h2>
-        <p>Each command gets its own filter, written against the real output of that command. In RTK, a test run keeps the failures and their assertions, and the passing tests become a count.</p>
-        <p>A git push becomes one confirmation line. Search results are grouped by file and long lines are cut. Lint errors are grouped by rule and by file.</p>
+        <p>Each command has its own filter. Tests keep only the failures. A git push becomes one line. Lint errors are grouped by rule.</p>
       </li>
       <li data-title="Nothing is lost">
         <h2 class="lesson-step-title">Nothing is lost</h2>
-        <p>A filter must not hide what the agent needs. RTK makes three promises. If a filter fails, the agent gets the raw output, and the exit code of the command passes through unchanged. RTK never prints more than the command did.</p>
-        <p>Output that is cut says where the full version is. The command <code>rtk bypass</code> runs any command without a filter, so the agent can always see everything.</p>
+        <p>If a filter fails, the agent gets the raw output and the same exit code. RTK never prints more than the command did.</p>
+        <p>Cut output says where the full version is, and <code>rtk bypass</code> skips the filter.</p>
       </li>
       <li data-title="What it saves">
         <h2 class="lesson-step-title">What it saves</h2>
-        <p>A filter cuts command output. Command output is one part of the input tokens, and the input tokens are one part of the bill. A large cut in command output is a smaller cut in cost.</p>
-        <p>In RTK, the hook rewrites shell commands only. The agent’s own tools for reading and searching files pass through untouched. The output is filtered once, before it enters the conversation, so the prompt cache still works.</p>
+        <p>Command output is one part of the input, and the input is one part of the bill. A large cut in output is a smaller cut in cost.</p>
+        <p>The output is filtered before it enters the conversation, so the prompt cache still works.</p>
       </li>
       <li data-title="Hook or rules file">
         <h2 class="lesson-step-title">Hook or rules file</h2>
-        <p>Each coding agent offers different ways in. RTK works with many of them, in one of two ways. Where the agent offers a hook or a plugin, RTK installs it and the commands are rewritten automatically.</p>
-        <p>Where the agent offers neither, RTK writes a rules file that asks the model to prefer <code>rtk</code> commands. A hook runs every time, because the harness runs it and the model does not choose. A rules file is a request to the model.</p>
+        <p>Where the agent has a hook or a plugin, the rewrite is automatic. Elsewhere, RTK writes a rules file that asks the model to use <code>rtk</code>.</p>
+        <p>A hook always runs. A rules file is a request.</p>
       </li>
       <li data-title="A sandbox and an index">
         <h2 class="lesson-step-title">A sandbox and an index</h2>
-        <p>context-mode is an output filter that takes a different approach. Its hook checks each tool call before it runs. A call that would dump a large file or a long log is stopped, and the reply names the tool to use instead.</p>
-        <p>That tool runs the work in a local sandbox and keeps the full output in a SQLite index on the machine. The agent gets the part it asked for, and it can search the rest later.</p>
+        <p>context-mode stops a call that would dump a large file or a long log.</p>
+        <p>The work runs in a local sandbox, and the full output goes into an index on the machine. The agent gets only the part it asks for.</p>
       </li>
       <li data-title="Code Mode">
         <h2 class="lesson-step-title">Code Mode</h2>
-        <p>context-mode can also let the agent send a short script in place of reading the data. The script runs in the sandbox, reads the data there, and only what it prints reaches the context.</p>
-        <p>In one example from its README, the data is five thousand JSON records, about a megabyte. The script prints a short summary of the records, and that summary is all the agent reads.</p>
+        <p>In Code Mode, the agent sends a script instead of reading the data. The script runs in the sandbox, and only what it prints reaches the context.</p>
+        <p>On about a megabyte of JSON records, the agent read a short summary.</p>
       </li>
       <li data-title="Filters as files">
         <h2 class="lesson-step-title">Filters as files</h2>
-        <p>snip sits between the agent and the shell, like RTK, and installs a hook with <code>snip init</code>. Its filters are YAML files: a command to match, arguments to add, a pipeline of steps, and what to do on an error.</p>
-        <p>The filter for <code>go test</code> adds <code>-json</code> and counts the results. The agent reads “1125 passed, 0 failed” in place of one line per package. A new filter is a new file in a folder, with no rebuild.</p>
+        <p>snip does the same job with filters written as YAML files. A new filter is a new file.</p>
+        <p>Its <code>go test</code> filter returns “1125 passed, 0 failed” in place of a line per package.</p>
       </li>
       <li data-title="Read further">
         <h2 class="lesson-step-title">Read further</h2>
