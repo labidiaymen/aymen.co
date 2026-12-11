@@ -66,7 +66,7 @@
       {%- if bodyClass == "is-course" %}<span class="header-course" aria-hidden="true">{{ title }}</span>{% endif %}
       <nav class="site-nav" aria-label="Main">
         {#- A course keeps only the way back to the list of courses: its own menu does the rest.
-            While the courses are drafts, Learn shows only under /learn/. #}
+            While the courses are drafts, Explainers shows only under /learn/. #}
         {%- set inLearn = page.url.startsWith("/learn/") %}
         {%- for item in site.nav %}
         {%- if (bodyClass != "is-course" and item.url != "/learn/") or (bodyClass == "is-course" and item.url == "/learn/") or (inLearn and item.url == "/learn/") %}

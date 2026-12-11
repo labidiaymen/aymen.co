@@ -74,7 +74,7 @@ layout: layouts/base.njk
 {%- for url in courseLoop %}{% for item in collections.all %}{% if item.url == url and (not item.data.unlisted or previewLearn) %}{% set liveCourses = (liveCourses.push(item), liveCourses) %}{% endif %}{% endfor %}{% endfor %}
 {%- if liveCourses.length %}
 <section class="container home-section">
-  <h2 class="rule-heading">Learn</h2>
+  <h2 class="rule-heading">Explainers</h2>
   <ul class="home-courses">
     {%- for item in liveCourses | limit(4) %}
     <li>
@@ -86,7 +86,7 @@ layout: layouts/base.njk
     </li>
     {%- endfor %}
   </ul>
-  <p class="index-more"><a href="/learn/">All lessons →</a></p>
+  <p class="index-more"><a href="/learn/">All explainers →</a></p>
 </section>
 {%- endif %}
 

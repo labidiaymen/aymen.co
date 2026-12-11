@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
-title: "Learn"
-description: "Interactive lessons by Aymen Labidi."
+title: "Explainers"
+description: "Interactive explainers by Aymen Labidi."
 permalink: /learn/
 # A draft while the courses are: linked only from the course pages.
 unlisted: true
@@ -10,7 +10,7 @@ unlisted: true
     the drawing from its first slide, its title, what it covers and its parts. #}
 <section class="container page learn-page">
   <header class="page-head">
-    <h1>Learn</h1>
+    <h1>Explainers</h1>
   </header>
   <ul class="course-grid">
     {%- for item in collections.all | reverse %}
@@ -19,7 +19,7 @@ unlisted: true
       <a class="course-card" href="{{ item.url }}">
         <span class="course-art">{% if item.data.courseArt %}{% include item.data.courseArt %}{% endif %}</span>
         <span class="course-body">
-          <span class="course-kicker">Interactive lesson{% if item.data.courseSlides %} · {{ item.data.courseSlides }} slides{% endif %}</span>
+          <span class="course-kicker">Interactive explainer{% if item.data.courseSlides %} · {{ item.data.courseSlides }} slides{% endif %}</span>
           <span class="course-title">{{ item.data.title }}</span>
           <span class="course-desc">{{ item.data.description }}</span>
           {%- if item.data.courseParts %}
@@ -27,7 +27,7 @@ unlisted: true
             {%- for part in item.data.courseParts %}<span class="course-part">{{ part }}</span>{% endfor -%}
           </span>
           {%- endif %}
-          <span class="course-start">Start the lesson <span aria-hidden="true">→</span></span>
+          <span class="course-start">Open the explainer <span aria-hidden="true">→</span></span>
         </span>
       </a>
     </li>

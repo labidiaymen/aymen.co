@@ -16,12 +16,12 @@
       <a class="ls-overview lesson-end-art" href="{{ endNext.url }}" aria-label="{{ endNext.data.title }}">{% include endNext.data.courseArt %}</a>
 {%- endif %}
 {%- elif endPart == "slide" %}{%- if endNext %}
-      <li data-title="Next lesson" class="lesson-end">
-        <h2 class="lesson-step-title">Next lesson</h2>
+      <li data-title="Next explainer" class="lesson-end">
+        <h2 class="lesson-step-title">Next explainer</h2>
         <p><a class="lesson-end-title" href="{{ endNext.url }}">{{ endNext.data.title }}</a></p>
         <p>{{ endNext.data.description }}</p>
         {%- if endOthers.length %}
-        <p class="lesson-end-others">Other lessons: {% for item in endOthers %}<a href="{{ item.url }}">{{ item.data.title }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</p>
+        <p class="lesson-end-others">Other explainers: {% for item in endOthers %}<a href="{{ item.url }}">{{ item.data.title }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</p>
         {%- endif %}
       </li>
 {%- endif %}
