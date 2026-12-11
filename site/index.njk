@@ -68,10 +68,10 @@ layout: layouts/base.njk
 
 {#- Lines quoted verbatim from the posts. Each must exist word for word in
     the post it links to; nothing here is written for this page. #}
-{#- Courses in the order of _data/courseLoop.json. The section shows only once
-    a course is published: an unlisted course must never be linked from here. -#}
+{#- Explainers in the order of _data/courseLoop.json, linked from here while
+    they are still unlisted (noindex, out of the sitemap). -#}
 {%- set liveCourses = [] %}
-{%- for url in courseLoop %}{% for item in collections.all %}{% if item.url == url and (not item.data.unlisted or previewLearn) %}{% set liveCourses = (liveCourses.push(item), liveCourses) %}{% endif %}{% endfor %}{% endfor %}
+{%- for url in courseLoop %}{% for item in collections.all %}{% if item.url == url %}{% set liveCourses = (liveCourses.push(item), liveCourses) %}{% endif %}{% endfor %}{% endfor %}
 {%- if liveCourses.length %}
 <section class="container home-section">
   <h2 class="rule-heading">Explainers</h2>
