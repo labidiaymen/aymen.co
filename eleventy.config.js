@@ -355,6 +355,19 @@ module.exports = function (eleventyConfig) {
     return groups;
   });
 
+  // The first <p> of rendered content, as plain text and never cut short: an
+  // archive line has to stay a whole sentence, which excerpt does not promise.
+  eleventyConfig.addFilter("firstParagraph", (content) => {
+    const m = String(content || "").match(/<p[^>]*>([\s\S]*?)<\/p>/);
+    return (m ? m[1] : "")
+      .replace(/<[^>]+>/g, "")
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;|&apos;/g, "'")
+      .replace(/&amp;/g, "&")
+      .replace(/&nbsp;/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  });
   eleventyConfig.addFilter("excerpt", (content) => {
     const text = String(content || "")
       .replace(/<[^>]+>/g, " ")

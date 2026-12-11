@@ -19,10 +19,10 @@ layout: layouts/base.njk
   </p>
 </section>
 
-{#- Hand-picked posts, in page order. Listed posts only: an unlisted post
-    must never be linked from here. -#}
-{%- set startHere = ["/ai/the-workflow-around-our-coding-agent/", "/ai/agentic-engineering/", "/ai/claude-code-is-awesome-still-not-enough/"] %}
-{%- set inPractice = ["/ai/micromanaging-agents/", "/ai/nuraly-how-we-ship-code-with-ai-agents/", "/ai/agentic-devteam-at-nuraly/"] %}
+{#- Hand-picked posts live in _data/picks.json, shared with the About page.
+    Listed posts only: an unlisted post must never be linked from here. -#}
+{%- set startHere = picks.startHere %}
+{%- set inPractice = picks.inPractice %}
 
 <section class="container home-section home-start">
   <h2 class="rule-heading">Start here</h2>

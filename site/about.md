@@ -3,6 +3,9 @@ layout: layouts/base.njk
 title: "About"
 description: "About Aymen Labidi, Architect & Engineering Manager at Inetum and founder of Nuraly."
 permalink: /about/
+# Nunjucks runs first so the Where to start list reads the same picks as the
+# home page; the prose below has no {{ }} or {% %} of its own.
+templateEngineOverride: njk,md
 ---
 
 <section class="container page">
@@ -17,9 +20,17 @@ I'm **Aymen Labidi**, Architect & Engineering Manager at **[Inetum](https://www.
 
 My work sits at the intersection of engineering and shipping: designing systems, leading a team of 20 engineers, and figuring out what it actually takes to run **AI agents in production**, beyond the demo. On the side I build languages and frameworks that favor speed and minimal dependencies: [Lumen](https://github.com/lumen-lang-org/lumen), a statically typed language with TypeScript syntax that compiles to native binaries and WebAssembly, and [Sustain](https://github.com/sustainland/sustain), a framework that barely uses dependencies.
 
+## Where to start
+{% for url in picks.startHere %}{% for post in collections.posts %}{% if post.url == url %}
+- [{{ post.data.title }}]({{ post.url }})
+{%- endif %}{% endfor %}{% endfor %}
+
+More in [Writing](/blog/) and [Projects](/projects/).
+
 ## Elsewhere
 
 - GitHub: [github.com/labidiaymen](https://github.com/labidiaymen)
+- LinkedIn: [labidi-aymen](https://www.linkedin.com/in/labidi-aymen/)
 - X: [@labidiaymen](https://x.com/labidiaymen)
 - Email: [labidi@aymen.co](mailto:labidi@aymen.co)
 

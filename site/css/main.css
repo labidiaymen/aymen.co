@@ -459,6 +459,49 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
   max-width: 36rem;
 }
 
+/* What a reader can open for a project: its source, and the posts that
+   write it up. Labels in the mono of the dates, links in the body sans. */
+.project-proof { margin: 0.9rem 0 0; display: grid; gap: 0.55rem; }
+.project-proof-row { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0 1rem; align-items: baseline; }
+.project-proof dt {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.project-proof dd { margin: 0; font-size: 0.92rem; }
+.project-posts { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; }
+.project-post-date {
+  margin-left: 0.4rem;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* Earlier products: one row each, name and year, then the opening sentence. */
+.project-ledger { list-style: none; margin: 0; padding: 0; }
+.project-ledger li { padding: 0.85rem 0; border-top: 1px solid var(--hairline); }
+/* The rule heading already draws the line above the first row. */
+.project-entries > .project-entry:first-child,
+.project-ledger li:first-child { border-top: 0; padding-top: 0.4rem; }
+.project-ledger-head { display: flex; align-items: baseline; gap: 0.6rem; }
+.project-ledger-head a, .project-ledger-name { font-weight: 500; }
+.project-ledger-year { font-family: var(--mono); font-size: 0.72rem; color: var(--text-muted); }
+.project-ledger-desc {
+  display: block;
+  margin-top: 0.2rem;
+  max-width: 36rem;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+@media (max-width: 560px) {
+  .project-proof-row { grid-template-columns: 1fr; gap: 0.25rem; }
+}
+
 /* ---------- Post ---------- */
 
 .post { padding: 2.75rem 1.25rem 3rem; }

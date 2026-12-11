@@ -2,16 +2,37 @@
   {
     "name": "Joule",
     "url": "https://joule.sh/",
-    "desc": "An agent AI platform, built at Nuraly."
+    "desc": "An agent AI platform, built at Nuraly.",
+    "posts": [
+      "/ai/joule-the-platform-i-built/",
+      "/ai/joule-code-always-on-agents/"
+    ]
   },
   {
     "name": "Lumen",
     "url": "https://lumen-lang.org/",
-    "desc": "A statically typed, compiled language with TypeScript syntax that builds straight to a small, dependency-free native binary. No VM, no garbage collector, no runtime."
+    "desc": "A statically typed, compiled language with TypeScript syntax that builds straight to a small, dependency-free native binary. No VM, no garbage collector, no runtime.",
+    "source": "https://github.com/lumen-lang-org/lumen",
+    "posts": [
+      "/lumen/lumen-write-typescript-compile-to-a-native-binary/"
+    ]
   },
   {
     "name": "LumenJS",
     "url": "https://lumenjs.dev/",
-    "desc": "A full-stack web component platform built on Lit."
+    "desc": "A full-stack web component platform built on Lit.",
+    "posts": [
+      "/lumen/lumenjs-a-framework-designed-for-coding-agents/",
+      "/lumen/lumenjs-deep-dive-loaders/",
+      "/lumen/lumenjs-deep-dive-subscribe/",
+      "/lumen/lumenjs-deep-dive-socket/",
+      "/lumen/lumenjs-deep-dive-llms-txt/",
+      "/lumen/lumenjs-deep-dive-lazy-hydration/"
+    ]
+  },
+  {
+    "name": "Sustain",
+    "url": "https://github.com/sustainland/sustain",
+    "desc": "A framework that barely uses dependencies."
   }
 ]

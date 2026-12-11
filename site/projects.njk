@@ -16,29 +16,61 @@ permalink: /projects/
     <li class="project-entry">
       <h3><a href="{{ item.url }}" rel="noopener" target="_blank">{{ item.name }} <span class="ext" aria-hidden="true">↗︎</span></a></h3>
       <p>{{ item.desc }}</p>
+      {#- Each link below is something a reader can open: the source where it is
+          public, and the posts that write the project up. Unlisted posts never
+          reach collections.posts, so they cannot leak in through this list. #}
+      {%- set written = [] %}
+      {%- for url in item.posts or [] %}{% for post in collections.posts %}{% if post.url == url %}{% set written = (written.push(post), written) %}{% endif %}{% endfor %}{% endfor %}
+      {%- if item.source or written.length %}
+      <dl class="project-proof">
+        {%- if item.source %}
+        <div class="project-proof-row">
+          <dt>Source</dt>
+          <dd><a href="{{ item.source }}" rel="noopener" target="_blank">{{ item.source | replace("https://", "") }} <span class="ext" aria-hidden="true">↗︎</span></a></dd>
+        </div>
+        {%- endif %}
+        {%- if written.length %}
+        <div class="project-proof-row">
+          <dt>Written up</dt>
+          <dd>
+            <ul class="project-posts">
+              {%- for post in written %}
+              <li><a href="{{ post.url }}">{{ post.data.title }}</a> <span class="project-post-date">{{ post.date | readableDate }}</span></li>
+              {%- endfor %}
+            </ul>
+          </dd>
+        </div>
+        {%- endif %}
+      </dl>
+      {%- endif %}
     </li>
     {%- endfor %}
   </ul>
 
   <h2 class="rule-heading section-gap">Earlier products</h2>
-  <ul class="project-entries">
+  {#- A ledger, newest first: the name, the year, and the opening sentence of its
+      write-up, whole. The old excerpt cut lines off mid-word. #}
+  <ul class="project-ledger">
     {%- for post in collections.categoryMap | categoryPosts("projects") %}
-    <li class="project-entry">
-      <h3><a href="{{ post.url }}">{{ post.data.title }}</a> <span class="project-year">{{ post.date | year }}</span></h3>
-      <p>{{ post.templateContent | excerpt }}</p>
+    <li>
+      <span class="project-ledger-head">
+        <a href="{{ post.url }}">{{ post.data.title | replace(" - Augmented Reality Books", "") }}</a>
+        <span class="project-ledger-year">{{ post.date | year }}</span>
+      </span>
+      <span class="project-ledger-desc">{{ post.templateContent | firstParagraph | firstSentence }}</span>
     </li>
     {%- endfor %}
     {#- Products that never got a post of their own live in earlier.json, so an
         archive entry does not require writing an article about it first. They
         sit last because they are older than everything with a write-up. #}
     {%- for item in earlier %}
-    <li class="project-entry">
-      <h3>
+    <li>
+      <span class="project-ledger-head">
         {%- if item.url %}<a href="{{ item.url }}" rel="noopener" target="_blank">{{ item.name }} <span class="ext" aria-hidden="true">↗︎</span></a>
-        {%- else %}{{ item.name }}{% endif %}
-        {%- if item.year %} <span class="project-year">{{ item.year }}</span>{% endif %}
-      </h3>
-      {%- if item.desc %}<p>{{ item.desc }}</p>{% endif %}
+        {%- else %}<span class="project-ledger-name">{{ item.name }}</span>{% endif %}
+        {%- if item.year %} <span class="project-ledger-year">{{ item.year }}</span>{% endif %}
+      </span>
+      {%- if item.desc %}<span class="project-ledger-desc">{{ item.desc }}</span>{% endif %}
     </li>
     {%- endfor %}
   </ul>
