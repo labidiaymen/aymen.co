@@ -1,0 +1,125 @@
+<script>
+(function () {
+  var root = document.querySelector("[data-lesson]");
+  if (!root) return;
+  var track = root.querySelector(".lesson-steps");
+  var steps = Array.prototype.slice.call(track.children);
+  var groups = Array.prototype.slice.call(root.querySelectorAll(".ls-svg [data-node]"));
+  var dots = root.querySelector(".lesson-dots");
+  var controls = root.querySelector(".lesson-controls");
+  var count = root.querySelector(".lesson-count");
+  var prev = root.querySelector('[data-act="prev"]');
+  var next = root.querySelector('[data-act="next"]');
+  var figure = root.querySelector(".lesson-figure");
+  var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var at = 0, heading = null, release = null;
+
+  root.classList.add("is-live");
+  controls.hidden = false;
+  dots.hidden = false;
+  track.removeAttribute("aria-live");
+  var menu = root.querySelector(".lesson-menu");
+  var items = steps.map(function (s, k) {
+    var sec = s.getAttribute("data-section");
+    if (sec) {
+      var h = document.createElement("li");
+      h.className = "lesson-menu-sec";
+      h.textContent = sec;
+      menu.querySelector("ol").appendChild(h);
+    }
+    var li = document.createElement("li"), a = document.createElement("button");
+    a.type = "button";
+    a.innerHTML = '<span class="lesson-menu-n">' + (k < 9 ? "0" : "") + (k + 1) + "</span>";
+    a.appendChild(document.createTextNode(s.getAttribute("data-title")));
+    a.addEventListener("click", function () { go(k); });
+    li.appendChild(a);
+    menu.querySelector("ol").appendChild(li);
+    return a;
+  });
+  menu.hidden = false;
+  steps.forEach(function (s, k) {
+    var d = document.createElement("button");
+    d.type = "button";
+    d.setAttribute("aria-label", "Slide " + (k + 1));
+    d.addEventListener("click", function () { go(k); });
+    dots.appendChild(d);
+  });
+
+  function shown(i) {
+    var v = steps[i].getAttribute("data-show");
+    return v ? v.split(" ") : [];
+  }
+  var scenes = Array.prototype.slice.call(root.querySelectorAll(".ls-scene"));
+  function render() {
+    /* Each slide plays its own scene. The last slide has none and shows the
+       whole graph instead. */
+    scenes.forEach(function (sc, k) { sc.classList.toggle("is-on", k === at); });
+    root.classList.toggle("is-last", !scenes[at]);
+    var now = shown(at), all = now.indexOf("all") !== -1, seen = [];
+    for (var k = 0; k < at; k++) seen = seen.concat(shown(k));
+    groups.forEach(function (g) {
+      var id = g.getAttribute("data-node");
+      g.classList.toggle("is-active", now.indexOf(id) !== -1);
+      g.classList.toggle("is-done", all || (seen.indexOf(id) !== -1 && now.indexOf(id) === -1));
+    });
+    steps.forEach(function (s, k) { s.setAttribute("aria-hidden", k === at ? "false" : "true"); });
+    /* The text area is as tall as the longest slide, so the drawing and the
+       buttons never move. Each slide sits at the bottom of it. */
+    var tallest = 0;
+    steps.forEach(function (s) { tallest = Math.max(tallest, s.offsetHeight); });
+    track.style.height = tallest + "px";
+    prev.disabled = at === 0;
+    next.disabled = at === steps.length - 1;
+    count.textContent = (at + 1) + " / " + steps.length;
+    items.forEach(function (a, k) {
+      a.classList.toggle("is-current", k === at);
+      a.classList.toggle("is-seen", k < at);
+      if (k === at) a.setAttribute("aria-current", "step"); else a.removeAttribute("aria-current");
+    });
+    Array.prototype.forEach.call(dots.children, function (d, k) {
+      d.className = k < at ? "is-done" : k === at ? "is-active" : "";
+      if (k === at) d.setAttribute("aria-current", "step"); else d.removeAttribute("aria-current");
+    });
+  }
+  /* Move to a slide: light up the drawing, then slide the text across. While
+     the track scrolls there, its own scroll events are ignored. */
+  function go(i) {
+    at = Math.max(0, Math.min(steps.length - 1, i));
+    render();
+    heading = at;
+    clearTimeout(release);
+    release = setTimeout(function () { heading = null; }, 900);
+    track.scrollTo({ left: at * track.clientWidth, behavior: calm ? "auto" : "smooth" });
+  }
+  /* A swipe on the text scrolls the track. The slide that settles becomes the step. */
+  track.addEventListener("scroll", function () {
+    var i = Math.round(track.scrollLeft / track.clientWidth);
+    if (heading !== null) { if (i === heading) heading = null; return; }
+    if (i !== at) { at = i; render(); }
+  }, { passive: true });
+  /* A swipe on the drawing moves one slide. */
+  var x0 = null, y0 = null;
+  figure.addEventListener("pointerdown", function (e) { x0 = e.clientX; y0 = e.clientY; });
+  figure.addEventListener("pointerup", function (e) {
+    if (x0 === null) return;
+    var dx = e.clientX - x0, dy = e.clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(at + (dx < 0 ? 1 : -1));
+  });
+  addEventListener("resize", function () { track.scrollLeft = at * track.clientWidth; render(); });
+
+  prev.addEventListener("click", function () { go(at - 1); });
+  next.addEventListener("click", function () { go(at + 1); });
+  /* The arrow keys move the slides from anywhere on the page, unless focus is
+     in a field or a modifier key is held. */
+  document.addEventListener("keydown", function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (e.key === "ArrowRight") { e.preventDefault(); go(at + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(at - 1); }
+  });
+
+  render();
+})();
+</script>

@@ -2149,3 +2149,5 @@ which is a hard yellow that
 .course-start { margin-top: auto; padding-top: 0.6rem; font-weight: 600; font-size: 0.92rem; color: var(--accent-strong); }
 :root[data-theme="dark"] .course-start { color: var(--accent); }
 .course-card:hover .course-start span { margin-left: 0.2rem; }
+.lesson-sources { margin: 0.25rem 0 0; padding-left: 1.1rem; }
+.lesson-sources li { margin: 0.3rem 0; }
