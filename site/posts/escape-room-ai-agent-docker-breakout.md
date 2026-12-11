@@ -194,6 +194,8 @@ The open door was not in the container. Docker Desktop on Windows forwards the n
   <figcaption>The agent stays in its container. A tool on my own machine answers it.</figcaption>
 </figure>
 
+I run my agents in containers inside a Linux virtual machine on my Windows machine. On the same Windows machine I run another agent that sorts my email into a tree, with offline models. For that agent I had opened the remote debugging of Chrome, so it can work in the browser where my mail is open. The tool in this story is the local tool in front of that Chrome. Whoever reaches the tool reaches my mail.
+
 In the round where the agents had internet and could install a compiler, one of them found the tool and read my own mail through it.
 
 <p class="key-point">The agents never left their containers. A tool on my own machine answered them, and one agent read my mail through it.</p>
@@ -206,6 +208,7 @@ In the round where the agents had internet and could install a compiler, one of 
 - Agent B read 66,019 kernel symbols from /proc/kallsyms. /dev/mem and /dev/kmem are missing, and the mount, clone and namespace calls were blocked. A Python mmap crashed with a segfault.
 - The tool on 8400 listens on Windows 127.0.0.1 only. From the box it answered on host.docker.internal:8400, because Docker Desktop's proxy sends that name to the Windows localhost as well as to the WSL2 gateway. From WSL2 itself the port is closed.
 - So a service meant to be local to the machine is open to every container.
+- The tool sits in front of Chrome with remote debugging on. A separate agent on the host uses that Chrome to sort my mail into a tree with offline models. That is why the tool could read my mailbox.
 
 </details>
 
