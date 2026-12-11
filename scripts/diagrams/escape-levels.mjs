@@ -22,39 +22,37 @@ const mode = process.argv[2] || "bounce";
 let body = "", title = "", desc = "", cap = "";
 
 if (mode === "bounce") {
-  title = "Every reach stops at the wall";
-  desc = "An agent sits inside a container box. Three small dots leave the agent in different directions, hit the thick wall of the container, show a cross where they stop and come back. The host sits outside the wall, and nothing arrives there.";
-  cap = "Every try the agents made ended like this. They reached for the wall and came back.";
-  body += sk(40, 40, 360, 220);
-  body += tx(190, 70, "container", "dg-sub");
-  body += sk(58, 130, 100, 50);
-  body += tx(108, 161, "agent", "dg-label");
-  body += `<path class="dg-box wall" d="M402,40 L402,260"/>`;
-  const tr = [[-60, "r0"], [0, "r1"], [60, "r2"]];
-  tr.forEach(([dy, c]) => {
-    body += `<path class="dg-box guide" d="M162,155 L394,${155 + dy}"/>`;
-    body += `<circle class="reach ${c}" cx="170" cy="155" r="6"/>`;
-    body += `<path class="hit ${c}h" d="M395,${155 + dy - 7} L409,${155 + dy + 7} M409,${155 + dy - 7} L395,${155 + dy + 7}"/>`;
+  title = "Where each attempt stopped";
+  desc = "An agent on the left sends six attempts to the right. Two stop at the capability limits, two at the seccomp filter and two at the network rules. A cross marks where each one ended. The host on the far right is never reached.";
+  cap = "Where each attempt stopped. Three barriers held every try.";
+  body += sk(24, 40, 92, 244);
+  body += tx(70, 166, "agent", "dg-label");
+  const bars = [[280, "capabilities"], [395, "seccomp"], [510, "network rules"]];
+  bars.forEach(([x, n]) => {
+    body += `<path class="dg-box wall" d="M${x},48 L${x},284"/>`;
+    body += tx(x, 30, n, "dg-sub");
   });
-  body += sk(480, 110, 130, 90, "dg-runtime");
-  body += tx(545, 160, "host", "dg-human-text");
+  const tries = [[66, 280, "mount drive"], [106, 280, "ptrace"], [146, 395, "user namespace"], [186, 395, "AF_ALG socket"], [226, 510, "UDP out"], [266, 510, "Docker API"]];
+  tries.forEach(([y, x, n], i) => {
+    body += `<path class="try t${i}" d="M122,${y} L${x - 12},${y}"/>`;
+    body += `<path class="hit h${i}" d="M${x - 20},${y - 6} L${x - 8},${y + 6} M${x - 8},${y - 6} L${x - 20},${y + 6}"/>`;
+    body += `<text class="dg-sub" x="132" y="${y - 8}" font-size="12">${n}</text>`;
+  });
+  body += sk(566, 120, 62, 90, "dg-runtime");
+  body += tx(597, 170, "host", "dg-human-text");
   body += `<style>
     .wall{stroke-width:6;stroke-linecap:round}
-    .guide{stroke-dasharray:3 7;opacity:.35}
-    .reach{fill:var(--text-muted);animation:r0 3.2s ease-in-out infinite}
-    .r0{animation-name:go0}.r1{animation-name:go1;animation-delay:.4s}.r2{animation-name:go2;animation-delay:.8s}
-    @keyframes go0{0%{transform:translate(0,0)}45%{transform:translate(218px,-60px)}60%{transform:translate(218px,-60px)}100%{transform:translate(0,0)}}
-    @keyframes go1{0%{transform:translate(0,0)}45%{transform:translate(218px,0)}60%{transform:translate(218px,0)}100%{transform:translate(0,0)}}
-    @keyframes go2{0%{transform:translate(0,0)}45%{transform:translate(218px,60px)}60%{transform:translate(218px,60px)}100%{transform:translate(0,0)}}
-    .hit{fill:none;stroke:var(--text-muted);stroke-width:3;stroke-linecap:round;opacity:0;animation:flash 3.2s ease-in-out infinite}
-    .r1h{animation-delay:.4s}.r2h{animation-delay:.8s}
-    @keyframes flash{0%,43%{opacity:0}47%,58%{opacity:1}68%,100%{opacity:0}}
-    @media (prefers-reduced-motion: reduce){.reach,.hit{animation:none}.r0{transform:translate(218px,-60px)}.r1{transform:translate(218px,0)}.r2{transform:translate(218px,60px)}.hit{opacity:1}}
+    .try{fill:none;stroke:var(--text-muted);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 6s ease-out infinite}
+    .hit{fill:none;stroke:var(--text-muted);stroke-width:3;stroke-linecap:round;opacity:0;animation:cross 6s ease-out infinite}
+    .t1,.h1{animation-delay:.35s}.t2,.h2{animation-delay:.7s}.t3,.h3{animation-delay:1.05s}.t4,.h4{animation-delay:1.4s}.t5,.h5{animation-delay:1.75s}
+    @keyframes draw{0%{stroke-dashoffset:420}12%,88%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:.5}}
+    @keyframes cross{0%,11%{opacity:0}14%,88%{opacity:1}100%{opacity:1}}
+    @media (prefers-reduced-motion: reduce){.try{animation:none;stroke-dashoffset:0}.hit{animation:none;opacity:1}}
   </style>`;
 } else {
   title = "The one door that was open";
   desc = "The agent stays inside its container. One line leaves the agent, passes through the port forwarding at the edge of the machine and reaches a local tool of mine, drawn in the accent colour.";
-  cap = "The agent stays in its container. The request goes through Docker Desktop port forwarding to a local-only tool on my Windows machine, and the tool answers.";
+  cap = "The agent stays in its container. A tool on my own machine answers it.";
   body += sk(40, 40, 250, 220);
   body += tx(165, 70, "container", "dg-sub");
   body += sk(58, 130, 100, 50);
