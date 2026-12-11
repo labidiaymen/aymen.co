@@ -16,6 +16,10 @@
       "url": "/blog/"
     },
     {
+      "label": "Learn",
+      "url": "/learn/"
+    },
+    {
       "label": "Projects",
       "url": "/projects/"
     },

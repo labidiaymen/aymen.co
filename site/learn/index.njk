@@ -1,0 +1,23 @@
+---
+layout: layouts/base.njk
+title: "Learn"
+description: "Interactive lessons by Aymen Labidi, one slide at a time."
+permalink: /learn/
+---
+{#- Every page with `course: true` in its front matter, newest first. #}
+<section class="container page">
+  <header class="page-head">
+    <h1>Learn</h1>
+    <p class="page-lead">Interactive lessons, one slide at a time.</p>
+  </header>
+  <ul class="project-entries">
+    {%- for item in collections.all | reverse %}
+    {%- if item.data.course and not item.data.unlisted %}
+    <li class="project-entry">
+      <h3><a href="{{ item.url }}">{{ item.data.title }}</a></h3>
+      <p>{{ item.data.description }}</p>
+    </li>
+    {%- endif %}
+    {%- endfor %}
+  </ul>
+</section>
