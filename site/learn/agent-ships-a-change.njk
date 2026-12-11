@@ -9,7 +9,11 @@ unlisted: true
 {#- Every step caption is a sentence taken word for word from the workflow
     article. The two drawings come from scripts/diagrams/lesson-ship-a-change.mjs
     (wide for a desktop, tall for a phone). Only one shows at a time.
-    Without JavaScript the page is the full drawing and the steps as a list. #}
+    Four question slides ask what happens next before the following slide
+    shows it. Next stays locked until a question is answered.
+    With JavaScript the steps become slides: swipe them, swipe the drawing, or
+    use the buttons, the dots and the arrow keys. Without JavaScript the page is
+    the full drawing and the steps as a list. #}
 <section class="container page lesson" data-lesson>
   <header class="page-head">
     <p class="lesson-kicker">Interactive lesson</p>
@@ -25,9 +29,8 @@ unlisted: true
 
     <div class="lesson-controls" hidden>
       <button type="button" class="lesson-btn" data-act="prev">Back</button>
-      <button type="button" class="lesson-btn" data-act="play" aria-pressed="false">Play</button>
       <button type="button" class="lesson-btn lesson-btn-main" data-act="next">Next</button>
-      <span class="lesson-dots" aria-hidden="true"></span>
+      <span class="lesson-score" aria-live="polite"></span>
       <span class="lesson-count" aria-hidden="true"></span>
     </div>
 
@@ -42,8 +45,30 @@ unlisted: true
       <li data-show="build">
         <p>The build step then starts a coding agent in its own container, with a copy of the code. The agent works on a branch, pushes its changes and waits for the pipeline.</p>
       </li>
+      <li data-show="" data-quiz>
+        <p class="lesson-q-kicker">Your call</p>
+        <p class="lesson-q">The build agent reports that the pipeline is green. What does the verdict step do?</p>
+        <div class="lesson-choices" role="group" aria-label="Answers">
+          <button type="button" class="lesson-choice" data-right="false">It trusts the report and sends the work to review.</button>
+          <button type="button" class="lesson-choice" data-right="true">It ignores the report and checks the pipeline again with plain code.</button>
+          <button type="button" class="lesson-choice" data-right="false">It asks a second model to confirm the result.</button>
+        </div>
+        <p class="lesson-feedback" aria-live="polite" hidden></p>
+        <p class="lesson-answer">The answer: it ignores the report and checks the pipeline again with plain code.</p>
+      </li>
       <li data-show="verdict">
         <p>The build agent fixes the parts that fail, and then it reports that the pipeline is green. The verdict step ignores this report and checks the pipeline again with plain code, without a model.</p>
+      </li>
+      <li data-show="" data-quiz>
+        <p class="lesson-q-kicker">Your call</p>
+        <p class="lesson-q">The pipeline fails. What does the build step do?</p>
+        <div class="lesson-choices" role="group" aria-label="Answers">
+          <button type="button" class="lesson-choice" data-right="false">It gives up and opens the draft anyway.</button>
+          <button type="button" class="lesson-choice" data-right="false">It keeps trying until the pipeline is green.</button>
+          <button type="button" class="lesson-choice" data-right="true">It tries again, but only a limited number of times.</button>
+        </div>
+        <p class="lesson-feedback" aria-live="polite" hidden></p>
+        <p class="lesson-answer">The answer: it tries again, but only a limited number of times.</p>
       </li>
       <li data-show="retry">
         <p>When the pipeline fails, the build step tries again, but only a limited number of times. Without a limit, a flaky test and a model that keeps trying can run for a long time and cost a lot of money.</p>
@@ -51,8 +76,30 @@ unlisted: true
       <li data-show="review draft">
         <p>A review step reads the changes, and the last step opens a draft merge request for me to review.</p>
       </li>
+      <li data-show="" data-quiz>
+        <p class="lesson-q-kicker">Your call</p>
+        <p class="lesson-q">The draft merge request is open. Who decides whether it is merged?</p>
+        <div class="lesson-choices" role="group" aria-label="Answers">
+          <button type="button" class="lesson-choice" data-right="false">The review step, once it approves.</button>
+          <button type="button" class="lesson-choice" data-right="false">The pipeline, once it is green.</button>
+          <button type="button" class="lesson-choice" data-right="true">I do, after I read the draft and the review.</button>
+        </div>
+        <p class="lesson-feedback" aria-live="polite" hidden></p>
+        <p class="lesson-answer">The answer: I do, after I read the draft and the review.</p>
+      </li>
       <li data-show="you">
         <p>I receive a draft merge request, the result of the pipeline, and a review, and I decide whether to merge it.</p>
+      </li>
+      <li data-show="" data-quiz>
+        <p class="lesson-q-kicker">Your call</p>
+        <p class="lesson-q">No project fits the ticket. What happens before any code is written?</p>
+        <div class="lesson-choices" role="group" aria-label="Answers">
+          <button type="button" class="lesson-choice" data-right="true">The ticket stops with "needs info" and goes to a person.</button>
+          <button type="button" class="lesson-choice" data-right="false">The run fails.</button>
+          <button type="button" class="lesson-choice" data-right="false">The agent picks the closest project.</button>
+        </div>
+        <p class="lesson-feedback" aria-live="polite" hidden></p>
+        <p class="lesson-answer">The answer: the ticket stops with "needs info" and goes to a person.</p>
       </li>
       <li data-show="needsinfo">
         <p>Before the agent writes any code, a ticket can stop with the result "needs info", for example when no project fits. The ticket then goes to a person, and the run does not fail.</p>
@@ -60,45 +107,61 @@ unlisted: true
       <li data-show="all">
         <p>The extra buttons from the first ticket passed every step of the platform, and only a review outside the platform found them.</p>
         <p>I still read every diff.</p>
+        <div class="lesson-result" hidden>
+          <p class="lesson-result-score"></p>
+          <button type="button" class="lesson-btn lesson-btn-main" data-act="again">Start again</button>
+        </div>
       </li>
     </ol>
+    <div class="lesson-dots" role="group" aria-label="Slides" hidden></div>
   </div>
-
-  <section class="lesson-check" aria-labelledby="check-title">
-    <h2 class="rule-heading" id="check-title">Check yourself</h2>
-    <p class="lesson-q">The build agent reports that the pipeline is green. What does the verdict step do?</p>
-    <div class="lesson-choices" role="group" aria-label="Answers">
-      <button type="button" class="lesson-choice" data-right="false">It trusts the report and sends the work to review.</button>
-      <button type="button" class="lesson-choice" data-right="true">It ignores the report and checks the pipeline again with plain code.</button>
-      <button type="button" class="lesson-choice" data-right="false">It asks a second model to confirm the result.</button>
-    </div>
-    <p class="lesson-feedback" aria-live="polite" hidden></p>
-    <noscript><p class="lesson-feedback">The answer: it ignores the report and checks the pipeline again with plain code, without a model.</p></noscript>
-  </section>
 </section>
 
 <script>
 (function () {
   var root = document.querySelector("[data-lesson]");
   if (!root) return;
-  var steps = Array.prototype.slice.call(root.querySelectorAll(".lesson-steps > li"));
+  var track = root.querySelector(".lesson-steps");
+  var steps = Array.prototype.slice.call(track.children);
   var groups = Array.prototype.slice.call(root.querySelectorAll(".ls-svg [data-node]"));
   var dots = root.querySelector(".lesson-dots");
   var controls = root.querySelector(".lesson-controls");
   var count = root.querySelector(".lesson-count");
+  var score = root.querySelector(".lesson-score");
   var prev = root.querySelector('[data-act="prev"]');
   var next = root.querySelector('[data-act="next"]');
-  var play = root.querySelector('[data-act="play"]');
+  var figure = root.querySelector(".lesson-figure");
+  var result = root.querySelector(".lesson-result");
   var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var at = 0, timer = null;
+  var quizzes = steps.filter(function (s) { return s.hasAttribute("data-quiz"); });
+  var answers = {};
+  var at = 0, heading = null, release = null;
 
   root.classList.add("is-live");
   controls.hidden = false;
-  steps.forEach(function () { dots.appendChild(document.createElement("i")); });
+  dots.hidden = false;
+  track.removeAttribute("aria-live");
+  steps.forEach(function (s, k) {
+    var d = document.createElement("button");
+    d.type = "button";
+    d.setAttribute("aria-label", (s.hasAttribute("data-quiz") ? "Question, slide " : "Slide ") + (k + 1));
+    d.addEventListener("click", function () { go(k); });
+    dots.appendChild(d);
+  });
 
   function shown(i) {
     var v = steps[i].getAttribute("data-show");
     return v ? v.split(" ") : [];
+  }
+  /* The furthest slide you can reach: the first question not yet answered. */
+  function limit() {
+    for (var k = 0; k < steps.length; k++) if (steps[k].hasAttribute("data-quiz") && !(k in answers)) return k;
+    return steps.length - 1;
+  }
+  function right() {
+    var n = 0;
+    for (var k in answers) if (answers[k]) n++;
+    return n;
   }
   function render() {
     var now = shown(at), all = now.indexOf("all") !== -1, seen = [];
@@ -108,41 +171,93 @@ unlisted: true
       g.classList.toggle("is-active", now.indexOf(id) !== -1);
       g.classList.toggle("is-done", all || (seen.indexOf(id) !== -1 && now.indexOf(id) === -1));
     });
-    steps.forEach(function (s, k) { s.hidden = k !== at; });
+    steps.forEach(function (s, k) { s.setAttribute("aria-hidden", k === at ? "false" : "true"); });
+    root.classList.toggle("is-quiz", steps[at].hasAttribute("data-quiz"));
+    track.style.height = steps[at].offsetHeight + "px";
     prev.disabled = at === 0;
-    next.disabled = at === steps.length - 1;
+    next.disabled = at >= limit();
+    next.textContent = at === limit() && steps[at].hasAttribute("data-quiz") ? "Answer first" : "Next";
     count.textContent = (at + 1) + " / " + steps.length;
-    Array.prototype.forEach.call(dots.children, function (d, k) { d.className = k < at ? "is-done" : k === at ? "is-active" : ""; });
+    score.textContent = right() + " / " + quizzes.length + " right";
+    Array.prototype.forEach.call(dots.children, function (d, k) {
+      var c = steps[k].hasAttribute("data-quiz") ? ["is-quiz"] : [];
+      if (k in answers) c.push(answers[k] ? "is-right" : "is-wrong");
+      else if (k < at) c.push("is-done");
+      if (k === at) c.push("is-active");
+      if (k > limit()) c.push("is-locked");
+      d.className = c.join(" ");
+      d.disabled = k > limit();
+      if (k === at) d.setAttribute("aria-current", "step"); else d.removeAttribute("aria-current");
+    });
+    var done = Object.keys(answers).length === quizzes.length;
+    result.hidden = !done;
+    if (done) result.querySelector(".lesson-result-score").textContent =
+      "You answered " + right() + " of " + quizzes.length + " questions right." +
+      (right() === quizzes.length ? " You know how this workflow ships a change." : " The slides before each question have the answers.");
   }
-  function go(i) { at = Math.max(0, Math.min(steps.length - 1, i)); render(); }
-  function stop() { clearInterval(timer); timer = null; play.setAttribute("aria-pressed", "false"); play.textContent = "Play"; }
-  function start() {
-    if (at === steps.length - 1) go(0);
-    play.setAttribute("aria-pressed", "true"); play.textContent = "Pause";
-    timer = setInterval(function () { if (at >= steps.length - 1) return stop(); go(at + 1); }, calm ? 6000 : 4200);
+  function go(i) {
+    at = Math.max(0, Math.min(limit(), i));
+    render();
+    heading = at;
+    clearTimeout(release);
+    release = setTimeout(function () { heading = null; }, 900);
+    track.scrollTo({ left: at * track.clientWidth, behavior: calm ? "auto" : "smooth" });
   }
-  prev.addEventListener("click", function () { stop(); go(at - 1); });
-  next.addEventListener("click", function () { stop(); go(at + 1); });
-  play.addEventListener("click", function () { timer ? stop() : start(); });
+  /* A swipe on the text scrolls the track. A swipe past an open question
+     springs back to it. */
+  var settle = null;
+  track.addEventListener("scroll", function () {
+    var i = Math.round(track.scrollLeft / track.clientWidth);
+    if (heading !== null) { if (i === heading) heading = null; return; }
+    if (i > limit()) { clearTimeout(settle); settle = setTimeout(function () { go(limit()); }, 120); return; }
+    if (i !== at) { at = i; render(); }
+  }, { passive: true });
+  var x0 = null, y0 = null;
+  figure.addEventListener("pointerdown", function (e) { x0 = e.clientX; y0 = e.clientY; });
+  figure.addEventListener("pointerup", function (e) {
+    if (x0 === null) return;
+    var dx = e.clientX - x0, dy = e.clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(at + (dx < 0 ? 1 : -1));
+  });
+  addEventListener("resize", function () { track.scrollLeft = at * track.clientWidth; render(); });
+
+  prev.addEventListener("click", function () { go(at - 1); });
+  next.addEventListener("click", function () { go(at + 1); });
   root.addEventListener("keydown", function (e) {
-    if (e.target.closest(".lesson-check")) return;
-    if (e.key === "ArrowRight") { stop(); go(at + 1); }
-    if (e.key === "ArrowLeft") { stop(); go(at - 1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); go(at + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(at - 1); }
   });
 
-  var feedback = root.querySelector(".lesson-feedback");
-  root.querySelectorAll(".lesson-choice").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var right = b.getAttribute("data-right") === "true";
-      root.querySelectorAll(".lesson-choice").forEach(function (o) {
-        o.classList.remove("is-right", "is-wrong");
-        if (o.getAttribute("data-right") === "true") o.classList.add("is-right");
+  quizzes.forEach(function (slide) {
+    var k = steps.indexOf(slide);
+    var choices = Array.prototype.slice.call(slide.querySelectorAll(".lesson-choice"));
+    var feedback = slide.querySelector(".lesson-feedback");
+    choices.forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (k in answers) return;
+        var ok = b.getAttribute("data-right") === "true";
+        answers[k] = ok;
+        choices.forEach(function (o) {
+          o.disabled = true;
+          if (o.getAttribute("data-right") === "true") o.classList.add("is-right");
+        });
+        if (!ok) b.classList.add("is-wrong");
+        feedback.hidden = false;
+        feedback.textContent = ok ? "Right. The next slide shows it." : "Not this one. The next slide shows what happens.";
+        render();
+        requestAnimationFrame(render);
       });
-      if (!right) b.classList.add("is-wrong");
-      feedback.hidden = false;
-      feedback.textContent = (right ? "Right. " : "Not this one. ") +
-        "The verdict step ignores the agent's report and checks the pipeline again with plain code, without a model.";
     });
+  });
+
+  root.querySelector('[data-act="again"]').addEventListener("click", function () {
+    answers = {};
+    quizzes.forEach(function (slide) {
+      slide.querySelectorAll(".lesson-choice").forEach(function (o) { o.disabled = false; o.classList.remove("is-right", "is-wrong"); });
+      slide.querySelector(".lesson-feedback").hidden = true;
+    });
+    go(0);
   });
 
   render();

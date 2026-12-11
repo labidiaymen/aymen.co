@@ -533,11 +533,38 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
   border-top: 1px solid var(--hairline);
 }
 .lesson-controls[hidden] { display: none; }
-.lesson-dots { display: flex; gap: 0.35rem; margin-left: auto; }
-.lesson-dots i { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--hairline); }
-.lesson-dots i.is-done { background: var(--dots); }
-.lesson-dots i.is-active { background: var(--accent); }
-.lesson-count { min-width: 2.6rem; text-align: right; font-family: var(--mono); font-size: 0.75rem; color: var(--text-muted); }
+.lesson-dots { display: flex; justify-content: center; gap: 0.1rem; margin-top: 1rem; }
+.lesson-dots[hidden] { display: none; }
+.lesson-dots button {
+  width: 1.4rem; height: 1.4rem; padding: 0; border: 0; background: none; cursor: pointer;
+  display: grid; place-items: center;
+}
+.lesson-dots button::before {
+  content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%;
+  background: var(--hairline); transition: width 0.25s ease, background 0.25s ease;
+}
+.lesson-dots button.is-quiz::before { border-radius: 1px; transform: rotate(45deg); width: 0.45rem; height: 0.45rem; }
+.lesson-dots button.is-done::before { background: var(--dots); }
+.lesson-dots button.is-right::before { background: var(--accent); }
+.lesson-dots button.is-wrong::before { background: var(--fail); }
+.lesson-dots button.is-locked { cursor: default; opacity: 0.45; }
+.lesson-dots button.is-active::before { width: 1.2rem; height: 0.5rem; border-radius: 0.25rem; transform: none; background: var(--accent); }
+.lesson-score { margin-left: auto; font-family: var(--mono); font-size: 0.75rem; color: var(--text-muted); }
+.lesson-score + .lesson-count { margin-left: 0.75rem; }
+.lesson-q-kicker {
+  font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--accent); margin: 0 0 0.4rem;
+}
+.lesson-steps .lesson-q { margin-bottom: 0.9rem; }
+.lesson-choice:disabled { cursor: default; }
+.lesson-choice:disabled:not(.is-right):not(.is-wrong) { opacity: 0.5; }
+.lesson.is-live .lesson-answer { display: none; }
+.lesson:not(.is-live) .lesson-choices { display: none; }
+.lesson-answer { color: var(--text-muted); }
+.lesson-result { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--hairline); }
+.lesson-result[hidden] { display: none; }
+.lesson-result-score { font-family: var(--serif); font-size: 1.15rem; }
+.lesson-count { min-width: 2.6rem; margin-left: auto; text-align: right; font-family: var(--mono); font-size: 0.75rem; color: var(--text-muted); }
 
 .lesson-steps {
   margin: 1.25rem 0 0;
@@ -550,14 +577,27 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .lesson-steps li + li { margin-top: 1.1rem; }
 .lesson-steps p { margin: 0 0 0.75rem; }
 .lesson-steps p:last-child { margin-bottom: 0; }
-.lesson.is-live .lesson-steps { list-style: none; padding-left: 0; }
-.lesson.is-live .lesson-steps li { margin: 0; }
+/* Live, the steps are slides in a row that snaps one at a time. */
+.lesson.is-live .lesson-steps {
+  list-style: none; padding-left: 0;
+  display: flex; align-items: flex-start;
+  overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+  transition: height 0.3s ease;
+  scrollbar-width: none;
+}
+.lesson.is-live .lesson-steps::-webkit-scrollbar { display: none; }
+.lesson.is-live .lesson-steps li { margin: 0; flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+.lesson-figure { touch-action: pan-y; }
 
 /* Live mode: steps not yet reached are faint, the current one is in the
    accent, and the ones already walked stay in plain ink. */
 .lesson.is-live .ls-node,
 .lesson.is-live .ls-edge { opacity: 0.18; transition: opacity 0.35s ease; }
 .lesson.is-live .is-done { opacity: 0.9; }
+/* Small print on a step not reached yet stays hidden, so the drawing does not
+   answer a question before it is asked. */
+.lesson.is-live .ls-edge:not(.is-active):not(.is-done) text,
+.lesson.is-live .ls-node:not(.is-active):not(.is-done) .dg-sub { opacity: 0; }
 .lesson.is-live .is-active { opacity: 1; }
 .lesson.is-live .ls-node.is-active .dg-box { stroke: var(--accent); stroke-width: 2.2; }
 .lesson.is-live .ls-node.is-active .dg-label { fill: var(--accent); }
@@ -588,27 +628,29 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .lesson-btn:disabled { opacity: 0.4; cursor: default; }
 .lesson-btn-main { border-color: var(--accent); color: var(--accent); }
 
-.lesson-check { margin-top: 3.5rem; }
 .lesson-q { font-family: var(--serif); font-size: 1.2rem; margin: 0 0 1rem; }
 .lesson-choices { display: grid; gap: 0.6rem; max-width: 36rem; }
 .lesson-choice { text-align: left; line-height: 1.45; }
 .lesson-choice.is-right { border-color: var(--accent); color: var(--accent); }
 .lesson-choice.is-wrong { border-color: var(--fail); color: var(--fail); }
-.lesson-feedback { margin: 1rem 0 0; max-width: 36rem; color: var(--text-muted); }
+.lesson-feedback { margin: 0.9rem 0 0; max-width: 36rem; color: var(--text-muted); }
+.lesson-feedback[hidden] { display: none; }
 
 /* A phone gets the tall drawing, and room for the longest step so the buttons
    never move while the text changes. */
 @media (max-width: 760px) {
   .lesson-figure .ls-svg-wide { display: none; }
-  .lesson-figure .ls-svg-tall { display: block; max-width: 16.5rem; margin: 0 auto; }
+  .lesson-figure .ls-svg-tall { display: block; max-width: 16.5rem; margin: 0 auto; transition: max-width 0.3s ease; }
+  /* On a question slide the drawing steps back so the answers fit on screen. */
+  .lesson.is-quiz .lesson-figure .ls-svg-tall { max-width: 10rem; }
   .lesson-card { padding: 1rem 1rem 1.25rem; border-radius: 8px; }
-  .lesson-dots { display: none; }
-  .lesson-count { margin-left: auto; }
   .lesson-steps { font-size: 1.05rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .lesson.is-live .ls-node,
-  .lesson.is-live .ls-edge { transition: none; }
+  .lesson.is-live .ls-edge,
+  .lesson-figure .ls-svg-tall,
+  .lesson.is-live .lesson-steps { transition: none; }
   .lesson.is-live .ls-edge.is-active .ls-draw,
   .lesson.is-live .ls-edge.is-active .ls-march { animation: none; stroke-dashoffset: 0; }
 }
