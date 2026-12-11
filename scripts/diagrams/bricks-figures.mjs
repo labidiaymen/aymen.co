@@ -39,27 +39,25 @@ if (mode === "workflow") {
     @media (prefers-reduced-motion: reduce){.mover{animation:none;transform:translateX(260px)}}
   </style>`;
 } else if (mode === "files") {
-  id = "bk2"; title = "Many steps share one folder"; H = 270;
-  desc = "Two steps on the left write into one shared folder. The folder holds the ticket, the plan, the notes and the memory. Two steps on the right read from the same folder. Every step works on the same files, and memory is saved in the same place.";
-  cap = "Many steps write to the same folder and read from it. The notes and the memory are saved in the same place, so every step sees the same files.";
-  body += sk(236, 26, 168, 226, "dg-runtime");
-  body += tx(320, 54, "shared folder", "dg-human-text");
-  [["ticket", 74], ["plan", 112], ["notes", 150], ["memory", 188]].forEach(([n, y], i) => {
-    body += `<path class="dg-box file f${i}" d="M258,${y} L258,${y + 28} L382,${y + 28} L382,${y} Z"/>`;
-    body += tx(320, y + 19, n, "dg-sub");
+  id = "bk2"; title = "Every step of the workflow touches the same folder"; H = 280;
+  desc = "A workflow of five steps runs left to right: ticket, plan, build, check and human. Below it a single shared folder holds the ticket, the plan, the notes and the memory. Each step has a line to and from the folder, so every step reads and writes the same files.";
+  cap = "Every step of the workflow reads and writes the same folder. The notes and the memory are saved in the same place.";
+  const names = ["ticket", "plan", "build", "check", "human"];
+  names.forEach((n, i) => {
+    const x = 10 + i * 130;
+    body += sk(x, 16, 100, 56, i === 2 ? "dg-runtime" : "");
+    body += tx(x + 50, 50, n, i === 2 ? "dg-human-text" : "dg-label");
+    if (i < 4) body += arrow(x + 104, 44, x + 128, 44);
+    body += `<path class="dg-line dg-runtime fl" style="animation-delay:${i * 0.5}s" d="M${x + 50},80 L${x + 50},166"/>`;
+    body += `<path class="dg-line dg-runtime" d="M${x + 44},88 L${x + 50},78 L${x + 56},88 M${x + 44},158 L${x + 50},168 L${x + 56},158"/>`;
   });
-  [["plan step", 52], ["build step", 158]].forEach(([n, y], i) => {
-    body += sk(20, y, 120, 52);
-    body += tx(80, y + 31, n, "dg-label");
-    body += `<path class="dg-line dg-runtime fl" style="animation-delay:${i * 0.8}s" d="M146,${y + 26} L226,${y + 26}"/><path class="dg-line dg-runtime" d="M218,${y + 20} L228,${y + 26} L218,${y + 32}"/>`;
+  body += sk(10, 172, 620, 96, "dg-runtime");
+  body += tx(24, 192, "shared folder", "dg-human-text", "start");
+  ["ticket", "plan", "notes", "memory"].forEach((n, i) => {
+    const x = 44 + i * 148;
+    body += `<path class="dg-box file f${i}" d="M${x},206 L${x},248 L${x + 124},248 L${x + 124},206 Z"/>`;
+    body += tx(x + 62, 233, n, "dg-sub");
   });
-    body += tx(186, 40, "write", "dg-sub");
-  [["review step", 52], ["next agent", 158]].forEach(([n, y], i) => {
-    body += sk(500, y, 120, 52);
-    body += tx(560, y + 31, n, "dg-label");
-    body += `<path class="dg-line dg-runtime fl" style="animation-delay:${0.4 + i * 0.8}s" d="M410,${y + 26} L490,${y + 26}"/><path class="dg-line dg-runtime" d="M482,${y + 20} L492,${y + 26} L482,${y + 32}"/>`;
-  });
-  body += tx(450, 40, "read", "dg-sub");
   body += `<style>
     .fl{stroke-dasharray:8 8;animation:flow 1.6s linear infinite}
     @keyframes flow{to{stroke-dashoffset:-32}}
