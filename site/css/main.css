@@ -558,18 +558,23 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 /* An interactive lesson. Without JavaScript nothing is dimmed and every step
    shows as a list beside the full drawing. */
 .lesson-kicker {
+  font-weight: 600;
   margin: 0 0 0.5rem;
   font-family: var(--mono);
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--lesson-accent);
 }
 /* A course page, not an article: on a wide screen the title and the slide
    list sit in a sidebar, and the drawing and the text share the rest of the
    screen so a whole slide fits without scrolling. On a phone everything stacks
    and Back and Next stay pinned to the bottom. */
 .lesson { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem 2rem; }
+/* The lesson is read at a glance from a distance, so its quiet text and its
+   rails are darker than in an article. */
+.lesson { --text-muted: #4f4b45; --rail: #b8b3a9; --lesson-accent: var(--accent-strong); }
+:root[data-theme="dark"] .lesson { --text-muted: #c9c5bd; --rail: #5a6066; --lesson-accent: var(--accent); }
 .lesson-title { font-family: var(--serif); font-size: 1.55rem; line-height: 1.2; margin: 0 0 0.6rem; }
 .lesson-lead { margin: 0; font-size: 0.95rem; line-height: 1.55; color: var(--text-muted); }
 .lesson-menu[hidden] { display: none; }
@@ -577,15 +582,19 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .lesson-menu button {
   display: flex; gap: 0.75rem; width: 100%; text-align: left;
   font: inherit; font-size: 0.93rem; line-height: 1.35; color: var(--text-muted);
-  background: none; border: 0; border-left: 2px solid var(--hairline);
-  padding: 0.5rem 0 0.5rem 0.9rem; cursor: pointer;
+  background: none; border: 0; border-left: 2px solid var(--rail);
+  padding: 0.5rem 0.5rem 0.5rem 0.9rem; cursor: pointer;
 }
-.lesson-menu button:hover { color: var(--accent); }
-.lesson-menu-n { font-family: var(--mono); font-size: 0.75rem; padding-top: 0.12rem; opacity: 0.7; }
+.lesson-menu button:hover { color: var(--lesson-accent); }
+.lesson-menu-n { font-family: var(--mono); font-size: 0.75rem; padding-top: 0.12rem; }
 .lesson-menu button.is-seen { color: var(--text); }
-.lesson-menu-sec { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 1.1rem 0 0.2rem; padding-left: 0.9rem; }
+.lesson-menu-sec { font-family: var(--mono); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--lesson-accent); margin: 1.1rem 0 0.2rem; padding-left: 0.9rem; }
 .lesson-menu-sec:first-child { margin-top: 0; }
-.lesson-menu button.is-current { color: var(--accent); border-left-color: var(--accent); }
+.lesson-menu button.is-current {
+  color: var(--lesson-accent); font-weight: 600;
+  border-left: 3px solid var(--lesson-accent); padding-left: calc(0.9rem - 1px);
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
 .lesson-stage { margin-top: 1.25rem; }
 .lesson-step-title { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; margin: 0 0 0.6rem; }
 @media (max-width: 999px) {
@@ -632,7 +641,7 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
   .lesson-side {
     position: sticky; top: var(--header-h, 3.5rem); align-self: start;
     height: calc(100vh - var(--header-h, 3.5rem)); overflow-y: auto;
-    padding: 2.25rem 1.75rem; border-right: 1px solid var(--hairline);
+    padding: 2.25rem 1.75rem; border-right: 1px solid var(--dots);
   }
   /* The drawing on top and the text under it, one column in the middle of the
      screen. The drawing shrinks on a short screen so the text and the buttons
@@ -666,7 +675,7 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
   gap: 0.5rem;
   margin: 1.5rem 0 0;
   padding-top: 0.8rem;
-  border-top: 1px solid var(--hairline);
+  border-top: 1px solid var(--rail);
 }
 .lesson-controls[hidden] { display: none; }
 .lesson-dots { display: flex; justify-content: center; gap: 0.1rem; margin-top: 1.25rem; }
@@ -757,14 +766,14 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
   font-size: 0.9rem;
   color: var(--text);
   background: var(--bg);
-  border: 1px solid var(--hairline);
+  border: 1px solid var(--rail);
   border-radius: 6px;
   padding: 0.5rem 0.95rem;
   cursor: pointer;
 }
 .lesson-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
-.lesson-btn:disabled { opacity: 0.4; cursor: default; }
-.lesson-btn-main { border-color: var(--accent); color: var(--accent); }
+.lesson-btn:disabled { opacity: 0.45; cursor: default; }
+.lesson-btn-main { border-color: var(--lesson-accent); color: var(--lesson-accent); font-weight: 600; }
 
 
 /* A phone gets the tall drawing, and room for the longest step so the buttons
