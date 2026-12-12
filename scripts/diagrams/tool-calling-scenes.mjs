@@ -25,7 +25,7 @@ const box = (x, y, w, h, cls = "") =>
   `<path class="dg-box ${cls}" d="${boxPath(x, y, w, h)}"/><path class="dg-box dg-box2 ${cls}" d="${boxPath(x, y, w, h)}"/>`;
 // The Arabic page, once written, reuses the drawings with its own labels. Tool
 // names, JSON and field names stay in English. Fill the map when translating.
-const AR = process.argv.includes("--ar") ? {} : {};
+const AR = process.argv.includes("--ar") ? {"text": "نص", "model": "النموذج", "database": "قاعدة بيانات", "shell": "الطرفية", "request": "الطلب", "messages": "الرسائل", "tools": "الأدوات", "name": "الاسم", "description": "الوصف", "input schema": "مخطط المدخلات", "program": "البرنامج", "clear sky": "سماء صافية", "tool call": "استدعاء أداة", "result": "النتيجة", "answer": "الإجابة", "no more calls": "لا استدعاءات أخرى", "fails": "يفشل", "service not available": "الخدمة غير متاحة", "the model reads it and adapts": "يقرؤها النموذج ويغيّر طريقته", "with strict: true": "&#x2067;مع strict: true&#x2069;", "sent with": "تُرسل مع", "every request": "كل طلب", "context": "السياق", "tool definitions": "تعريفات الأدوات", "instructions": "التعليمات", "task": "المهمة"} : {};
 const tx = (x, y, s, cls = "dg-label", a = "middle") => (s = AR[s] ?? s, `<text class="${cls}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`);
 function head(x, y, dx, dy, cls = "dg-line") {
   const len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, s = 7, w = 5;

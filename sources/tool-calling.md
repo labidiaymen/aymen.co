@@ -41,3 +41,15 @@ which the provider runs, are left out. The names in the drawings
 | 9 | Tools take context | Same in the Claude API. | OVERVIEW | "The total number of input tokens sent to the model (including in the `tools` parameter)." |
 | 9 | Tools take context | A long list fills the context before the work starts. | TS | Claude docs, Tool search tool, https://docs.claude.com/en/docs/agents-and-tools/tool-use/tool-search-tool: "Context bloat: A typical multiserver setup (GitHub, Slack, Sentry, Grafana, and Splunk) can consume ~55k tokens in definitions before Claude does any work." Also OAI: "limiting the number of functions loaded up front". |
 | 10 | Read further | The pages above. | HOW, DEFINE, HANDLE, STRICT, OAI | |
+
+## Arabic translation
+
+`site/ar/explain/tool-calling.njk` translates the same 10 slides into Arabic. It
+makes no claim the English slides do not make, so the rows above cover it. The
+translation was written by Claude on 2026-12-12 and is not yet reviewed by
+Aymen. Technical terms stay in English: API, prompt, JSON, JSON Schema, tokens,
+strict, and the code identifiers in the drawings (`get_weather`, `tool_use`,
+`tool_result`, `stop_reason`, `is_error`, the JSON keys and the `toolu_` ids).
+The link titles under "Read further" and the document titles in the last
+drawing stay in English, as they are the titles of the pages they link to.
+"Code" is الكود, the word developers say, not الشيفرة (Aymen, 2026-12-12).
