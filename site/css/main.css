@@ -2231,7 +2231,9 @@ html[lang="ar"] .lesson-menu-sec { font-family: "IBM Plex Sans Arabic", var(--sa
 html[lang="ar"] .lesson-menu-sec { padding-left: 0; padding-right: 0.9rem; }
 html[lang="ar"] .ls-scene { direction: ltr; }
 html[lang="ar"] .lesson-steps { direction: ltr; }
-html[lang="ar"] .lesson-steps > li { direction: rtl; }
+/* Safari aligns the slide text to the left of the left-to-right track unless
+   the side is named. */
+html[lang="ar"] .lesson-steps > li { direction: rtl; text-align: right; }
 html[lang="ar"] code { direction: ltr; unicode-bidi: isolate; }
 html[dir="rtl"] .skip-link:not(:focus) { left: auto; right: -9999px; }
 @media (max-width: 560px) {
