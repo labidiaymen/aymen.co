@@ -2327,3 +2327,10 @@ html[dir="rtl"] .lesson-steps { padding-left: 0; padding-right: 1.2rem; }
   .note-timeline .note-date { padding-left: 0; }
   .note-timeline .note-entry::before { top: 1.05rem; }
 }
+
+/* The explainer list is a gallery, not a column of text: on a desktop it takes
+   a wider container and three cards to a row. */
+@media (min-width: 1000px) {
+  .container.learn-page { max-width: 70rem; }
+  .learn-page .course-grid { grid-template-columns: repeat(3, 1fr); }
+}
