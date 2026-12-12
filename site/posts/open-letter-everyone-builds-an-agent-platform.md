@@ -10,7 +10,7 @@ description: "We did not judge the technology. We judged how flexible each idea 
 permalink: "/ai/open-letter-everyone-builds-an-agent-platform/"
 unlisted: true
 ---
-Everybody was building their own tool for agentic workflows. Each tool solved the problem of the person who built it.
+Everybody is building their own tool for agentic workflows. Each tool solves the problem of the person who built it.
 
 So we let everyone present their own idea.
 
