@@ -1,13 +1,13 @@
 ---
 layout: layouts/base.njk
-title: "Work with me"
+title: "Work"
 description: "Architecture and engineering leadership for teams putting AI agents into production."
 permalink: /work/
 ---
 
 <section class="container page">
 <header class="page-head">
-<h1>Work with me</h1>
+<h1>Work</h1>
 </header>
 <div class="prose">
 
