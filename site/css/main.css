@@ -1114,18 +1114,25 @@ a.lesson-btn { text-decoration: none; display: inline-block; }
 
 /* ---------- About ---------- */
 
-.about-photo {
+/* A round crop, like the avatar in the header. .prose img sets a small
+   radius and an automatic height, so the selector names .prose to win. */
+.about-photo,
+.prose .about-photo {
   float: right;
   width: 6.5rem;
   height: 6.5rem;
   margin: 0 0 1rem 1.5rem;
+  object-fit: cover;
+  object-position: 50% 30%;
   border-radius: 50%;
+  shape-outside: circle(50%);
+  shape-margin: 0.6rem;
   border: 1px solid var(--hairline);
 }
 @media (max-width: 560px) {
   /* On a phone the photo stays beside the first lines, smaller, instead of
      taking a row of its own. */
-  .about-photo { width: 5rem; height: 5rem; margin: 0.2rem 0 0.6rem 1rem; }
+  .about-photo, .prose .about-photo { width: 5rem; height: 5rem; margin: 0.2rem 0 0.6rem 1rem; }
   .about-page .page-head { margin-bottom: 1.4rem; }
 }
 
