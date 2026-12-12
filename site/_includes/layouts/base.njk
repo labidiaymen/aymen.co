@@ -65,11 +65,9 @@
       {#- A course names itself in the top bar on a wide screen; its h1 stays in the page. #}
       {%- if bodyClass == "is-course" %}<span class="header-course" aria-hidden="true">{{ title }}</span>{% endif %}
       <nav class="site-nav" aria-label="Main">
-        {#- A course keeps only the way back to the list of courses: its own menu does the rest.
-            While the courses are drafts, Explainers shows only under /explain/. #}
-        {%- set inExplain = page.url.startsWith("/explain/") or page.url.startsWith("/ar/explain/") %}
+        {#- A course keeps only the way back to the list of courses: its own menu does the rest. #}
         {%- for item in site.nav %}
-        {%- if (bodyClass != "is-course" and item.url != "/explain/") or (bodyClass == "is-course" and item.url == "/explain/") or (inExplain and item.url == "/explain/") %}
+        {%- if bodyClass != "is-course" or item.url == "/explain/" %}
         {#- Notes only appears once at least one note exists #}
         {%- if item.url != "/notes/" or collections.notes.length %}
         {%- set navUrl = "/ar/explain/" if (lang == "ar" and item.url == "/explain/") else item.url %}
