@@ -23,7 +23,7 @@ In 2018 I joined a client for a five-day technical consulting mission. They aske
 
 Then a second client brought me in for a migration project. The migration was validated, and the client asked me to stay as their architect.
 
-I kept solving the problems that came up. Today I manage a team of 20.
+I kept solving the problems that came up. Today I manage a team of 20. I hire, I fire, and I made the hiring process.
 
 In parallel I build Nuraly, my own startup, an agentic AI platform. I treat it as research and development. What I learn there goes into the client work, so everybody benefits.
 
