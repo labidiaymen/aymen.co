@@ -1,6 +1,6 @@
 # What is an embedding
 
-Page: `site/learn/embeddings.njk`. Drawings: `scripts/diagrams/embedding-scenes.mjs`.
+Page: `site/explain/embeddings.njk`. Drawings: `scripts/diagrams/embedding-scenes.mjs`.
 
 | # | Slide | Claim | Source | Passage |
 |---|---|---|---|---|
@@ -19,7 +19,7 @@ Page: `site/learn/embeddings.njk`. Drawings: `scripts/diagrams/embedding-scenes.
 
 ## Arabic translation
 
-`site/ar/learn/embeddings.njk` translates the same 8 slides into Arabic. It
+`site/ar/explain/embeddings.njk` translates the same 8 slides into Arabic. It
 makes no claim the English slides do not make, so the rows above cover it. The
 translation was written by Claude on 2026-12-12 and is not yet reviewed by
 Aymen. Technical terms stay in English: embedding, vector, prompt, cosine

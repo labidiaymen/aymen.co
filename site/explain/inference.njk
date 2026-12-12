@@ -2,19 +2,19 @@
 layout: layouts/base.njk
 title: "What happens when you call a model"
 description: "One request to a language model, followed from the prompt to the last token."
-permalink: /learn/inference/
-# Listed on /learn/. Every page with `course: true` shows up there.
+permalink: /explain/inference/
+# Listed on /explain/. Every page with `course: true` shows up there.
 course: true
-# For the card on /learn/: the drawing from its first slide, and its parts.
+# For the card on /explain/: the drawing from its first slide, and its parts.
 courseArt: course-art/inference.svg
 courseSlides: 8
 courseParts: ["The basics", "Two phases", "Memory and sharing", "Agents"]
-# A draft: builds at its URL, asks not to be indexed, and is linked only from /learn/.
+# A draft: builds at its URL, asks not to be indexed, and is linked only from /explain/.
 unlisted: true
 # Widens the top bar to the course width.
 bodyClass: is-course
 # The same explainer in Arabic: shows the language switch in the top bar.
-translation: { url: "/ar/learn/inference/", lang: "ar", label: "عربي" }
+translation: { url: "/ar/explain/inference/", lang: "ar", label: "عربي" }
 ---
 {#- The drawings come from scripts/diagrams/inference-scenes.mjs: one scene per
     slide. Re-run it and paste the output between the ls-scenes divs. #}

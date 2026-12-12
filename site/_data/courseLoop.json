@@ -1,9 +1,9 @@
 [
-  "/learn/inference/",
-  "/learn/embeddings/",
-  "/learn/mixture-of-experts/",
-  "/learn/llm-gateway/",
-  "/learn/coding-agent/",
-  "/learn/output-filters/",
-  "/learn/agent-platform/"
+  "/explain/inference/",
+  "/explain/embeddings/",
+  "/explain/mixture-of-experts/",
+  "/explain/llm-gateway/",
+  "/explain/coding-agent/",
+  "/explain/output-filters/",
+  "/explain/agent-platform/"
 ]

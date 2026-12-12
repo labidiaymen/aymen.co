@@ -1,6 +1,6 @@
 # How output filters for coding agents work
 
-Page: `site/learn/output-filters.njk`. Drawings: `scripts/diagrams/output-filters-scenes.mjs`.
+Page: `site/explain/output-filters.njk`. Drawings: `scripts/diagrams/output-filters-scenes.mjs`.
 
 Sources read on 2026-12-11: the README of each project on GitHub. READMEs
 change with each release, so check the passages again before editing a slide.
@@ -39,7 +39,7 @@ the tools, and output cut before it enters the context.
 
 ## Arabic translation
 
-`site/ar/learn/output-filters.njk` translates the same 10 slides into Arabic. It
+`site/ar/explain/output-filters.njk` translates the same 10 slides into Arabic. It
 makes no claim the English slides do not make, so the rows above cover it. The
 translation was written by Claude on 2026-12-12 and is not yet reviewed by
 Aymen. Technical terms stay in English: hook, plugin, sandbox, lint, prompt

@@ -66,13 +66,13 @@
       {%- if bodyClass == "is-course" %}<span class="header-course" aria-hidden="true">{{ title }}</span>{% endif %}
       <nav class="site-nav" aria-label="Main">
         {#- A course keeps only the way back to the list of courses: its own menu does the rest.
-            While the courses are drafts, Explainers shows only under /learn/. #}
-        {%- set inLearn = page.url.startsWith("/learn/") %}
+            While the courses are drafts, Explainers shows only under /explain/. #}
+        {%- set inExplain = page.url.startsWith("/explain/") %}
         {%- for item in site.nav %}
-        {%- if (bodyClass != "is-course" and item.url != "/learn/") or (bodyClass == "is-course" and item.url == "/learn/") or (inLearn and item.url == "/learn/") %}
+        {%- if (bodyClass != "is-course" and item.url != "/explain/") or (bodyClass == "is-course" and item.url == "/explain/") or (inExplain and item.url == "/explain/") %}
         {#- Notes only appears once at least one note exists #}
         {%- if item.url != "/notes/" or collections.notes.length %}
-        <a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ "الشروح" if (lang == "ar" and item.url == "/learn/") else item.label }}</a>
+        <a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ "الشروح" if (lang == "ar" and item.url == "/explain/") else item.label }}</a>
         {%- endif %}
         {%- endif %}
         {%- endfor %}

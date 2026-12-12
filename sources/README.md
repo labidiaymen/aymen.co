@@ -1,6 +1,6 @@
 # Sources for the courses
 
-Every claim on a course slide in `site/learn/` traces back to a passage in this
+Every claim on a course slide in `site/explain/` traces back to a passage in this
 folder. Before changing a slide, or writing a new course, read the course's
 file here and check the claim against the paper.
 
@@ -37,10 +37,10 @@ cover republishing them in a public repository. `fetch.sh` downloads them and
 
 | Course | Notes | Live draft |
 |---|---|---|
-| What happens when you call a model | `inference.md` | https://aymen.co/learn/inference/ |
-| What is a mixture of experts | `mixture-of-experts.md` | https://aymen.co/learn/mixture-of-experts/ |
-| What is an embedding | `embeddings.md` | https://aymen.co/learn/embeddings/ |
-| The bricks of an agent platform | `agent-platform.md` | https://aymen.co/learn/agent-platform/ |
-| What is an LLM gateway | `llm-gateway.md` | https://aymen.co/learn/llm-gateway/ |
-| How a coding agent works | `coding-agent.md` | https://aymen.co/learn/coding-agent/ |
-| How output filters for coding agents work | `output-filters.md` | https://aymen.co/learn/output-filters/ |
+| What happens when you call a model | `inference.md` | https://aymen.co/explain/inference/ |
+| What is a mixture of experts | `mixture-of-experts.md` | https://aymen.co/explain/mixture-of-experts/ |
+| What is an embedding | `embeddings.md` | https://aymen.co/explain/embeddings/ |
+| The bricks of an agent platform | `agent-platform.md` | https://aymen.co/explain/agent-platform/ |
+| What is an LLM gateway | `llm-gateway.md` | https://aymen.co/explain/llm-gateway/ |
+| How a coding agent works | `coding-agent.md` | https://aymen.co/explain/coding-agent/ |
+| How output filters for coding agents work | `output-filters.md` | https://aymen.co/explain/output-filters/ |

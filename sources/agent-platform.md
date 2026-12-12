@@ -1,6 +1,6 @@
 # The bricks of an agent platform
 
-Page: `site/learn/agent-platform.njk`. Drawings: `scripts/diagrams/bricks-scenes.mjs`.
+Page: `site/explain/agent-platform.njk`. Drawings: `scripts/diagrams/bricks-scenes.mjs`.
 
 No papers. The source is Aymen's own article,
 `site/posts/the-bricks-of-our-agent-platform.md`
@@ -21,7 +21,7 @@ stand for the others and name nothing.
 
 ## Arabic translation
 
-`site/ar/learn/agent-platform.njk` translates the same 12 slides into Arabic.
+`site/ar/explain/agent-platform.njk` translates the same 12 slides into Arabic.
 It makes no claim the English slides do not make, so the notes above cover it.
 The translation was written by Claude on 2026-12-12 and is not yet reviewed by
 Aymen. Technical terms stay in English: workflow, skill, container, issue, MCP

@@ -29,3 +29,9 @@
 
 # Note published briefly under its date before it got a title slug
 /notes/2026-08-13/ /notes/i-quit-the-habit-not-the-hardware/ 301
+
+# Explainers moved from /learn/ to /explain/ on 2026-12-12. The RTK explainer
+# was renamed output filters before that.
+/learn/rtk/ /explain/output-filters/ 301
+/learn/* /explain/:splat 301
+/ar/learn/* /ar/explain/:splat 301

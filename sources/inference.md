@@ -1,6 +1,6 @@
 # What happens when you call a model
 
-Page: `site/learn/inference.njk`. Drawings: `scripts/diagrams/inference-scenes.mjs`.
+Page: `site/explain/inference.njk`. Drawings: `scripts/diagrams/inference-scenes.mjs`.
 
 | # | Slide | Claim | Source | Passage |
 |---|---|---|---|---|
@@ -19,7 +19,7 @@ Page: `site/learn/inference.njk`. Drawings: `scripts/diagrams/inference-scenes.m
 
 ## Arabic translation
 
-`site/ar/learn/inference.njk` translates the same 8 slides into Arabic. It
+`site/ar/explain/inference.njk` translates the same 8 slides into Arabic. It
 makes no claim the English slides do not make, so the rows above cover it. The
 translation was written by Claude on 2026-12-12 and is not yet reviewed by
 Aymen. Technical terms stay in English: token, prompt, prefill, decode, KV

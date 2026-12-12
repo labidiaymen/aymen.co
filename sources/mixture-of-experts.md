@@ -1,6 +1,6 @@
 # What is a mixture of experts
 
-Page: `site/learn/mixture-of-experts.njk`. Drawings: `scripts/diagrams/moe-scenes.mjs`.
+Page: `site/explain/mixture-of-experts.njk`. Drawings: `scripts/diagrams/moe-scenes.mjs`.
 
 | # | Slide | Claim | Source | Passage |
 |---|---|---|---|---|
@@ -21,7 +21,7 @@ Page: `site/learn/mixture-of-experts.njk`. Drawings: `scripts/diagrams/moe-scene
 
 ## Arabic translation
 
-`site/ar/learn/mixture-of-experts.njk` translates the same 8 slides into Arabic.
+`site/ar/explain/mixture-of-experts.njk` translates the same 8 slides into Arabic.
 It makes no claim the English slides do not make, so the rows above cover it.
 The translation was written by Claude on 2026-12-12 and is not yet reviewed by
 Aymen. Technical terms stay in English: token, router, feed-forward, GPU, dense,

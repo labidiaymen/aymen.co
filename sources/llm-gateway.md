@@ -1,6 +1,6 @@
 # What is an LLM gateway
 
-Page: `site/learn/llm-gateway.njk`. Drawings: `scripts/diagrams/gateway-scenes.mjs`.
+Page: `site/explain/llm-gateway.njk`. Drawings: `scripts/diagrams/gateway-scenes.mjs`.
 
 No papers: the sources are product documentation, read on 2026-12-11. Docs
 change, so check the passages again before editing a slide.
@@ -21,7 +21,7 @@ change, so check the passages again before editing a slide.
 
 ## Arabic translation
 
-`site/ar/learn/llm-gateway.njk` translates the same 10 slides into Arabic. It
+`site/ar/explain/llm-gateway.njk` translates the same 10 slides into Arabic. It
 makes no claim the English slides do not make, so the rows above cover it. The
 translation was written by Claude on 2026-12-12 and is not yet reviewed by
 Aymen. Technical terms stay in English: gateway, LLM gateway, API, client,

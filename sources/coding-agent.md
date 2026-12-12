@@ -1,6 +1,6 @@
 # How a coding agent works
 
-Page: `site/learn/coding-agent.njk`. Drawings: `scripts/diagrams/coding-agent-scenes.mjs`.
+Page: `site/explain/coding-agent.njk`. Drawings: `scripts/diagrams/coding-agent-scenes.mjs`.
 
 Sources read on 2026-12-11: two papers in `papers/` (`react.pdf`, `swe-agent.pdf`,
 both CC BY 4.0) and product documentation. Docs change, so check the passages
@@ -66,7 +66,7 @@ Docs used:
 
 ## Arabic translation
 
-`site/ar/learn/coding-agent.njk` translates the same 14 slides into Arabic. It
+`site/ar/explain/coding-agent.njk` translates the same 14 slides into Arabic. It
 makes no claim the English slides do not make, so the rows above cover it. The
 translation was written by Claude on 2026-12-12 and is not yet reviewed by
 Aymen. Technical terms stay in English: harness, hook, `npm test`, `CLAUDE.md`,
