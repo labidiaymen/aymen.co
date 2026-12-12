@@ -52,7 +52,7 @@ bodyClass: is-course
       <li data-title="Memory decides where it runs">
         <h2 class="lesson-step-title">Memory decides where it runs</h2>
         <p>At 16 bits, each weight takes 2 bytes. A model with 8 billion weights needs about 16 GB of memory for its weights alone.</p>
-        <p>The <a href="/explain/inference/">KV cache</a> needs room in the same memory. If the weights and the cache do not fit together, that GPU cannot hold the model.</p>
+        <p>The <a href="/explain/inference/">KV cache</a> needs room in the same memory. If they do not fit together, the rest of the model goes to the CPU, which is slower.</p>
       </li>
       <li data-title="Fewer bits per weight" data-section="How it works">
         <h2 class="lesson-step-title">Fewer bits per weight</h2>
