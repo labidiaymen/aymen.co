@@ -1222,11 +1222,11 @@ a.lesson-btn { text-decoration: none; display: inline-block; }
   .brand-name { display: none; }
 }
 
-/* Even without the name, five nav items plus the toggle need tighter setting
+/* Even without the name, six nav items plus the toggle need tighter setting
    to stay inside a 320px viewport. */
 @media (max-width: 344px) {
-  .site-nav { gap: 0.5rem; }
-  .site-nav a { font-size: 0.74rem; }
+  .site-nav { gap: 0.4rem; }
+  .site-nav a { font-size: 0.72rem; }
 }
 
 /* Tap-driven :hover would leave the enlarged photo stuck open on touch. */
@@ -2249,3 +2249,17 @@ html[lang="ar"] .course-title { font-family: "Noto Naskh Arabic", var(--serif); 
 html[lang="ar"] .course-kicker,
 html[lang="ar"] .course-start,
 html[lang="ar"] .course-art svg text { font-family: "IBM Plex Sans Arabic", var(--sans); letter-spacing: 0; text-transform: none; }
+/* The language switch is one more item in the row. On a phone the page that
+   carries it drops the wordmark, as narrower screens already do. */
+@media (max-width: 480px) {
+  .header-inner:has(.lang-switch) .brand-name { display: none; }
+}
+@media (max-width: 400px) {
+  .header-inner:has(.lang-switch) .site-nav { gap: 0.35rem; }
+  .header-inner:has(.lang-switch) .site-nav a { font-size: 0.7rem; }
+}
+@media (max-width: 344px) {
+  .header-inner:has(.lang-switch) .site-nav { gap: 0.25rem; }
+  .header-inner:has(.lang-switch) .site-nav a { font-size: 0.66rem; }
+  .header-inner:has(.lang-switch) .site-nav .lang-switch { padding-left: 0.4rem; padding-right: 0.4rem; }
+}
