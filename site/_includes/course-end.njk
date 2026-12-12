@@ -1,31 +1,36 @@
 {#- The courses around this one, in the order of _data/courseLoop.json: the
     next one, wrapping back to the first, then the others. Set endPart to "art", "slide" or "button" before
     including it. -#}
-{%- set endAt = courseLoop.indexOf(page.url) %}
+{#- A translation follows the same loop, under its own prefix (/ar/learn/...),
+    and links only to explainers that exist in its language. -#}
+{%- set endPrefix = "/ar" if lang == "ar" else "" %}
+{%- set endLoop = [] %}
+{%- for url in courseLoop %}{% set endLoop = (endLoop.push(endPrefix + url), endLoop) %}{% endfor %}
+{%- set endAt = endLoop.indexOf(page.url) %}
 {%- set endNext = null %}
 {%- set endOthers = [] %}
 {%- if endAt != -1 %}
-{%- for k in range(1, courseLoop.length) %}
-{%- set url = courseLoop[(endAt + k) % courseLoop.length] %}
+{%- for k in range(1, endLoop.length) %}
+{%- set url = endLoop[(endAt + k) % endLoop.length] %}
 {%- for item in collections.all %}{% if item.url == url %}
-{%- if k == 1 %}{% set endNext = item %}{% else %}{% set endOthers = (endOthers.push(item), endOthers) %}{% endif %}
+{%- if not endNext %}{% set endNext = item %}{% else %}{% set endOthers = (endOthers.push(item), endOthers) %}{% endif %}
 {%- endif %}{% endfor %}
 {%- endfor %}
 {%- endif %}
-{%- if endPart == "art" %}{%- if endNext %}
+{%- if endPart == "art" %}{%- if endNext and endNext.data.courseArt %}
       <a class="ls-overview lesson-end-art" href="{{ endNext.url }}" aria-label="{{ endNext.data.title }}">{% include endNext.data.courseArt %}</a>
 {%- endif %}
 {%- elif endPart == "slide" %}{%- if endNext %}
-      <li data-title="Next explainer" class="lesson-end">
-        <h2 class="lesson-step-title">Next explainer</h2>
+      <li data-title="{{ "الشرح التالي" if lang == "ar" else "Next explainer" }}" class="lesson-end">
+        <h2 class="lesson-step-title">{{ "الشرح التالي" if lang == "ar" else "Next explainer" }}</h2>
         <p><a class="lesson-end-title" href="{{ endNext.url }}">{{ endNext.data.title }}</a></p>
         <p>{{ endNext.data.description }}</p>
         {%- if endOthers.length %}
-        <p class="lesson-end-others">Other explainers: {% for item in endOthers %}<a href="{{ item.url }}">{{ item.data.title }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</p>
+        <p class="lesson-end-others">{{ "شروح أخرى:" if lang == "ar" else "Other explainers:" }} {% for item in endOthers %}<a href="{{ item.url }}">{{ item.data.title }}</a>{% if not loop.last %}{{ "، " if lang == "ar" else ", " }}{% endif %}{% endfor %}.</p>
         {%- endif %}
       </li>
 {%- endif %}
 {%- elif endPart == "button" %}{%- if endNext %}
-      <a class="lesson-btn lesson-btn-main lesson-next" href="{{ endNext.url }}" hidden>Start it <span aria-hidden="true">→</span></a>
+      <a class="lesson-btn lesson-btn-main lesson-next" href="{{ endNext.url }}" hidden>{% if lang == "ar" %}ابدأه <span aria-hidden="true">←</span>{% else %}Start it <span aria-hidden="true">→</span>{% endif %}</a>
 {%- endif %}
 {%- endif %}

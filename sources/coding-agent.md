@@ -70,4 +70,5 @@ Docs used:
 makes no claim the English slides do not make, so the rows above cover it. The
 translation was written by Claude on 2026-12-12 and is not yet reviewed by
 Aymen. Technical terms stay in English: harness, hook, `npm test`, `CLAUDE.md`,
-CI, git, subagents.
+CI, git, subagents. "Code" is الكود, the word developers say, not الشيفرة
+(Aymen, 2026-12-12).
