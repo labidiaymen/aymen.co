@@ -2366,3 +2366,42 @@ html[dir="rtl"] .lesson-steps { padding-left: 0; padding-right: 1.2rem; }
   .about-head .about-photo { width: 4.5rem; height: 4.5rem; margin: 0; }
   .about-head h1 { font-size: 1.9rem; }
 }
+
+/* Email sign-up at the end of an article (subscribe.njk). */
+.subscribe {
+  margin: 2.5rem 0 0;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--hairline);
+}
+.subscribe-label {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-family: var(--serif);
+  font-size: 1.12rem;
+}
+.subscribe-row { display: flex; gap: 0.5rem; }
+.subscribe-input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--dots);
+  border-radius: 6px;
+  padding: 0.5rem 0.7rem;
+}
+.subscribe-input:focus { outline: none; border-color: var(--accent); }
+.subscribe-btn {
+  font: inherit;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  color: var(--accent);
+  background: var(--bg);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  padding: 0.5rem 0.95rem;
+  cursor: pointer;
+}
+.subscribe-btn:hover { color: var(--bg); background: var(--accent); }
