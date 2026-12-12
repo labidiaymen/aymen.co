@@ -1,5 +1,6 @@
 // One animated scene per slide of the lesson "What is an embedding".
 //   node scripts/diagrams/embedding-scenes.mjs > scenes.html
+//   node scripts/diagrams/embedding-scenes.mjs --ar > scenes-ar.html   (Arabic labels)
 //
 // Shared grammar across the course scenes: parts carry class "sa" (fade in) or "sd"
 // (draw the stroke) with a --d delay, and play when the lesson script marks the
@@ -22,7 +23,9 @@ function boxPath(x, y, w, h) {
 }
 const box = (x, y, w, h, cls = "") =>
   `<path class="dg-box ${cls}" d="${boxPath(x, y, w, h)}"/><path class="dg-box dg-box2 ${cls}" d="${boxPath(x, y, w, h)}"/>`;
-const tx = (x, y, s, cls = "dg-label", a = "middle") => `<text class="${cls}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`;
+// The Arabic page reuses the drawings with its own labels.
+const AR = process.argv.includes("--ar") ? {"some text": "نص", "model": "النموذج", "a list of numbers": "قائمة أرقام", "a vector": "vector", "cat": "قط", "kitten": "هريرة", "dog": "كلب", "car": "سيارة", "truck": "شاحنة", "bus": "حافلة", "invoice": "فاتورة", "the cat sat down": "جلس القط", "the dog sat down": "جلس الكلب", "the bus was late": "تأخرت الحافلة", "man": "رجل", "woman": "امرأة", "king": "ملك", "queen": "ملكة", "documents": "المستندات", "embedded once": "تُحوَّل مرة واحدة", "question": "السؤال", "search": "بحث", "passages": "المقاطع", "closest ones": "الأقرب", "model A": "النموذج الأول", "model B": "النموذج الثاني", "not comparable": "لا تُقارَن", "Analogies": "التناظر", "words": "الكلمات", "directions": "الاتجاهات", "sentences": "الجمل", "retrieval": "الاسترجاع"} : {};
+const tx = (x, y, s, cls = "dg-label", a = "middle") => (s = AR[s] ?? s, `<text class="${cls}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`);
 function head(x, y, dx, dy, cls = "dg-line") {
   const len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, s = 7, w = 5;
   const bx = x - ux * s, by = y - uy * s;

@@ -16,3 +16,13 @@ Page: `site/learn/embeddings.njk`. Drawings: `scripts/diagrams/embedding-scenes.
 | 7 | Limits | Vectors from two models cannot be compared. Changing the model means embedding again. | **ours** | General knowledge, no source here. |
 | 7 | Limits | "An embedding finds what is close. It does not know what is true." | **ours** | Closing line. Needs Aymen's approval. |
 | 8 | Read further | Links to the four papers above. | | |
+
+## Arabic translation
+
+`site/ar/learn/embeddings.njk` translates the same 8 slides into Arabic. It
+makes no claim the English slides do not make, so the rows above cover it. The
+translation was written by Claude on 2026-12-12 and is not yet reviewed by
+Aymen. Technical terms stay in English: embedding, vector, prompt, cosine
+similarity, retrieval-augmented generation, word2vec, and in the drawings SBERT
+and RAG. Paper titles stay in English. "Code" is الكود, the word developers
+say, not الشيفرة (Aymen, 2026-12-12).
