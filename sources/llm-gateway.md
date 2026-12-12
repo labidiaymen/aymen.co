@@ -18,3 +18,15 @@ change, so check the passages again before editing a slide.
 | 8 | Caching | Not the same as prompt caching, which happens inside the provider. | https://docs.litellm.ai/docs/proxy/caching | The page sends prompt caching readers elsewhere: "For OpenAI/Anthropic Prompt Caching, go here". The wording on the slide is ours. |
 | 9 | Agents | Every agent call goes through the gateway, where it can be seen, capped and switched without changing the agent. | **ours** | Follows from slides 3 to 7. Needs Aymen's approval. |
 | 10 | Read further | LiteLLM docs, and Cloudflare AI Gateway as a second example. | https://developers.cloudflare.com/ai-gateway/ | "control how your application scales with features such as caching, rate limiting, as well as request retries, model fallback, and more." |
+
+## Arabic translation
+
+`site/ar/learn/llm-gateway.njk` translates the same 10 slides into Arabic. It
+makes no claim the English slides do not make, so the rows above cover it. The
+translation was written by Claude on 2026-12-12 and is not yet reviewed by
+Aymen. Technical terms stay in English: gateway, LLM gateway, API, client,
+endpoint, virtual keys, rate limit, fallbacks, load balancing, deployment,
+caching, prompt caching, cache (in the drawing), and the product names LiteLLM,
+OpenAI, Azure and Cloudflare. The link titles under "Read further" stay in
+English. "Code" is الكود, the word developers say, not الشيفرة (Aymen,
+2026-12-12). The word does not occur in this course.

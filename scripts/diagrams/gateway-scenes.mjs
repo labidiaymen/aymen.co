@@ -1,5 +1,6 @@
 // One animated scene per slide of the lesson "What is an LLM gateway".
 //   node scripts/diagrams/gateway-scenes.mjs > scenes.html
+//   node scripts/diagrams/gateway-scenes.mjs --ar > scenes-ar.html   (Arabic labels)
 //
 // Shared grammar across the course scenes: parts carry class "sa" (fade in) or
 // "sd" (draw the stroke) with a --d delay, and play when the lesson script marks
@@ -22,7 +23,11 @@ function boxPath(x, y, w, h) {
 }
 const box = (x, y, w, h, cls = "") =>
   `<path class="dg-box ${cls}" d="${boxPath(x, y, w, h)}"/><path class="dg-box dg-box2 ${cls}" d="${boxPath(x, y, w, h)}"/>`;
-const tx = (x, y, s, cls = "dg-label", a = "middle") => `<text class="${cls}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`;
+// The Arabic page reuses the drawings with its own labels. The scenes are laid
+// out left to right (.ls-scene is direction: ltr), so a label that mixes Arabic
+// and Latin is wrapped in a right-to-left isolate to keep its word order.
+const AR = process.argv.includes("--ar") ? {"app": "تطبيق", "provider": "مزوّد", "one format": "صيغة واحدة", "the right provider": "المزوّد المناسب", "provider keys": ["مفاتيح", "المزوّد"], "team key": "مفتاح الفريق", "team": "الفريق", "budget": "الميزانية", "team A": "الفريق أ", "team B": "الفريق ب", "team C": "الفريق ج", "spend log": "سجل الإنفاق", "per key": "لكل مفتاح", "per user": "لكل مستخدم", "per team": "لكل فريق", "model A": "نموذج أ", "fails": "يفشل", "model B": "نموذج ب", "same model": "النموذج نفسه", "on OpenAI": "&#x2067;على OpenAI&#x2069;", "on Azure": "&#x2067;على Azure&#x2069;", "request": "طلب", "model": "النموذج", "stored": "يُخزَّن", "same again": "الطلب نفسه", "agent": "الوكيل", "seen": "يُرى", "capped": "يُقيَّد", "switched": "يُبدَّل", "the gateway": "gateway", "Keys": "المفاتيح", "budgets": "الميزانيات", "Routing": "التوجيه", "another one": "مثال آخر"} : {};
+const tx = (x, y, s, cls = "dg-label", a = "middle") => (s = AR[s] ?? s, `<text class="${cls}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`);
 function head(x, y, dx, dy, cls = "dg-line") {
   const len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, s = 7, w = 5;
   const bx = x - ux * s, by = y - uy * s;
@@ -70,7 +75,7 @@ scenes.push(
 // 2. Virtual keys: the provider keys stay inside, each team gets its own key.
 scenes.push(
   at(0, box(140, 50, 124, 140, "dg-human") + tx(202, 70, "gateway", "dg-label dg-human-text")) +
-  at(0.4, box(156, 120, 92, 50, "dg-runtime") + tx(202, 142, "provider", "dg-sub") + tx(202, 158, "keys", "dg-sub")) +
+  at(0.4, box(156, 120, 92, 50, "dg-runtime") + (AR["provider keys"] ?? ["provider", "keys"]).map((s, i) => tx(202, 142 + i * 16, s, "dg-sub")).join("")) +
   at(1.0, box(14, 50, 90, 34) + tx(59, 72, "team key", "dg-sub") + arrow(108, 67, 136, 90)) +
   at(1.3, box(14, 104, 90, 34) + tx(59, 126, "team key", "dg-sub") + arrow(108, 121, 136, 121)) +
   at(1.6, box(14, 158, 90, 34) + tx(59, 180, "team key", "dg-sub") + arrow(108, 175, 136, 150)) +
