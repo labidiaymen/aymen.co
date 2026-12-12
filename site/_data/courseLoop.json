@@ -10,5 +10,6 @@
   "/explain/rag/",
   "/explain/inference/",
   "/explain/quantization/",
-  "/explain/compilers/"
+  "/explain/compilers/",
+  "/explain/lumen/"
 ]
