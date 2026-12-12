@@ -1,6 +1,7 @@
 [
   "/explain/agent-platform/",
   "/explain/coding-agent/",
+  "/explain/mixture-of-experts/",
   "/explain/tool-calling/",
   "/explain/mcp/",
   "/explain/output-filters/",
@@ -8,6 +9,5 @@
   "/explain/embeddings/",
   "/explain/rag/",
   "/explain/inference/",
-  "/explain/quantization/",
-  "/explain/mixture-of-experts/"
+  "/explain/quantization/"
 ]
