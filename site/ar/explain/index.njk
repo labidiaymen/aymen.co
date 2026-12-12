@@ -17,8 +17,9 @@ translation: { url: "/explain/", lang: "en", label: "English" }
     <p class="page-lead">ما أشرحه مرة بعد مرة، في شرائح يمكنني مشاركتها.</p>
   </header>
   <ul class="course-grid">
-    {%- for en in collections.all | reverse %}
-    {%- if en.data.course and en.data.translation %}
+    {#- In the order of _data/courseLoop.json. An English draft (unlisted) stays out. #}
+    {%- for url in courseLoop %}{% for en in collections.all %}
+    {%- if en.url == url and en.data.course and en.data.translation and not en.data.unlisted %}
     {%- for item in collections.all %}{% if item.url == en.data.translation.url %}
     <li>
       <a class="course-card" href="{{ item.url }}">
@@ -33,6 +34,6 @@ translation: { url: "/explain/", lang: "en", label: "English" }
     </li>
     {%- endif %}{% endfor %}
     {%- endif %}
-    {%- endfor %}
+    {%- endfor %}{% endfor %}
   </ul>
 </section>
