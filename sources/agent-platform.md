@@ -18,3 +18,13 @@ The labels in the drawings use the article's words too: the skill examples
 (commit message, answering a review), the tools (reading an issue, posting a
 comment), strong and cheaper models, the panel's fields. Boxes marked "..."
 stand for the others and name nothing.
+
+## Arabic translation
+
+`site/ar/learn/agent-platform.njk` translates the same 12 slides into Arabic.
+It makes no claim the English slides do not make, so the notes above cover it.
+The translation was written by Claude on 2026-12-12 and is not yet reviewed by
+Aymen. Technical terms stay in English: workflow, skill, container, issue, MCP
+server, MCP client, commit, and the model letters A and B in the drawing for
+slide 6. Agent is وكيل and node is عقدة, as in the coding agent explainer.
+"Code" is الكود, the word developers say, not الشيفرة (Aymen, 2026-12-12).

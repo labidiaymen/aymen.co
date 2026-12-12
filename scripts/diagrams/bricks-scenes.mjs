@@ -1,5 +1,6 @@
 // One animated scene per slide of the lesson "The bricks of an agent platform".
 //   node scripts/diagrams/bricks-scenes.mjs > scenes.html
+//   node scripts/diagrams/bricks-scenes.mjs --ar > scenes-ar.html   (Arabic labels)
 //
 // Shared grammar across the course scenes: parts carry class "sa" (fade in) or
 // "sd" (draw the stroke) with a --d delay, and play when the lesson script marks
@@ -22,7 +23,11 @@ function boxPath(x, y, w, h) {
 }
 const box = (x, y, w, h, cls = "") =>
   `<path class="dg-box ${cls}" d="${boxPath(x, y, w, h)}"/><path class="dg-box dg-box2 ${cls}" d="${boxPath(x, y, w, h)}"/>`;
-const tx = (x, y, s, cls = "dg-label", a = "middle") => `<text class="${cls}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`;
+// The Arabic page reuses the drawings with its own labels. A label that mixes
+// Arabic and Latin is wrapped in an RTL isolate (&#x2067; ... &#x2069;), because
+// the scenes are laid out left to right.
+const AR = process.argv.includes("--ar") ? {"ticket": "تذكرة", "plan": "خطة", "build": "تنفيذ", "agent": "وكيل", "check": "فحص", "no model": "بلا نموذج", "human": "إنسان", "back, with a limit": "عودة، مع حدّ", "project skills": "&#x2067;skills المشروع&#x2069;", "commit message": "&#x2067;رسالة commit&#x2069;", "answer a review": "الرد على مراجعة", "conversation": "المحادثة", "written": "تُكتب", "files": "الملفات", "notes": "ملاحظات", "results": "نتائج", "goal": "هدف", "own container": "&#x2067;container خاص به&#x2069;", "copy of the code": "نسخة من الكود", "done?": "انتهى؟", "read an issue": "&#x2067;قراءة issue&#x2069;", "post a comment": "نشر تعليق", "the service": "الخدمة", "a step": "خطوة", "that only reads": "تقرأ فقط", "strong model": "نموذج قوي", "code": "الكود", "model A": "&#x2067;نموذج A&#x2069;", "review": "مراجعة", "model B": "&#x2067;نموذج B&#x2069;", "routine job": "مهمة روتينية", "cheaper model": "نموذج أرخص", "the work": "العمل", "plain code": "كود عادي", "yes": "نعم", "no": "لا", "limit": "الحد", "where errors go": "مكان الأخطاء", "step": "خطوة", "decides": "يقرّر", "approve": "موافقة", "reject": "رفض", "platform": "المنصة", "a human": "إنسان", "interface": "الواجهة", "coding agent": "وكيل البرمجة", "model": "النموذج", "what it may do": "ما يُسمح لها", "tools": "الأدوات", "what it writes": "ما تكتبه", "the panel": "اللوحة", "its skills": "&#x2067;skills خاصة به&#x2069;", "its workflow": "&#x2067;workflow خاص به&#x2069;", "its checks": "فحوصاته", "project one": "المشروع الأول", "project two": "المشروع الثاني"} : {};
+const tx = (x, y, s, cls = "dg-label", a = "middle") => (s = AR[s] ?? s, `<text class="${cls}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`);
 function head(x, y, dx, dy, cls = "dg-line") {
   const len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, s = 7, w = 5;
   const bx = x - ux * s, by = y - uy * s;
