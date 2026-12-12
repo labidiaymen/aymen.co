@@ -1,5 +1,6 @@
 // One animated scene per slide of the lesson "What is a mixture of experts".
 //   node scripts/diagrams/moe-scenes.mjs > scenes.html
+//   node scripts/diagrams/moe-scenes.mjs --ar > scenes-ar.html   (Arabic labels)
 //
 // Shared grammar across the course scenes: parts carry class "sa" (fade in) or "sd"
 // (draw the stroke) with a --d delay, and play when the lesson script marks the
@@ -22,7 +23,11 @@ function boxPath(x, y, w, h) {
 }
 const box = (x, y, w, h, cls = "") =>
   `<path class="dg-box ${cls}" d="${boxPath(x, y, w, h)}"/><path class="dg-box dg-box2 ${cls}" d="${boxPath(x, y, w, h)}"/>`;
-const tx = (x, y, s, cls = "dg-label", a = "middle") => `<text class="${cls}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`;
+// The Arabic page reuses the drawings with its own labels. The scenes are laid out
+// left to right, so a label that mixes Arabic and a Latin word sits in a
+// right-to-left isolate (U+2067 ... U+2069) to read in the right order.
+const AR = process.argv.includes("--ar") ? {"one large block": "كتلة واحدة كبيرة", "split into": "تُقسم إلى", "picks a few": "يختار بعضها", "without balancing": "بلا موازنة", "with balancing": "مع الموازنة", "too many": "كثيرة جدًا", "even": "متوازن", "GPU memory: every expert loaded": "⁧ذاكرة الـ GPU: كل الخبراء محمّلون⁩", "GPU one": "⁧GPU الأول⁩", "GPU two": "⁧GPU الثاني⁩", "goes over": "يذهب", "comes back": "يعود", "the idea": "الفكرة", "many GPUs": "⁧عدة GPUs⁩", "one expert": "خبير واحد", "routing": "التوجيه"} : {};
+const tx = (x, y, s, cls = "dg-label", a = "middle") => (s = AR[s] ?? s, `<text class="${cls}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`);
 function head(x, y, dx, dy, cls = "dg-line") {
   const len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, s = 7, w = 5;
   const bx = x - ux * s, by = y - uy * s;

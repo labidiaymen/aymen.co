@@ -18,3 +18,13 @@ Page: `site/learn/mixture-of-experts.njk`. Drawings: `scripts/diagrams/moe-scene
 | 7 | Serving | Routing adds overhead. | mixtral.pdf, p4 | "the SMoEs layer introduces additional overhead due to the routing mechanism and due to the increased memory loads when running more than one expert per device." |
 | 7 | Serving | "That traffic between GPUs is a cost a dense model does not have." | **ours** | Open to challenge: a dense model split across GPUs also communicates. A safer line was offered: "That traffic is an extra cost of the design." |
 | 8 | Read further | Links to the four papers above. | | |
+
+## Arabic translation
+
+`site/ar/learn/mixture-of-experts.njk` translates the same 8 slides into Arabic.
+It makes no claim the English slides do not make, so the rows above cover it.
+The translation was written by Claude on 2026-12-12 and is not yet reviewed by
+Aymen. Technical terms stay in English: token, router, feed-forward, GPU, dense,
+and the paper names (Sparse, GShard, Switch, Mixtral). The example words in the
+drawing for slide 4 ("The", "cat", "sat") also stay in English. "Code" is الكود,
+the word developers say, not الشيفرة (Aymen, 2026-12-12).
