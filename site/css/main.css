@@ -2274,3 +2274,56 @@ html[lang="ar"] .course-art svg text { font-family: "IBM Plex Sans Arabic", var(
 }
 /* Without script the steps are a numbered list: the numbers sit on the right. */
 html[dir="rtl"] .lesson-steps { padding-left: 0; padding-right: 1.2rem; }
+
+/* ---------- Notes as a timeline ---------- */
+/* One line runs down the date rail. Each note hangs a dot on it, and the year
+   sits on the line once, where a new year starts. */
+.note-timeline { position: relative; }
+.note-timeline::before {
+  content: "";
+  position: absolute;
+  top: 0.6rem;
+  bottom: 0;
+  left: 0.3rem;
+  border-left: 1px solid var(--hairline);
+}
+.note-timeline .note-entry { grid-template-columns: 5.5rem 1fr; position: relative; padding: 1.1rem 0 1.5rem; }
+.note-timeline .note-entry::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.62rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1.5px solid var(--text-muted);
+}
+.note-timeline .note-entry:hover::before { border-color: var(--accent); background: var(--accent); }
+.note-timeline .note-date { padding-left: 1.3rem; }
+.note-timeline .note-entry + .note-entry .note-entry-body::before { display: none; }
+.note-year-mark {
+  position: relative;
+  margin: 1.2rem 0 0.2rem;
+  padding-left: 1.3rem;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--text);
+}
+.note-year-mark::before {
+  content: "";
+  position: absolute;
+  left: 0.05rem;
+  top: 50%;
+  width: 0.5rem;
+  height: 1px;
+  background: var(--text-muted);
+}
+.note-year-mark:first-child { margin-top: 0; }
+@media (max-width: 560px) {
+  .note-timeline .note-entry { grid-template-columns: 1fr; padding: 0.9rem 0 1.2rem 1.3rem; border-top: 0; }
+  .note-timeline .note-date { padding-left: 0; }
+  .note-timeline .note-entry::before { top: 1.05rem; }
+}

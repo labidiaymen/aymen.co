@@ -12,8 +12,15 @@ permalink: /notes/
   {%- if not collections.notes.length %}
   <p class="page-lead">Nothing here yet.</p>
   {%- endif %}
-  <div class="note-stream">
+  {#- A timeline: one line down the left, a dot per note, the year once per group. #}
+  <div class="note-stream note-timeline">
+    {%- set lastYear = "" %}
     {%- for note in collections.notes %}
+    {%- set y = note.date | year %}
+    {%- if y != lastYear %}
+    <h2 class="note-year-mark">{{ y }}</h2>
+    {%- set lastYear = y %}
+    {%- endif %}
     {#- With a title the heading is the link; without one the date has to be,
         otherwise an untitled note has no way to reach its own page. #}
     {%- set titled = note.data.title %}
@@ -21,7 +28,6 @@ permalink: /notes/
       <a class="note-date" href="{{ note.url }}"{% if titled %} tabindex="-1" aria-hidden="true"{% endif %}>
         <time datetime="{{ note.date | isoDate }}">
           <span class="note-day">{{ note.date | dayStamp }}</span>
-          <span class="note-year">{{ note.date | year }}</span>
         </time>
         {%- if not titled %}<span class="visually-hidden">Permalink to this note</span>{% endif %}
       </a>
@@ -30,9 +36,9 @@ permalink: /notes/
         <h2 class="note-heading"><a href="{{ note.url }}">{{ note.data.title }}</a></h2>
         {%- endif %}
         <div class="note-body prose{% if not titled %} note-body-lead{% endif %}">
-          {{ note.templateContent | noteTeaser | safe }}
+          {{ note.templateContent | noteTeaser(420) | safe }}
         </div>
-        {%- if note.templateContent | isLongNote %}
+        {%- if note.templateContent | isLongNote(420) %}
         <p class="note-more"><a href="{{ note.url }}">Read the rest</a></p>
         {%- endif %}
       </div>
