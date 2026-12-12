@@ -8,7 +8,7 @@ permalink: /about/
 templateEngineOverride: njk,md
 ---
 
-<section class="container page">
+<section class="container page about-page">
 <header class="page-head">
 <h1>About</h1>
 </header>
