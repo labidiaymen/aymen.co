@@ -26,7 +26,7 @@ const box = (x, y, w, h, cls = "") =>
 // The Arabic page, if one is written, reuses the drawings with its own labels.
 // Numbers and format names stay as they are. A label that mixes Arabic and
 // Latin is wrapped in an RTL isolate, because the scenes are laid out left to right.
-const AR = process.argv.includes("--ar") ? {"text": "نص", "machine code": "كود الآلة", "chip": "شريحة", "tokens": "الوحدات", "tree": "الشجرة", "type check": "فحص الأنواع", "interpreter": "المفسّر", "on every run": "في كل تشغيل", "compiler": "المترجم", "once, when you build": "مرة واحدة، عند البناء", "runs alone": "يعمل وحده", "virtual": "آلة", "machine": "افتراضية", "a program that": "برنامج", "plays the chip": "يؤدّي دور الشريحة", "each instruction simulated on every run": "كل تعليمة تُحاكى في كل تشغيل", "tsc checks and erases the types": "&#x2067;&#x2066;tsc&#x2069; يفحص الأنواع ويمحوها&#x2069;", "the output is another language": "الناتج لغة أخرى", "hot loop": "حلقة ساخنة", "optimizing compiler": "مترجم مُحسِّن", "what you ship": "ما تنشره", "your code": "كودك", "garbage collector": "جامع القمامة", "the runtime runs beside your code": "بيئة التشغيل تعمل بجانب كودك", "ahead of time": "مسبقًا", "just in time": "عند التشغيل", "engine compiles on the user's machine": "المحرّك يترجم على جهاز المستخدم", "handbook": "الدليل"} : {};
+const AR = process.argv.includes("--ar") ? {"text": "نص", "machine code": "كود الآلة", "chip": "شريحة", "tokens": "الوحدات", "tree": "الشجرة", "type check": "فحص الأنواع", "interpreter": "المفسّر", "on every run": "في كل تشغيل", "compiler": "المترجم", "once, when you build": "مرة واحدة، عند البناء", "runs alone": "يعمل وحده", "virtual": "آلة", "machine": "افتراضية", "a program that": "برنامج", "plays the chip": "يؤدّي دور الشريحة", "each instruction simulated on every run": "كل تعليمة تُحاكى في كل تشغيل", "tsc checks and erases the types": "&#x2067;&#x2066;tsc&#x2069; يفحص الأنواع ويمحوها&#x2069;", "the output is another language": "الناتج لغة أخرى", "hot loop": "حلقة ساخنة", "optimizing compiler": "مترجم مُحسِّن", "what you ship": "ما تنشره", "your code": "كودك", "garbage collector": "جامع القمامة", "the runtime runs beside your code": "بيئة التشغيل تعمل بجانب كودك", "ahead of time": "مسبقًا", "just in time": "عند التشغيل", "engine compiles on the user's machine": "المحرّك يترجم على جهاز المستخدم", "handbook": "الدليل", "spec": "المواصفة", "agent": "الوكيل", "the new code": "الكود الجديد", "output": "ناتج"} : {};
 const tx = (x, y, s, cls = "dg-label", a = "middle") => (s = AR[s] ?? s, `<text class="${cls}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`);
 function head(x, y, dx, dy, cls = "dg-line") {
   const len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, s = 7, w = 5;
@@ -169,7 +169,24 @@ scenes.push(
   at(2.0, box(20, 188, 360, 40, "dg-human") + tx(200, 213, "engine compiles on the user's machine", "dg-label dg-human-text"))
 );
 
-// 10. Read further.
+// 10. The spec is the new code: the code itself becomes an output.
+{
+  const step = (x, w, s, cls, d) => at(d, box(x, 82, w, 40, cls) + tx(x + w / 2, 107, s, cls ? "dg-label dg-human-text" : "dg-label"));
+  scenes.push(
+    step(6, 56, "spec", "dg-human", 0) +
+    at(0.3, arrow(64, 102, 74, 102)) +
+    step(76, 64, "agent", "", 0.5) +
+    at(0.8, arrow(142, 102, 152, 102)) +
+    step(154, 70, "main.ts", "", 1.0) +
+    at(1.3, arrow(226, 102, 236, 102)) +
+    step(238, 84, "compiler", "", 1.5) +
+    at(1.8, arrow(324, 102, 334, 102)) +
+    step(336, 56, "main", "", 2.0) +
+    at(2.4, tx(50, 150, "the new code", "dg-sub dg-human-text") + tx(189, 150, "output", "dg-sub"))
+  );
+}
+
+// 11. Read further.
 {
   const paper = (x, y, name, sub, d) => at(d,
     box(x, y, 104, 128) + `<path class="dg-line" d="M${x + 80},${y} L${x + 104},${y + 24}"/>` +
