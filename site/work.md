@@ -36,14 +36,9 @@ Each step came from the work I delivered in the step before.
 - **Architecture for a document suite.** I defined the architecture of a business document suite, moved it to micro-frontends, and validated the technical choices of the team.
 - **An AngularJS to Angular migration.** I built the proof of concept for a hybrid application, took it to production, and trained the developers who carried the migration.
 - **Coaching developers.** At Go My Code I coached developers, wrote their starting boilerplate and reviewed their code.
-- **Products from zero.** I founded and shipped products of my own: a gym booking platform with mobile apps and payments, a medical appointments app, and a tweet indexing pipeline on ElasticSearch.
+- **Products from zero.** I founded Nuraly and built [Joule](https://joule.sh/), its agent platform. I built [Lumen](https://lumen-lang.org/), a language that compiles TypeScript syntax to a native binary. Before that I founded and shipped a gym booking platform with mobile apps and payments, and a medical appointments app.
 
-## What I built
-
-{% for item in building -%}
-- **[{{ item.name }}]({{ item.url }})**. {{ item.desc }}
-{% endfor %}
-The products that came before are on [Projects](/projects/).
+The rest, and the products that came before, are on [Projects](/projects/).
 
 ## How I explain things
 
