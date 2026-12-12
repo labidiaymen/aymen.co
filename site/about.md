@@ -18,6 +18,8 @@ templateEngineOverride: njk,md
 
 I'm **Aymen Labidi**, Architect & Engineering Manager at **[Inetum](https://www.inetum.com/)**, where I lead a team of 20, and founder of **Nuraly**. I work on what it actually takes to run **AI agents in production**, beyond the demo. On the side I build [Lumen](https://github.com/lumen-lang-org/lumen), a language that compiles TypeScript syntax to native binaries, and [Sustain](https://github.com/sustainland/sustain), a framework that barely uses dependencies.
 
+How my work grew, from a five-day mission to a team of 20, is on the [Work](/work/) page.
+
 ## Events
 
 <div class="events">
