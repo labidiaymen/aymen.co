@@ -8,7 +8,6 @@ salutation: "To every team building its own agent platform,"
 signature: "Aymen"
 description: "The tools made for a single workflow did not pass, so we kept the platform."
 permalink: "/ai/open-letter-everyone-builds-an-agent-platform/"
-unlisted: true
 ---
 Everybody is building their own tool for agentic workflows. Each tool solves the problem of the person who built it.
 
