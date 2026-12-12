@@ -54,3 +54,16 @@ with each release, so check them again before editing a slide.
 | 9 | Check the quality | A quantized model is a different model. How much it loses depends on the task. | BF16 | "evaluating FP8, INT8, and INT4 quantization across academic benchmarks and real-world tasks" / "well-tuned INT8 (W8A8-INT) achieves surprisingly low (1-3%) accuracy degradation" / "For mixed workloads, the optimal choice depends on the specific use case." PPL: "Note that perplexity is **not** directly comparable between models". |
 
 Every line is sourced. The six lines first marked **ours** were sourced on 2026-12-12 (ACC, NIB, QSP, SQ, OPT, BF16).
+
+## Arabic translation
+
+`site/ar/explain/quantization.njk` translates the same 10 slides into Arabic. It
+makes no claim the English slides do not make, so the rows above cover it. The
+translation was written by Claude on 2026-12-12 and is not yet reviewed by
+Aymen. Quantization is التكميم and a quantized model is المُكمَّم. Scale is
+معامل القياس, outliers are القيم الشاذة, activations are التنشيطات, weights are
+الأوزان. Technical terms stay in English: bit, byte, GB, GPU, CPU, KV cache,
+perplexity, KL divergence, and the names GGUF, GPTQ, AWQ, Q4_K, Q8_0,
+LLM.int8, llama.cpp, SmoothQuant. The numbers in the weight grids of the
+drawings stay as they are. "Code" is الكود, the word developers say, not
+الشيفرة (Aymen, 2026-12-12).
