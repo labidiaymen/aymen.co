@@ -1,5 +1,6 @@
 // One animated scene per slide of the explainer "How a coding agent works".
 //   node scripts/diagrams/coding-agent-scenes.mjs > scenes.html
+//   node scripts/diagrams/coding-agent-scenes.mjs --ar > scenes-ar.html   (Arabic labels)
 //
 // Shared grammar across the course scenes: parts carry class "sa" (fade in) or
 // "sd" (draw the stroke) with a --d delay, and play when the lesson script marks
@@ -22,7 +23,9 @@ function boxPath(x, y, w, h) {
 }
 const box = (x, y, w, h, cls = "") =>
   `<path class="dg-box ${cls}" d="${boxPath(x, y, w, h)}"/><path class="dg-box dg-box2 ${cls}" d="${boxPath(x, y, w, h)}"/>`;
-const tx = (x, y, s, cls = "dg-label", a = "middle") => `<text class="${cls}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`;
+// The Arabic page reuses the drawings with its own labels.
+const AR = process.argv.includes("--ar") ? {"task": "المهمة", "model": "النموذج", "tools": "الأدوات", "calls": "يستدعي", "result": "النتيجة", "done": "انتهى", "tool call": "استدعاء أداة", "run": "تشغيل", "the output": "المخرجات", "read": "قراءة", "files": "الملفات", "edit": "تعديل", "search": "بحث", "the code": "الشيفرة", "commands": "الأوامر", "old text": "النص القديم", "new text": "النص الجديد", "found once": "وُجد مرة", "not found": "غير موجود", "found twice": "وُجد مرتين", "tests": "الاختبارات", "failed": "فشلت", "passed": "نجحت", "format": "تنسيق", "command": "أمر", "check": "فحص", "blocked": "مُنع", "no model call": "لا استدعاء للنموذج", "build": "البناء", "runs in the background": "يعمل في الخلفية", "script": "سكربت", "polls the status": "يستعلم عن الحالة", "time": "الوقت", "timer": "مؤقّت", "between turns": "بين الأدوار", "agent": "الوكيل", "main context": "السياق الرئيسي", "subagent": "وكيل فرعي", "its own context": "سياقه الخاص", "summary": "ملخص", "session": "جلسة", "its conversation": "محادثتها", "message": "رسالة", "plain text": "نص عادي", "read a file": "قراءة ملف", "edit a file": "تعديل ملف", "run a command": "تشغيل أمر", "a denied command": "أمر ممنوع", "allowed": "مسموح", "asks you": "يسألك", "limit": "الحد", "instructions": "التعليمات", "file": "ملف", "output": "مخرجات", "summary prompt": "تعليمة التلخيص", "paper": "ورقة بحثية", "Agents": "الوكلاء", "subagents": "subagents"} : {};
+const tx = (x, y, s, cls = "dg-label", a = "middle") => (s = AR[s] ?? s, `<text class="${cls}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`);
 function head(x, y, dx, dy, cls = "dg-line") {
   const len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, s = 7, w = 5;
   const bx = x - ux * s, by = y - uy * s;

@@ -25,6 +25,33 @@
   src: url("/fonts/newsreader-latin-italic.woff2") format("woff2");
 }
 
+/* Arabic, for the translated explainers. The unicode-range means a page with no
+   Arabic text never downloads them. Both are SIL Open Font License. */
+@font-face {
+  font-family: "Noto Naskh Arabic";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/noto-naskh-arabic-wght.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/plex-sans-arabic-400.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/plex-sans-arabic-500.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
 :root {
   --bg: #fbfaf8;
   --bg-elevated: #ffffff;
@@ -2177,4 +2204,35 @@ which is a hard yellow that
 @media (max-width: 560px) {
   .home-courses { gap: 0.75rem; }
   .home-course-title { font-size: 0.92rem; }
+}
+
+/* The language switch: the other language's name, in that language. It shows
+   only on a page that names a translation in its front matter. */
+.site-nav .lang-switch {
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+}
+.site-nav .lang-switch[lang="ar"] { font-family: "IBM Plex Sans Arabic", var(--sans); }
+
+/* An explainer in Arabic: Naskh for reading, Plex Sans Arabic for the drawings
+   and the controls. The track still scrolls left to right, and each slide reads
+   right to left. The drawings keep their left-to-right coordinates. */
+html[lang="ar"] .lesson { font-family: "Noto Naskh Arabic", var(--serif); }
+html[lang="ar"] .lesson-title,
+html[lang="ar"] .lesson-step-title { font-family: "Noto Naskh Arabic", var(--serif); font-weight: 600; }
+html[lang="ar"] .lesson-steps p,
+html[lang="ar"] .lesson-lead { font-size: 1.05em; line-height: 1.8; }
+html[lang="ar"] .lesson-kicker,
+html[lang="ar"] .lesson-btn,
+html[lang="ar"] .lesson-menu { font-family: "IBM Plex Sans Arabic", var(--sans); letter-spacing: 0; text-transform: none; }
+html[lang="ar"] .ls-scene text { font-family: "IBM Plex Sans Arabic", var(--sans); }
+html[lang="ar"] .ls-scene { direction: ltr; }
+html[lang="ar"] .lesson-steps { direction: ltr; }
+html[lang="ar"] .lesson-steps > li { direction: rtl; }
+html[lang="ar"] code { direction: ltr; unicode-bidi: isolate; }
+html[dir="rtl"] .skip-link:not(:focus) { left: auto; right: -9999px; }
+@media (max-width: 560px) {
+  html[lang="ar"] .lesson-steps p,
+  html[lang="ar"] .lesson-lead { font-size: 1em; line-height: 1.65; }
 }

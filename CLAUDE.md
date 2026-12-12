@@ -49,6 +49,10 @@ the source and the exact passage for each slide, and the papers in
 the notes before changing a slide, and add to them when writing a new course.
 Slides marked **ours** rest on no source and need the author's approval.
 
+A translation lives under `/ar/learn/`, with `lang: ar` and `dir: rtl` in its
+front matter. Each side names the other with `translation:`, and that is what
+shows the language switch in the top bar. No translation, no switch.
+
 ## Cover and share images
 
 Two separate front matter keys, because they answer different questions:

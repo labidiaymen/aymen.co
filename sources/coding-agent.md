@@ -63,3 +63,11 @@ Docs used:
 | 14 | Read further | Hooks, subagents and messages between sessions, see slides 7, 10 and 11. | HOOKS, SUB | |
 | 14 | Read further | ReAct: a model that reasons and acts in turns. | `react.pdf` p1 | "we explore the use of LLMs to generate both reasoning traces and task-specific actions in an interleaved manner" |
 | 14 | Read further | SWE-agent: the interface between an agent and a computer. | `swe-agent.pdf` p1 | "SWE-agent is an LM interacting with a computer through an agent-computer interface (ACI), which includes the commands the agent uses and the format of the feedback from the computer." |
+
+## Arabic translation
+
+`site/ar/learn/coding-agent.njk` translates the same 14 slides into Arabic. It
+makes no claim the English slides do not make, so the rows above cover it. The
+translation was written by Claude on 2026-12-12 and is not yet reviewed by
+Aymen. Technical terms stay in English: harness, hook, `npm test`, `CLAUDE.md`,
+CI, git, subagents.
