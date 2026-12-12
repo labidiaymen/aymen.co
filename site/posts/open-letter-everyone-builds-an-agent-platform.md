@@ -22,4 +22,4 @@ Only then did we discuss the architecture. We did not want something fancy that 
 
 The main idea was to get out of the building cycle, and into a feedback loop with people who use the tool.
 
-A team that keeps building gets no feedback.
+Teams that keep building add features without shipping, and never learn which ones anyone needed.
