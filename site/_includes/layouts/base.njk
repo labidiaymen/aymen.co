@@ -67,12 +67,13 @@
       <nav class="site-nav" aria-label="Main">
         {#- A course keeps only the way back to the list of courses: its own menu does the rest.
             While the courses are drafts, Explainers shows only under /explain/. #}
-        {%- set inExplain = page.url.startsWith("/explain/") %}
+        {%- set inExplain = page.url.startsWith("/explain/") or page.url.startsWith("/ar/explain/") %}
         {%- for item in site.nav %}
         {%- if (bodyClass != "is-course" and item.url != "/explain/") or (bodyClass == "is-course" and item.url == "/explain/") or (inExplain and item.url == "/explain/") %}
         {#- Notes only appears once at least one note exists #}
         {%- if item.url != "/notes/" or collections.notes.length %}
-        <a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ "الشروح" if (lang == "ar" and item.url == "/explain/") else item.label }}</a>
+        {%- set navUrl = "/ar/explain/" if (lang == "ar" and item.url == "/explain/") else item.url %}
+        <a href="{{ navUrl }}"{% if page.url == navUrl %} aria-current="page"{% endif %}>{{ "الشروح" if (lang == "ar" and item.url == "/explain/") else item.label }}</a>
         {%- endif %}
         {%- endif %}
         {%- endfor %}

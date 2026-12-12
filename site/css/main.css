@@ -2229,7 +2229,8 @@ html[lang="ar"] .lesson-menu { font-family: "IBM Plex Sans Arabic", var(--sans);
 html[lang="ar"] .lesson svg text,
 html[lang="ar"] .lesson-menu-sec { font-family: "IBM Plex Sans Arabic", var(--sans); letter-spacing: 0; text-transform: none; }
 html[lang="ar"] .lesson-menu-sec { padding-left: 0; padding-right: 0.9rem; }
-html[lang="ar"] .ls-scene { direction: ltr; }
+html[lang="ar"] .ls-scene,
+html[lang="ar"] .course-art-svg { direction: ltr; }
 html[lang="ar"] .lesson-steps { direction: ltr; }
 /* Safari aligns the slide text to the left of the left-to-right track unless
    the side is named. */
@@ -2240,3 +2241,11 @@ html[dir="rtl"] .skip-link:not(:focus) { left: auto; right: -9999px; }
   html[lang="ar"] .lesson-steps p,
   html[lang="ar"] .lesson-lead { font-size: 1em; line-height: 1.65; }
 }
+
+/* The Arabic list of explainers. */
+html[lang="ar"] .learn-page,
+html[lang="ar"] .learn-page h1,
+html[lang="ar"] .course-title { font-family: "Noto Naskh Arabic", var(--serif); }
+html[lang="ar"] .course-kicker,
+html[lang="ar"] .course-start,
+html[lang="ar"] .course-art svg text { font-family: "IBM Plex Sans Arabic", var(--sans); letter-spacing: 0; text-transform: none; }

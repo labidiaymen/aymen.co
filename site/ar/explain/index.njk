@@ -1,0 +1,38 @@
+---
+layout: layouts/base.njk
+title: "الشروح"
+description: "شروح تفاعلية من Aymen Labidi."
+permalink: /ar/explain/
+lang: ar
+dir: rtl
+unlisted: true
+translation: { url: "/explain/", lang: "en", label: "English" }
+---
+{#- The Arabic explainers, in the order of the English list: each English
+    course that names an Arabic translation, as a card. The slide count is the
+    English one, since the slides are the same. #}
+<section class="container page learn-page">
+  <header class="page-head">
+    <h1>الشروح</h1>
+    <p class="page-lead">ما أشرحه مرة بعد مرة، في شرائح يمكنني مشاركتها.</p>
+  </header>
+  <ul class="course-grid">
+    {%- for en in collections.all | reverse %}
+    {%- if en.data.course and en.data.translation %}
+    {%- for item in collections.all %}{% if item.url == en.data.translation.url %}
+    <li>
+      <a class="course-card" href="{{ item.url }}">
+        <span class="course-art">{% if item.data.courseArt %}{% include item.data.courseArt %}{% endif %}</span>
+        <span class="course-body">
+          <span class="course-kicker">شرح تفاعلي{% if en.data.courseSlides %} · {{ en.data.courseSlides }} شرائح{% endif %}</span>
+          <span class="course-title">{{ item.data.title }}</span>
+          <span class="course-desc">{{ item.data.description }}</span>
+          <span class="course-start">افتح الشرح <span aria-hidden="true">←</span></span>
+        </span>
+      </a>
+    </li>
+    {%- endif %}{% endfor %}
+    {%- endif %}
+    {%- endfor %}
+  </ul>
+</section>
