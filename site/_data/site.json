@@ -20,16 +20,12 @@
       "url": "/explain/"
     },
     {
-      "label": "Projects",
-      "url": "/projects/"
+      "label": "Work",
+      "url": "/work/"
     },
     {
       "label": "About",
       "url": "/about/"
-    },
-    {
-      "label": "Work",
-      "url": "/work/"
     }
   ],
   "analyticsToken": ""

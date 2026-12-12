@@ -3,6 +3,8 @@ layout: layouts/base.njk
 title: "Work"
 description: "Architecture and engineering leadership for teams putting AI agents into production."
 permalink: /work/
+# Nunjucks first, for the list of projects from _data/building.json.
+templateEngineOverride: njk,md
 ---
 
 <section class="container page">
@@ -35,6 +37,13 @@ Each step came from the work I delivered in the step before.
 - **An AngularJS to Angular migration.** I built the proof of concept for a hybrid application, took it to production, and trained the developers who carried the migration.
 - **Coaching developers.** At Go My Code I coached developers, wrote their starting boilerplate and reviewed their code.
 - **Products from zero.** I founded and shipped products of my own: a gym booking platform with mobile apps and payments, a medical appointments app, and a tweet indexing pipeline on ElasticSearch.
+
+## What I built
+
+{% for item in building -%}
+- **[{{ item.name }}]({{ item.url }})**. {{ item.desc }}
+{% endfor %}
+The products that came before are on [Projects](/projects/).
 
 ## How I explain things
 

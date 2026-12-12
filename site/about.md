@@ -20,6 +20,16 @@ I'm **Aymen Labidi**, Architect & Engineering Manager at **[Inetum](https://www.
 
 How my work grew, from a five-day mission to a team of 20, is on the [Work](/work/) page.
 
+## Reading
+
+<ul class="about-shelf">
+{%- for item in books | limit(6) %}
+<li><a href="/reading/" tabindex="-1" aria-hidden="true"><img src="{{ item.cover }}" alt="" width="200" height="300" loading="lazy"></a></li>
+{%- endfor %}
+</ul>
+
+What is on my shelf, on the [Reading](/reading/) page.
+
 ## Events
 
 <div class="events">

@@ -1219,7 +1219,7 @@ a.lesson-btn { text-decoration: none; display: inline-block; }
 /* Below this the name cannot fit beside the nav without shrinking the type
    past legibility, so the avatar stands alone. Inner pages carry "Aymen."
    where the home page carries none, so they are what sets this threshold. */
-@media (max-width: 384px) {
+@media (max-width: 359px) {
   .brand-name { display: none; }
 }
 
@@ -2269,7 +2269,7 @@ html[lang="ar"] .course-art svg text { font-family: "IBM Plex Sans Arabic", var(
   .header-inner:has(.lang-switch) .site-nav a { font-size: 0.68rem; }
   .header-inner:has(.lang-switch) .site-nav .lang-switch { padding-left: 0.35rem; padding-right: 0.35rem; }
 }
-@media (max-width: 389px) {
+@media (max-width: 359px) {
   body:not(.is-course) .header-inner:has(.lang-switch) .brand-name { display: none; }
 }
 /* Without script the steps are a numbered list: the numbers sit on the right. */
@@ -2334,3 +2334,12 @@ html[dir="rtl"] .lesson-steps { padding-left: 0; padding-right: 1.2rem; }
   .container.learn-page { max-width: 70rem; }
   .learn-page .course-grid { grid-template-columns: repeat(3, 1fr); }
 }
+
+/* About: a row of covers from the shelf, linking to the Reading page. */
+.about-shelf, .prose .about-shelf { list-style: none; margin: 0.6rem 0 0.8rem; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.6rem; }
+.about-shelf li { margin: 0; }
+.about-shelf img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 3px; box-shadow: 0 4px 12px -6px color-mix(in srgb, var(--text) 40%, transparent); }
+.about-shelf a:hover img { outline: 1px solid var(--accent); }
+@media (max-width: 560px) { .about-shelf { grid-template-columns: repeat(3, 1fr); } }
+/* Writing: the way to the notes. */
+.notes-hint { margin: 0.3rem 0 0; font-size: 0.9rem; color: var(--text-muted); }
