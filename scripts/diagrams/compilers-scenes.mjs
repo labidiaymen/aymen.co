@@ -26,7 +26,7 @@ const box = (x, y, w, h, cls = "") =>
 // The Arabic page, if one is written, reuses the drawings with its own labels.
 // Numbers and format names stay as they are. A label that mixes Arabic and
 // Latin is wrapped in an RTL isolate, because the scenes are laid out left to right.
-const AR = process.argv.includes("--ar") ? {} : {};
+const AR = process.argv.includes("--ar") ? {"text": "نص", "machine code": "كود الآلة", "chip": "شريحة", "tokens": "الوحدات", "tree": "الشجرة", "type check": "فحص الأنواع", "interpreter": "المفسّر", "on every run": "في كل تشغيل", "compiler": "المترجم", "once, when you build": "مرة واحدة، عند البناء", "runs alone": "يعمل وحده", "virtual": "آلة", "machine": "افتراضية", "a program that": "برنامج", "plays the chip": "يؤدّي دور الشريحة", "each instruction simulated on every run": "كل تعليمة تُحاكى في كل تشغيل", "tsc checks and erases the types": "&#x2067;&#x2066;tsc&#x2069; يفحص الأنواع ويمحوها&#x2069;", "the output is another language": "الناتج لغة أخرى", "hot loop": "حلقة ساخنة", "optimizing compiler": "مترجم مُحسِّن", "what you ship": "ما تنشره", "your code": "كودك", "garbage collector": "جامع القمامة", "the runtime runs beside your code": "بيئة التشغيل تعمل بجانب كودك", "ahead of time": "مسبقًا", "just in time": "عند التشغيل", "engine compiles on the user's machine": "المحرّك يترجم على جهاز المستخدم", "handbook": "الدليل"} : {};
 const tx = (x, y, s, cls = "dg-label", a = "middle") => (s = AR[s] ?? s, `<text class="${cls}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`);
 function head(x, y, dx, dy, cls = "dg-line") {
   const len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, s = 7, w = 5;
