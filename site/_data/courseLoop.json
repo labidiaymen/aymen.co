@@ -1,8 +1,12 @@
 [
   "/explain/inference/",
   "/explain/embeddings/",
+  "/explain/rag/",
   "/explain/mixture-of-experts/",
+  "/explain/quantization/",
   "/explain/llm-gateway/",
+  "/explain/tool-calling/",
+  "/explain/mcp/",
   "/explain/coding-agent/",
   "/explain/output-filters/",
   "/explain/agent-platform/"

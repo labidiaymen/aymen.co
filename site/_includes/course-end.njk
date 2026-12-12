@@ -12,7 +12,8 @@
 {%- if endAt != -1 %}
 {%- for k in range(1, endLoop.length) %}
 {%- set url = endLoop[(endAt + k) % endLoop.length] %}
-{%- for item in collections.all %}{% if item.url == url %}
+{#- A published page never points at a draft. A draft may point at anything. #}
+{%- for item in collections.all %}{% if item.url == url and (unlisted or not item.data.unlisted) %}
 {%- if not endNext %}{% set endNext = item %}{% else %}{% set endOthers = (endOthers.push(item), endOthers) %}{% endif %}
 {%- endif %}{% endfor %}
 {%- endfor %}
