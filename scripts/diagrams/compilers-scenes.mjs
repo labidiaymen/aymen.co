@@ -1,4 +1,4 @@
-// One animated scene per slide of the lesson "Interpreters, compilers and Lumen".
+// One animated scene per slide of the lesson "How interpreters and compilers work".
 //   node scripts/diagrams/compilers-scenes.mjs > scenes.html
 //   node scripts/diagrams/compilers-scenes.mjs --ar > scenes-ar.html   (Arabic labels)
 //
@@ -66,6 +66,7 @@ scenes.push(
   at(1.7, tx(85, 194, "text", "dg-sub") + tx(304, 194, "machine code", "dg-sub"))
 );
 
+
 // 2. Reading the code: text, then tokens, then a tree.
 {
   const toks = ["let", "x", "=", "2", "+", "3"];
@@ -85,6 +86,7 @@ scenes.push(
   );
 }
 
+
 // 3. The interpreter runs the code as it reads it, every time.
 scenes.push(
   page(20, 50, 120, 96, "main.ts", ["let x = 2 + 3;", "print(x);"], 0) +
@@ -94,6 +96,7 @@ scenes.push(
   at(1.8, `<path class="dg-line dg-runtime sd" pathLength="1" d="M254,132 Q254,176 200,176 Q140,176 140,150"/>` + head(140, 150, 0, -1, "dg-line dg-runtime")) +
   at(2.2, tx(254, 204, "on every run", "dg-sub"))
 );
+
 
 // 4. The compiler translates once, and the chip runs the result.
 scenes.push(
@@ -107,7 +110,30 @@ scenes.push(
   at(2.5, tx(338, 162, "runs alone", "dg-sub"))
 );
 
-// 5. JavaScript in V8: interpreted first, hot loops compiled while it runs.
+
+// 5. Bytecode and a virtual machine: a program plays the chip.
+scenes.push(
+  page(4, 50, 122, 96, "main.ts", ["let x = 2 + 3;"], 0) +
+  at(0.4, arrow(130, 98, 144, 98)) +
+  at(0.6, box(148, 74, 96, 48) + tx(196, 103, "bytecode", "dg-label")) +
+  at(1.0, arrow(248, 98, 268, 98)) +
+  at(1.3, box(272, 58, 120, 80, "dg-human") + tx(332, 92, "virtual", "dg-label dg-human-text") + tx(332, 112, "machine", "dg-label dg-human-text")) +
+  at(1.8, tx(332, 162, "a program that", "dg-sub") + tx(332, 178, "plays the chip", "dg-sub")) +
+  at(2.2, tx(196, 214, "each instruction simulated on every run", "dg-sub"))
+);
+
+// 6. Compiling to another language: TypeScript out as JavaScript.
+scenes.push(
+  page(8, 50, 120, 112, "main.ts", ["let x: number", "&#160;&#160;= 2 + 3;"], 0) +
+  at(0.5, arrow(132, 106, 152, 106)) +
+  at(0.8, box(156, 82, 90, 48, "dg-human") + tx(201, 111, "tsc", "dg-label dg-human-text")) +
+  at(1.2, arrow(250, 106, 270, 106)) +
+  page(274, 50, 118, 112, "main.js", ["let x", "&#160;&#160;= 2 + 3;"], 1.4) +
+  at(2.0, tx(201, 196, "tsc checks and erases the types", "dg-sub")) +
+  at(2.4, tx(201, 220, "the output is another language", "dg-sub"))
+);
+
+// 7. JavaScript in V8: interpreted first, hot loops compiled while it runs.
 scenes.push(
   at(0, box(8, 80, 86, 44) + tx(51, 107, "bytecode", "dg-label")) +
   at(0.4, arrow(98, 102, 116, 102)) +
@@ -120,7 +146,8 @@ scenes.push(
   at(2.5, arrow(325, 154, 325, 182) + tx(325, 206, "machine code", "dg-sub"))
 );
 
-// 6. The runtime ships with the program.
+
+// 8. The runtime ships with the program.
 scenes.push(
   at(0, box(20, 30, 360, 170, "dg-runtime") + tx(200, 52, "what you ship", "dg-sub")) +
   at(0.5, box(40, 70, 100, 40, "dg-human") + tx(90, 95, "your code", "dg-label dg-human-text")) +
@@ -130,68 +157,19 @@ scenes.push(
   at(2.0, tx(200, 226, "the runtime runs beside your code", "dg-sub"))
 );
 
-// 7. Lumen keeps the syntax and drops what needs a runtime.
-{
-  const gone = ["eval", "prototypes", "dynamic shapes"];
-  let g = "";
-  gone.forEach((s, i) => {
-    const y = 62 + i * 50;
-    g += at(1.0 + i * 0.3, box(236, y, 140, 34, "dg-ghost") + tx(306, y + 22, s, "dg-sub")) +
-      at(1.5 + i * 0.3, line(244, y + 17, 368, y + 17, "dg-line dg-stop"));
-  });
-  scenes.push(
-    page(20, 50, 160, 140, "main.ts", ["interface Point {", "&#160;&#160;x: int;", "&#160;&#160;y: int;", "}"], 0, "dg-human") +
-    g +
-    at(2.6, tx(306, 226, "left out", "dg-sub"))
-  );
-}
 
-// 8. Lumen writes Zig, and Zig compiles it to a native binary.
-{
-  const step = (x, s, cls, d) => at(d, box(x, 82, 68, 40, cls) + tx(x + 34, 107, s, cls ? "dg-label dg-human-text" : "dg-label"));
-  scenes.push(
-    step(6, "main.ts", "", 0) +
-    at(0.3, arrow(76, 102, 84, 102)) +
-    step(86, "Lumen", "dg-human", 0.5) +
-    at(0.8, arrow(156, 102, 164, 102)) +
-    step(166, "main.zig", "", 1.0) +
-    at(1.3, arrow(236, 102, 244, 102)) +
-    step(246, "Zig", "", 1.5) +
-    at(1.8, arrow(316, 102, 324, 102)) +
-    step(326, "main", "dg-human", 2.0) +
-    at(2.4, tx(121, 150, "type-checks, emits Zig", "dg-sub") + tx(326, 150, "native binary", "dg-sub"))
-  );
-}
-
-// 9. What is left: one executable, nothing inside it but the program.
-{
-  const gone = ["VM", "interpreter", "Node"];
-  let g = "";
-  gone.forEach((s, i) => {
-    const x = 214 + i * 0;
-    const y = 50 + i * 54;
-    g += at(1.0 + i * 0.3, box(250, y, 120, 36, "dg-ghost") + tx(310, y + 23, s, "dg-sub")) +
-      at(1.4 + i * 0.3, line(258, y + 18, 362, y + 18, "dg-line dg-stop"));
-  });
-  scenes.push(
-    page(30, 60, 140, 110, "main", [], 0, "dg-human") +
-    at(0.5, tx(100, 124, "0101", "dg-label")) +
-    g +
-    at(2.6, tx(100, 204, "one executable", "dg-sub"))
-  );
-}
-
-// 10. The trade-off: machine code is built for one target at a time.
+// 9. The trade-off: machine code fits one chip, a JIT compiles on the user's machine.
 scenes.push(
-  page(20, 80, 100, 72, "main.ts", [], 0) +
-  at(0.5, arrow(126, 104, 176, 52) + arrow(126, 116, 176, 116) + arrow(126, 128, 176, 180)) +
-  at(0.9, box(182, 32, 200, 40) + tx(282, 57, "x86_64 Linux", "dg-label")) +
-  at(1.1, box(182, 96, 200, 40) + tx(282, 121, "arm64 macOS", "dg-label")) +
-  at(1.3, box(182, 160, 200, 40, "dg-human") + tx(282, 185, "WebAssembly", "dg-label dg-human-text")) +
-  at(1.9, tx(200, 226, "one build for each target", "dg-sub"))
+  at(0, tx(20, 40, "ahead of time", "dg-sub", "start")) +
+  page(20, 52, 84, 60, "main", [], 0.2) +
+  at(0.6, arrow(108, 72, 150, 72) + box(154, 52, 92, 40) + tx(200, 77, "x86", "dg-label")) +
+  at(0.9, arrow(108, 92, 150, 120) + box(154, 104, 92, 40, "dg-ghost") + tx(200, 129, "ARM", "dg-sub")) +
+  at(1.3, cross(266, 124, 9)) +
+  at(1.8, tx(20, 176, "just in time", "dg-sub", "start")) +
+  at(2.0, box(20, 188, 360, 40, "dg-human") + tx(200, 213, "engine compiles on the user's machine", "dg-label dg-human-text"))
 );
 
-// 11. Read further.
+// 10. Read further.
 {
   const paper = (x, y, name, sub, d) => at(d,
     box(x, y, 104, 128) + `<path class="dg-line" d="M${x + 80},${y} L${x + 104},${y + 24}"/>` +
@@ -201,7 +179,7 @@ scenes.push(
   scenes.push(
     paper(20, 46, "Crafting", "Interpreters", 0) +
     paper(148, 46, "V8", "Ignition", 0.3) +
-    paper(276, 46, "Lumen", "the compiler", 0.6)
+    paper(276, 46, "TypeScript", "handbook", 0.6)
   );
 }
 

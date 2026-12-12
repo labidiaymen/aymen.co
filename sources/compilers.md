@@ -1,10 +1,9 @@
-# Interpreters, compilers and Lumen
+# How interpreters and compilers work
 
 Page: `site/explain/compilers.njk`. Drawings: `scripts/diagrams/compilers-scenes.mjs`.
 
 Sources read on 2026-12-12. The web pages change, so check them again before
-editing a slide. The Lumen slides rest on Aymen's own post and on the Lumen
-site, which he writes.
+editing a slide. Lumen is kept out of this course on purpose: it gets its own.
 
 - CI: Robert Nystrom, Crafting Interpreters, chapter 2, "A Map of the Territory". https://craftinginterpreters.com/a-map-of-the-territory.html
 - V8L: V8 blog, "Launching Ignition and TurboFan", 15 May 2017. https://v8.dev/blog/launching-ignition-and-turbofan
@@ -13,9 +12,6 @@ site, which he writes.
 - NODE: Node.js, Introduction to Node.js. https://nodejs.org/en/learn/getting-started/introduction-to-nodejs
 - MDN: MDN, Memory management. https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Memory_management
 - TS: TypeScript handbook, TypeScript for the New Programmer. https://www.typescriptlang.org/docs/handbook/typescript-from-scratch.html
-- ZIG: Zig, language overview. https://ziglang.org/learn/overview/
-- LUM: Lumen home page. https://lumen-lang.org/
-- POST: Aymen's post, "Lumen - Write TypeScript, Compile to a native binary". `site/posts/lumen-write-typescript-compile-to-a-native-binary.md`
 
 | # | Slide | Claim | Source | Passage |
 |---|---|---|---|---|
@@ -30,26 +26,18 @@ site, which he writes.
 | 3 | The interpreter | The interpreter has to be there every time the program runs. | CI | "If the language is run inside an interpreter or VM, then the runtime lives there." |
 | 4 | The compiler | A compiler translates the code into another form and does not run it. | CI | "When we say a language implementation “is a compiler”, we mean it translates source code to some other form but doesn’t execute it. The user has to take the resulting output and run it themselves." |
 | 4 | The compiler | Machine code is loaded straight onto the chip. | CI | "If we generate real machine code, we get an executable that the OS can load directly onto the chip." |
-| 5 | JavaScript does both | V8 is the engine of Chrome and Node.js. | NODE | "Node.js runs the V8 JavaScript engine, the core of Google Chrome, outside of the browser." |
-| 5 | JavaScript does both | V8 runs JavaScript as bytecode in its interpreter, Ignition, and TurboFan is its optimizing compiler. | V8L, V8I | V8L: "The new pipeline is built upon Ignition, V8’s interpreter, and TurboFan, V8’s newest optimizing compiler." / "Ignition’s bytecode can be used to generate optimized machine code with TurboFan directly". V8I: "V8 features an interpreter called Ignition." |
-| 5 | JavaScript does both | A hot loop is turned into machine code while the program runs. | SP | "currently this happens when an interpreted function is inside a hot loop (where it tiers-up to optimized code for that loop)" |
-| 5 | JavaScript does both | This is called just-in-time compilation. | CI | "Naturally enough, this is called just-in-time compilation." |
-| 6 | The runtime ships too | A program needs a runtime, such as a garbage collector. | CI | "if the language automatically manages memory, we need a garbage collector going in order to reclaim unused bits." / "All of this stuff is going at runtime, so it’s called, appropriately, the runtime." |
-| 6 | The runtime ships too | JavaScript frees unused memory with a garbage collector. | MDN | "JavaScript automatically allocates memory when objects are created and frees it when they are not used anymore (garbage collection)." |
-| 6 | The runtime ships too | TypeScript's compiler checks the types and erases them. | TS | "once TypeScript’s compiler is done with checking your code, it erases the types to produce the resulting “compiled” code." |
-| 6 | The runtime ships too | The JavaScript runs on Node.js, with V8 and its garbage collector. | NODE, MDN | NODE: "Node.js runs the V8 JavaScript engine". The drawing names the three parts. |
-| 7 | Lumen keeps the syntax | Lumen is a language Aymen is building. | POST | "Recently I've been designing a programming language." |
-| 7 | Lumen keeps the syntax | It reads TypeScript syntax and checks every type when the program is built. | LUM | "Lumen type‑checks familiar TypeScript syntax and compiles it straight to a small, dependency‑free executable." / "Locals and return types infer; nothing is any." |
-| 7 | Lumen keeps the syntax | A static subset: no prototypes, eval or dynamic shapes. | LUM, POST | LUM: "A predictable static subset of TypeScript: no prototypes, no eval, no dynamic shapes." |
-| 8 | Lumen writes Zig | Lumen emits Zig, and Zig compiles it to a native binary. | POST | "Lumen type-checks familiar TypeScript syntax, emits Zig, and compiles that straight to a small, dependency-free native binary." / "Zig is the backend. Your TypeScript is type-checked, emitted as Zig, and compiled to a native binary from there." |
-| 8 | Lumen writes Zig | Generics become specialized code for each type. | POST, LUM | POST: "Generics are monomorphized. Write once over a type parameter, and each instantiation compiles to specialized code." LUM: "generics monomorphized at compile time with no boxing." |
-| 8 | Lumen writes Zig | Closures keep their variables on the heap, with no garbage collector. | POST | "Closures compile. Capture your locals, and they get lowered to a heap environment, with no garbage collector waiting behind them." |
-| 9 | What is left | One small executable with no dependencies, and no VM, interpreter or Node.js inside. | LUM | "compiles it straight to a small, dependency‑free executable. No VM, no interpreter, no Node." |
-| 9 | What is left | `lumen compile main.ts`, then `./main`. | LUM | "lumen compile main.ts && ./main" |
-| 10 | The trade-off | Machine code is built for one target. | CI | "If your compiler targets x86 machine code, it’s not going to run on an ARM device." |
-| 10 | The trade-off | Lumen builds for another target with `--target`. | LUM | "Name a target with --target and ask for --static to get a self-contained binary that runs anywhere" |
-| 10 | The trade-off | The same source can compile to WebAssembly. | POST | "Lumen compiles to a native binary, or to WebAssembly, from the same source." |
-| 10 | The trade-off | V8 still wins on loops that allocate millions of short-lived objects. | LUM | "Where V8 wins today: loops that allocate millions of throwaway objects, since Lumen has no generational garbage collector." |
-| 10 | Drawing | x86_64 Linux and arm64 macOS as targets. | LUM | "The script installs on macOS and Linux (x86_64 and arm64)" |
-
-Zig's own role (ZIG): "Cross-compiling is a first-class use case. Zig builds for all supported targets independently of the host." Not on a slide yet.
+| 5 | Bytecode and virtual machines | Bytecode is instructions for a chip that does not exist. A virtual machine is a program that plays that chip. | CI | "Instead of instructions for some real chip, they produced code for a hypothetical, idealized machine." / "we generally call it bytecode" / "Or you can write a virtual machine (VM), a program that emulates a hypothetical chip supporting your virtual architecture at runtime." |
+| 5 | Bytecode and virtual machines | Slower than machine code, because every instruction is simulated each time. | CI | "Running bytecode in a VM is slower than translating it to native code ahead of time because every instruction must be simulated at runtime each time it executes." |
+| 6 | Compiling to another language | TypeScript's compiler checks the types, erases them, and outputs JavaScript. | TS | "once TypeScript’s compiler is done with checking your code, it erases the types to produce the resulting “compiled” code." / "TypeScript never changes the runtime behavior of JavaScript code." |
+| 6 | Compiling to another language | Compilers that output C have a long history, and a C compiler finishes the job. | CI | "there began a long tradition of compilers that produced C as their output language." / "If you have some existing generic IR to target, you could bolt your front end onto that." |
+| 7 | JavaScript does both | V8 is the engine of Chrome and Node.js. | NODE | "Node.js runs the V8 JavaScript engine, the core of Google Chrome, outside of the browser." |
+| 7 | JavaScript does both | V8 runs JavaScript as bytecode in its interpreter, Ignition, and TurboFan is its optimizing compiler. | V8L, V8I | V8L: "The new pipeline is built upon Ignition, V8’s interpreter, and TurboFan, V8’s newest optimizing compiler." / "Ignition’s bytecode can be used to generate optimized machine code with TurboFan directly". V8I: "V8 features an interpreter called Ignition." |
+| 7 | JavaScript does both | A hot loop is turned into machine code while the program runs. | SP | "currently this happens when an interpreted function is inside a hot loop (where it tiers-up to optimized code for that loop)" |
+| 7 | JavaScript does both | This is called just-in-time compilation. | CI | "Naturally enough, this is called just-in-time compilation." |
+| 8 | The runtime ships too | A program needs a runtime, such as a garbage collector. | CI | "if the language automatically manages memory, we need a garbage collector going in order to reclaim unused bits." / "All of this stuff is going at runtime, so it’s called, appropriately, the runtime." |
+| 8 | The runtime ships too | JavaScript frees unused memory with a garbage collector. | MDN | "JavaScript automatically allocates memory when objects are created and frees it when they are not used anymore (garbage collection)." |
+| 8 | The runtime ships too | A fully compiled language puts its runtime in the executable. In an engine, the runtime lives there. | CI | "In a fully compiled language, the code implementing the runtime gets inserted directly into the resulting executable." / "If the language is run inside an interpreter or VM, then the runtime lives there." |
+| 8 | The runtime ships too | A TypeScript program runs with Node.js, V8 and its garbage collector. | NODE, MDN | NODE: "Node.js runs the V8 JavaScript engine". MDN: "frees it when they are not used anymore (garbage collection)." |
+| 9 | The trade-off | Machine code is built for one chip. x86 code does not run on ARM. | CI | "If your compiler targets x86 machine code, it’s not going to run on an ARM device." |
+| 9 | The trade-off | A JIT compiles when the program loads on the user's machine, for that chip. | CI | "On the end user’s machine, when the program is loaded — either from source in the case of JS, or platform-independent bytecode for the JVM and CLR — you compile it to native code for the architecture their computer supports." |
+| 9 | The trade-off | The engine ships with every program. | CI | "If the language is run inside an interpreter or VM, then the runtime lives there." |

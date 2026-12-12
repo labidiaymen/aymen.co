@@ -44,4 +44,4 @@ cover republishing them in a public repository. `fetch.sh` downloads them and
 | What is an LLM gateway | `llm-gateway.md` | https://aymen.co/explain/llm-gateway/ |
 | How a coding agent works | `coding-agent.md` | https://aymen.co/explain/coding-agent/ |
 | How output filters for coding agents work | `output-filters.md` | https://aymen.co/explain/output-filters/ |
-| Interpreters, compilers and Lumen | `compilers.md` | https://aymen.co/explain/compilers/ |
+| How interpreters and compilers work | `compilers.md` | https://aymen.co/explain/compilers/ |
