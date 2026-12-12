@@ -9,5 +9,6 @@
   "/explain/embeddings/",
   "/explain/rag/",
   "/explain/inference/",
-  "/explain/quantization/"
+  "/explain/quantization/",
+  "/explain/compilers/"
 ]
