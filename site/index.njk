@@ -17,6 +17,14 @@ layout: layouts/base.njk
     that compiles to a native binary
     · shipping code with AI agents at <span class="nw"><a href="/ai/nuraly-how-we-ship-code-with-ai-agents/">Nuraly</a></span>
   </p>
+  {#- Open letters: every listed post with `format: letter`, newest first. -#}
+  {%- set letters = [] %}
+  {%- for post in collections.posts %}{% if post.data.format == "letter" %}{% set letters = (letters.push(post), letters) %}{% endif %}{% endfor %}
+  {%- if letters.length %}
+  <p class="intro-currently intro-letters">{{ "Open letter" if letters.length == 1 else "Open letters" }}:
+    {%- for post in letters %} <a href="{{ post.url }}">{{ post.data.title }}</a>{% if not loop.last %} ·{% endif %}{% endfor %}
+  </p>
+  {%- endif %}
 </section>
 
 {#- Hand-picked posts live in _data/picks.json, shared with the About page.
@@ -102,32 +110,6 @@ layout: layouts/base.njk
     {%- endif %}{% endfor %}{% endfor %}
   </ul>
 </section>
-
-{#- Open letters: every listed post with `format: letter`, newest first.
-    The salutation says who it is addressed to. -#}
-{%- set letters = [] %}
-{%- for post in collections.posts %}{% if post.data.format == "letter" %}{% set letters = (letters.push(post), letters) %}{% endif %}{% endfor %}
-{%- if letters.length %}
-<section class="container home-section">
-  <h2 class="rule-heading">Open letters</h2>
-  <ul class="post-list home-letters">
-    {%- for post in letters %}
-    <li class="post-row">
-      <a class="note-compact" href="{{ post.url }}">
-        <span class="note-compact-row">
-          <span class="post-row-title">{{ post.data.title }}</span>
-          <span class="post-row-leader" aria-hidden="true"></span>
-          <span class="post-row-meta">{{ post.date | readableDate }}</span>
-        </span>
-        {%- if post.data.salutation %}
-        <span class="note-snippet">{{ post.data.salutation | replace(",", "") }}</span>
-        {%- endif %}
-      </a>
-    </li>
-    {%- endfor %}
-  </ul>
-</section>
-{%- endif %}
 
 <section class="container home-section">
   <h2 class="rule-heading">More writing</h2>
