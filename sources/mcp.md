@@ -35,3 +35,17 @@ that difference.
 | 9 | A person can say no | The model decides when to call a tool. | TOOLS | "Tools in MCP are designed to be **model-controlled**, meaning that the language model can discover and invoke tools automatically" |
 | 9 | A person can say no | Show which tools are exposed and when one runs. A person can always deny. | TOOLS | "there **SHOULD** always be a human in the loop with the ability to deny tool invocations." / "Provide UI that makes clear which tools are being exposed to the AI model" / "Insert clear visual indicators when tools are invoked" |
 | 9 | A person can say no | Connecting a server gives its text to the model. | TOOLS | each tool carries a "description" that the client passes on, and "clients MUST consider tool annotations to be untrusted unless they come from trusted servers." Same rule in the spec overview: "descriptions of tool behavior such as annotations should be considered untrusted, unless obtained from a trusted server." |
+
+## Arabic translation
+
+`site/ar/explain/mcp.njk` translates the same 10 slides into Arabic. It
+makes no claim the English slides do not make, so the rows above cover it. The
+translation was written by Claude on 2026-12-12 and is not yet reviewed by
+Aymen. Host, client and server are المضيف, العميل and الخادم, with the English
+word in brackets the first time. Tools, resources and prompts are الأدوات,
+الموارد and القوالب, also with the English in brackets. Kept in English: MCP,
+`tools/list`, `tools/call`, JSON-RPC, HTTP POST, stdio, OAuth, token (as رمز
+with the English in brackets), Claude Code, VS Code, and the titles of the
+sources. In the drawings, the hidden instruction of the poisoning example stays
+in English, as the attacker writes it. "Code" is الكود, the word developers
+say, not الشيفرة (Aymen, 2026-12-12).
