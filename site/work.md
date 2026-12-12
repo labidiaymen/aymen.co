@@ -16,7 +16,9 @@ I am an architect and engineering manager at Inetum. I stay hands-on: I build th
 
 ## How the work grew
 
-I started programming at 15. In 2010 I launched my first open source project, a CMS. I started working in 2015, and I founded my first startup in 2016.
+I started programming in 2005, at 15.
+
+In 2010 I launched my first open source project, a CMS. I started working in 2015, and I founded my first startup in 2016.
 
 In 2018 I joined a client for a five-day technical consulting mission. They asked me to stay for three months. I stayed for a year.
 
