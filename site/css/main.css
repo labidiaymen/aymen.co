@@ -2250,11 +2250,8 @@ html[lang="ar"] .course-kicker,
 html[lang="ar"] .course-start,
 html[lang="ar"] .course-art svg text { font-family: "IBM Plex Sans Arabic", var(--sans); letter-spacing: 0; text-transform: none; }
 /* The language switch is one more item in the row. On a phone the page that
-   carries it drops the wordmark, as narrower screens already do. */
+   carries it sets the row tighter so the name still fits. */
 @media (max-width: 480px) {
-  .header-inner:has(.lang-switch) .brand-name { display: none; }
-}
-@media (max-width: 400px) {
   .header-inner:has(.lang-switch) .site-nav { gap: 0.35rem; }
   .header-inner:has(.lang-switch) .site-nav a { font-size: 0.7rem; }
 }
@@ -2262,4 +2259,16 @@ html[lang="ar"] .course-art svg text { font-family: "IBM Plex Sans Arabic", var(
   .header-inner:has(.lang-switch) .site-nav { gap: 0.25rem; }
   .header-inner:has(.lang-switch) .site-nav a { font-size: 0.66rem; }
   .header-inner:has(.lang-switch) .site-nav .lang-switch { padding-left: 0.4rem; padding-right: 0.4rem; }
+}
+/* Between the point where the name hides (384px) and the larger phones, six
+   items and the name share the row, so the setting goes one step tighter. */
+@media (min-width: 385px) and (max-width: 400px) {
+  .site-nav { gap: 0.45rem; }
+  .site-nav a { font-size: 0.74rem; }
+  .header-inner:has(.lang-switch) .site-nav { gap: 0.3rem; }
+  .header-inner:has(.lang-switch) .site-nav a { font-size: 0.68rem; }
+  .header-inner:has(.lang-switch) .site-nav .lang-switch { padding-left: 0.35rem; padding-right: 0.35rem; }
+}
+@media (max-width: 389px) {
+  body:not(.is-course) .header-inner:has(.lang-switch) .brand-name { display: none; }
 }
