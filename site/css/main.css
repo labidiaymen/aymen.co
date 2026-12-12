@@ -2353,3 +2353,16 @@ html[dir="rtl"] .lesson-steps { padding-left: 0; padding-right: 1.2rem; }
 @media (max-width: 560px) { .about-shelf { grid-template-columns: repeat(3, 1fr); } }
 /* Writing: the way to the notes. */
 .notes-hint { margin: 0.3rem 0 0; font-size: 0.9rem; color: var(--text-muted); }
+
+/* About opens on a profile line: the round photo, then the name and the role.
+   The text below reads in the serif, like an article. */
+.about-head { display: flex; align-items: center; gap: 1.25rem; }
+.about-head h1 { margin: 0 0 0.3rem; }
+.about-role { margin: 0; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.02em; color: var(--text-muted); line-height: 1.5; }
+.about-head .about-photo { float: none; flex: none; width: 5.5rem; height: 5.5rem; margin: 0; shape-outside: none; }
+.prose .about-prose, .about-prose { font-family: var(--serif); font-size: 1.12rem; }
+@media (max-width: 560px) {
+  .about-head { gap: 1rem; }
+  .about-head .about-photo { width: 4.5rem; height: 4.5rem; margin: 0; }
+  .about-head h1 { font-size: 1.9rem; }
+}

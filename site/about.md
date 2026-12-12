@@ -9,12 +9,14 @@ templateEngineOverride: njk,md
 ---
 
 <section class="container page about-page">
-<header class="page-head">
-<h1>About</h1>
+<header class="page-head about-head">
+<img class="about-photo" src="/images/avatar.jpg" alt="" width="128" height="128">
+<div>
+<h1>Aymen Labidi</h1>
+<p class="about-role">Architect &amp; Engineering Manager at Inetum · Founder of Nuraly</p>
+</div>
 </header>
 <div class="prose about-prose">
-
-<img class="about-photo" src="/images/avatar.jpg" alt="Aymen Labidi" width="128" height="128">
 
 I'm **Aymen Labidi**, Architect & Engineering Manager at **[Inetum](https://www.inetum.com/)**, where I lead a team of 20, and founder of **Nuraly**. I work on what it actually takes to run **AI agents in production**, beyond the demo. On the side I build [Lumen](https://github.com/lumen-lang-org/lumen), a language that compiles TypeScript syntax to native binaries, and [Sustain](https://github.com/sustainland/sustain), a framework that barely uses dependencies.
 
