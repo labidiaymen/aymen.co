@@ -16,3 +16,15 @@ Page: `site/learn/inference.njk`. Drawings: `scripts/diagrams/inference-scenes.m
 | 7 | The agent loop | Prompt caching reuses the work on the unchanged part of the prompt. | https://platform.claude.com/docs/en/build-with-claude/prompt-caching | "On subsequent requests with the same prefix, cached content is reused automatically." |
 | 7 | The agent loop | "In an agent, the prompt grows much faster than the answer." | **ours** | Closing line. Needs Aymen's approval. |
 | 8 | Read further | Links to the four sources above. | | |
+
+## Arabic translation
+
+`site/ar/learn/inference.njk` translates the same 8 slides into Arabic. It
+makes no claim the English slides do not make, so the rows above cover it. The
+translation was written by Claude on 2026-12-12 and is not yet reviewed by
+Aymen. Technical terms stay in English: token, prompt, prefill, decode, KV
+cache, keys and values, GPU, batching, continuous batching, batch, prompt
+caching, Transformer. The example words in the drawings of slides 1 and 2
+("agent", "tokenization", "The cat sat on") stay in English, and the drawing
+labels write token as توكن. "Code" is الكود, the word developers say, not
+الشيفرة (Aymen, 2026-12-12).
