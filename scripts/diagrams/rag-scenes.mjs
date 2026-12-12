@@ -26,7 +26,12 @@ const box = (x, y, w, h, cls = "") =>
 // The Arabic page, when there is one, reuses the drawings with its own labels.
 // The scenes are drawn left to right, so a label that mixes Arabic and Latin
 // words goes in a right-to-left isolate (&#x2067; ... &#x2069;).
-const AR = process.argv.includes("--ar") ? {} : {};
+// The Arabic page reuses the drawings with its own labels. The scenes are laid
+// out left to right (.ls-scene is direction: ltr), so a label that mixes Arabic
+// and Latin is wrapped in a right-to-left isolate to keep its word order.
+const AR = process.argv.includes("--ar") ? {"question": "السؤال", "your documents": "مستنداتك", "search": "بحث", "passages": "المقاطع", "model": "النموذج", "context": "السياق", "document": "مستند", "chunk": "مقطع", "embed": "نموذج", "vector index": "&#x2067;فهرس الـ vectors&#x2069;", "once, before any question": "مرة واحدة، قبل أي سؤال", "nearest chunks": "أقرب المقاطع", "instructions": "التعليمات", "answer": "الإجابة", "the passage": "المقطع", "error": "خطأ", "keywords": "كلمات مفتاحية", "meaning": "المعنى", "merge": "دمج", "rerank": "ترتيب", "top chunks": "أفضل المقاطع", "ACME, Q2 2023": "&#x2067;ACME، الربع الثاني 2023&#x2069;", "revenue grew 3%": "&#x2067;نمت الإيرادات 3%&#x2069;", "which company?": "أي شركة؟", "ACME revenue?": "&#x2067;إيرادات ACME؟&#x2069;", "agent": "الوكيل", "read file": "قراءة ملف", "paths, links": "مسارات، روابط", "only what it needs": "ما يحتاجه فقط", "paper": "ورقة بحثية", "docs": "توثيق"} : {};
+// In Arabic the embedding model reads "نموذج" over "embedding", not "model" twice.
+const EMB = AR.embed ? "embedding" : "model";
 const tx = (x, y, s, cls = "dg-label", a = "middle") => (s = AR[s] ?? s, `<text class="${cls}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`);
 function head(x, y, dx, dy, cls = "dg-line") {
   const len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, s = 7, w = 5;
@@ -93,7 +98,7 @@ scenes.push(
   let s = at(0, page(14, 70, 70, 100, 7) + tx(49, 190, "document", "dg-sub"));
   s += at(0.5, arrow(90, 120, 116, 120));
   [0, 1, 2].forEach((i) => { s += at(0.7 + i * 0.2, box(120, 70 + i * 36, 56, 28) + tx(148, 89 + i * 36, "chunk", "dg-sub")); });
-  s += at(1.4, arrow(180, 120, 206, 120) + node(210, 96, 70, 48, "embed", "model"));
+  s += at(1.4, arrow(180, 120, 206, 120) + node(210, 96, 70, 48, "embed", EMB));
   s += at(1.9, arrow(284, 120, 306, 120));
   s += at(2.0, box(310, 50, 80, 140) + tx(350, 208, "vector index", "dg-sub"));
   [[330, 80], [362, 96], [340, 122], [370, 150], [328, 166]].forEach(([x, y], i) => { s += at(2.2 + i * 0.12, dot(x, y, i < 3 ? "dg-human" : "")); });
@@ -104,7 +109,7 @@ scenes.push(
 // 3. Search at question time: the question becomes a point, the nearest chunks come back.
 {
   let s = at(0, node(14, 30, 110, 40, "question"));
-  s += at(0.4, arrow(69, 74, 69, 102) + node(24, 106, 90, 48, "embed", "model"));
+  s += at(0.4, arrow(69, 74, 69, 102) + node(24, 106, 90, 48, "embed", EMB));
   s += at(0, box(224, 36, 160, 184) + tx(304, 236, "vector index", "dg-sub"));
   DOTS.forEach(([x, y], i) => { s += at(0.2 + i * 0.05, dot(x, y, "")); });
   s += at(1.0, arrow(118, 130, 286, 130, "dg-line dg-human"));

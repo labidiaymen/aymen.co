@@ -39,3 +39,16 @@ embeddings again.
 - Scene 0 (also the card art): question and documents, a search step, the passages into the prompt, the model.
 - Scene 7 uses the "ACME, Q2 2023" example from CR, shortened to "revenue grew 3%".
 - Scene 8 lists example paths ("docs/", "api.md", "tests/", "faq", "wiki"). They are illustrations, not from a source.
+
+## Arabic translation
+
+`site/ar/explain/rag.njk` translates the same 10 slides into Arabic. It makes
+no claim the English slides do not make, so the rows above cover it. The
+translation was written by Claude on 2026-12-12 and is not yet reviewed by
+Aymen. It uses the same Arabic words as the embeddings translation, so the two
+read as one sequence: مقطع for chunk and passage, السياق for context.
+Technical terms stay in English: RAG, retrieval-augmented generation,
+embedding, vector, prompt, tokens, reranker, wiki, Claude Code, and in the
+drawings BM25, TS-999 and the file paths. Paper and page titles stay in
+English. The ACME example is translated: «نمت الإيرادات بنسبة 3%». "Code" is
+الكود, the word developers say, not الشيفرة (Aymen, 2026-12-12).
