@@ -1,5 +1,5 @@
 ---
-title: "Each tool solves the problem of the person who built it"
+title: "Everybody built the same tool"
 seoTitle: "Open letter to the teams each building their own agent platform"
 date: 2026-12-12
 categories: ["ai"]
