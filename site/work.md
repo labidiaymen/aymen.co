@@ -1,0 +1,37 @@
+---
+layout: layouts/base.njk
+title: "Work with me"
+description: "Architecture and engineering leadership for teams putting AI agents into production."
+permalink: /work/
+unlisted: true
+---
+
+<section class="container page">
+<header class="page-head">
+<h1>Work with me</h1>
+</header>
+<div class="prose">
+
+I lead a team of 20 at Inetum, delivering for European clients. I stay hands-on: I build the proofs of concept and ship the modules the team reuses. On the side I build Nuraly, an agentic AI platform.
+
+## What I take on
+
+[To fill: the missions you offer. For example advisory, a workshop, or building a platform with a team.]
+
+## What I have done
+
+- **Architecture for a document suite.** I defined the architecture of a business document suite, moved it to micro-frontends, and validated the technical choices of the team.
+- **An AngularJS to Angular migration.** I built the proof of concept for a hybrid application, took it to production, and trained the developers who carried the migration.
+- **Coaching developers.** At Go My Code I coached developers, wrote their starting boilerplate and reviewed their code.
+- **Products from zero.** I founded and shipped products of my own: a gym booking platform with mobile apps and payments, a medical appointments app, and a tweet indexing pipeline on ElasticSearch.
+
+## How I explain things
+
+The [explainers](/explain/) are how I explain a system to a team: inference, embeddings, LLM gateways, coding agents. The [writing](/blog/) is what I learned running agents in production.
+
+## Contact
+
+Write to [labidi@aymen.co](mailto:labidi@aymen.co) or find me on [LinkedIn](https://www.linkedin.com/in/labidi-aymen/).
+
+</div>
+</section>
