@@ -6,20 +6,16 @@ categories: ["ai"]
 format: letter
 salutation: "To every team building its own agent platform,"
 signature: "Aymen"
-description: "We did not judge the technology. We judged how flexible each idea was."
+description: "The tools made for a single workflow did not pass, so we kept the platform."
 permalink: "/ai/open-letter-everyone-builds-an-agent-platform/"
 unlisted: true
 ---
 Everybody is building their own tool for agentic workflows. Each tool solves the problem of the person who built it.
 
-So we let everyone present their own idea.
+So we let everyone present their own idea, and asked the same two things of each one: could it work with the other tools, and could we build on top of it.
 
-We did not judge the technology. We judged how flexible each idea was: could it be integrated with the others, and could we build something on top of it.
+The tools made for a single workflow did not pass, so we kept the platform. It is a place to build workflows, with the tools to manage them.
 
-That removed the specific workflows from the list. We kept the platform: a place where we can build workflows, with a set of tools to manage everything around them.
-
-Then we discussed the architecture. We did not want something fancy that does everything and goes in every direction. We wanted something that matches our need, that we can adapt quickly, test, and give to people to test.
-
-We wanted to get out of the building cycle, and into a feedback loop with people who use the tool.
+Then we designed the architecture around our own need. It had to be simple enough to change quickly and to put in front of the people who would use it.
 
 Teams that keep building add features without shipping. They never learn which ones anyone needed.
