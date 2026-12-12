@@ -744,6 +744,7 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .lesson-steps {
   margin: 0;
   padding-left: 1.2rem;
+  padding-right: 0;
   font-family: var(--serif);
   font-size: 1.16rem;
   line-height: 1.65;
@@ -754,7 +755,7 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .lesson-steps p:last-child { margin-bottom: 0; }
 /* Live, the steps are slides in a row that snaps one at a time. */
 .lesson.is-live .lesson-steps {
-  list-style: none; padding-left: 0;
+  list-style: none; padding-left: 0; padding-right: 0;
   display: flex; align-items: flex-end;
   overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
   scrollbar-width: none;
@@ -2231,9 +2232,8 @@ html[lang="ar"] .lesson-menu-sec { font-family: "IBM Plex Sans Arabic", var(--sa
 html[lang="ar"] .lesson-menu-sec { padding-left: 0; padding-right: 0.9rem; }
 html[lang="ar"] .ls-scene,
 html[lang="ar"] .course-art-svg { direction: ltr; }
-html[lang="ar"] .lesson-steps { direction: ltr; }
-/* Safari aligns the slide text to the left of the left-to-right track unless
-   the side is named. */
+/* The track runs right to left, so the next slide comes in from the left.
+   Safari still needs the side of the text named. */
 html[lang="ar"] .lesson-steps > li { direction: rtl; text-align: right; }
 html[lang="ar"] code { direction: ltr; unicode-bidi: isolate; }
 html[dir="rtl"] .skip-link:not(:focus) { left: auto; right: -9999px; }
@@ -2272,3 +2272,5 @@ html[lang="ar"] .course-art svg text { font-family: "IBM Plex Sans Arabic", var(
 @media (max-width: 389px) {
   body:not(.is-course) .header-inner:has(.lang-switch) .brand-name { display: none; }
 }
+/* Without script the steps are a numbered list: the numbers sit on the right. */
+html[dir="rtl"] .lesson-steps { padding-left: 0; padding-right: 1.2rem; }
