@@ -12,7 +12,7 @@ unlisted: true
 </header>
 <div class="prose">
 
-I am an architect and engineering manager at Inetum. I stay hands-on: I build the proofs of concept and ship the modules the team reuses. On the side I build Nuraly, an agentic AI platform.
+I am an architect and engineering manager at Inetum. I stay hands-on: I build the proofs of concept and ship the modules the team reuses.
 
 ## How the work grew
 
@@ -21,6 +21,8 @@ In 2018 I joined a client for a five-day technical consulting mission. They aske
 Then a second client brought me in for a migration project. The migration was validated, and the client asked me to stay as their architect.
 
 I kept solving the problems that came up. Today I manage a team of 20.
+
+In parallel I build Nuraly, my own startup, an agentic AI platform. I treat it as research and development. What I learn there goes into the client work, so everybody benefits.
 
 Each step came from the work I delivered in the step before.
 
