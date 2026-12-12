@@ -11,7 +11,7 @@
   {
     "name": "Lumen",
     "url": "https://lumen-lang.org/",
-    "desc": "A statically typed, compiled language with TypeScript syntax that builds straight to a small, dependency-free native binary. No VM, no garbage collector, no runtime.",
+    "desc": "A statically typed, compiled language with TypeScript syntax that builds straight to a small, dependency-free native binary. No VM, no interpreter, no Node.",
     "source": "https://github.com/lumen-lang-org/lumen",
     "posts": [
       "/lumen/lumen-write-typescript-compile-to-a-native-binary/"

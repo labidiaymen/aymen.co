@@ -33,7 +33,7 @@ That's Lumen.
 
 ### What it actually is
 
-Lumen type-checks familiar TypeScript syntax, emits Zig, and compiles that straight to a small, dependency-free native binary. No VM. No garbage collector. No runtime.
+Lumen type-checks familiar TypeScript syntax, emits Zig, and compiles that straight to a small, dependency-free native binary. No VM. No interpreter. No Node.
 
 You write this:
 
@@ -47,7 +47,7 @@ The syntax you already know is all there: records and interfaces, generics, clas
 
 Generics are monomorphized. Write once over a type parameter, and each instantiation compiles to specialized code. No boxing, no runtime type juggling.
 
-Closures compile. Capture your locals, and they get lowered to a heap environment, with no garbage collector waiting behind them.
+Closures compile. Capture your locals, and they get lowered to a heap environment.
 
 Concurrency is real. Worker.run(fn) spawns an actual detached OS thread and hands you back a Promise<T>. Genuine CPU parallelism, not a simulated one, because there's no per-thread interpreter overhead to pay in the first place.
 
