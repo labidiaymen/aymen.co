@@ -37,3 +37,15 @@ the tools, and output cut before it enters the context.
 | 9 | Filters as files | A new filter is a file in a folder, no rebuild. | SNIP | "Write a YAML file, drop it in a folder, done." / "Write YAML, drop in a folder, done" against "Write Rust, recompile, wait for release" |
 | 10 | Read further | The three READMEs and the hooks guide. | RTK, CM, SNIP, HOOKS | |
 
+## Arabic translation
+
+`site/ar/learn/output-filters.njk` translates the same 10 slides into Arabic. It
+makes no claim the English slides do not make, so the rows above cover it. The
+translation was written by Claude on 2026-12-12 and is not yet reviewed by
+Aymen. Technical terms stay in English: hook, plugin, sandbox, lint, prompt
+cache, YAML, JSON, README, input tokens (in the drawing), and the command and
+product names (`git status`, `rtk git status`, `git push`, `rtk bypass`,
+`go test`, `npm test`, RTK, context-mode, snip, Code Mode, Claude Code). The
+test count "1125 passed, 0 failed" is quoted as snip prints it. "Filter" is
+فلتر, "exit code" is رمز الخروج, "index" is فهرس. "Code" is الكود, the word
+developers say, not الشيفرة (Aymen, 2026-12-12).

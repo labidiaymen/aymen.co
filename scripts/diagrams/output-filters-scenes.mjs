@@ -1,5 +1,6 @@
 // One animated scene per slide of the explainer "How output filters for coding agents work".
 //   node scripts/diagrams/output-filters-scenes.mjs > scenes.html
+//   node scripts/diagrams/output-filters-scenes.mjs --ar > scenes-ar.html   (Arabic labels)
 //
 // Shared grammar across the course scenes: parts carry class "sa" (fade in) or
 // "sd" (draw the stroke) with a --d delay, and play when the lesson script marks
@@ -22,7 +23,12 @@ function boxPath(x, y, w, h) {
 }
 const box = (x, y, w, h, cls = "") =>
   `<path class="dg-box ${cls}" d="${boxPath(x, y, w, h)}"/><path class="dg-box dg-box2 ${cls}" d="${boxPath(x, y, w, h)}"/>`;
-const tx = (x, y, s, cls = "dg-label", a = "middle") => `<text class="${cls}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`;
+// The Arabic page reuses the drawings with its own labels. Command names stay in
+// English. The scenes are drawn left to right, so a label that mixes Arabic and
+// Latin words is wrapped in a right-to-left isolate (&#x2067; ... &#x2069;) to keep
+// its word order. "a request" is two lines in English, one word in Arabic.
+const AR = process.argv.includes("--ar") ? {"output": "المخرجات", "context": "السياق", "instructions": "التعليمات", "task": "المهمة", "agent": "الوكيل", "rewrites": "يعيد كتابته", "runs as usual": "يعمل كالمعتاد", "summary": "ملخص", "failures only": "الفاشلة فقط", "one line": "سطر واحد", "grouped by file": "مجمّعة حسب الملف", "grouped by rule": "مجمّعة حسب القاعدة", "filter fails": "فشل الفلتر", "raw output": "مخرجات خام", "exit code kept": "رمز الخروج نفسه", "never longer": "لا تطول أبدًا", "full output": "مخرجات كاملة", "still counted": "تُحتسب أيضًا", "the bill": "الفاتورة", "command output": "مخرجات الأوامر", "filtered": "بعد الفلترة", "or plugin": "&#x2067;أو plugin&#x2069;", "every time": "في كل مرة", "rules file": "ملف القواعد", "model": "النموذج", "reads it": "يقرؤه", "a": "طلب", "request": "", "index": "الفهرس", "the part": "الجزء", "it asked for": "الذي طلبه", "script": "سكربت", "the data": "البيانات", "printout": "ما يطبعه", "a YAML filter": "&#x2067;فلتر YAML&#x2069;"} : {};
+const tx = (x, y, s, cls = "dg-label", a = "middle") => (s = AR[s] ?? s, `<text class="${cls}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`);
 function head(x, y, dx, dy, cls = "dg-line") {
   const len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, s = 7, w = 5;
   const bx = x - ux * s, by = y - uy * s;
