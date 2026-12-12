@@ -3,7 +3,6 @@ layout: layouts/base.njk
 title: "Work with me"
 description: "Architecture and engineering leadership for teams putting AI agents into production."
 permalink: /work/
-unlisted: true
 ---
 
 <section class="container page">
@@ -29,10 +28,6 @@ I kept solving the problems that came up. Today I manage a team of 20.
 In parallel I build Nuraly, my own startup, an agentic AI platform. I treat it as research and development. What I learn there goes into the client work, so everybody benefits.
 
 Each step came from the work I delivered in the step before.
-
-## What I take on
-
-[To fill: the missions you offer. For example advisory, a workshop, or building a platform with a team.]
 
 ## What I have done
 
