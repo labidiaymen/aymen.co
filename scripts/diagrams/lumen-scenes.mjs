@@ -72,7 +72,7 @@ scenes.push(
   gone.forEach((s, i) => {
     const y = 62 + i * 50;
     g += at(1.0 + i * 0.3, box(236, y, 140, 34, "dg-ghost") + tx(306, y + 22, s, "dg-sub")) +
-      strike(244, 368, y + 17, 1.5 + i * 0.3);
+      at(1.5 + i * 0.3, cross(220, y + 17, 7));
   });
   scenes.push(
     page(20, 50, 170, 140, "main.ts", ["interface Point {", "&#160;&#160;x: int;", "&#160;&#160;y: int;", "}"], 0, "dg-human") +
