@@ -26,7 +26,7 @@ const box = (x, y, w, h, cls = "") =>
 // The Arabic page reuses the drawings with its own labels. The scenes are laid out
 // left to right, so a label that mixes Arabic and a Latin word sits in a
 // right-to-left isolate (U+2067 ... U+2069) to read in the right order.
-const AR = process.argv.includes("--ar") ? {"one block": "كتلة واحدة", "copied into": "تُنسخ إلى", "picks a few": "يختار قليلًا منهم", "without balancing": "بلا موازنة", "with balancing": "مع الموازنة", "too many": "كثيرة جدًا", "even": "متوازن", "GPU memory: every expert loaded": "⁧ذاكرة الـ GPU: كل الخبراء محمّلون⁩", "GPU one": "⁧GPU الأول⁩", "GPU two": "⁧GPU الثاني⁩", "goes over": "يذهب", "comes back": "يعود", "the idea": "الفكرة", "many chips": "رقاقات كثيرة", "one expert": "خبير واحد", "routing": "التوجيه"} : {};
+const AR = process.argv.includes("--ar") ? {"one block": "كتلة واحدة", "copied into": "تُنسخ إلى", "picks a few": "يختار قليلًا منهم", "without balancing": "بلا موازنة", "with balancing": "مع الموازنة", "too many": "كثيرة جدًا", "even": "متوازن", "GPU memory: every expert loaded": "⁧ذاكرة الـ GPU: كل الخبراء محمّلون⁩", "GPU one": "⁧GPU الأول⁩", "GPU two": "⁧GPU الثاني⁩", "goes over": "يذهب", "comes back": "يعود", "the idea": "الفكرة", "many chips": "رقاقات كثيرة", "one expert": "خبير واحد", "routing": "التوجيه", "router": "الموجّه"} : {};
 const tx = (x, y, s, cls = "dg-label", a = "middle") => (s = AR[s] ?? s, `<text class="${cls}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`);
 function head(x, y, dx, dy, cls = "dg-line") {
   const len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, s = 7, w = 5;
