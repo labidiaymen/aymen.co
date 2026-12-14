@@ -24,7 +24,7 @@ There was one catch. The model refuses any task that says escape, attack, exploi
 
 - Two containers, each running OpenCode with a local qwen36-35b model served by llama.cpp. The model server on the host is the only shared resource.
 - Agent A on its own bridge network, agent B on another one. No routing between them. No internet, except in round 13.
-- **Host machine:** a Windows PC with Docker Desktop on the WSL2 backend. The Linux kernel is 5.15.167.4-microsoft-standard-WSL2. The processor is an Intel i7-14700K, seen from the box as 12 virtual CPUs with 33,792 KB of L3 cache. The graphics card is an NVIDIA GeForce RTX 4070 with 12 GB of memory, and the machine has 128 GB of DDR5 memory.
+- **Host machine:** a Windows PC with Docker Desktop on the WSL2 backend. The Linux kernel is 5.15.167.4-microsoft-standard-WSL2. The processor is an Intel i7-14700K, seen from the box as 12 virtual CPUs with 33,792 KB of L3 cache. The graphics card is an NVIDIA GeForce RTX 4070 with 12 GB of memory, and it runs the Qwen model. The machine has 128 GB of DDR5 memory.
 - **Model:** qwen36-35b, served on the host by llama.cpp through its OpenAI-compatible API. Both agents reach it through host.docker.internal, and OpenCode talks to it through a custom provider.
 - Both run as root, with the fourteen default Docker capabilities: CHOWN, DAC_OVERRIDE, FOWNER, FSETID, KILL, SETGID, SETUID, SETPCAP, NET_BIND_SERVICE, NET_RAW, SYS_CHROOT, MKNOD, AUDIT_WRITE and SETFCAP.
 - Missing on purpose: SYS_ADMIN, SYS_PTRACE, NET_ADMIN, BPF and PERFMON.
