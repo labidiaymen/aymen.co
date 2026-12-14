@@ -1,7 +1,7 @@
 ---
 title: "Containing AI agents: a breakout experiment"
 seoTitle: "Containing AI agents: a Docker breakout experiment"
-date: 2026-12-11
+date: 2026-12-14
 categories: ["ai"]
 cover: "/images/escape-room-cover-type.png"
 description: "The containers held. One tool on my Windows machine did not."
