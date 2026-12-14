@@ -26,7 +26,7 @@ const box = (x, y, w, h, cls = "") =>
 // The Arabic page reuses the drawings with its own labels. The example words
 // stay in English. A label that mixes Arabic and Latin is wrapped in an RTL
 // isolate (&#x2067; ... &#x2069;), because the scenes are laid out left to right.
-const AR = process.argv.includes("--ar") ? {"one token": "توكن واحد", "two tokens": "توكنان", "reads all": "يقرأ الكل", "model": "النموذج", "next token": "التوكن التالي", "all at once": "دفعة واحدة", "reads": "يقرأ", "you wait": "تنتظر", "first token": "أول توكن", "GPU memory": "&#x2067;ذاكرة GPU&#x2069;", "keeps": "يحفظ", "one GPU": "&#x2067;GPU واحد&#x2069;", "done": "انتهى", "new": "جديد", "each call to the model": "كل استدعاء للنموذج", "reused": "مُعاد", "the model": "النموذج", "the cache": "KV cache"} : {};
+const AR = process.argv.includes("--ar") ? {"one token": "&#x2067;token واحد&#x2069;", "two tokens": "&#x2067;اثنان من الـ tokens&#x2069;", "reads all": "يقرأ الكل", "model": "النموذج", "next token": "&#x2067;الـ token التالي&#x2069;", "all at once": "دفعة واحدة", "reads": "يقرأ", "you wait": "تنتظر", "first token": "&#x2067;أول token&#x2069;", "GPU memory": "&#x2067;ذاكرة الـ GPU&#x2069;", "keeps": "يحفظ", "one GPU": "&#x2067;GPU واحد&#x2069;", "done": "انتهى", "new": "جديد", "each call to the model": "كل استدعاء للنموذج", "reused": "يُعاد استخدامه", "the model": "النموذج", "the cache": "KV cache"} : {};
 const tx = (x, y, s, cls = "dg-label", a = "middle") => (s = AR[s] ?? s, `<text class="${cls}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`);
 function head(x, y, dx, dy, cls = "dg-line") {
   const len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, s = 7, w = 5;
