@@ -110,20 +110,24 @@ scenes.push(
 }
 
 // 5. What is lost: the same weight lands further away with fewer bits.
+// Both lines cover the same range: 256 values at 8 bits, 16 at 4 bits, as on slide 4.
 {
-  const drawLine = (y, step) => {
-    let t = "";
-    for (let x = 40; x <= 360.5; x += step) t += tick(x, y, 5);
-    return line(34, y, 366, y) + t;
+  const x0 = 40, x1 = 360;
+  const drawLine = (y, n, h, sw) => {
+    const step = (x1 - x0) / (n - 1);
+    let d = "";
+    for (let i = 0; i < n; i++) d += `M${r1(x0 + i * step)},${y - h} L${r1(x0 + i * step)},${y + h} `;
+    return line(34, y, 366, y) + `<path class="dg-line" style="stroke-width:${sw}" d="${d.trim()}"/>`;
   };
-  const w = 217;
+  const w = 220, snap = (n) => r1(x0 + Math.round((w - x0) / ((x1 - x0) / (n - 1))) * ((x1 - x0) / (n - 1)));
+  const q8 = snap(256), q4 = snap(16);
   scenes.push(
-    at(0, tx(40, 52, "8 bits", "dg-sub", "start") + drawLine(80, 10)) +
-    at(0.4, tx(40, 150, "4 bits", "dg-sub", "start") + drawLine(178, 40)) +
+    at(0, tx(40, 52, "8 bits", "dg-sub", "start") + drawLine(80, 256, 5, 0.5)) +
+    at(0.4, tx(40, 150, "4 bits", "dg-sub", "start") + drawLine(178, 16, 5, 1.4)) +
     at(0.8, dot(w, 62) + dot(w, 160)) +
-    at(1.4, dot(220, 80, true)) +
-    at(1.8, dot(200, 178, true)) +
-    at(2.4, `<path class="dg-line dg-human" d="M200,196 L200,202 L217,202 L217,196"/>` + tx(208, 220, "error", "dg-sub"))
+    at(1.4, dot(q8, 80, true)) +
+    at(1.8, dot(q4, 178, true)) +
+    at(2.4, `<path class="dg-line dg-human" d="M${q4},196 L${q4},202 L${w},202 L${w},196"/>` + tx(r1((q4 + w) / 2), 220, "error", "dg-sub"))
   );
 }
 

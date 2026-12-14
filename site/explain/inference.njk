@@ -74,7 +74,7 @@ translation: { url: "/ar/explain/inference/", lang: "ar", label: "عربي" }
       <li data-title="The agent loop" data-section="Agents">
         <h2 class="lesson-step-title">The agent loop</h2>
         <p>An agent calls the model many times in one task. Each call sends the whole conversation again: the instructions, the tool results and every earlier step.</p>
-        <p>The prompt grows at every call, so prefill takes longer and the cache gets bigger. Prompt caching lets the provider reuse its work on the part of the prompt that has not changed since the last call.</p>
+        <p>The prompt grows at every call, so prefill takes longer and the cache gets bigger. Prompt caching lets the provider reuse its work on the start of the prompt, as long as that start is exactly the same as in the last call.</p>
         <p>In an agent, the prompt grows much faster than the answer.</p>
       </li>
       <li data-title="Read further">

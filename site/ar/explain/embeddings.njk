@@ -41,7 +41,7 @@ translation: { url: "/explain/embeddings/", lang: "en", label: "English" }
       <li data-title="النص كأرقام" data-section="الفكرة">
         <h2 class="lesson-step-title">النص كأرقام</h2>
         <p>يقرأ نموذج الـ&nbsp;embedding نصًا ويُرجع قائمة من الأرقام تُسمّى vector.</p>
-        <p>كل vector من النموذج نفسه له الطول نفسه، سواء كان النص كلمة واحدة أو صفحة كاملة.</p>
+        <p>يُرجع النموذج vectors بطول ثابت واحد، سواء كان النص كلمة واحدة أو فقرة.</p>
       </li>
       <li data-title="نقطة في الفضاء">
         <h2 class="lesson-step-title">نقطة في الفضاء</h2>
@@ -55,7 +55,7 @@ translation: { url: "/explain/embeddings/", lang: "en", label: "English" }
       </li>
       <li data-title="للاتجاهات معنى">
         <h2 class="lesson-step-title">للاتجاهات معنى</h2>
-        <p>للفضاء بنية. في أعمال word2vec، الخطوة من رجل إلى ملك تشير في الاتجاه نفسه الذي تشير إليه الخطوة من امرأة إلى ملكة.</p>
+        <p>للفضاء بنية. في أعمال Mikolov عام 2013 على تمثيل الكلمات، الخطوة من رجل إلى ملك تشير في الاتجاه نفسه الذي تشير إليه الخطوة من امرأة إلى ملكة.</p>
         <p>ملك ناقص رجل زائد امرأة يعطي vector قريبًا جدًا من ملكة.</p>
       </li>
       <li data-title="البحث بالمعنى" data-section="في التطبيق">
@@ -79,7 +79,7 @@ translation: { url: "/explain/embeddings/", lang: "en", label: "English" }
         <p>المصادر التي بُنيت عليها هذه الشرائح:</p>
         <ul class="lesson-sources">
           <li><a href="https://arxiv.org/abs/1301.3781" rel="noopener" target="_blank">Efficient Estimation of Word Representations</a>، الورقة البحثية عن word2vec.</li>
-          <li><a href="https://aclanthology.org/N13-1090/" rel="noopener" target="_blank">Linguistic Regularities in Word Representations</a>، عن ملك ورجل وامرأة وملكة.</li>
+          <li><a href="https://aclanthology.org/N13-1090/" rel="noopener" target="_blank">Linguistic Regularities in Continuous Space Word Representations</a>، عن ملك ورجل وامرأة وملكة.</li>
           <li><a href="https://arxiv.org/abs/1908.10084" rel="noopener" target="_blank">Sentence-BERT</a>، عن embeddings للجمل تُقارَن بالـ&nbsp;cosine similarity.</li>
           <li><a href="https://arxiv.org/abs/2005.11401" rel="noopener" target="_blank">Retrieval-Augmented Generation</a>، الورقة البحثية التي سمّت هذا النمط.</li>
         </ul>

@@ -14,7 +14,7 @@ that difference.
 - TRANSPORTS: https://modelcontextprotocol.io/specification/2026-07-28/basic/transports
 - AUTH: https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization
 - TOOLS: https://modelcontextprotocol.io/specification/2026-07-28/server/tools
-- SEC: https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices
+- SEC: https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices (the old specification URL redirects here: it is now in the MCP docs, not the specification. Checked 2026-12-14.)
 - ANN: Anthropic, "Introducing the Model Context Protocol". https://www.anthropic.com/news/model-context-protocol
 - TPA: https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks (Invariant Labs, 2025-04-01)
 

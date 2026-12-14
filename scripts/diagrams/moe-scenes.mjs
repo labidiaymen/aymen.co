@@ -26,7 +26,7 @@ const box = (x, y, w, h, cls = "") =>
 // The Arabic page reuses the drawings with its own labels. The scenes are laid out
 // left to right, so a label that mixes Arabic and a Latin word sits in a
 // right-to-left isolate (U+2067 ... U+2069) to read in the right order.
-const AR = process.argv.includes("--ar") ? {"one large block": "كتلة واحدة كبيرة", "split into": "تُقسم إلى", "picks a few": "يختار بعضها", "without balancing": "بلا موازنة", "with balancing": "مع الموازنة", "too many": "كثيرة جدًا", "even": "متوازن", "GPU memory: every expert loaded": "⁧ذاكرة الـ GPU: كل الخبراء محمّلون⁩", "GPU one": "⁧GPU الأول⁩", "GPU two": "⁧GPU الثاني⁩", "goes over": "يذهب", "comes back": "يعود", "the idea": "الفكرة", "many GPUs": "⁧عدة GPUs⁩", "one expert": "خبير واحد", "routing": "التوجيه"} : {};
+const AR = process.argv.includes("--ar") ? {"one block": "كتلة واحدة", "copied into": "تُنسخ إلى", "picks a few": "يختار بعضها", "without balancing": "بلا موازنة", "with balancing": "مع الموازنة", "too many": "كثيرة جدًا", "even": "متوازن", "GPU memory: every expert loaded": "⁧ذاكرة الـ GPU: كل الخبراء محمّلون⁩", "GPU one": "⁧GPU الأول⁩", "GPU two": "⁧GPU الثاني⁩", "goes over": "يذهب", "comes back": "يعود", "the idea": "الفكرة", "many chips": "رقاقات كثيرة", "one expert": "خبير واحد", "routing": "التوجيه"} : {};
 const tx = (x, y, s, cls = "dg-label", a = "middle") => (s = AR[s] ?? s, `<text class="${cls}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`);
 function head(x, y, dx, dy, cls = "dg-line") {
   const len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, s = 7, w = 5;
@@ -56,15 +56,15 @@ const busy = (i) => `<circle class="ls-dot ls-wait" cx="${EX + 24}" cy="${expert
   `<circle class="ls-dot ls-wait" cx="${EX + 36}" cy="${expertMid(i)}" r="3" style="animation-delay:.2s"/>` +
   `<circle class="ls-dot ls-wait" cx="${EX + 48}" cy="${expertMid(i)}" r="3" style="animation-delay:.4s"/>`;
 
-// 1. Experts: the one large block becomes several smaller networks.
+// 1. Experts: the one feed-forward block is copied into several experts, each the same size.
 {
   let ex = "";
   for (let i = 0; i < 8; i++) ex += at(0.9 + i * 0.12, expert(i));
   scenes.push(
-    at(0, box(30, 50, 150, 136, "dg-ghost") + tx(105, 124, "one large block", "dg-sub")) +
-    at(0.5, arrow(190, 118, 284, 118)) +
+    at(0, box(80, 108, 72, 20) + tx(116, 150, "one block", "dg-sub")) +
+    at(0.5, arrow(162, 118, 284, 118)) +
     ex +
-    at(2.1, tx(236, 104, "split into", "dg-sub"))
+    at(2.1, tx(223, 104, "copied into", "dg-sub"))
   );
 }
 
@@ -163,7 +163,7 @@ const busy = (i) => `<circle class="ls-dot ls-wait" cx="${EX + 24}" cy="${expert
     tx(x + 43, 86, name) + tx(x + 43, 104, sub, "dg-sub"));
   scenes.push(
     paper(12, "Sparse", "the idea", 0) +
-    paper(108, "GShard", "many GPUs", 0.25) +
+    paper(108, "GShard", "many chips", 0.25) +
     paper(204, "Switch", "one expert", 0.5) +
     paper(300, "Mixtral", "routing", 0.75)
   );

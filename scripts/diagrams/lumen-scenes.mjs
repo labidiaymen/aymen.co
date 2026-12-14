@@ -128,7 +128,7 @@ scenes.push(
   let bits = "";
   for (let i = 0; i < 5; i++) bits += box(24 + i * 30, 70, 22, 22, "dg-ghost");
   scenes.push(
-    at(0, tx(20, 44, "s = s + x, in a loop", "dg-label", "start")) +
+    at(0, tx(20, 44, "s = &quot;&quot;, then only s = s + x", "dg-label", "start")) +
     at(0.5, bits + tx(92, 120, "a new string each time", "dg-sub")) +
     strike(20, 168, 81, 1.0) +
     at(1.4, arrow(186, 81, 220, 81)) +
@@ -172,7 +172,7 @@ scenes.push(
   at(0.5, arrow(130, 104, 186, 64) + arrow(130, 132, 186, 170)) +
   step(192, 44, 190, "main", "dg-human", 0.9) +
   step(192, 150, 190, "main.wasm", "", 1.2) +
-  at(1.7, tx(287, 106, "--static: needs no libc", "dg-sub")) +
+  at(1.7, tx(287, 106, "--static: no system libc", "dg-sub")) +
   at(2.0, tx(287, 212, "--wasm: one file", "dg-sub"))
 );
 

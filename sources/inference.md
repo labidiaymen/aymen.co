@@ -13,7 +13,7 @@ Page: `site/explain/inference.njk`. Drawings: `scripts/diagrams/inference-scenes
 | 6 | Batching | Without it, finished requests wait and new requests wait. | orca.pdf, p2 | "requests that have finished earlier than other requests in a batch cannot return to the client, while newly arrived requests have to wait until the current batch completely finishes." |
 | 6 | Batching | One request alone uses only a small part of a GPU. | **ours** | Not quoted from a source. The line most likely to be challenged. |
 | 7 | The agent loop | Each call sends the whole conversation again, so the prompt grows. | **ours** | How agent loops call a model. No source here. |
-| 7 | The agent loop | Prompt caching reuses the work on the unchanged part of the prompt. | https://platform.claude.com/docs/en/build-with-claude/prompt-caching | "On subsequent requests with the same prefix, cached content is reused automatically." |
+| 7 | The agent loop | Prompt caching reuses the work on the start of the prompt, as long as that start is exactly the same as in the last call. | https://platform.claude.com/docs/en/build-with-claude/prompt-caching | "On subsequent requests with the same prefix, cached content is reused automatically." / "changing any block at or before the breakpoint produces a different hash." The slide said "the unchanged part" before 2026-12-14. |
 | 7 | The agent loop | "In an agent, the prompt grows much faster than the answer." | **ours** | Closing line. Needs Aymen's approval. |
 | 8 | Read further | Links to the four sources above. | | |
 

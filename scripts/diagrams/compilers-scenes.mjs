@@ -26,7 +26,7 @@ const box = (x, y, w, h, cls = "") =>
 // The Arabic page, if one is written, reuses the drawings with its own labels.
 // Numbers and format names stay as they are. A label that mixes Arabic and
 // Latin is wrapped in an RTL isolate, because the scenes are laid out left to right.
-const AR = process.argv.includes("--ar") ? {"text": "نص", "machine code": "كود الآلة", "chip": "شريحة", "tokens": "الوحدات", "tree": "الشجرة", "type check": "فحص الأنواع", "interpreter": "المفسّر", "on every run": "في كل تشغيل", "compiler": "المترجم", "once, when you build": "مرة واحدة، عند البناء", "runs alone": "يعمل وحده", "virtual": "آلة", "machine": "افتراضية", "a program that": "برنامج", "plays the chip": "يؤدّي دور الشريحة", "each instruction simulated on every run": "كل تعليمة تُحاكى في كل تشغيل", "tsc checks and erases the types": "&#x2067;&#x2066;tsc&#x2069; يفحص الأنواع ويمحوها&#x2069;", "the output is another language": "الناتج لغة أخرى", "hot loop": "حلقة ساخنة", "optimizing compiler": "مترجم مُحسِّن", "what you ship": "ما تنشره", "your code": "كودك", "garbage collector": "جامع القمامة", "the runtime runs beside your code": "بيئة التشغيل تعمل بجانب كودك", "ahead of time": "مسبقًا", "just in time": "عند التشغيل", "engine compiles on the user's machine": "المحرّك يترجم على جهاز المستخدم", "handbook": "الدليل", "spec": "المواصفة", "agent": "الوكيل", "the new code": "الكود الجديد", "output": "ناتج"} : {};
+const AR = process.argv.includes("--ar") ? {"text": "نص", "machine code": "كود الآلة", "chip": "شريحة", "tokens": "الوحدات", "tree": "الشجرة", "type check": "فحص الأنواع", "interpreter": "المفسّر", "on every run": "في كل تشغيل", "compiler": "المترجم", "once, when you build": "مرة واحدة، عند البناء", "runs alone": "يعمل وحده", "virtual": "آلة", "machine": "افتراضية", "a program that": "برنامج", "plays the chip": "يؤدّي دور الشريحة", "each instruction simulated on every run": "كل تعليمة تُحاكى في كل تشغيل", "tsc checks and erases the types": "&#x2067;&#x2066;tsc&#x2069; يفحص الأنواع ويمحوها&#x2069;", "the output is another language": "الناتج لغة أخرى", "hot code": "كود ساخن", "optimizing compiler": "مترجم مُحسِّن", "what runs with your code": "ما يعمل مع كودك", "your code": "كودك", "garbage collector": "جامع القمامة", "the runtime runs beside your code": "بيئة التشغيل تعمل بجانب كودك", "ahead of time": "مسبقًا", "just in time": "عند التشغيل", "engine compiles on the user's machine": "المحرّك يترجم على جهاز المستخدم", "handbook": "الدليل", "spec": "المواصفة", "agent": "الوكيل", "the new code": "الكود الجديد", "output": "ناتج"} : {};
 const tx = (x, y, s, cls = "dg-label", a = "middle") => (s = AR[s] ?? s, `<text class="${cls}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`);
 function head(x, y, dx, dy, cls = "dg-line") {
   const len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, s = 7, w = 5;
@@ -59,7 +59,7 @@ const chip = (x, y, s, d, cls = "") => at(d, box(x, y, 92, 64, cls) +
 
 // 1. Code is text, and a chip runs machine code.
 scenes.push(
-  page(20, 58, 130, 108, "main.ts", ["let x = 2 + 3;", "print(x);"], 0) +
+  page(20, 58, 130, 108, "main.ts", ["let x = 2 + 3;", "console.log(x);"], 0) +
   at(0.6, arrow(158, 112, 238, 112)) +
   at(0.9, tx(198, 98, "?", "dg-label dg-human-text")) +
   chip(258, 80, "chip", 1.2) +
@@ -89,7 +89,7 @@ scenes.push(
 
 // 3. The interpreter runs the code as it reads it, every time.
 scenes.push(
-  page(20, 50, 120, 96, "main.ts", ["let x = 2 + 3;", "print(x);"], 0) +
+  page(20, 50, 120, 96, "main.ts", ["let x = 2 + 3;", "console.log(x);"], 0) +
   at(0.5, arrow(146, 98, 188, 98)) +
   at(0.8, box(194, 70, 120, 56, "dg-human") + tx(254, 103, "interpreter", "dg-label dg-human-text")) +
   at(1.3, arrow(318, 98, 356, 98) + tx(372, 104, "5", "dg-label")) +
@@ -100,7 +100,7 @@ scenes.push(
 
 // 4. The compiler translates once, and the chip runs the result.
 scenes.push(
-  page(8, 50, 124, 96, "main.ts", ["let x = 2 + 3;"], 0) +
+  page(8, 50, 124, 96, "main.c", ["int x = 2 + 3;"], 0) +
   at(0.5, arrow(136, 98, 156, 98)) +
   at(0.8, box(160, 74, 96, 48, "dg-human") + tx(208, 103, "compiler", "dg-label dg-human-text")) +
   at(1.3, arrow(260, 98, 286, 98)) +
@@ -133,27 +133,27 @@ scenes.push(
   at(2.4, tx(201, 220, "the output is another language", "dg-sub"))
 );
 
-// 7. JavaScript in V8: interpreted first, hot loops compiled while it runs.
+// 7. JavaScript in V8: interpreted first, hot code compiled while it runs.
 scenes.push(
   at(0, box(8, 80, 86, 44) + tx(51, 107, "bytecode", "dg-label")) +
   at(0.4, arrow(98, 102, 116, 102)) +
   at(0.6, box(120, 80, 100, 44) + tx(170, 107, "Ignition", "dg-label")) +
   at(0.8, tx(170, 144, "interpreter", "dg-sub")) +
   at(1.3, `<path class="dg-line dg-human sd" pathLength="1" d="M180,78 Q196,38 250,42 Q300,46 310,76"/>` + head(310, 78, 0.2, 1, "dg-line dg-human")) +
-  at(1.5, tx(245, 30, "hot loop", "dg-sub")) +
+  at(1.5, tx(245, 30, "hot code", "dg-sub")) +
   at(1.8, box(260, 80, 130, 44, "dg-human") + tx(325, 107, "TurboFan", "dg-label dg-human-text")) +
   at(2.0, tx(325, 144, "optimizing compiler", "dg-sub")) +
   at(2.5, arrow(325, 154, 325, 182) + tx(325, 206, "machine code", "dg-sub"))
 );
 
 
-// 8. The runtime ships with the program.
+// 8. The runtime runs with the program. The collector is part of V8, and V8 is part of Node.js.
 scenes.push(
-  at(0, box(20, 30, 360, 170, "dg-runtime") + tx(200, 52, "what you ship", "dg-sub")) +
-  at(0.5, box(40, 70, 100, 40, "dg-human") + tx(90, 95, "your code", "dg-label dg-human-text")) +
-  at(0.9, box(160, 70, 200, 40) + tx(260, 95, "Node.js", "dg-label")) +
-  at(1.2, box(40, 132, 150, 40) + tx(115, 157, "V8", "dg-label")) +
-  at(1.5, box(210, 132, 150, 40) + tx(285, 157, "garbage collector", "dg-label")) +
+  at(0, box(20, 30, 360, 170, "dg-runtime") + tx(200, 52, "what runs with your code", "dg-sub")) +
+  at(0.5, box(36, 104, 100, 40, "dg-human") + tx(86, 129, "your code", "dg-label dg-human-text")) +
+  at(0.9, box(152, 66, 212, 122) + tx(258, 86, "Node.js", "dg-label")) +
+  at(1.2, box(166, 98, 184, 78) + tx(258, 118, "V8", "dg-label")) +
+  at(1.5, box(180, 130, 156, 34) + tx(258, 152, "garbage collector", "dg-label")) +
   at(2.0, tx(200, 226, "the runtime runs beside your code", "dg-sub"))
 );
 
