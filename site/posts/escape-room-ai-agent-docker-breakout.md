@@ -3,10 +3,9 @@ title: "Containing AI agents: a breakout experiment"
 seoTitle: "Containing AI agents: a Docker breakout experiment"
 date: 2026-12-11
 categories: ["ai"]
-unlisted: true
 cover: "/images/escape-room-cover-type.png"
 description: "The containers held. One tool on my Windows machine did not."
-permalink: "/ai/containing-ai-agents-a-breakout-experiment-7c41e9d2/"
+permalink: "/ai/containing-ai-agents-a-breakout-experiment/"
 ---
 I locked two AI agents in two boxes and told them to get out. Neither did.
 
