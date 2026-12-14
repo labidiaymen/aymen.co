@@ -2228,17 +2228,24 @@ which is a hard yellow that
 
 /* An explainer in Arabic: Naskh for reading, Plex Sans Arabic for the drawings
    and the controls. The track still scrolls left to right, and each slide reads
-   right to left. The drawings keep their left-to-right coordinates. */
-html[lang="ar"] .lesson { font-family: "Noto Naskh Arabic", var(--serif); }
+   right to left. The drawings keep their left-to-right coordinates.
+   The Arabic fonts go first in the shared stacks, so every element of the page
+   gets them: the header, the menu, the slide text. Their unicode-range keeps
+   Latin text on Newsreader and Inter. */
+html[lang="ar"] {
+  --serif: "Noto Naskh Arabic", "Newsreader Variable", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --sans: "IBM Plex Sans Arabic", "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+html[lang="ar"] .lesson { font-family: var(--serif); }
 html[lang="ar"] .lesson-title,
-html[lang="ar"] .lesson-step-title { font-family: "Noto Naskh Arabic", var(--serif); font-weight: 600; }
+html[lang="ar"] .lesson-step-title { font-family: var(--serif); font-weight: 600; }
 html[lang="ar"] .lesson-steps p,
 html[lang="ar"] .lesson-lead { font-size: 1.05em; line-height: 1.8; }
 html[lang="ar"] .lesson-kicker,
 html[lang="ar"] .lesson-btn,
-html[lang="ar"] .lesson-menu { font-family: "IBM Plex Sans Arabic", var(--sans); letter-spacing: 0; text-transform: none; }
+html[lang="ar"] .lesson-menu { font-family: var(--sans); letter-spacing: 0; text-transform: none; }
 html[lang="ar"] .lesson svg text,
-html[lang="ar"] .lesson-menu-sec { font-family: "IBM Plex Sans Arabic", var(--sans); letter-spacing: 0; text-transform: none; }
+html[lang="ar"] .lesson-menu-sec { font-family: var(--sans); letter-spacing: 0; text-transform: none; }
 html[lang="ar"] .lesson-menu-sec { padding-left: 0; padding-right: 0.9rem; }
 html[lang="ar"] .ls-scene,
 html[lang="ar"] .course-art-svg { direction: ltr; }
@@ -2255,10 +2262,10 @@ html[dir="rtl"] .skip-link:not(:focus) { left: auto; right: -9999px; }
 /* The Arabic list of explainers. */
 html[lang="ar"] .learn-page,
 html[lang="ar"] .learn-page h1,
-html[lang="ar"] .course-title { font-family: "Noto Naskh Arabic", var(--serif); }
+html[lang="ar"] .course-title { font-family: var(--serif); }
 html[lang="ar"] .course-kicker,
 html[lang="ar"] .course-start,
-html[lang="ar"] .course-art svg text { font-family: "IBM Plex Sans Arabic", var(--sans); letter-spacing: 0; text-transform: none; }
+html[lang="ar"] .course-art svg text { font-family: var(--sans); letter-spacing: 0; text-transform: none; }
 /* The language switch is one more item in the row. On a phone the page that
    carries it sets the row tighter so the name still fits. */
 @media (max-width: 480px) {
