@@ -1,0 +1,102 @@
+---
+layout: layouts/experiment.njk
+title: "Next token, test run"
+lede: "A test page, not the experiment. It checks that a small language model runs in this browser, and how fast."
+how: "The model is <a href=\"https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct\">SmolLM2-135M-Instruct</a> (Apache 2.0), run by <a href=\"https://huggingface.co/docs/transformers.js\">transformers.js</a>. It downloads from Hugging Face only when you press the button, and your browser keeps it for the next visit. Each row below is one step: the token the model picked, and the choices it was picking from, with their probabilities."
+description: "A test run: a small language model in the browser, with the probabilities behind each token."
+permalink: /experiments/next-token-test/
+unlisted: true
+---
+<div class="nt" data-nt>
+  <dl class="nt-facts">
+    <div><dt>WebGPU</dt><dd data-f-gpu>checking…</dd></div>
+    <div><dt>Engine</dt><dd data-f-dev>–</dd></div>
+    <div><dt>Download</dt><dd data-f-dl>–</dd></div>
+    <div><dt>Load time</dt><dd data-f-load>–</dd></div>
+    <div><dt>Speed</dt><dd data-f-speed>–</dd></div>
+  </dl>
+  <div class="xp-row">
+    <button type="button" class="xp-btn nt-go" data-load disabled>Load the model</button>
+    <label><input type="checkbox" data-force-wasm> Use WebAssembly even with WebGPU</label>
+  </div>
+  <div class="xp-row" data-run-row hidden>
+    <input type="text" value="Explain what an AI agent is in two sentences." aria-label="Prompt" data-prompt>
+    <label>Temperature <input type="range" min="0.1" max="1.6" step="0.1" value="0.8" data-temp> <b data-temp-out>0.8</b></label>
+    <button type="button" class="xp-btn nt-go" data-run>Generate</button>
+  </div>
+  <p class="nt-text" data-text></p>
+  <ol class="nt-steps" data-steps></ol>
+  <p class="nt-err" data-err hidden></p>
+</div>
+<style>
+.nt-facts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; margin: 0 0 1rem; }
+.nt-facts div { border: 1px solid var(--hairline); border-radius: 10px; padding: .55rem .7rem; background: var(--bg-elevated); min-width: 0; }
+.nt-facts dt { font-size: .68rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
+.nt-facts dd { margin: .15rem 0 0; font-size: .9rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.nt-go { background: var(--text) !important; color: var(--bg) !important; border-color: var(--text) !important; font-weight: 600; }
+.nt-go:disabled { opacity: .4; cursor: default; }
+.nt-text { font-family: var(--serif); font-size: 1.25rem; line-height: 1.5; min-height: 1.5em; white-space: pre-wrap; }
+.nt-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: .35rem; font-size: .8rem; font-variant-numeric: tabular-nums; }
+.nt-steps li { display: grid; grid-template-columns: 2.2rem 1fr; gap: .5rem; align-items: start; }
+.nt-steps .n { color: var(--text-muted); text-align: right; padding-top: .15rem; }
+.nt-steps .c { display: flex; flex-wrap: wrap; gap: .25rem; }
+.nt-steps .c span { border: 1px solid var(--hairline); border-radius: 6px; padding: .1rem .35rem; background: var(--bg-elevated); white-space: pre; }
+.nt-steps .c span.on { border-color: var(--accent); color: var(--accent-strong); font-weight: 600; }
+.nt-steps .c small { color: var(--text-muted); margin-left: .25rem; }
+.nt-err { color: var(--fail); font-size: .9rem; }
+@media (max-width: 640px) { .nt-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nt-text { font-size: 1.1rem; } }
+</style>
+<script type="module">
+  import { probe, load, generate } from "/js/experiments/next-token-test.js";
+  const $ = (s) => document.querySelector(s);
+  const set = (s, v) => { $(s).textContent = v; };
+  const mb = (b) => (b / 1e6).toFixed(0) + " MB";
+  const show = (t) => (t === "\n" ? "\\n" : t);
+  let gpu = { webgpu: false }, loaded = null;
+  probe().then((g) => {
+    gpu = g;
+    set("[data-f-gpu]", g.webgpu ? "yes" + (g.f16 ? ", 16-bit" : ", no 16-bit") + (g.adapter && g.adapter !== "yes" ? ", " + g.adapter : "") : "no");
+    $("[data-load]").textContent = label(false);
+    $("[data-load]").disabled = false;
+  });
+  const label = (wasm) => "Load the model (about " + (gpu.webgpu && !wasm ? (gpu.f16 ? 118 : 182) : 137) + " MB)";
+  $("[data-force-wasm]").addEventListener("change", (e) => { $("[data-load]").textContent = label(e.target.checked); });
+  $("[data-temp]").addEventListener("input", (e) => set("[data-temp-out]", e.target.value));
+  function fail(e) { const el = $("[data-err]"); el.hidden = false; el.textContent = "Failed: " + (e && e.message ? e.message : e); console.error(e); }
+  $("[data-load]").addEventListener("click", async () => {
+    const device = gpu.webgpu && !$("[data-force-wasm]").checked ? "webgpu" : "wasm";
+    $("[data-load]").disabled = true; $("[data-force-wasm]").disabled = true;
+    set("[data-f-dev]", device === "webgpu" ? "WebGPU, " + (gpu.f16 ? "q4f16" : "q4") : "WebAssembly, q8");
+    try {
+      loaded = await load(device, gpu.f16, (l, t) => { if (t) set("[data-f-dl]", mb(l) + " of " + mb(t)); });
+      set("[data-f-load]", loaded.seconds.toFixed(1) + " s");
+      $("[data-load]").textContent = "Model loaded";
+      $("[data-run-row]").hidden = false;
+    } catch (e) { fail(e); }
+  });
+  $("[data-run]").addEventListener("click", async () => {
+    if (!loaded) return;
+    $("[data-run]").disabled = true; set("[data-text]", ""); $("[data-steps]").innerHTML = ""; $("[data-err]").hidden = true;
+    let text = "";
+    try {
+      const r = await generate(loaded, $("[data-prompt]").value, { temperature: +$("[data-temp]").value, k: 6, max: 48 }, (step, i) => {
+        const pick = step.top.find((c) => c.id === step.chosen);
+        if (!(pick && pick.end)) text += pick ? pick.text : loaded.tokenizer.decode([step.chosen], { skip_special_tokens: true });
+        set("[data-text]", text);
+        const li = document.createElement("li");
+        li.innerHTML = '<span class="n">' + (i + 1) + '</span><span class="c"></span>';
+        const c = li.querySelector(".c");
+        step.top.forEach((t) => {
+          const s = document.createElement("span");
+          if (t.id === step.chosen) s.className = "on";
+          s.textContent = show(t.text);
+          const p = document.createElement("small"); p.textContent = (t.p * 100).toFixed(1) + "%"; s.appendChild(p);
+          c.appendChild(s);
+        });
+        $("[data-steps]").appendChild(li);
+      });
+      set("[data-f-speed]", r.tokensPerSecond.toFixed(1) + " tokens/s");
+    } catch (e) { fail(e); }
+    $("[data-run]").disabled = false;
+  });
+</script>
