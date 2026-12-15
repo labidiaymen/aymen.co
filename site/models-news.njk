@@ -11,7 +11,7 @@ unlisted: true
 <section class="mn">
   <p class="mp-back"><a href="/models/">← All models</a></p>
   <h1>Model news</h1>
-  <p class="mn-lead">New models from the labs, newest first, and every change to a list price since this page started.</p>
+  <p class="mn-lead">The last two months of releases, and every change to a list price since this page started.</p>
 
   <h2 class="mn-h2">Changes</h2>
   {%- if modelNews.length %}
@@ -32,7 +32,8 @@ unlisted: true
   {%- endif %}
 
   <h2 class="mn-h2">Releases</h2>
-  {%- for g in models.models | byMonth("released") %}
+  {%- set months = models.models | byMonth("released") %}
+  {%- macro month(g) %}
   <h3 class="mn-month">{{ g.month | monthYear }}</h3>
   <ul class="mn-list">
     {%- for x in g.items %}
@@ -45,7 +46,14 @@ unlisted: true
     </li>
     {%- endfor %}
   </ul>
-  {%- endfor %}
+  {%- endmacro %}
+  {%- for g in months | limit(2) %}{{ month(g) }}{% endfor %}
+  {%- if months.length > 2 %}
+  <details class="mn-older">
+    <summary>Older releases</summary>
+    {%- for g in months | skip(2) %}{{ month(g) }}{% endfor %}
+  </details>
+  {%- endif %}
 
   <p class="mp-src">Release dates and prices from <a href="https://models.dev">models.dev</a> (MIT). Only models still listed by their lab appear here.</p>
 </section>
@@ -68,5 +76,9 @@ unlisted: true
 .mn-list p { margin: .15rem 0 0; color: var(--text-muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
 .mn-muted { color: var(--text-muted); font-size: .9rem; }
 .mn .mp-src { margin-top: 3rem; color: var(--text-muted); font-size: .85rem; }
+.mn-older { margin-top: 1.5rem; }
+.mn-older summary { cursor: pointer; display: inline-block; border: 1px solid var(--hairline); border-radius: 999px; padding: .45rem .95rem; font-size: .875rem; background: var(--bg-elevated); list-style: none; }
+.mn-older summary::-webkit-details-marker { display: none; }
+.mn-older[open] summary { margin-bottom: .5rem; }
 @media (max-width: 560px) { .mn-list li { grid-template-columns: 1fr; gap: .1rem; } }
 </style>
