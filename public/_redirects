@@ -36,16 +36,16 @@
 /learn/* /explain/:splat 301
 /ar/learn/* /ar/explain/:splat 301
 
-# Model news moved onto each model page
-/models/news/ /models/ 301
-/models/news /models/ 301
-
-# Experiments split into 3D art and Next token
-/experiments/ /3d-art/ 301
-/experiments /3d-art/ 301
-/experiments/murmuration/ /3d-art/murmuration/ 301
-/experiments/murmuration /3d-art/murmuration/ 301
-/experiments/next-token/ /next-token/ 301
-/experiments/next-token /next-token/ 301
-/experiments/next-token-test/ /next-token/test/ 301
-/experiments/next-token-test /next-token/test/ 301
+# Models, 3D art and Next token all live under /experiments/
+/models/news/ /experiments/models/ 301
+/models/news /experiments/models/ 301
+/models /experiments/models/ 301
+/models/* /experiments/models/:splat 301
+/3d-art /experiments/3d-art/ 301
+/3d-art/* /experiments/3d-art/:splat 301
+/next-token /experiments/next-token/ 301
+/next-token/* /experiments/next-token/:splat 301
+/experiments/murmuration/ /experiments/3d-art/murmuration/ 301
+/experiments/murmuration /experiments/3d-art/murmuration/ 301
+/experiments/next-token-test/ /experiments/next-token/test/ 301
+/experiments/next-token-test /experiments/next-token/test/ 301

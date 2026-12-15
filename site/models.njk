@@ -2,10 +2,10 @@
 layout: layouts/base.njk
 title: "Models"
 description: "Every price is the lab's own list price. Every score is a run Epoch AI made and published, with a link to its log."
-permalink: /models/
+permalink: /experiments/models/
 ---
 {#- Data: site/_data/models.json, refreshed with `npm run models`
-    (scripts/models/update.mjs). The page fetches /models/data.json, which
+    (scripts/models/update.mjs). The page fetches /experiments/models/data.json, which
     is the same file. Prices and specs come from models.dev (MIT), scores
     from Epoch AI (CC BY 4.0), and the footer credits both. #}
 <section class="mx" data-mx>
@@ -772,7 +772,7 @@ permalink: /models/
     render();
   }
 
-  fetch("/models/data.json").then(function (r) { return r.json(); }).then(init).catch(function () {
+  fetch("/experiments/models/data.json").then(function (r) { return r.json(); }).then(init).catch(function () {
     $("[data-count]").textContent = "The model data did not load. Reload the page to try again.";
   });
 })();

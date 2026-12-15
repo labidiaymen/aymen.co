@@ -61,8 +61,8 @@ shows the language switch in the top bar. No translation, no switch.
 
 ## Models
 
-`/models/` compares models: prices and specs from models.dev (MIT), scores
-from Epoch AI (CC BY 4.0), one page per model under `/models/<lab>/<id>/`
+`/experiments/models/` compares models: prices and specs from models.dev (MIT), scores
+from Epoch AI (CC BY 4.0), one page per model under `/experiments/models/<lab>/<id>/`
 with its history. `npm run models` refreshes `site/_data/models.json` and
 appends changes to `site/_data/modelNews.json`. A scheduled task runs it
 daily and pushes only when something changed. Never take data from

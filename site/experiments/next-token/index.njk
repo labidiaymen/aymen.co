@@ -4,7 +4,7 @@ title: "Next token"
 lede: "A small language model writes on your device, one word at a time. Under each word are the words it could have written instead, with their odds. Tap one of them to rewrite the answer from there."
 how: "At every step the model gives each word in its vocabulary a probability, and one word is drawn at random by those odds. That is why the same question gets a different answer each time. Temperature changes the odds before the draw. A low value makes the top choice almost certain, and a high value gives the others a real chance. Only choices of 5% or more are shown, so the words with none under them are the ones the model was sure of. The model is <a href=\"https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct\">SmolLM2-135M-Instruct</a> (Apache 2.0), run by <a href=\"https://huggingface.co/docs/transformers.js\">transformers.js</a> on your graphics card when the browser offers WebGPU. It downloads from Hugging Face when you press the button, and your browser keeps it for the next visit. Nothing you type leaves your device."
 description: "Every word a small model writes, with the words it nearly wrote. Pick one and the answer changes."
-permalink: /next-token/
+permalink: /experiments/next-token/
 og: /images/next-token.png
 unlisted: true
 ---

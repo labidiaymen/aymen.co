@@ -21,15 +21,16 @@
     },
     {
       "label": "Experiments",
+      "url": "/experiments/",
       "children": [
         {
           "label": "Models",
-          "url": "/models/",
+          "url": "/experiments/models/",
           "note": "Prices, features and benchmark scores, side by side"
         },
         {
           "label": "3D art",
-          "url": "/3d-art/",
+          "url": "/experiments/3d-art/",
           "note": "Pieces in 3D that run on your graphics card"
         }
       ]

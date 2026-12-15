@@ -11,9 +11,9 @@ eleventyComputed:
   description: "{{ m.name }} by {{ m.lab }}: list price, context window, features and Epoch AI benchmark scores."
 ---
 {#- One page per model in site/_data/models.json. Same sources and rules as
-    /models/: models.dev for prices and specs, Epoch AI for scores. #}
+    /experiments/models/: models.dev for prices and specs, Epoch AI for scores. #}
 <article class="mp" data-mp data-pagefind-body data-input="{{ m.input }}" data-out="{{ m.out }}" data-cache="{{ m.cache if m.cache != null else m.input }}">
-  <p class="mp-back"><a href="/models/">← All models</a></p>
+  <p class="mp-back"><a href="/experiments/models/">← All models</a></p>
 
   <header class="mp-head">
     <span class="mp-badge" aria-hidden="true">{{ m.lab | labInitials }}</span>
@@ -109,7 +109,7 @@ eleventyComputed:
   </section>
 
   <p class="mp-actions">
-    <a class="mp-btn" href="/models/#compare={{ m.id }}">Compare with other models</a>
+    <a class="mp-btn" href="/experiments/models/#compare={{ m.id }}">Compare with other models</a>
     {%- if m.doc %}<a class="mp-link" href="{{ m.doc }}">{{ m.lab }}'s model page ↗</a>{% endif %}
   </p>
 

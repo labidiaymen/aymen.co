@@ -70,8 +70,9 @@
         {%- if item.children %}
         {%- if bodyClass != "is-course" %}
         {#- A menu with children opens a small panel. A child is current for
-            its own page and every page under it (/models/ and each model). #}
-        {%- set inMenu = false %}
+            its own page and every page under it (the models list and each model).
+            The menu itself is current anywhere under its own url. #}
+        {%- set inMenu = item.url and page.url.startsWith(item.url) %}
         {%- for c in item.children %}{% if page.url.startsWith(c.url) %}{% set inMenu = true %}{% endif %}{% endfor %}
         <details class="nav-menu" data-nav-menu>
           <summary{% if inMenu %} class="is-current"{% endif %}>{{ item.label }}<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>

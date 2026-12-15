@@ -94,7 +94,7 @@ for (const lab of LABS) {
       id: `${lab}/${m.id}`,
       key: base(m.id),
       name: m.name,
-      url: `/models/${lab}/${m.id.toLowerCase()}/`,
+      url: `/experiments/models/${lab}/${m.id.toLowerCase()}/`,
       description: m.description || null,
       lab: p.name,
       labId: lab,

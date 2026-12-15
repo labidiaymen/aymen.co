@@ -1,0 +1,44 @@
+---
+layout: layouts/base.njk
+title: "Experiments"
+description: "A daily comparison of AI models, and art in 3D that runs on your graphics card."
+permalink: /experiments/
+sections:
+  - title: "Models"
+    url: /experiments/models/
+    image: /images/experiments/models.png
+    text: "Prices, features and benchmark scores for the main labs, side by side, with a page per model and its history. Refreshed every day."
+  - title: "3D art"
+    url: /experiments/3d-art/
+    image: /images/3d-art/murmuration.png
+    text: "Pieces in 3D, built with three.js. They run in your browser, on your own graphics card."
+---
+{#- The sections under /experiments/. The menu lists the same ones, in
+    site.json. Each card's picture is 1200 by 750. #}
+<section class="xpl" data-pagefind-body>
+  <h1>Experiments</h1>
+  <p class="xpl-lede">A comparison of AI models and pieces of art in 3D. Claude wrote the code for each one.</p>
+  <ul class="xpl-grid">
+    {%- for x in sections %}
+    <li>
+      <a href="{{ x.url }}">
+        <img src="{{ x.image }}" alt="" width="1200" height="750" loading="lazy">
+        <b>{{ x.title }}</b>
+        <span>{{ x.text }}</span>
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+<style>
+.xpl { max-width: 64rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+.xpl h1 { font-family: var(--serif); font-weight: 500; font-size: 2.4rem; margin: 0 0 .6rem; }
+.xpl-lede { font-size: 1.05rem; line-height: 1.55; max-width: 42rem; margin: 0 0 2rem; }
+.xpl-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1.25rem; }
+.xpl-grid a { display: block; height: 100%; box-sizing: border-box; border: 1px solid var(--hairline); border-radius: 16px; background: var(--bg-elevated); overflow: hidden; text-decoration: none; color: var(--text); transition: border-color .15s, transform .15s; }
+.xpl-grid a:hover { border-color: var(--dots); transform: translateY(-2px); }
+.xpl-grid img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-bottom: 1px solid var(--hairline); }
+.xpl-grid b { display: block; font-family: var(--serif); font-weight: 500; font-size: 1.3rem; margin: 1rem 1.1rem .3rem; }
+.xpl-grid span { display: block; font-size: .9rem; line-height: 1.5; color: var(--text-muted); margin: 0 1.1rem 1.1rem; }
+@media (prefers-reduced-motion: reduce) { .xpl-grid a { transition: none; } .xpl-grid a:hover { transform: none; } }
+</style>

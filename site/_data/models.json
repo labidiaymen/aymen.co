@@ -45,7 +45,7 @@
   {
    "id": "deepseek/deepseek-flash",
    "name": "DeepSeek V4.1 Flash 1214",
-   "url": "/models/deepseek/deepseek-flash/",
+   "url": "/experiments/models/deepseek/deepseek-flash/",
    "description": "December 14 update of DeepSeek V4.1 Flash with improved long-horizon agentic tasks, computer use, and project building",
    "lab": "DeepSeek",
    "labId": "deepseek",
@@ -74,7 +74,7 @@
   {
    "id": "minimax/MiniMax-M4-Highspeed",
    "name": "MiniMax-M4-Highspeed",
-   "url": "/models/minimax/minimax-m4-highspeed/",
+   "url": "/experiments/models/minimax/minimax-m4-highspeed/",
    "description": "High-speed MiniMax-M4 with the same performance and about 2-3x output speed",
    "lab": "MiniMax (minimax.io)",
    "labId": "minimax",
@@ -106,7 +106,7 @@
   {
    "id": "openai/gpt-6-luna-healthcare",
    "name": "GPT-6 Luna Healthcare",
-   "url": "/models/openai/gpt-6-luna-healthcare/",
+   "url": "/experiments/models/openai/gpt-6-luna-healthcare/",
    "description": "GPT-6 Luna paired with a harness tailored to clinical questions; its web search uses a dedicated index of medical sources.",
    "lab": "OpenAI",
    "labId": "openai",
@@ -139,7 +139,7 @@
   {
    "id": "openai/gpt-6.1-terra-healthcare",
    "name": "GPT-6.1 Terra Healthcare",
-   "url": "/models/openai/gpt-6.1-terra-healthcare/",
+   "url": "/experiments/models/openai/gpt-6.1-terra-healthcare/",
    "description": "GPT-6.1 Terra paired with a harness tailored to clinical questions; its web search uses a dedicated index of medical sources.",
    "lab": "OpenAI",
    "labId": "openai",
@@ -172,7 +172,7 @@
   {
    "id": "openai/gpt-6.3-astra",
    "name": "GPT-6.3 Astra",
-   "url": "/models/openai/gpt-6.3-astra/",
+   "url": "/experiments/models/openai/gpt-6.3-astra/",
    "description": "OpenAI's flagship reasoning model for complex coding, visual design, research and professional work, with native audio understanding.",
    "lab": "OpenAI",
    "labId": "openai",
@@ -242,7 +242,7 @@
   {
    "id": "openai/gpt-6.3-astra-healthcare",
    "name": "GPT-6.3 Astra Healthcare",
-   "url": "/models/openai/gpt-6.3-astra-healthcare/",
+   "url": "/experiments/models/openai/gpt-6.3-astra-healthcare/",
    "description": "GPT-6.3 Astra paired with a harness tailored to clinical questions; its web search uses a dedicated index of medical sources.",
    "lab": "OpenAI",
    "labId": "openai",
@@ -276,7 +276,7 @@
   {
    "id": "meta/muse-ember-1.1",
    "name": "Muse Ember 1.1",
-   "url": "/models/meta/muse-ember-1.1/",
+   "url": "/experiments/models/meta/muse-ember-1.1/",
    "description": "Muse Ember 1.1 is Meta's efficient reasoning model for high-volume agent work: tool calls, coding subtasks, routing, extraction, and document and image understanding. It improves agentic task completion over Muse Ember 1.0.",
    "lab": "Meta",
    "labId": "meta",
@@ -347,7 +347,7 @@
   {
    "id": "alibaba/qwen4-35b-a3b",
    "name": "Qwen4 35B-A3B",
-   "url": "/models/alibaba/qwen4-35b-a3b/",
+   "url": "/experiments/models/alibaba/qwen4-35b-a3b/",
    "description": "Qwen 4 small MoE (35B total, 3B active) with vision, tool calling and reasoning",
    "lab": "Alibaba",
    "labId": "alibaba",
@@ -416,7 +416,7 @@
   {
    "id": "minimax/MiniMax-M4",
    "name": "MiniMax-M4",
-   "url": "/models/minimax/minimax-m4/",
+   "url": "/experiments/models/minimax/minimax-m4/",
    "description": "MiniMax flagship natively multimodal model for long-horizon coding and agentic tasks",
    "lab": "MiniMax (minimax.io)",
    "labId": "minimax",
@@ -448,7 +448,7 @@
   {
    "id": "openai/gpt-6-astra-healthcare",
    "name": "GPT-6 Astra Healthcare",
-   "url": "/models/openai/gpt-6-astra-healthcare/",
+   "url": "/experiments/models/openai/gpt-6-astra-healthcare/",
    "description": "GPT-6 Astra paired with a harness tailored to clinical questions; its web search uses a dedicated index of medical sources.",
    "lab": "OpenAI",
    "labId": "openai",
@@ -481,7 +481,7 @@
   {
    "id": "openai/gpt-6.1-sol-healthcare",
    "name": "GPT-6.1 Sol Healthcare",
-   "url": "/models/openai/gpt-6.1-sol-healthcare/",
+   "url": "/experiments/models/openai/gpt-6.1-sol-healthcare/",
    "description": "GPT-6.1 Sol paired with a harness tailored to clinical questions; its web search uses a dedicated index of medical sources.",
    "lab": "OpenAI",
    "labId": "openai",
@@ -514,7 +514,7 @@
   {
    "id": "openai/gpt-6.2-astra-healthcare",
    "name": "GPT-6.2 Astra Healthcare",
-   "url": "/models/openai/gpt-6.2-astra-healthcare/",
+   "url": "/experiments/models/openai/gpt-6.2-astra-healthcare/",
    "description": "GPT-6.2 Astra paired with a harness tailored to clinical questions; its web search uses a dedicated index of medical sources.",
    "lab": "OpenAI",
    "labId": "openai",
@@ -547,7 +547,7 @@
   {
    "id": "openai/gpt-6.2-sol-healthcare",
    "name": "GPT-6.2 Sol Healthcare",
-   "url": "/models/openai/gpt-6.2-sol-healthcare/",
+   "url": "/experiments/models/openai/gpt-6.2-sol-healthcare/",
    "description": "GPT-6.2 Sol paired with a harness tailored to clinical questions; its web search uses a dedicated index of medical sources.",
    "lab": "OpenAI",
    "labId": "openai",
@@ -580,7 +580,7 @@
   {
    "id": "zai/glm-5.4",
    "name": "GLM-5.4",
-   "url": "/models/zai/glm-5.4/",
+   "url": "/experiments/models/zai/glm-5.4/",
    "description": "Multimodal GLM flagship model for coding, agents, and complex project delivery",
    "lab": "Z.AI",
    "labId": "zai",
@@ -650,7 +650,7 @@
   {
    "id": "google/gemini-4-neon",
    "name": "Gemini 4 Neon",
-   "url": "/models/google/gemini-4-neon/",
+   "url": "/experiments/models/google/gemini-4-neon/",
    "description": "Google's Gemini 4 model for fast, frontier-level coding, knowledge work and science workflows, with four thinking levels and a 1M-token context window",
    "lab": "Google",
    "labId": "google",
@@ -721,7 +721,7 @@
   {
    "id": "openai/gpt-6.2-astra",
    "name": "GPT-6.2 Astra",
-   "url": "/models/openai/gpt-6.2-astra/",
+   "url": "/experiments/models/openai/gpt-6.2-astra/",
    "description": "A frontier reasoning model for coding, computer use, and professional work such as slides, spreadsheets, and documents.",
    "lab": "OpenAI",
    "labId": "openai",
@@ -790,7 +790,7 @@
   {
    "id": "openai/gpt-6.2-sol",
    "name": "GPT-6.2 Sol",
-   "url": "/models/openai/gpt-6.2-sol/",
+   "url": "/experiments/models/openai/gpt-6.2-sol/",
    "description": "An efficient reasoning model for everyday work, multistep agentic workflows, and coding.",
    "lab": "OpenAI",
    "labId": "openai",
@@ -859,7 +859,7 @@
   {
    "id": "alibaba/qwen4-max",
    "name": "Qwen4 Max",
-   "url": "/models/alibaba/qwen4-max/",
+   "url": "/experiments/models/alibaba/qwen4-max/",
    "description": "Flagship multimodal model for coding, office productivity, frontend design, and complex agentic tasks",
    "lab": "Alibaba",
    "labId": "alibaba",
@@ -929,7 +929,7 @@
   {
    "id": "google/gemini-4-hydrogen",
    "name": "Gemini 4 Hydrogen",
-   "url": "/models/google/gemini-4-hydrogen/",
+   "url": "/experiments/models/google/gemini-4-hydrogen/",
    "description": "Google's Gemini 4 model for everyday coding and agentic workflows, with four thinking levels and a 1M-token context window",
    "lab": "Google",
    "labId": "google",
@@ -1000,7 +1000,7 @@
   {
    "id": "google/gemini-4-carbon",
    "name": "Gemini 4 Carbon",
-   "url": "/models/google/gemini-4-carbon/",
+   "url": "/experiments/models/google/gemini-4-carbon/",
    "description": "Google's most capable reasoning model for complex software engineering, deep math and science, high factual accuracy, and long-horizon autonomous agents",
    "lab": "Google",
    "labId": "google",
@@ -1071,7 +1071,7 @@
   {
    "id": "anthropic/claude-fable-5-2",
    "name": "Claude Fable 5.2",
-   "url": "/models/anthropic/claude-fable-5-2/",
+   "url": "/experiments/models/anthropic/claude-fable-5-2/",
    "description": "Claude model for demanding reasoning and long-horizon agentic work",
    "lab": "Anthropic",
    "labId": "anthropic",
@@ -1140,7 +1140,7 @@
   {
    "id": "meta/muse-ember-1.0",
    "name": "Muse Ember",
-   "url": "/models/meta/muse-ember-1.0/",
+   "url": "/experiments/models/meta/muse-ember-1.0/",
    "description": "Muse Ember is Meta's smallest and most efficient reasoning model, built for the work agents repeat all day: tool calls, coding subtasks, routing, extraction, and long-document parsing. It pairs with Muse Wonder or Muse Spark, which plan while Muse Ember handles the volume.",
    "lab": "Meta",
    "labId": "meta",
@@ -1197,7 +1197,7 @@
   {
    "id": "zai/glm-5.3-flashx-legal",
    "name": "GLM-5.3-FlashX-Legal",
-   "url": "/models/zai/glm-5.3-flashx-legal/",
+   "url": "/experiments/models/zai/glm-5.3-flashx-legal/",
    "description": "GLM-5.3-FlashX tuned for legal workflows: legal research, contract review and document drafting",
    "lab": "Z.AI",
    "labId": "zai",
@@ -1231,7 +1231,7 @@
   {
    "id": "openai/gpt-6.1-terra",
    "name": "GPT-6.1 Terra",
-   "url": "/models/openai/gpt-6.1-terra/",
+   "url": "/experiments/models/openai/gpt-6.1-terra/",
    "description": "Fast, efficient model for visual reasoning, precise computer use, and clear, natural writing.",
    "lab": "OpenAI",
    "labId": "openai",
@@ -1300,7 +1300,7 @@
   {
    "id": "moonshotai/kimi-k3.1-pro",
    "name": "Kimi K3.1 Pro",
-   "url": "/models/moonshotai/kimi-k3.1-pro/",
+   "url": "/experiments/models/moonshotai/kimi-k3.1-pro/",
    "description": "Multimodal Kimi model with a 1M-token context window and always-on reasoning, for coding, 3D creation and financial research",
    "lab": "Moonshot AI",
    "labId": "moonshotai",
@@ -1340,7 +1340,7 @@
   {
    "id": "moonshotai/kimi-k3.1-pro-highspeed",
    "name": "Kimi K3.1 Pro Highspeed",
-   "url": "/models/moonshotai/kimi-k3.1-pro-highspeed/",
+   "url": "/experiments/models/moonshotai/kimi-k3.1-pro-highspeed/",
    "description": "Faster-serving Kimi K3.1 Pro with a 1M-token context window and always-on reasoning",
    "lab": "Moonshot AI",
    "labId": "moonshotai",
@@ -1371,7 +1371,7 @@
   {
    "id": "minimax/MiniMax-M3.1-Flash",
    "name": "MiniMax-M3.1-Flash",
-   "url": "/models/minimax/minimax-m3.1-flash/",
+   "url": "/experiments/models/minimax/minimax-m3.1-flash/",
    "description": "Frontier multimodal coding model with 1M context window and tunable thinking depth",
    "lab": "MiniMax (minimax.io)",
    "labId": "minimax",
@@ -1403,7 +1403,7 @@
   {
    "id": "meta/muse-wonder-1.0",
    "name": "Muse Wonder",
-   "url": "/models/meta/muse-wonder-1.0/",
+   "url": "/experiments/models/meta/muse-wonder-1.0/",
    "description": "Muse Wonder is a frontier multimodal reasoning model from Meta for personal and professional agents, long-horizon coding, and computer use. It combines Active Memory, which carries relevant context across conversations, with Active Focus, which keeps it working through blockers toward a goal.",
    "lab": "Meta",
    "labId": "meta",
@@ -1460,7 +1460,7 @@
   {
    "id": "anthropic/claude-haiku-5-5",
    "name": "Claude Haiku 5.5",
-   "url": "/models/anthropic/claude-haiku-5-5/",
+   "url": "/experiments/models/anthropic/claude-haiku-5-5/",
    "description": "Fast Claude model for responsive assistance, classification, and lightweight agents",
    "lab": "Anthropic",
    "labId": "anthropic",
@@ -1529,7 +1529,7 @@
   {
    "id": "mistral/mistral-large-4",
    "name": "Mistral Large 4",
-   "url": "/models/mistral/mistral-large-4/",
+   "url": "/experiments/models/mistral/mistral-large-4/",
    "description": "Mistral's 1T-parameter multimodal MoE for reasoning, coding, and agentic work",
    "lab": "Mistral",
    "labId": "mistral",
@@ -1569,7 +1569,7 @@
   {
    "id": "openai/gpt-6.1-sol",
    "name": "GPT-6.1 Sol",
-   "url": "/models/openai/gpt-6.1-sol/",
+   "url": "/experiments/models/openai/gpt-6.1-sol/",
    "description": "Near-Astra performance for complex coding, computer use, and professional work at a lower cost.",
    "lab": "OpenAI",
    "labId": "openai",
@@ -1638,7 +1638,7 @@
   {
    "id": "anthropic/claude-sonnet-5-5",
    "name": "Claude Sonnet 5.5",
-   "url": "/models/anthropic/claude-sonnet-5-5/",
+   "url": "/experiments/models/anthropic/claude-sonnet-5-5/",
    "description": "Fast Claude model for everyday coding, agents, and knowledge work",
    "lab": "Anthropic",
    "labId": "anthropic",
@@ -1707,7 +1707,7 @@
   {
    "id": "anthropic/claude-opus-5-5",
    "name": "Claude Opus 5.5",
-   "url": "/models/anthropic/claude-opus-5-5/",
+   "url": "/experiments/models/anthropic/claude-opus-5-5/",
    "description": "Claude model for long-running agentic coding and knowledge work",
    "lab": "Anthropic",
    "labId": "anthropic",
@@ -1776,7 +1776,7 @@
   {
    "id": "openai/gpt-6-luna",
    "name": "GPT-6 Luna",
-   "url": "/models/openai/gpt-6-luna/",
+   "url": "/experiments/models/openai/gpt-6-luna/",
    "description": "OpenAI's most efficient model for focused, high-volume tasks",
    "lab": "OpenAI",
    "labId": "openai",
@@ -1845,7 +1845,7 @@
   {
    "id": "openai/gpt-6-sol",
    "name": "GPT-6 Sol",
-   "url": "/models/openai/gpt-6-sol/",
+   "url": "/experiments/models/openai/gpt-6-sol/",
    "description": "OpenAI model for complex coding and agentic workflows",
    "lab": "OpenAI",
    "labId": "openai",
@@ -1914,7 +1914,7 @@
   {
    "id": "xiaomi/mimo-v2.6-flash",
    "name": "MiMo-V2.6-Flash",
-   "url": "/models/xiaomi/mimo-v2.6-flash/",
+   "url": "/experiments/models/xiaomi/mimo-v2.6-flash/",
    "description": "MiMo Flash model for multimodal coding agents and long-context automation",
    "lab": "Xiaomi",
    "labId": "xiaomi",
@@ -1946,7 +1946,7 @@
   {
    "id": "xiaomi/mimo-v2.6-pro",
    "name": "MiMo-V2.6-Pro",
-   "url": "/models/xiaomi/mimo-v2.6-pro/",
+   "url": "/experiments/models/xiaomi/mimo-v2.6-pro/",
    "description": "MiMo Pro model for multimodal coding agents and long-context automation",
    "lab": "Xiaomi",
    "labId": "xiaomi",
@@ -1978,7 +1978,7 @@
   {
    "id": "xiaomi/mimo-v2.6-pro-ultraspeed",
    "name": "MiMo-V2.6-Pro-UltraSpeed",
-   "url": "/models/xiaomi/mimo-v2.6-pro-ultraspeed/",
+   "url": "/experiments/models/xiaomi/mimo-v2.6-pro-ultraspeed/",
    "description": "MiMo pro model for strong multimodal reasoning and agent execution",
    "lab": "Xiaomi",
    "labId": "xiaomi",
@@ -2010,7 +2010,7 @@
   {
    "id": "xai/grok-4.7",
    "name": "Grok 4.7",
-   "url": "/models/xai/grok-4.7/",
+   "url": "/experiments/models/xai/grok-4.7/",
    "description": "xAI's frontier model for long-running agents, coding, knowledge work, and visual projects",
    "lab": "SpaceXSI",
    "labId": "xai",
@@ -2079,7 +2079,7 @@
   {
    "id": "zai/glm-5.3-flashx",
    "name": "GLM-5.3-FlashX",
-   "url": "/models/zai/glm-5.3-flashx/",
+   "url": "/experiments/models/zai/glm-5.3-flashx/",
    "description": "High-speed GLM-5.3-Flash serving option for coding and agent workflows",
    "lab": "Z.AI",
    "labId": "zai",
@@ -2113,7 +2113,7 @@
   {
    "id": "alibaba/qwen3.8-omni-flash",
    "name": "Qwen3.8 Omni Flash",
-   "url": "/models/alibaba/qwen3.8-omni-flash/",
+   "url": "/experiments/models/alibaba/qwen3.8-omni-flash/",
    "description": "Qwen omni model for text, vision, audio, and multimodal agent tasks",
    "lab": "Alibaba",
    "labId": "alibaba",
@@ -2147,7 +2147,7 @@
   {
    "id": "cohere/north-small-translate-1.0",
    "name": "North Small Translate",
-   "url": "/models/cohere/north-small-translate-1.0/",
+   "url": "/experiments/models/cohere/north-small-translate-1.0/",
    "description": "Open-weight translation model for more than 50 languages and locale variants",
    "lab": "Cohere",
    "labId": "cohere",
@@ -2178,7 +2178,7 @@
   {
    "id": "cohere/north-small-translate-09-2026",
    "name": "North Small Translate",
-   "url": "/models/cohere/north-small-translate-09-2026/",
+   "url": "/experiments/models/cohere/north-small-translate-09-2026/",
    "description": "Open-weight translation model for more than 50 languages and locale variants",
    "lab": "Cohere",
    "labId": "cohere",
@@ -2209,7 +2209,7 @@
   {
    "id": "openai/gpt-6-astra",
    "name": "GPT-6 Astra",
-   "url": "/models/openai/gpt-6-astra/",
+   "url": "/experiments/models/openai/gpt-6-astra/",
    "description": "GPT-6 Astra is OpenAI's most capable model for complex reasoning, coding, computer use, research, and document creation.",
    "lab": "OpenAI",
    "labId": "openai",
@@ -2278,7 +2278,7 @@
   {
    "id": "google/gemini-3.8-flash",
    "name": "Gemini 3.8 Flash",
-   "url": "/models/google/gemini-3.8-flash/",
+   "url": "/experiments/models/google/gemini-3.8-flash/",
    "description": "Google's most intelligent Flash model, engineered for long-horizon software engineering, autonomous agents, and complex enterprise workflows",
    "lab": "Google",
    "labId": "google",
@@ -2349,7 +2349,7 @@
   {
    "id": "meta/muse-spark-1.3",
    "name": "Muse Spark 1.3",
-   "url": "/models/meta/muse-spark-1.3/",
+   "url": "/experiments/models/meta/muse-spark-1.3/",
    "description": "Muse Spark 1.3 is a multimodal reasoning model from Meta for long-running agentic, multi-agent, and coding workflows. It improves long-horizon agent collaboration, instruction following, and coding efficiency relative to Muse Spark 1.2.",
    "lab": "Meta",
    "labId": "meta",
@@ -2406,7 +2406,7 @@
   {
    "id": "anthropic/claude-fable-5-1",
    "name": "Claude Fable 5.1",
-   "url": "/models/anthropic/claude-fable-5-1/",
+   "url": "/experiments/models/anthropic/claude-fable-5-1/",
    "description": "Claude model for demanding reasoning and long-horizon agentic work",
    "lab": "Anthropic",
    "labId": "anthropic",
@@ -2468,7 +2468,7 @@
   {
    "id": "zai/glm-5.3-flash",
    "name": "GLM-5.3-Flash",
-   "url": "/models/zai/glm-5.3-flash/",
+   "url": "/experiments/models/zai/glm-5.3-flash/",
    "description": "Native multimodal GLM model for efficient coding and long-horizon agent tasks",
    "lab": "Z.AI",
    "labId": "zai",
@@ -2531,7 +2531,7 @@
   {
    "id": "alibaba/qwen3.8-flash",
    "name": "Qwen3.8 Flash",
-   "url": "/models/alibaba/qwen3.8-flash/",
+   "url": "/experiments/models/alibaba/qwen3.8-flash/",
    "description": "Qwen vision-language model for visual reasoning, documents, and agent tasks",
    "lab": "Alibaba",
    "labId": "alibaba",
@@ -2564,7 +2564,7 @@
   {
    "id": "zai/glm-5.3",
    "name": "GLM-5.3",
-   "url": "/models/zai/glm-5.3/",
+   "url": "/experiments/models/zai/glm-5.3/",
    "description": "Flagship GLM model for long-horizon coding, agents, and complex project delivery",
    "lab": "Z.AI",
    "labId": "zai",
@@ -2631,7 +2631,7 @@
   {
    "id": "deepseek/deepseek-v4-pro",
    "name": "DeepSeek V4 Pro",
-   "url": "/models/deepseek/deepseek-v4-pro/",
+   "url": "/experiments/models/deepseek/deepseek-v4-pro/",
    "description": "DeepSeek V4 Pro snapshot with million-token context and support for thinking and non-thinking modes",
    "lab": "DeepSeek",
    "labId": "deepseek",
@@ -2705,7 +2705,7 @@
   {
    "id": "xai/grok-4.6",
    "name": "Grok 4.6",
-   "url": "/models/xai/grok-4.6/",
+   "url": "/experiments/models/xai/grok-4.6/",
    "description": "xAI's frontier model for long-running agents, coding, knowledge work, and visual projects",
    "lab": "SpaceXSI",
    "labId": "xai",
@@ -2774,7 +2774,7 @@
   {
    "id": "meta/muse-spark-1.2",
    "name": "Muse Spark 1.2",
-   "url": "/models/meta/muse-spark-1.2/",
+   "url": "/experiments/models/meta/muse-spark-1.2/",
    "description": "Muse Spark 1.2 is a coding-focused update to Muse Spark 1.1 with improvements in code generation, complex debugging, codebase understanding, and end-to-end developer workflows.",
    "lab": "Meta",
    "labId": "meta",
@@ -2824,7 +2824,7 @@
   {
    "id": "alibaba/qwen3.8-max",
    "name": "Qwen3.8 Max",
-   "url": "/models/alibaba/qwen3.8-max/",
+   "url": "/experiments/models/alibaba/qwen3.8-max/",
    "description": "2.4-trillion-parameter MoE flagship for coding, professional work, multimodal understanding, and long-horizon agentic workflows",
    "lab": "Alibaba",
    "labId": "alibaba",
@@ -2894,7 +2894,7 @@
   {
    "id": "anthropic/claude-opus-5",
    "name": "Claude Opus 5",
-   "url": "/models/anthropic/claude-opus-5/",
+   "url": "/experiments/models/anthropic/claude-opus-5/",
    "description": "Strongest Claude Opus model for coding, agents, and professional work",
    "lab": "Anthropic",
    "labId": "anthropic",
@@ -2963,7 +2963,7 @@
   {
    "id": "google/gemini-3.5-flash-lite",
    "name": "Gemini 3.5 Flash Lite",
-   "url": "/models/google/gemini-3.5-flash-lite/",
+   "url": "/experiments/models/google/gemini-3.5-flash-lite/",
    "description": "Fast Gemini model balancing multimodal reasoning, tool use, and cost",
    "lab": "Google",
    "labId": "google",
@@ -3027,7 +3027,7 @@
   {
    "id": "google/gemini-3.6-flash",
    "name": "Gemini 3.6 Flash",
-   "url": "/models/google/gemini-3.6-flash/",
+   "url": "/experiments/models/google/gemini-3.6-flash/",
    "description": "Fast Gemini model balancing multimodal reasoning, tool use, and cost",
    "lab": "Google",
    "labId": "google",
@@ -3098,7 +3098,7 @@
   {
    "id": "moonshotai/kimi-k3",
    "name": "Kimi K3",
-   "url": "/models/moonshotai/kimi-k3/",
+   "url": "/experiments/models/moonshotai/kimi-k3/",
    "description": "Multimodal Kimi model with 1M context and always-on thinking for long-horizon agent work",
    "lab": "Moonshot AI",
    "labId": "moonshotai",
@@ -3167,7 +3167,7 @@
   {
    "id": "alibaba/qwen3.7-flash",
    "name": "Qwen3.7 Flash",
-   "url": "/models/alibaba/qwen3.7-flash/",
+   "url": "/experiments/models/alibaba/qwen3.7-flash/",
    "description": "Lightweight multimodal Qwen model for high-throughput text, image, and video tasks",
    "lab": "Alibaba",
    "labId": "alibaba",
@@ -3222,7 +3222,7 @@
   {
    "id": "openai/gpt-5.6",
    "name": "GPT-5.6",
-   "url": "/models/openai/gpt-5.6/",
+   "url": "/experiments/models/openai/gpt-5.6/",
    "description": "Frontier GPT-5.6 model for complex professional work, coding, and agentic workflows",
    "lab": "OpenAI",
    "labId": "openai",
@@ -3255,7 +3255,7 @@
   {
    "id": "openai/gpt-5.6-luna",
    "name": "GPT-5.6 Luna",
-   "url": "/models/openai/gpt-5.6-luna/",
+   "url": "/experiments/models/openai/gpt-5.6-luna/",
    "description": "Cost-efficient GPT-5.6 model for fast, high-volume workloads",
    "lab": "OpenAI",
    "labId": "openai",
@@ -3324,7 +3324,7 @@
   {
    "id": "openai/gpt-5.6-sol",
    "name": "GPT-5.6 Sol",
-   "url": "/models/openai/gpt-5.6-sol/",
+   "url": "/experiments/models/openai/gpt-5.6-sol/",
    "description": "Frontier GPT-5.6 model for complex professional work, coding, and agentic workflows",
    "lab": "OpenAI",
    "labId": "openai",
@@ -3393,7 +3393,7 @@
   {
    "id": "openai/gpt-5.6-terra",
    "name": "GPT-5.6 Terra",
-   "url": "/models/openai/gpt-5.6-terra/",
+   "url": "/experiments/models/openai/gpt-5.6-terra/",
    "description": "Balanced GPT-5.6 model for capable, cost-efficient everyday work",
    "lab": "OpenAI",
    "labId": "openai",
@@ -3462,7 +3462,7 @@
   {
    "id": "xai/grok-4.5",
    "name": "Grok 4.5",
-   "url": "/models/xai/grok-4.5/",
+   "url": "/experiments/models/xai/grok-4.5/",
    "description": "xAI's Grok model for chat, coding, agentic tools, and lower hallucination risk",
    "lab": "SpaceXSI",
    "labId": "xai",
@@ -3531,7 +3531,7 @@
   {
    "id": "anthropic/claude-sonnet-5",
    "name": "Claude Sonnet 5",
-   "url": "/models/anthropic/claude-sonnet-5/",
+   "url": "/experiments/models/anthropic/claude-sonnet-5/",
    "description": "Everyday Claude agent model for coding, planning, browsing, and general work",
    "lab": "Anthropic",
    "labId": "anthropic",
@@ -3600,7 +3600,7 @@
   {
    "id": "zai/glm-5.2",
    "name": "GLM-5.2",
-   "url": "/models/zai/glm-5.2/",
+   "url": "/experiments/models/zai/glm-5.2/",
    "description": "Open flagship GLM for long-horizon coding agents and million-token context work",
    "lab": "Z.AI",
    "labId": "zai",
@@ -3674,7 +3674,7 @@
   {
    "id": "cohere/north-mini-code-1.0",
    "name": "North Mini Code",
-   "url": "/models/cohere/north-mini-code-1.0/",
+   "url": "/experiments/models/cohere/north-mini-code-1.0/",
    "description": "Cohere coding model for practical software engineering and agentic edits",
    "lab": "Cohere",
    "labId": "cohere",
@@ -3705,7 +3705,7 @@
   {
    "id": "cohere/north-mini-code-1-0",
    "name": "North Mini Code",
-   "url": "/models/cohere/north-mini-code-1-0/",
+   "url": "/experiments/models/cohere/north-mini-code-1-0/",
    "description": "Cohere coding model for practical software engineering and agentic edits",
    "lab": "Cohere",
    "labId": "cohere",
@@ -3736,7 +3736,7 @@
   {
    "id": "anthropic/claude-fable-5",
    "name": "Claude Fable 5",
-   "url": "/models/anthropic/claude-fable-5/",
+   "url": "/experiments/models/anthropic/claude-fable-5/",
    "description": "Claude model for creative writing, analysis, and controlled agent workflows",
    "lab": "Anthropic",
    "labId": "anthropic",
@@ -3805,7 +3805,7 @@
   {
    "id": "alibaba/qwen3.7-plus",
    "name": "Qwen3.7 Plus",
-   "url": "/models/alibaba/qwen3.7-plus/",
+   "url": "/experiments/models/alibaba/qwen3.7-plus/",
    "description": "Multimodal Qwen workhorse for long-context agents, visual inputs, and coding",
    "lab": "Alibaba",
    "labId": "alibaba",
@@ -3867,7 +3867,7 @@
   {
    "id": "minimax/MiniMax-M3",
    "name": "MiniMax-M3",
-   "url": "/models/minimax/minimax-m3/",
+   "url": "/experiments/models/minimax/minimax-m3/",
    "description": "MiniMax multimodal model for long-context coding, perception, and agent planning",
    "lab": "MiniMax (minimax.io)",
    "labId": "minimax",
@@ -3922,7 +3922,7 @@
   {
    "id": "anthropic/claude-opus-4-8",
    "name": "Claude Opus 4.8",
-   "url": "/models/anthropic/claude-opus-4-8/",
+   "url": "/experiments/models/anthropic/claude-opus-4-8/",
    "description": "Top Claude Opus tier for the hardest reasoning, coding, and long-horizon agents",
    "lab": "Anthropic",
    "labId": "anthropic",
@@ -3991,7 +3991,7 @@
   {
    "id": "alibaba/qwen3.7-max",
    "name": "Qwen3.7 Max",
-   "url": "/models/alibaba/qwen3.7-max/",
+   "url": "/experiments/models/alibaba/qwen3.7-max/",
    "description": "Qwen frontier model tuned for agent frameworks, coding assistants, and long tasks",
    "lab": "Alibaba",
    "labId": "alibaba",
@@ -4065,7 +4065,7 @@
   {
    "id": "cohere/command-a-plus-05-2026",
    "name": "Command A Plus",
-   "url": "/models/cohere/command-a-plus-05-2026/",
+   "url": "/experiments/models/cohere/command-a-plus-05-2026/",
    "description": "Cohere's stronger command model for multilingual agents and enterprise workflows",
    "lab": "Cohere",
    "labId": "cohere",
@@ -4097,7 +4097,7 @@
   {
    "id": "alibaba/qwen3.6-flash",
    "name": "Qwen3.6 Flash",
-   "url": "/models/alibaba/qwen3.6-flash/",
+   "url": "/experiments/models/alibaba/qwen3.6-flash/",
    "description": "Qwen vision-language model for visual reasoning, documents, and agent tasks",
    "lab": "Alibaba",
    "labId": "alibaba",
@@ -4166,7 +4166,7 @@
   {
    "id": "openai/gpt-5.5",
    "name": "GPT-5.5",
-   "url": "/models/openai/gpt-5.5/",
+   "url": "/experiments/models/openai/gpt-5.5/",
    "description": "Default frontier GPT for coding, computer use, research, and knowledge work",
    "lab": "OpenAI",
    "labId": "openai",
@@ -4235,7 +4235,7 @@
   {
    "id": "openai/gpt-5.5-pro",
    "name": "GPT-5.5 Pro",
-   "url": "/models/openai/gpt-5.5-pro/",
+   "url": "/experiments/models/openai/gpt-5.5-pro/",
    "description": "Highest-accuracy GPT-5.5 tier for slower, precision-heavy reasoning and coding",
    "lab": "OpenAI",
    "labId": "openai",
@@ -4283,7 +4283,7 @@
   {
    "id": "alibaba/qwen3.6-27b",
    "name": "Qwen3.6 27B",
-   "url": "/models/alibaba/qwen3.6-27b/",
+   "url": "/experiments/models/alibaba/qwen3.6-27b/",
    "description": "Qwen vision-language model for visual reasoning, documents, and agent tasks",
    "lab": "Alibaba",
    "labId": "alibaba",
@@ -4345,7 +4345,7 @@
   {
    "id": "google/deep-research-max-preview-04-2026",
    "name": "Deep Research Max Preview (Apr-21-2026)",
-   "url": "/models/google/deep-research-max-preview-04-2026/",
+   "url": "/experiments/models/google/deep-research-max-preview-04-2026/",
    "description": "Maximum-comprehensiveness agentic researcher for multi-step investigation, synthesis, and cited reports",
    "lab": "Google",
    "labId": "google",
@@ -4380,7 +4380,7 @@
   {
    "id": "google/deep-research-preview-04-2026",
    "name": "Deep Research Preview (Apr-21-2026)",
-   "url": "/models/google/deep-research-preview-04-2026/",
+   "url": "/experiments/models/google/deep-research-preview-04-2026/",
    "description": "Agentic model for autonomous multi-step research, synthesis, and cited reports",
    "lab": "Google",
    "labId": "google",
@@ -4415,7 +4415,7 @@
   {
    "id": "xai/grok-4.3",
    "name": "Grok 4.3",
-   "url": "/models/xai/grok-4.3/",
+   "url": "/experiments/models/xai/grok-4.3/",
    "description": "xAI's Grok for chat, coding, agentic tools, and lower hallucination risk",
    "lab": "SpaceXSI",
    "labId": "xai",
@@ -4484,7 +4484,7 @@
   {
    "id": "alibaba/qwen3.6-35b-a3b",
    "name": "Qwen3.6 35B-A3B",
-   "url": "/models/alibaba/qwen3.6-35b-a3b/",
+   "url": "/experiments/models/alibaba/qwen3.6-35b-a3b/",
    "description": "Open multimodal Qwen MoE for local agents that need vision, audio, and code",
    "lab": "Alibaba",
    "labId": "alibaba",
@@ -4546,7 +4546,7 @@
   {
    "id": "anthropic/claude-opus-4-7",
    "name": "Claude Opus 4.7",
-   "url": "/models/anthropic/claude-opus-4-7/",
+   "url": "/experiments/models/anthropic/claude-opus-4-7/",
    "description": "Stronger Opus tier for advanced software work and high-stakes reasoning",
    "lab": "Anthropic",
    "labId": "anthropic",
@@ -4622,7 +4622,7 @@
   {
    "id": "meta/muse-spark-1.1",
    "name": "Muse Spark 1.1",
-   "url": "/models/meta/muse-spark-1.1/",
+   "url": "/experiments/models/meta/muse-spark-1.1/",
    "description": "Muse Spark is a natively multimodal reasoning model with support for tool-use, visual chain of thought, and multi-agent orchestration.",
    "lab": "Meta",
    "labId": "meta",
@@ -4672,7 +4672,7 @@
   {
    "id": "zai/glm-5.1",
    "name": "GLM-5.1",
-   "url": "/models/zai/glm-5.1/",
+   "url": "/experiments/models/zai/glm-5.1/",
    "description": "Strong GLM coding model for agentic engineering, terminals, and repository generation",
    "lab": "Z.AI",
    "labId": "zai",
@@ -4746,7 +4746,7 @@
   {
    "id": "google/gemma-4-26b-a4b-it",
    "name": "Gemma 4 26B A4B IT",
-   "url": "/models/google/gemma-4-26b-a4b-it/",
+   "url": "/experiments/models/google/gemma-4-26b-a4b-it/",
    "description": "Open Gemma instruction model for efficient chat and self-hosted deployments",
    "lab": "Google",
    "labId": "google",
@@ -4800,7 +4800,7 @@
   {
    "id": "google/gemma-4-31b-it",
    "name": "Gemma 4 31B IT",
-   "url": "/models/google/gemma-4-31b-it/",
+   "url": "/experiments/models/google/gemma-4-31b-it/",
    "description": "Largest Gemma 4 instruction model for open, self-hosted chat and reasoning",
    "lab": "Google",
    "labId": "google",
@@ -4861,7 +4861,7 @@
   {
    "id": "zai/glm-5v-turbo",
    "name": "GLM-5V-Turbo",
-   "url": "/models/zai/glm-5v-turbo/",
+   "url": "/experiments/models/zai/glm-5v-turbo/",
    "description": "Fast GLM vision model for screenshots, documents, and multimodal agent tasks",
    "lab": "Z.AI",
    "labId": "zai",
@@ -4895,7 +4895,7 @@
   {
    "id": "alibaba/qwen3.6-plus",
    "name": "Qwen3.6 Plus",
-   "url": "/models/alibaba/qwen3.6-plus/",
+   "url": "/experiments/models/alibaba/qwen3.6-plus/",
    "description": "Earlier Qwen multimodal workhorse for million-token agent and document tasks",
    "lab": "Alibaba",
    "labId": "alibaba",
@@ -4971,7 +4971,7 @@
   {
    "id": "alibaba/qwen3.5-omni-flash",
    "name": "Qwen3.5 Omni Flash",
-   "url": "/models/alibaba/qwen3.5-omni-flash/",
+   "url": "/experiments/models/alibaba/qwen3.5-omni-flash/",
    "description": "Faster, lower-cost Qwen3.5 omni model for text, image, audio and video understanding with text and speech output",
    "lab": "Alibaba",
    "labId": "alibaba",
@@ -5005,7 +5005,7 @@
   {
    "id": "alibaba/qwen3.5-omni-plus",
    "name": "Qwen3.5 Omni Plus",
-   "url": "/models/alibaba/qwen3.5-omni-plus/",
+   "url": "/experiments/models/alibaba/qwen3.5-omni-plus/",
    "description": "Qwen3.5 omni model for text, image, audio and video understanding with text and speech output",
    "lab": "Alibaba",
    "labId": "alibaba",
@@ -5039,7 +5039,7 @@
   {
    "id": "openai/gpt-5.4-mini",
    "name": "GPT-5.4 mini",
-   "url": "/models/openai/gpt-5.4-mini/",
+   "url": "/experiments/models/openai/gpt-5.4-mini/",
    "description": "Strong small GPT for coding subagents, quick tool use, and high-volume work",
    "lab": "OpenAI",
    "labId": "openai",
@@ -5107,7 +5107,7 @@
   {
    "id": "mistral/mistral-small-2603",
    "name": "Mistral Small 4",
-   "url": "/models/mistral/mistral-small-2603/",
+   "url": "/experiments/models/mistral/mistral-small-2603/",
    "description": "Fast Mistral production model for chat, extraction, and cost-sensitive agents",
    "lab": "Mistral",
    "labId": "mistral",
@@ -5140,7 +5140,7 @@
   {
    "id": "zai/glm-5-turbo",
    "name": "GLM-5-Turbo",
-   "url": "/models/zai/glm-5-turbo/",
+   "url": "/experiments/models/zai/glm-5-turbo/",
    "description": "Faster GLM-5 lane for coding agents that need lower latency",
    "lab": "Z.AI",
    "labId": "zai",
@@ -5171,7 +5171,7 @@
   {
    "id": "xai/grok-4.20-0309-non-reasoning",
    "name": "Grok 4.20 (Non-Reasoning)",
-   "url": "/models/xai/grok-4.20-0309-non-reasoning/",
+   "url": "/experiments/models/xai/grok-4.20-0309-non-reasoning/",
    "description": "Grok model for agentic tool use, reasoning, coding, and live assistance",
    "lab": "SpaceXSI",
    "labId": "xai",
@@ -5204,7 +5204,7 @@
   {
    "id": "xai/grok-4.20-0309-reasoning",
    "name": "Grok 4.20 (Reasoning)",
-   "url": "/models/xai/grok-4.20-0309-reasoning/",
+   "url": "/experiments/models/xai/grok-4.20-0309-reasoning/",
    "description": "Reasoning Grok for document-heavy analysis and long-horizon tool use",
    "lab": "SpaceXSI",
    "labId": "xai",
@@ -5273,7 +5273,7 @@
   {
    "id": "xai/grok-4.20-multi-agent-0309",
    "name": "Grok 4.20 Multi-Agent",
-   "url": "/models/xai/grok-4.20-multi-agent-0309/",
+   "url": "/experiments/models/xai/grok-4.20-multi-agent-0309/",
    "description": "Grok model for agentic tool use, reasoning, coding, and live assistance",
    "lab": "SpaceXSI",
    "labId": "xai",
@@ -5306,7 +5306,7 @@
   {
    "id": "openai/gpt-5.4",
    "name": "GPT-5.4",
-   "url": "/models/openai/gpt-5.4/",
+   "url": "/experiments/models/openai/gpt-5.4/",
    "description": "Agent-ready GPT for coding and computer-use workflows at a lower cost",
    "lab": "OpenAI",
    "labId": "openai",
@@ -5382,7 +5382,7 @@
   {
    "id": "openai/gpt-5.4-pro",
    "name": "GPT-5.4 Pro",
-   "url": "/models/openai/gpt-5.4-pro/",
+   "url": "/experiments/models/openai/gpt-5.4-pro/",
    "description": "More exact GPT-5.4 tier for demanding professional reasoning and agent tasks",
    "lab": "OpenAI",
    "labId": "openai",
@@ -5443,7 +5443,7 @@
   {
    "id": "google/gemini-3.1-pro-preview",
    "name": "Gemini 3.1 Pro Preview",
-   "url": "/models/google/gemini-3.1-pro-preview/",
+   "url": "/experiments/models/google/gemini-3.1-pro-preview/",
    "description": "Reasoning-first Gemini preview for agentic coding and complex problem solving",
    "lab": "Google",
    "labId": "google",
@@ -5514,7 +5514,7 @@
   {
    "id": "google/gemini-3.1-pro-preview-customtools",
    "name": "Gemini 3.1 Pro Preview Custom Tools",
-   "url": "/models/google/gemini-3.1-pro-preview-customtools/",
+   "url": "/experiments/models/google/gemini-3.1-pro-preview-customtools/",
    "description": "Advanced Gemini model for complex reasoning, coding, and multimodal analysis",
    "lab": "Google",
    "labId": "google",
@@ -5557,7 +5557,7 @@
   {
    "id": "anthropic/claude-sonnet-4-6",
    "name": "Claude Sonnet 4.6",
-   "url": "/models/anthropic/claude-sonnet-4-6/",
+   "url": "/experiments/models/anthropic/claude-sonnet-4-6/",
    "description": "Claude workhorse for coding agents, careful analysis, and production cost control",
    "lab": "Anthropic",
    "labId": "anthropic",
@@ -5626,7 +5626,7 @@
   {
    "id": "zai/glm-5",
    "name": "GLM-5",
-   "url": "/models/zai/glm-5/",
+   "url": "/experiments/models/zai/glm-5/",
    "description": "General GLM flagship for coding, analysis, and tool-heavy engineering workflows",
    "lab": "Z.AI",
    "labId": "zai",
@@ -5686,7 +5686,7 @@
   {
    "id": "anthropic/claude-opus-4-6",
    "name": "Claude Opus 4.6",
-   "url": "/models/anthropic/claude-opus-4-6/",
+   "url": "/experiments/models/anthropic/claude-opus-4-6/",
    "description": "High-end Claude for difficult coding, planning, and slower expert reasoning",
    "lab": "Anthropic",
    "labId": "anthropic",
@@ -5762,7 +5762,7 @@
   {
    "id": "alibaba/qwen-plus-character",
    "name": "Qwen Plus Character",
-   "url": "/models/alibaba/qwen-plus-character/",
+   "url": "/experiments/models/alibaba/qwen-plus-character/",
    "description": "Qwen role-playing model for character chat with consistent personas and empathetic dialogue",
    "lab": "Alibaba",
    "labId": "alibaba",
@@ -5793,7 +5793,7 @@
   {
    "id": "zai/glm-4.7-flash",
    "name": "GLM-4.7-Flash",
-   "url": "/models/zai/glm-4.7-flash/",
+   "url": "/experiments/models/zai/glm-4.7-flash/",
    "description": "Budget GLM lane for fast coding help, routing, and everyday automation",
    "lab": "Z.AI",
    "labId": "zai",
@@ -5839,7 +5839,7 @@
   {
    "id": "zai/glm-4.7-flashx",
    "name": "GLM-4.7-FlashX",
-   "url": "/models/zai/glm-4.7-flashx/",
+   "url": "/experiments/models/zai/glm-4.7-flashx/",
    "description": "Efficient GLM model for fast reasoning, coding, and agent workflows",
    "lab": "Z.AI",
    "labId": "zai",
@@ -5870,7 +5870,7 @@
   {
    "id": "alibaba/qwen-flash-character",
    "name": "Qwen Flash Character",
-   "url": "/models/alibaba/qwen-flash-character/",
+   "url": "/experiments/models/alibaba/qwen-flash-character/",
    "description": "Fast, low-cost Qwen role-playing model for multilingual character chat",
    "lab": "Alibaba",
    "labId": "alibaba",
@@ -5901,7 +5901,7 @@
   {
    "id": "zai/glm-4.7",
    "name": "GLM-4.7",
-   "url": "/models/zai/glm-4.7/",
+   "url": "/experiments/models/zai/glm-4.7/",
    "description": "Mature GLM model for dependable coding, reasoning, and structured agent tasks",
    "lab": "Z.AI",
    "labId": "zai",
@@ -5961,7 +5961,7 @@
   {
    "id": "google/gemini-3-flash-preview",
    "name": "Gemini 3 Flash Preview",
-   "url": "/models/google/gemini-3-flash-preview/",
+   "url": "/experiments/models/google/gemini-3-flash-preview/",
    "description": "New Gemini flash lane bringing frontier-style multimodal reasoning to cheaper runs",
    "lab": "Google",
    "labId": "google",
@@ -6039,7 +6039,7 @@
   {
    "id": "openai/gpt-5.2",
    "name": "GPT-5.2",
-   "url": "/models/openai/gpt-5.2/",
+   "url": "/experiments/models/openai/gpt-5.2/",
    "description": "Reliable GPT generation for broad coding, writing, and tool-assisted product work",
    "lab": "OpenAI",
    "labId": "openai",
@@ -6114,7 +6114,7 @@
   {
    "id": "openai/gpt-5.2-pro",
    "name": "GPT-5.2 Pro",
-   "url": "/models/openai/gpt-5.2-pro/",
+   "url": "/experiments/models/openai/gpt-5.2-pro/",
    "description": "Higher-accuracy GPT-5.2 variant for tougher reasoning and review workflows",
    "lab": "OpenAI",
    "labId": "openai",
@@ -6161,7 +6161,7 @@
   {
    "id": "zai/glm-4.6v",
    "name": "GLM-4.6V",
-   "url": "/models/zai/glm-4.6v/",
+   "url": "/experiments/models/zai/glm-4.6v/",
    "description": "GLM vision model for visual reasoning, documents, and multimodal agents",
    "lab": "Z.AI",
    "labId": "zai",
@@ -6194,7 +6194,7 @@
   {
    "id": "zai/glm-4.6v-flash",
    "name": "GLM-4.6V-Flash",
-   "url": "/models/zai/glm-4.6v-flash/",
+   "url": "/experiments/models/zai/glm-4.6v-flash/",
    "description": "Lightweight GLM vision model for visual reasoning, documents, and multimodal agents",
    "lab": "Z.AI",
    "labId": "zai",
@@ -6227,7 +6227,7 @@
   {
    "id": "mistral/ministral-14b-2512",
    "name": "Ministral 3 14B",
-   "url": "/models/mistral/ministral-14b-2512/",
+   "url": "/experiments/models/mistral/ministral-14b-2512/",
    "description": "Open vision-language model for efficient local deployment, instruction following, and tool use",
    "lab": "Mistral",
    "labId": "mistral",
@@ -6260,7 +6260,7 @@
   {
    "id": "mistral/ministral-3b-2512",
    "name": "Ministral 3 3B",
-   "url": "/models/mistral/ministral-3b-2512/",
+   "url": "/experiments/models/mistral/ministral-3b-2512/",
    "description": "Compact open vision-language model for edge deployment, instruction following, and tool use",
    "lab": "Mistral",
    "labId": "mistral",
@@ -6293,7 +6293,7 @@
   {
    "id": "mistral/ministral-8b-2512",
    "name": "Ministral 3 8B",
-   "url": "/models/mistral/ministral-8b-2512/",
+   "url": "/experiments/models/mistral/ministral-8b-2512/",
    "description": "Compact open vision-language model for edge deployment, instruction following, and tool use",
    "lab": "Mistral",
    "labId": "mistral",
@@ -6326,7 +6326,7 @@
   {
    "id": "alibaba/qwen-mt-lite",
    "name": "Qwen-MT Lite",
-   "url": "/models/alibaba/qwen-mt-lite/",
+   "url": "/experiments/models/alibaba/qwen-mt-lite/",
    "description": "Lightweight translation model across 32 languages for real-time, low-cost use",
    "lab": "Alibaba",
    "labId": "alibaba",
@@ -6357,7 +6357,7 @@
   {
    "id": "alibaba/qwen-mt-flash",
    "name": "Qwen-MT Flash",
-   "url": "/models/alibaba/qwen-mt-flash/",
+   "url": "/experiments/models/alibaba/qwen-mt-flash/",
    "description": "Fast, low-cost translation model across 92 languages with terminology and format control",
    "lab": "Alibaba",
    "labId": "alibaba",
@@ -6388,7 +6388,7 @@
   {
    "id": "anthropic/claude-haiku-4-5-20251001",
    "name": "Claude Haiku 4.5",
-   "url": "/models/anthropic/claude-haiku-4-5-20251001/",
+   "url": "/experiments/models/anthropic/claude-haiku-4-5-20251001/",
    "description": "Fast Claude model for responsive assistance, classification, and lightweight agents",
    "lab": "Anthropic",
    "labId": "anthropic",
@@ -6450,7 +6450,7 @@
   {
    "id": "anthropic/claude-haiku-4-5",
    "name": "Claude Haiku 4.5 (latest)",
-   "url": "/models/anthropic/claude-haiku-4-5/",
+   "url": "/experiments/models/anthropic/claude-haiku-4-5/",
    "description": "Fast Claude lane for lightweight agents, office tasks, and responsive chat",
    "lab": "Anthropic",
    "labId": "anthropic",
@@ -6483,7 +6483,7 @@
   {
    "id": "zai/glm-4.6",
    "name": "GLM-4.6",
-   "url": "/models/zai/glm-4.6/",
+   "url": "/experiments/models/zai/glm-4.6/",
    "description": "Late GLM-4 workhorse for coding agents, reasoning, and structured tasks",
    "lab": "Z.AI",
    "labId": "zai",
@@ -6514,7 +6514,7 @@
   {
    "id": "cohere/command-a-translate-08-2025",
    "name": "Command A Translate",
-   "url": "/models/cohere/command-a-translate-08-2025/",
+   "url": "/experiments/models/cohere/command-a-translate-08-2025/",
    "description": "Translation model for multilingual conversion, localization, and cross-language workflows",
    "lab": "Cohere",
    "labId": "cohere",
@@ -6545,7 +6545,7 @@
   {
    "id": "cohere/command-a-reasoning-08-2025",
    "name": "Command A Reasoning",
-   "url": "/models/cohere/command-a-reasoning-08-2025/",
+   "url": "/experiments/models/cohere/command-a-reasoning-08-2025/",
    "description": "Cohere reasoning model for multilingual enterprise agents, tools, and complex workflows",
    "lab": "Cohere",
    "labId": "cohere",
@@ -6576,7 +6576,7 @@
   {
    "id": "zai/glm-4.5v",
    "name": "GLM-4.5V",
-   "url": "/models/zai/glm-4.5v/",
+   "url": "/experiments/models/zai/glm-4.5v/",
    "description": "GLM vision model for visual reasoning, documents, and multimodal agents",
    "lab": "Z.AI",
    "labId": "zai",
@@ -6609,7 +6609,7 @@
   {
    "id": "cohere/command-a-vision-07-2025",
    "name": "Command A Vision",
-   "url": "/models/cohere/command-a-vision-07-2025/",
+   "url": "/experiments/models/cohere/command-a-vision-07-2025/",
    "description": "Cohere vision model for multilingual document analysis, OCR, and image understanding",
    "lab": "Cohere",
    "labId": "cohere",
@@ -6641,7 +6641,7 @@
   {
    "id": "zai/glm-4.5",
    "name": "GLM-4.5",
-   "url": "/models/zai/glm-4.5/",
+   "url": "/experiments/models/zai/glm-4.5/",
    "description": "Hybrid-reasoning GLM release that made the 4.5 line broadly useful",
    "lab": "Z.AI",
    "labId": "zai",
@@ -6672,7 +6672,7 @@
   {
    "id": "zai/glm-4.5-air",
    "name": "GLM-4.5-Air",
-   "url": "/models/zai/glm-4.5-air/",
+   "url": "/experiments/models/zai/glm-4.5-air/",
    "description": "Lighter GLM-4.5 variant for fast coding assistance and cheaper agents",
    "lab": "Z.AI",
    "labId": "zai",
@@ -6703,7 +6703,7 @@
   {
    "id": "zai/glm-4.5-flash",
    "name": "GLM-4.5-Flash",
-   "url": "/models/zai/glm-4.5-flash/",
+   "url": "/experiments/models/zai/glm-4.5-flash/",
    "description": "Efficient GLM model for fast reasoning, coding, and agent workflows",
    "lab": "Z.AI",
    "labId": "zai",
@@ -6734,7 +6734,7 @@
   {
    "id": "google/gemini-2.5-flash-lite",
    "name": "Gemini 2.5 Flash-Lite",
-   "url": "/models/google/gemini-2.5-flash-lite/",
+   "url": "/experiments/models/google/gemini-2.5-flash-lite/",
    "description": "Lean Gemini 2.5 lane for cheap multimodal traffic and quick agents",
    "lab": "Google",
    "labId": "google",
@@ -6769,7 +6769,7 @@
   {
    "id": "mistral/voxtral-small-2507",
    "name": "Voxtral Small",
-   "url": "/models/mistral/voxtral-small-2507/",
+   "url": "/experiments/models/mistral/voxtral-small-2507/",
    "description": "Instruct model with native audio input for speech understanding and tool use",
    "lab": "Mistral",
    "labId": "mistral",
@@ -6802,7 +6802,7 @@
   {
    "id": "zai/glm-4-32b-0414-128k",
    "name": "GLM-4-32B-0414-128K",
-   "url": "/models/zai/glm-4-32b-0414-128k/",
+   "url": "/experiments/models/zai/glm-4-32b-0414-128k/",
    "description": "32B GLM-4 foundation model tuned for instruction following, code generation, function calling and search-based Q&A",
    "lab": "Z.AI",
    "labId": "zai",
@@ -6833,7 +6833,7 @@
   {
    "id": "cohere/command-a-03-2025",
    "name": "Command A",
-   "url": "/models/cohere/command-a-03-2025/",
+   "url": "/experiments/models/cohere/command-a-03-2025/",
    "description": "Cohere command model for multilingual enterprise agents, tools, and chat",
    "lab": "Cohere",
    "labId": "cohere",
@@ -6864,7 +6864,7 @@
   {
    "id": "cohere/command-r7b-arabic-02-2025",
    "name": "Command R7B Arabic",
-   "url": "/models/cohere/command-r7b-arabic-02-2025/",
+   "url": "/experiments/models/cohere/command-r7b-arabic-02-2025/",
    "description": "Open Command R model optimized for Arabic enterprise chat, RAG, and cultural knowledge",
    "lab": "Cohere",
    "labId": "cohere",
@@ -6895,7 +6895,7 @@
   {
    "id": "alibaba/qwen-mt-plus",
    "name": "Qwen-MT Plus",
-   "url": "/models/alibaba/qwen-mt-plus/",
+   "url": "/experiments/models/alibaba/qwen-mt-plus/",
    "description": "Translation model for multilingual conversion, localization, and cross-language workflows",
    "lab": "Alibaba",
    "labId": "alibaba",
@@ -6926,7 +6926,7 @@
   {
    "id": "cohere/command-r7b-12-2024",
    "name": "Command R7B",
-   "url": "/models/cohere/command-r7b-12-2024/",
+   "url": "/experiments/models/cohere/command-r7b-12-2024/",
    "description": "Cohere retrieval model for long-context chat and enterprise RAG workflows",
    "lab": "Cohere",
    "labId": "cohere",
@@ -6957,7 +6957,7 @@
   {
    "id": "alibaba/qwen-vl-ocr",
    "name": "Qwen-VL OCR",
-   "url": "/models/alibaba/qwen-vl-ocr/",
+   "url": "/experiments/models/alibaba/qwen-vl-ocr/",
    "description": "OCR model for extracting structured text from documents and screenshots",
    "lab": "Alibaba",
    "labId": "alibaba",
@@ -6989,7 +6989,7 @@
   {
    "id": "cohere/c4ai-aya-expanse-32b",
    "name": "Aya Expanse 32B",
-   "url": "/models/cohere/c4ai-aya-expanse-32b/",
+   "url": "/experiments/models/cohere/c4ai-aya-expanse-32b/",
    "description": "Open multilingual model optimized for generation across 23 languages",
    "lab": "Cohere",
    "labId": "cohere",
@@ -7020,7 +7020,7 @@
   {
    "id": "cohere/command-r-08-2024",
    "name": "Command R",
-   "url": "/models/cohere/command-r-08-2024/",
+   "url": "/experiments/models/cohere/command-r-08-2024/",
    "description": "Cohere retrieval model for long-context chat and enterprise RAG workflows",
    "lab": "Cohere",
    "labId": "cohere",
@@ -7051,7 +7051,7 @@
   {
    "id": "cohere/command-r-plus-08-2024",
    "name": "Command R+",
-   "url": "/models/cohere/command-r-plus-08-2024/",
+   "url": "/experiments/models/cohere/command-r-plus-08-2024/",
    "description": "Cohere's RAG workhorse for long-context enterprise search and tool use",
    "lab": "Cohere",
    "labId": "cohere",
@@ -7082,7 +7082,7 @@
   {
    "id": "alibaba/qwen-plus-character-ja",
    "name": "Qwen Plus Character (Japanese)",
-   "url": "/models/alibaba/qwen-plus-character-ja/",
+   "url": "/experiments/models/alibaba/qwen-plus-character-ja/",
    "description": "Qwen role-playing model for Japanese character chat with persona instruction following, topic advancement, and empathetic listening",
    "lab": "Alibaba",
    "labId": "alibaba",
