@@ -5,10 +5,92 @@ permalink: /404.html
 ---
 <section class="container page page-404">
   <p class="hero-kicker">404</p>
-  <h1>Page not found</h1>
-  <p class="page-lead">This page doesn't exist, or it moved when the site was rebuilt.</p>
+  <h1 class="nf-h">Page not found</h1>
+  <div class="nf-run" data-nf aria-hidden="true"></div>
+  <p class="nf-cap">A small language model wrote that line one word at a time. Under each word are the words it nearly wrote, with their odds. This is a recorded run of {{ notFoundRun.model }}, asked to tell you this page does not exist.</p>
   <div class="hero-actions">
     <a href="/">Go home →</a>
     <a href="/blog/">Browse the writing →</a>
   </div>
 </section>
+<style>
+.nf-h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.nf-run { display: flex; flex-wrap: wrap; align-items: flex-start; row-gap: .9rem; min-height: 8.5rem; margin: .4rem 0 1.2rem; }
+.nf-run .st { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.nf-run .st.sp { margin-left: .3em; }
+.nf-run .w { font-family: var(--serif); font-size: 2.6rem; line-height: 1.15; padding: 0 .06em; border-radius: 5px; white-space: pre;
+  background: color-mix(in srgb, var(--accent) calc(var(--u) * 50%), transparent); animation: nf-in .35s ease-out both; }
+.nf-run .st.off .w { text-decoration: underline dashed var(--accent-strong); text-underline-offset: .18em; text-decoration-thickness: 2px; }
+.nf-run .alt { display: flex; flex-direction: column; gap: 1px; padding-left: .1em; }
+.nf-run .alt span { position: relative; display: flex; gap: .3em; align-items: baseline; font-size: .78rem; line-height: 1.4; color: var(--text-muted); padding: 0 .25em; border-radius: 3px; white-space: pre; animation: nf-in .45s ease-out both; }
+.nf-run .alt span::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p); background: color-mix(in srgb, var(--accent) 22%, transparent); border-radius: 3px; }
+.nf-run .alt span > * { position: relative; }
+.nf-run .alt b { font-weight: 400; font-family: var(--serif); font-size: 1rem; color: var(--text); }
+.nf-run .alt i { font-style: normal; font-variant-numeric: tabular-nums; }
+.nf-run .alt em { font-family: var(--serif); font-size: .95rem; }
+.nf-run .caret { display: inline-block; width: .9rem; height: 2.4rem; margin: .3rem 0 0 .3rem; background: var(--text-muted); animation: nf-blink 1s steps(2) infinite; }
+@keyframes nf-in { from { opacity: 0; transform: translateY(-4px); } }
+@keyframes nf-blink { 50% { opacity: 0; } }
+.nf-cap { color: var(--text-muted); font-size: .875rem; line-height: 1.6; max-width: 38rem; margin: 0 0 2rem; }
+@media (max-width: 640px) {
+  .nf-run { min-height: 7rem; }
+  .nf-run .w { font-size: 1.85rem; }
+  .nf-run .alt span { font-size: .72rem; }
+  .nf-run .alt b { font-size: .9rem; }
+  .nf-run .caret { width: .7rem; height: 1.7rem; }
+}
+@media (prefers-reduced-motion: reduce) { .nf-run .w, .nf-run .alt span, .nf-run .caret { animation: none; } }
+</style>
+<script>
+(function () {
+  var run = {{ notFoundRun.steps | dump | safe }};
+  var el = document.querySelector("[data-nf]");
+  if (!el) return;
+  var pct = function (p) { return p >= 0.1 ? Math.round(p * 100) + "%" : (p * 100).toFixed(1) + "%"; };
+  var shown = function (c) { return c.end ? "stop" : c.text.trim() === "" ? "space" : c.text.trim(); };
+  function step(s) {
+    var st = document.createElement("span");
+    st.className = "st" + (/^\s/.test(s.text) ? " sp" : "") + (s.rank !== 0 ? " off" : "");
+    var w = document.createElement("span");
+    w.className = "w";
+    w.textContent = s.text.trim();
+    w.style.setProperty("--u", (1 - s.p).toFixed(3));
+    st.appendChild(w);
+    var others = s.top.filter(function (c) { return c.text !== s.text && c.p >= 0.01; }).slice(0, 3);
+    if (others.length) {
+      var alt = document.createElement("span");
+      alt.className = "alt";
+      others.forEach(function (c, n) {
+        var a = document.createElement("span");
+        a.style.setProperty("--p", Math.min(100, c.p * 100).toFixed(1) + "%");
+        a.style.animationDelay = 120 + n * 70 + "ms";
+        var t = document.createElement(c.end || !c.text.trim() ? "em" : "b");
+        t.textContent = shown(c);
+        var i = document.createElement("i");
+        i.textContent = pct(c.p);
+        a.appendChild(t); a.appendChild(i);
+        alt.appendChild(a);
+      });
+      st.appendChild(alt);
+    }
+    return st;
+  }
+  var words = run.filter(function (s) { return !s.end; });
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    words.forEach(function (s) { el.appendChild(step(s)); });
+    return;
+  }
+  var caret = document.createElement("span");
+  caret.className = "caret";
+  el.appendChild(caret);
+  var n = 0;
+  // Each word waits longer when the model was less sure of it.
+  function next() {
+    if (n >= words.length) { setTimeout(function () { caret.remove(); }, 1600); return; }
+    var s = words[n++];
+    el.insertBefore(step(s), caret);
+    setTimeout(next, 260 + (1 - s.p) * 900);
+  }
+  setTimeout(next, 600);
+})();
+</script>
