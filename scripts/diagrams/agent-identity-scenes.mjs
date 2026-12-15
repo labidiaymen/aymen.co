@@ -4,9 +4,11 @@
 // Same grammar as the other course scenes: parts carry class "sa" (fade in) or
 // "sd" (draw the stroke) with a --d delay, and play when the lesson script marks
 // the scene "is-on". Seeded, so re-running prints byte-identical output.
-// English only for now. An Arabic page would add its labels to AR.
+// The Arabic page reuses the drawings with its own labels. The scenes are laid
+// out left to right, so a label that mixes Arabic and Latin is wrapped in a
+// right-to-left isolate to keep its word order.
 let seed = 20261216;
-const AR = process.argv.includes("--ar") ? {} : {};
+const AR = process.argv.includes("--ar") ? {"agent": "الوكيل", "Alice's login": "&#x2067;دخول Alice&#x2069;", "log": "السجل", "delegates": "يفوّض", "issued": "الإصدار", "expired": "الانتهاء", "valid": "صالح", "a stolen token": "&#x2067;الـ token المسروق&#x2069;", "stops working": "يتوقّف عن العمل", "auth server": "خادم التخويل", "issues": "يُصدر", "MCP client": "&#x2067;عميل MCP&#x2069;", "token for it": "&#x2067;token له&#x2069;", "MCP server": "&#x2067;خادم MCP&#x2069;", "its own token": "&#x2067;token خاص به&#x2069;", "not the same token": "&#x2067;لا الـ token نفسه&#x2069;", "email": "بريد", "hidden": "تعليمة", "instruction": "مخفية", "inbox": "صندوق الوارد", "read": "قراءة", "attacker": "المهاجم", "send": "إرسال", "read-only scope": "نطاق للقراءة فقط", "for": "لحساب", "action": "الإجراء", "read file": "قراءة ملف", "send: denied": "إرسال: مرفوض", "off": "متوقّف", "signed in": "مسجّل الدخول", "every entry names the agent": "كل سطر يذكر الوكيل", "and the user it acted for": "والمستخدم الذي عمل لحسابه", "standard": "معيار", "spec": "مواصفة", "draft": "مسودة"} : {};
 const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
 const j = (n = 2) => (rnd() - 0.5) * n * 2;
 const r1 = (n) => Math.round(n * 10) / 10;
