@@ -46,6 +46,9 @@ A new course starts `unlisted` and is published when Aymen says so. The order
 of the list, the home page and the "next explainer" links is
 `site/_data/courseLoop.json`, most relevant to running agents first.
 
+A course has as many slides as its story needs, not a fixed ten. Keep each slide
+short: two or three sentences, with the detail in the source notes.
+
 Every claim on a slide is traced in `sources/`: one notes file per course, with
 the source and the exact passage for each slide, and the papers in
 `sources/papers/`. Run `bash sources/fetch.sh` first in a fresh checkout. Read
