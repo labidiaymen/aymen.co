@@ -8,7 +8,7 @@
 // out left to right, so a label that mixes Arabic and Latin is wrapped in a
 // right-to-left isolate to keep its word order.
 let seed = 20261215;
-const AR = process.argv.includes("--ar") ? {"main themes?": "أهم الموضوعات؟", "vector RAG": "&#x2067;RAG بالمتجهات&#x2069;", "a few closest chunks": "أقرب بضعة مقاطع", "the answer": "الإجابة", "spread across all of them": "موزّعة عليها كلها", "NeoChip was": "استحوذت", "acquired by": "Quantum Systems", "chunk": "مقطع", "model": "النموذج", "acquired": "استحواذ", "entities and relationships, each described": "كيانات وعلاقات، ولكل منها وصف", "one node": "عقدة واحدة", "reported often": "تتكرّر كثيرًا", "community": "مجتمع", "split again": "تقسيم من جديد", "the whole collection": "كل المستندات", "one small cluster each, written first": "كلٌّ عن مجموعة عُقد صغيرة، ويُكتب أولًا", "answer": "إجابة", "score 80": "&#x2067;الدرجة 80&#x2069;", "score 45": "&#x2067;الدرجة 45&#x2069;", "score 0": "&#x2067;الدرجة 0&#x2069;", "score 60": "&#x2067;الدرجة 60&#x2069;", "final answer": "الإجابة النهائية", "entities": "الكيانات", "relations": "العلاقات", "reports": "التقارير", "chunks": "المقاطع", "one call per chunk": "استدعاء واحد لكل مقطع", "reports read per question": "ما يُقرأ لكل سؤال", "top": "الأعلى", "bottom": "الأسفل", "a few passages": "بضعة مقاطع", "model only at question time": "النموذج وقت السؤال فقط", "paper": "ورقة بحثية", "docs": "توثيق"} : {};
+const AR = process.argv.includes("--ar") ? {"main themes?": "أهم الموضوعات؟", "vector RAG": "&#x2067;RAG بالمتجهات&#x2069;", "a few closest chunks": "أقرب بضعة مقاطع", "the answer": "الإجابة", "spread across all of them": "موزّعة عليها كلها", "NeoChip was": "استحوذت", "acquired by": "Quantum Systems", "chunk": "مقطع", "model": "النموذج", "acquired": "استحواذ", "entities and relationships, each described": "كيانات وعلاقات، ولكل منها وصف", "one node": "عقدة واحدة", "reported often": "تتكرّر كثيرًا", "community": "مجتمع", "split again": "تقسيم من جديد", "the whole collection": "كل المستندات", "one small cluster each, written first": "كلٌّ عن مجموعة عُقد صغيرة، ويُكتب أولًا", "answer": "إجابة", "score 80": "&#x2067;الدرجة 80&#x2069;", "score 45": "&#x2067;الدرجة 45&#x2069;", "score 0": "&#x2067;الدرجة 0&#x2069;", "score 60": "&#x2067;الدرجة 60&#x2069;", "final answer": "الإجابة النهائية", "entities": "الكيانات", "relations": "العلاقات", "reports": "التقارير", "chunks": "المقاطع", "one call per chunk": "استدعاء واحد لكل مقطع", "reports read per question": "ما يُقرأ لكل سؤال", "top": "الأعلى", "bottom": "الأسفل", "a few chunks": "بضعة مقاطع", "model only at question time": "النموذج وقت السؤال فقط", "paper": "ورقة بحثية", "docs": "توثيق"} : {};
 const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
 const j = (n = 2) => (rnd() - 0.5) * n * 2;
 const r1 = (n) => Math.round(n * 10) / 10;
@@ -206,7 +206,7 @@ scenes.push(
 // 8. When to use which.
 {
   let s = "";
-  s += at(0, tx(100, 24, "a few passages", "dg-sub"));
+  s += at(0, tx(100, 24, "a few chunks", "dg-sub"));
   for (let r = 0; r < 2; r++) for (let c = 0; c < 4; c++) {
     const k = r * 4 + c;
     s += at(0.1, box(30 + c * 36, 42 + r * 32, 28, 22, k === 1 || k === 6 ? "dg-human" : ""));
