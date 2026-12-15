@@ -4,6 +4,7 @@
   "/explain/mixture-of-experts/",
   "/explain/tool-calling/",
   "/explain/mcp/",
+  "/explain/agent-identity/",
   "/explain/output-filters/",
   "/explain/llm-gateway/",
   "/explain/embeddings/",
