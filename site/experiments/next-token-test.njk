@@ -19,7 +19,7 @@ unlisted: true
     <button type="button" class="xp-btn nt-go" data-load disabled>Load the model</button>
     <label><input type="checkbox" data-force-wasm> Use WebAssembly even with WebGPU</label>
   </div>
-  <div class="xp-row" data-run-row hidden>
+  <div class="xp-row" data-run-row>
     <input type="text" value="Explain what an AI agent is in two sentences." aria-label="Prompt" data-prompt>
     <label>Temperature <input type="range" min="0.1" max="1.6" step="0.1" value="0.8" data-temp> <b data-temp-out>0.8</b></label>
     <button type="button" class="xp-btn nt-go" data-run>Generate</button>
@@ -27,6 +27,7 @@ unlisted: true
   <p class="nt-text" data-text></p>
   <ol class="nt-steps" data-steps></ol>
   <p class="nt-err" data-err hidden></p>
+  <p class="nt-note" data-note role="status" hidden></p>
 </div>
 <style>
 .nt-facts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; margin: 0 0 1rem; }
@@ -44,6 +45,7 @@ unlisted: true
 .nt-steps .c span.on { border-color: var(--accent); color: var(--accent-strong); font-weight: 600; }
 .nt-steps .c small { color: var(--text-muted); margin-left: .25rem; }
 .nt-err { color: var(--fail); font-size: .9rem; }
+.nt-note { color: var(--muted, inherit); font-size: .9rem; }
 @media (max-width: 640px) { .nt-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nt-text { font-size: 1.1rem; } }
 </style>
 <script type="module">
@@ -52,7 +54,8 @@ unlisted: true
   const set = (s, v) => { $(s).textContent = v; };
   const mb = (b) => (b / 1e6).toFixed(0) + " MB";
   const show = (t) => (t === "\n" ? "\\n" : t);
-  let gpu = { webgpu: false }, loaded = null;
+  let gpu = { webgpu: false }, loaded = null, loading = false;
+  const note = (t) => { const el = $("[data-note]"); el.textContent = t; el.hidden = !t; };
   probe().then((g) => {
     gpu = g;
     set("[data-f-gpu]", g.webgpu ? "yes" + (g.f16 ? ", 16-bit" : ", no 16-bit") + (g.adapter && g.adapter !== "yes" ? ", " + g.adapter : "") : "no");
@@ -65,17 +68,19 @@ unlisted: true
   function fail(e) { const el = $("[data-err]"); el.hidden = false; el.textContent = "Failed: " + (e && e.message ? e.message : e); console.error(e); }
   $("[data-load]").addEventListener("click", async () => {
     const device = gpu.webgpu && !$("[data-force-wasm]").checked ? "webgpu" : "wasm";
-    $("[data-load]").disabled = true; $("[data-force-wasm]").disabled = true;
+    $("[data-load]").disabled = true; $("[data-force-wasm]").disabled = true; loading = true; note("");
     set("[data-f-dev]", device === "webgpu" ? "WebGPU, " + (gpu.f16 ? "q4f16" : "q4") : "WebAssembly, q8");
     try {
       loaded = await load(device, gpu.f16, (l, t) => { if (t) set("[data-f-dl]", mb(l) + " of " + mb(t)); });
       set("[data-f-load]", loaded.seconds.toFixed(1) + " s");
       $("[data-load]").textContent = "Model loaded";
-      $("[data-run-row]").hidden = false;
+      note("");
     } catch (e) { fail(e); }
+    loading = false;
   });
   $("[data-run]").addEventListener("click", async () => {
-    if (!loaded) return;
+    if (!loaded) { note(loading ? "The model is still loading. Generate works once it is ready." : "Load the model first. Tap \u201cLoad the model\u201d above."); return; }
+    note("");
     $("[data-run]").disabled = true; set("[data-text]", ""); $("[data-steps]").innerHTML = ""; $("[data-err]").hidden = true;
     let text = "";
     try {
