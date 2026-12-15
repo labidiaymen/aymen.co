@@ -3,12 +3,13 @@
 Page: `site/explain/rag.njk`. Drawings: `scripts/diagrams/rag-scenes.mjs`.
 
 Sources read on 2026-12-12. Web pages change, so check the passages again
-before editing a slide.
+before editing a slide. The CR, CIT and CE links were moved on 2026-12-15 to
+the addresses the old ones redirect to.
 
 - RAG: Lewis et al., "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks", NeurIPS 2020. https://arxiv.org/abs/2005.11401 (abstract)
-- CR: Anthropic, "Introducing Contextual Retrieval", 2024-09-19. https://www.anthropic.com/news/contextual-retrieval
-- CIT: Claude docs, "Citations". https://docs.claude.com/en/docs/build-with-claude/citations
-- CE: Anthropic, "Effective context engineering for AI agents". https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+- CR: Anthropic, "Introducing Contextual Retrieval", 2024-09-19. https://www.anthropic.com/research/contextual-retrieval
+- CIT: Claude docs, "Citations". https://platform.claude.com/docs/en/build-with-claude/citations
+- CE: Anthropic, "Effective context engineering for AI agents". https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
 - EMB: `embeddings.md` in this folder, for what an embedding is.
 
 The explainer comes after the embeddings explainer and does not explain
@@ -17,16 +18,15 @@ embeddings again.
 | # | Slide | Claim | Source | Passage |
 |---|---|---|---|---|
 | 1 | The model does not know your documents | A model knows what was in its training data. Your own documents were not in it. | CR | "For an AI model to be useful in specific contexts, it often needs access to background knowledge. For example, customer support chatbots need knowledge about the specific business they're being used for" |
-| 1 | The model does not know your documents | Updating what a model knows is hard without retrieval. | RAG | "providing provenance for their decisions and updating their world knowledge remain open research problems" |
 | 1 | The model does not know your documents | RAG retrieves passages and adds them to the prompt. | CR | "RAG is a method that retrieves relevant information from a knowledge base and appends it to the user's prompt" |
 | 2 | Small documents go in whole | If everything fits in the prompt, no RAG is needed. RAG is for collections too large for the context. | CR | "If your knowledge base is smaller than 200,000 tokens (about 500 pages of material), you can just include the entire knowledge base in the prompt that you give the model, with no need for RAG or similar methods." / "For larger knowledge bases that don't fit within the context window, RAG is the typical solution." |
 | 3 | Build the index | Chunks of a few hundred tokens, an embedding model turns each into a vector, stored in a database searched by meaning. Done before any question. | CR | "Break down the knowledge base (the "corpus" of documents) into smaller chunks of text, usually no more than a few hundred tokens; Use an embedding model to convert these chunks into vector embeddings that encode meaning; Store these embeddings in a vector database that allows for searching by semantic similarity." The post calls these steps preprocessing. |
 | 4 | Search at question time | The question is matched against the index, the closest chunks come back. | CR | "At runtime, when a user inputs a query to the model, the vector database is used to find the most relevant chunks based on semantic similarity to the query." |
 | 4 | Search at question time | The question is turned into a vector too. | RAG | "q(x) a query representation produced by a query encoder, also based on BERT BASE." (full paper, https://arxiv.org/html/2005.11401). The paper uses a separate query encoder, so the slide does not say "the same model". |
 | 5 | Put the chunks in the prompt | The closest chunks are added to the prompt. | CR | "Then, the most relevant chunks are added to the prompt sent to the generative model." |
-| 6 | Cite the source | The answer can point to the passage it used, so a reader can check it. | CIT | "Claude can provide detailed citations when answering questions about documents, helping you track and verify the sources behind each response." |
+| 6 | Cite the source | The answer can point to the passage it used. A reader can then check the claim against the document. | CIT | "Claude can provide detailed citations when answering questions about documents, helping you track and verify the sources behind each response." Changed on 2026-12-15 from "A reader then checks the claim against the document." |
 | 6 | Cite the source | Provenance is one of the problems retrieval addresses. | RAG | "providing provenance for their decisions ... remain open research problems" |
-| 7 | Keywords and meaning | Embeddings can miss exact matches like an error code. Keyword search (BM25) finds them. Run both and merge. | CR | "While embedding models excel at capturing semantic relationships, they can miss crucial exact matches." / "Suppose a user queries "Error code TS-999" ... An embedding model might find content about error codes in general, but could miss the exact "TS-999" match. BM25 looks for this specific text string" / "Combine and deduplicate results from (3) and (4) using rank fusion techniques" |
+| 7 | Keywords and meaning | Embeddings can miss exact matches like an error code. Keyword search (BM25) finds them. Run both and merge. | CR | "While embedding models excel at capturing semantic relationships, they can miss crucial exact matches." / "Suppose a user queries "Error code TS-999" ... An embedding model might find content about error codes in general, but could miss the exact "TS-999" match. BM25 looks for this specific text string" / "Combine and deduplicate results from (3) and (4) using rank fusion techniques". The name "hybrid search" is ours: the source describes the method without the word. |
 | 7 | Keywords and meaning | A reranker scores each candidate against the question and keeps the best. | CR | "Pass the top-N chunks, along with the user's query, through the reranking model; Using a reranking model, give each chunk a score based on its relevance and importance to the prompt, then select the top-K chunks" |
 | 8 | What goes wrong | A chunk loses its context: "revenue grew by 3%" does not say which company. Retrieval then fails. | CR | "traditional RAG solutions remove context when encoding information, which often results in the system failing to retrieve the relevant information" / "A relevant chunk might contain the text: "The company's revenue grew by 3% over the previous quarter." However, this chunk on its own doesn't specify which company it's referring to or the relevant time period" |
 | 8 | What goes wrong | The model answers from the chunks it got. | RAG | "the seq2seq model (BART) then conditions on these latent documents together with the input to generate the output." (full paper, https://arxiv.org/html/2005.11401) |

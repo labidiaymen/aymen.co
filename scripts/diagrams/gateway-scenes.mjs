@@ -26,7 +26,7 @@ const box = (x, y, w, h, cls = "") =>
 // The Arabic page reuses the drawings with its own labels. The scenes are laid
 // out left to right (.ls-scene is direction: ltr), so a label that mixes Arabic
 // and Latin is wrapped in a right-to-left isolate to keep its word order.
-const AR = process.argv.includes("--ar") ? {"gateway": "البوابة", "cache": "التخزين المؤقت", "fallbacks": "البدائل", "app": "تطبيق", "provider": "مزوّد", "one format": "صيغة واحدة", "the right provider": "المزوّد المناسب", "provider keys": ["مفاتيح", "المزوّد"], "team key": "مفتاح الفريق", "team": "الفريق", "budget": "الميزانية", "team A": "الفريق أ", "team B": "الفريق ب", "team C": "الفريق ج", "spend log": "سجل الإنفاق", "per key": "لكل مفتاح", "per user": "لكل مستخدم", "per team": "لكل فريق", "model A": "نموذج أ", "fails": "يفشل", "model B": "نموذج ب", "same model": "النموذج نفسه", "on OpenAI": "&#x2067;على OpenAI&#x2069;", "on Azure": "&#x2067;على Azure&#x2069;", "request": "طلب", "model": "النموذج", "stored": "يُخزَّن", "same again": "الطلب نفسه", "agent": "الوكيل", "seen": "تُرى", "capped": "تُقيَّد", "switched": "تُحوَّل", "the gateway": "البوابة", "Keys": "المفاتيح", "budgets": "الميزانيات", "Routing": "التوجيه", "another one": "مثال آخر"} : {};
+const AR = process.argv.includes("--ar") ? {"gateway": "البوابة", "cache": "التخزين المؤقت", "fallbacks": ["البدائل", "الاحتياطية"], "app": "تطبيق", "provider": "مزوّد", "one format": "صيغة واحدة", "the right provider": "المزوّد المناسب", "provider keys": ["مفاتيح", "المزوّد"], "team key": "مفتاح الفريق", "team": "الفريق", "budget": "الميزانية", "team A": "الفريق أ", "team B": "الفريق ب", "team C": "الفريق ج", "spend log": "سجل الإنفاق", "per key": "لكل مفتاح", "per user": "لكل مستخدم", "per team": "لكل فريق", "model A": "نموذج أ", "fails": "يفشل", "model B": "نموذج ب", "same model": "النموذج نفسه", "on OpenAI": "&#x2067;على OpenAI&#x2069;", "on Azure": "&#x2067;على Azure&#x2069;", "request": "طلب", "model": "النموذج", "stored": "يُخزَّن", "same again": "الطلب نفسه", "agent": "الوكيل", "seen": "تُرى", "capped": "تُقيَّد", "switched": "تُحوَّل", "the gateway": "البوابة", "Keys": "المفاتيح", "budgets": "الميزانيات", "Routing": "التوجيه", "another one": "مثال آخر"} : {};
 const tx = (x, y, s, cls = "dg-label", a = "middle") => (s = AR[s] ?? s, `<text class="${cls}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`);
 function head(x, y, dx, dy, cls = "dg-line") {
   const len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, s = 7, w = 5;
@@ -168,7 +168,9 @@ scenes.push(
     box(x, 50, 90, 118) + `<path class="dg-line" d="M${x + 70},50 L${x + 90},70"/>` +
     line(x + 12, 118, x + 74, 118, "dg-line dg-ghost") + line(x + 12, 134, x + 64, 134, "dg-line dg-ghost") +
     line(x + 12, 150, x + 70, 150, "dg-line dg-ghost") +
-    tx(x + 45, 86, name) + tx(x + 45, 104, sub, "dg-sub"));
+    // A sub-label the Arabic map splits over two lines comes as an array.
+    (Array.isArray(AR[sub]) ? tx(x + 45, 82, name) + AR[sub].map((t, i) => tx(x + 45, 98 + i * 14, t, "dg-sub")).join("")
+      : tx(x + 45, 86, name) + tx(x + 45, 104, sub, "dg-sub")));
   scenes.push(
     paper(6, "LiteLLM", "the gateway", 0) +
     paper(104, "Keys", "budgets", 0.25) +

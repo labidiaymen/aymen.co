@@ -134,7 +134,8 @@ scenes.push(
 );
 
 // 7. JavaScript in V8: interpreted first. Code that runs often goes to the fast
-// compilers, Sparkplug and Maglev. The hottest code goes to TurboFan.
+// compilers, Sparkplug and Maglev. The hottest code goes to TurboFan. All three
+// write machine code.
 scenes.push(
   at(0, box(8, 20, 86, 36) + tx(51, 43, "bytecode", "dg-label")) +
   at(0.3, arrow(98, 38, 120, 38)) +
@@ -148,7 +149,10 @@ scenes.push(
   at(2.0, tx(226, 162, "hottest code", "dg-sub dg-human-text", "end")) +
   at(2.2, box(250, 170, 130, 36, "dg-human") + tx(315, 193, "TurboFan", "dg-label dg-human-text")) +
   at(2.3, tx(315, 226, "optimizing compiler", "dg-sub")) +
-  at(2.7, arrow(246, 188, 176, 188) + tx(100, 192, "machine code", "dg-sub"))
+  at(2.7, arrow(246, 188, 176, 188) + tx(100, 192, "machine code", "dg-sub")) +
+  // Sparkplug and Maglev write machine code too. A straight arrow, so the seeded
+  // jitter of the scenes after this one stays the same.
+  at(2.8, `<path class="dg-line sd" pathLength="1" d="M140,136 L108,178"/>` + head(108, 178, -32, 42))
 );
 
 

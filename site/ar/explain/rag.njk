@@ -43,7 +43,7 @@ translation: { url: "/explain/rag/", lang: "en", label: "English" }
       <li data-title="النموذج لا يعرف مستنداتك">
         <h2 class="lesson-step-title">النموذج لا يعرف مستنداتك</h2>
         <p>يعرف النموذج ما كان في بيانات تدريبه. صفحات الـ&nbsp;wiki والتذاكر والعقود عندك لم تكن فيها.</p>
-        <p>RAG، أي التوليد المعزّز بالاسترجاع (retrieval-augmented generation)، يبحث في مستنداتك أولًا ويضع المقاطع التي يجدها في الـ&nbsp;prompt. وهو مبني على <a href="/ar/explain/embeddings/">التضمين</a>.</p>
+        <p>RAG، أي التوليد المعزّز بالاسترجاع (retrieval-augmented generation)، يبحث في مستنداتك أولًا ويضع المقاطع التي يجدها في الـ&nbsp;prompt. وهو مبني على <a href="/ar/explain/embeddings/">التضمين (embedding)</a>.</p>
       </li>
       <li data-title="المستندات الصغيرة تدخل كاملة">
         <h2 class="lesson-step-title">المستندات الصغيرة تدخل كاملة</h2>
@@ -65,7 +65,7 @@ translation: { url: "/explain/rag/", lang: "en", label: "English" }
       </li>
       <li data-title="ذكر المصدر">
         <h2 class="lesson-step-title">ذكر المصدر</h2>
-        <p>يمكن للإجابة أن تشير إلى المقطع الذي استخدمته. ثم يتحقّق القارئ من صحة ما قيل بالرجوع إلى المستند.</p>
+        <p>يمكن للإجابة أن تشير إلى المقطع الذي استخدمته. ثم يمكن للقارئ أن يتحقّق من صحة ما قيل بالرجوع إلى المستند.</p>
       </li>
       <li data-title="الكلمات المفتاحية والمعنى">
         <h2 class="lesson-step-title">الكلمات المفتاحية والمعنى</h2>
@@ -87,9 +87,9 @@ translation: { url: "/explain/rag/", lang: "en", label: "English" }
         <p>المصادر التي بُنيت عليها هذه الشرائح:</p>
         <ul class="lesson-sources">
           <li><a href="https://arxiv.org/abs/2005.11401" rel="noopener" target="_blank">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a>، الورقة البحثية التي سمّت RAG.</li>
-          <li><a href="https://www.anthropic.com/news/contextual-retrieval" rel="noopener" target="_blank">Contextual Retrieval</a>، من Anthropic: المقاطع والفهرس والبحث الهجين وإعادة الترتيب.</li>
-          <li><a href="https://docs.claude.com/en/docs/build-with-claude/citations" rel="noopener" target="_blank">Citations</a>، في توثيق Claude.</li>
-          <li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" rel="noopener" target="_blank">Effective context engineering for AI agents</a>، من Anthropic: الاسترجاع أثناء التشغيل.</li>
+          <li><a href="https://www.anthropic.com/research/contextual-retrieval" rel="noopener" target="_blank">Contextual Retrieval</a>، من Anthropic: المقاطع والفهرس والبحث الهجين وإعادة الترتيب.</li>
+          <li><a href="https://platform.claude.com/docs/en/build-with-claude/citations" rel="noopener" target="_blank">Citations</a>، في توثيق Claude.</li>
+          <li><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" rel="noopener" target="_blank">Effective context engineering for AI agents</a>، من Anthropic: الاسترجاع أثناء التشغيل.</li>
         </ul>
       </li>
 {%- set endPart = "slide" %}{% include "course-end.njk" %}

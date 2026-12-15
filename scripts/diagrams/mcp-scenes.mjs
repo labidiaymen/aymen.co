@@ -150,13 +150,13 @@ scenes.push(
     box(x, 50, 80, 118) + `<path class="dg-line" d="M${x + 64},50 L${x + 80},66"/>` +
     line(x + 10, 118, x + 68, 118, "dg-line dg-ghost") + line(x + 10, 134, x + 56, 134, "dg-line dg-ghost") +
     line(x + 10, 150, x + 62, 150, "dg-line dg-ghost") +
-    tx(x + 40, 86, name, "dg-sub") + tx(x + 40, 104, sub, "dg-sub"));
-  scenes.push(
-    paper(14, "MCP", "spec", 0) +
-    paper(110, "Archi-", "tecture", 0.2) +
-    paper(206, "Security", "practices", 0.4) +
-    paper(302, "Tool", "poisoning", 0.6)
-  );
+    (sub ? tx(x + 40, 86, name, "dg-sub") + tx(x + 40, 104, sub, "dg-sub") : tx(x + 40, 95, name, "dg-sub")));
+  // The Arabic card labels are set here, not in the map: "MCP" is also the label
+  // of the first drawing, and "Archi-" "tecture" is one word in Arabic.
+  const cards = AR.app
+    ? [["مواصفة", "MCP"], ["البنية", ""], ["ممارسات", "الأمان"], ["تسميم", "الأدوات"]]
+    : [["MCP", "spec"], ["Archi-", "tecture"], ["Security", "practices"], ["Tool", "poisoning"]];
+  scenes.push(cards.map(([name, sub], i) => paper(14 + i * 96, name, sub, [0, 0.2, 0.4, 0.6][i])).join(""));
 }
 
 console.log(scenes.map((s, i) =>

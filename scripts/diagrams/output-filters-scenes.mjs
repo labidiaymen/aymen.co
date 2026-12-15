@@ -27,7 +27,7 @@ const box = (x, y, w, h, cls = "") =>
 // English. The scenes are drawn left to right, so a label that mixes Arabic and
 // Latin words is wrapped in a right-to-left isolate (&#x2067; ... &#x2069;) to keep
 // its word order. "a request" is two lines in English, one word in Arabic.
-const AR = process.argv.includes("--ar") ? {"output": "المخرجات", "context": "السياق", "instructions": "التعليمات", "task": "المهمة", "agent": "الوكيل", "rewrites": "يعيد كتابته", "runs as usual": "يعمل كالمعتاد", "summary": "ملخص", "failures only": "الفاشلة فقط", "one line": "سطر واحد", "grouped by file": "مجمّعة حسب الملف", "grouped by rule": "مجمّعة حسب القاعدة", "filter fails": "فشل الفلتر", "raw output": "مخرجات خام", "exit code kept": "رمز الخروج نفسه", "never longer": "لا تطول أبدًا", "full output": "مخرجات كاملة", "still counted": "ما زالت تُحتسب", "input tokens": "&#x2067;tokens المدخلات&#x2069;", "the bill": "الفاتورة", "command output": "مخرجات الأوامر", "filtered": "بعد الفلترة", "or plugin": "&#x2067;أو plugin&#x2069;", "every time": "في كل مرة", "rules file": "ملف القواعد", "model": "النموذج", "reads it": "يقرؤه", "a": "طلب", "request": "", "index": "الفهرس", "the part": "الجزء", "it asked for": "الذي طلبه", "script": "سكربت", "the data": "البيانات", "printout": "ما يطبعه", "a YAML filter": "&#x2067;فلتر YAML&#x2069;"} : {};
+const AR = process.argv.includes("--ar") ? {"output": "المخرجات", "context": "السياق", "instructions": "التعليمات", "task": "المهمة", "agent": "الوكيل", "rewrites": "يعيد كتابته", "runs as usual": "يعمل كالمعتاد", "summary": "ملخص", "failures and a count": "الفاشلة والعدد", "one line": "سطر واحد", "grouped by file": "مجمّعة حسب الملف", "grouped by rule": "مجمّعة حسب القاعدة", "filter fails": "فشل الفلتر", "raw output": "مخرجات خام", "exit code kept": "رمز الخروج نفسه", "never longer": "لا تطول أبدًا", "full output": "مخرجات كاملة", "still counted": "ما زالت تُحتسب", "input tokens": "&#x2067;tokens المدخلات&#x2069;", "the bill": "الفاتورة", "command output": "مخرجات الأوامر", "filtered": "بعد الفلترة", "or plugin": "&#x2067;أو plugin&#x2069;", "every time": "في كل مرة", "rules file": "ملف القواعد", "model": "النموذج", "reads it": "يقرؤه", "a": "طلب", "request": "", "index": "الفهرس", "the part": "الجزء", "it asked for": "الذي طلبه", "script": "سكربت", "the data": "البيانات", "printout": "ما يطبعه", "a YAML filter": "&#x2067;فلتر YAML&#x2069;"} : {};
 const tx = (x, y, s, cls = "dg-label", a = "middle") => (s = AR[s] ?? s, `<text class="${cls}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`);
 function head(x, y, dx, dy, cls = "dg-line") {
   const len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, s = 7, w = 5;
@@ -77,20 +77,20 @@ const ghosts = (x, y, w, n, step = 12) => {
   scenes.push(out);
 }
 
-// 1. A hook rewrites the command before it runs, the agent reads a summary.
+// 1. A hook rewrites the command before it runs, RTK returns a summary to the agent.
 scenes.push(
   at(0, node(14, 30, 86, 44, "agent")) +
   at(0.3, arrow(104, 52, 140, 52) + node(144, 30, 110, 44, "git status", "", "", "dg-sub")) +
   at(0.8, arrow(258, 52, 290, 52) + node(294, 26, 92, 52, "hook", "rewrites", "dg-human", H_)) +
   at(1.3, arrow(340, 82, 340, 140) + node(270, 144, 116, 44, "rtk git status", "", "", "dg-sub")) +
   at(1.8, arrow(266, 166, 230, 166) + node(124, 144, 102, 44, "git", "runs as usual")) +
-  at(2.4, arrow(120, 160, 60, 80, "dg-line dg-human") + tx(56, 140, "summary", "dg-sub dg-human-text"))
+  at(2.4, arrow(296, 140, 84, 80, "dg-line dg-human") + tx(200, 136, "summary", "dg-sub dg-human-text"))
 );
 
 // 2. One filter per command.
 {
   const rows = [
-    ["npm test", "failures only"],
+    ["npm test", "failures and a count"],
     ["git push", "one line"],
     ["grep", "grouped by file"],
     ["eslint", "grouped by rule"],
@@ -141,9 +141,9 @@ scenes.push(
   at(2.3, arrow(214, 140, 104, 78, "dg-line dg-human") + tx(196, 104, "the part", "dg-sub dg-human-text", "start") + tx(196, 120, "it asked for", "dg-sub dg-human-text", "start"))
 );
 
-// 7. Code Mode: the script reads the data, only its printout reaches the context.
+// 7. Code Mode: the agent sends a script that reads the data, only its printout reaches the context.
 scenes.push(
-  at(0, node(14, 90, 86, 50, "model")) +
+  at(0, node(14, 90, 86, 50, "agent")) +
   at(0.4, arrow(104, 104, 150, 80) + node(154, 56, 90, 40, "script", "", "dg-human", H_)) +
   at(0.8, box(140, 24, 246, 200, "dg-runtime") + tx(376, 214, "sandbox", "dg-sub", "end")) +
   at(1.2, box(266, 44, 106, 130) + ghosts(276, 60, 86, 9) + tx(319, 194, "the data", "dg-sub")) +

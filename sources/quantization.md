@@ -55,7 +55,7 @@ with each release, so check them again before editing a slide.
 | 9 | Check the quality | KL divergence: how far the two models' predictions differ. | PPL | "This is a measure of how similar the FP16 and the quantized logit distributions are with a value of 0 indicating that the distribution are the same." |
 | 9 | Check the quality | A quantized model is a different model. How much it loses depends on the task. | QHR, BF16 | QHR abstract: "We further identify model size, model origin, and task difficulty as critical determinants of performance." BF16, p5: "The lowest task recovery occurs on TruthfulQA, reaching 96.88% for W4A16-INT at 8B" against "a competitive 99.36%" on average. Sourced on 2026-12-15. First sentence, FLIPS p1: "the behavior of compressed models as visible to end users is often significantly different from the baseline model, even when accuracy is similar." |
 
-Every line is sourced. The six lines first marked **ours** were sourced on 2026-12-12 (ACC, NIB, QSP, SQ, OPT, BF16).
+Every line is sourced. The lines first marked **ours** were sourced on 2026-12-12 (ACC, NIB, QSP, SQ, OPT). Slide 9 was sourced on 2026-12-15 (QHR, BF16, FLIPS).
 
 ## Arabic translation
 

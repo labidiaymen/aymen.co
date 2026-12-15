@@ -34,7 +34,7 @@ that difference.
 | 8 | The model reads every word | The spec treats descriptions as untrusted unless the server is trusted. | SPEC | "descriptions of tool behavior such as annotations should be considered untrusted, unless obtained from a trusted server." |
 | 9 | A person can say no | The model decides when to call a tool. | TOOLS | "Tools in MCP are designed to be **model-controlled**, meaning that the language model can discover and invoke tools automatically" |
 | 9 | A person can say no | Show which tools are exposed and when one runs. A person can always deny. | TOOLS | "there **SHOULD** always be a human in the loop with the ability to deny tool invocations." / "Provide UI that makes clear which tools are being exposed to the AI model" / "Insert clear visual indicators when tools are invoked" |
-| 9 | A person can say no | Connecting a server gives its text to the model. | TOOLS | each tool carries a "description" that the client passes on, and "clients MUST consider tool annotations to be untrusted unless they come from trusted servers." Same rule in the spec overview: "descriptions of tool behavior such as annotations should be considered untrusted, unless obtained from a trusted server." |
+| 9 | A person can say no | Connecting a server gives its text to the model. | SPEC, TOOLS | SPEC: "descriptions of tool behavior such as annotations should be considered untrusted, unless obtained from a trusted server." TOOLS: a tool definition includes "`description`: Optional human-readable description of functionality", and "clients **MUST** consider tool annotations to be untrusted unless they come from trusted servers." Checked on 2026-12-15, the paraphrase that stood in quotes here before is gone. |
 
 ## Arabic translation
 
