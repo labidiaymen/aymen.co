@@ -241,11 +241,13 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .site-nav a[aria-current="page"] { color: var(--text); }
 
 /* A top-bar entry with children: a summary that opens a small panel. */
-.nav-menu { position: relative; }
+/* Both are flex boxes so the summary sits on the same line as the links:
+   an inline-flex summary inside a block adds a line box and drops it lower. */
+.nav-menu { position: relative; display: flex; }
 .nav-menu summary {
   list-style: none;
   cursor: pointer;
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 0.3rem;
   color: var(--text-muted);
