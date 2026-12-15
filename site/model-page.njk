@@ -4,15 +4,15 @@ pagination:
   data: models.models
   size: 1
   alias: m
+  addAllPagesToCollections: true
 permalink: "{{ m.url }}"
-unlisted: true
 eleventyComputed:
   title: "{{ m.name }}"
   description: "{{ m.name }} by {{ m.lab }}: list price, context window, features and Epoch AI benchmark scores."
 ---
 {#- One page per model in site/_data/models.json. Same sources and rules as
     /models/: models.dev for prices and specs, Epoch AI for scores. #}
-<article class="mp" data-mp data-input="{{ m.input }}" data-out="{{ m.out }}" data-cache="{{ m.cache if m.cache != null else m.input }}">
+<article class="mp" data-mp data-pagefind-body data-input="{{ m.input }}" data-out="{{ m.out }}" data-cache="{{ m.cache if m.cache != null else m.input }}">
   <p class="mp-back"><a href="/models/">← All models</a></p>
 
   <header class="mp-head">
