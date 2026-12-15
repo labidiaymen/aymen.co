@@ -1,0 +1,5315 @@
+{
+ "pulled": "2026-12-15",
+ "sources": {
+  "modelsdev": {
+   "name": "models.dev",
+   "url": "https://models.dev",
+   "licence": "MIT",
+   "licenceUrl": "https://github.com/sst/models.dev/blob/dev/LICENSE"
+  },
+  "epoch": {
+   "name": "Epoch AI, Capabilities & benchmarking",
+   "url": "https://epoch.ai/benchmarks",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ "benchmarks": [
+  {
+   "key": "swe",
+   "name": "SWE-bench Verified",
+   "what": "Fixes real GitHub issues in Python repositories."
+  },
+  {
+   "key": "gpqa",
+   "name": "GPQA Diamond",
+   "what": "Graduate-level science questions written to resist search."
+  },
+  {
+   "key": "fm",
+   "name": "FrontierMath 1-3",
+   "what": "Unpublished research-level maths problems."
+  },
+  {
+   "key": "sqa",
+   "name": "SimpleQA Verified",
+   "what": "Short factual questions answered from memory."
+  },
+  {
+   "key": "aime",
+   "name": "OTIS Mock AIME",
+   "what": "Competition maths problems with one numeric answer."
+  }
+ ],
+ "models": [
+  {
+   "id": "deepseek/deepseek-flash",
+   "name": "DeepSeek V4.1 Flash 1214",
+   "lab": "DeepSeek",
+   "labId": "deepseek",
+   "doc": "https://api-docs.deepseek.com/quick_start/pricing",
+   "released": "2026-12-14",
+   "knowledge": "2025-05",
+   "context": 1048576,
+   "output": 393216,
+   "input": 0.15,
+   "out": 0.6,
+   "cache": 0.003,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "minimax/MiniMax-M4-Highspeed",
+   "name": "MiniMax-M4-Highspeed",
+   "lab": "MiniMax (minimax.io)",
+   "labId": "minimax",
+   "doc": "https://platform.minimax.io/docs/guides/quickstart",
+   "released": "2026-12-14",
+   "knowledge": null,
+   "context": 1000000,
+   "output": 262144,
+   "input": 1.6,
+   "out": 6.2,
+   "cache": 0.1,
+   "tools": true,
+   "reasoning": true,
+   "structured": false,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "video"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "openai/gpt-6-luna-healthcare",
+   "name": "GPT-6 Luna Healthcare",
+   "lab": "OpenAI",
+   "labId": "openai",
+   "doc": "https://platform.openai.com/docs/models",
+   "released": "2026-12-11",
+   "knowledge": "2026-05-18",
+   "context": 1050000,
+   "output": 128000,
+   "input": 0.1,
+   "out": 0.5,
+   "cache": 0.01,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "openai/gpt-6.1-terra-healthcare",
+   "name": "GPT-6.1 Terra Healthcare",
+   "lab": "OpenAI",
+   "labId": "openai",
+   "doc": "https://platform.openai.com/docs/models",
+   "released": "2026-12-11",
+   "knowledge": "2026-06-01",
+   "context": 1050000,
+   "output": 128000,
+   "input": 1,
+   "out": 5,
+   "cache": 0.05,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "openai/gpt-6.3-astra",
+   "name": "GPT-6.3 Astra",
+   "lab": "OpenAI",
+   "labId": "openai",
+   "doc": "https://platform.openai.com/docs/models",
+   "released": "2026-12-11",
+   "knowledge": "2026-05-18",
+   "context": 1050000,
+   "output": 128000,
+   "input": 8,
+   "out": 40,
+   "cache": 0.4,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf",
+    "audio"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.965,
+     "setting": "max",
+     "log": null
+    },
+    "fm": {
+     "v": 0.944,
+     "setting": "max",
+     "log": null
+    },
+    "sqa": {
+     "v": 0.764,
+     "setting": "max",
+     "log": null
+    },
+    "aime": {
+     "v": 1,
+     "setting": "max",
+     "log": null
+    }
+   }
+  },
+  {
+   "id": "openai/gpt-6.3-astra-healthcare",
+   "name": "GPT-6.3 Astra Healthcare",
+   "lab": "OpenAI",
+   "labId": "openai",
+   "doc": "https://platform.openai.com/docs/models",
+   "released": "2026-12-11",
+   "knowledge": "2026-05-18",
+   "context": 1050000,
+   "output": 128000,
+   "input": 8,
+   "out": 40,
+   "cache": 0.4,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf",
+    "audio"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "meta/muse-ember-1.1",
+   "name": "Muse Ember 1.1",
+   "lab": "Meta",
+   "labId": "meta",
+   "doc": "https://dev.meta.ai/docs",
+   "released": "2026-12-08",
+   "knowledge": null,
+   "context": 1048576,
+   "output": 524288,
+   "input": 0.07,
+   "out": 0.35,
+   "cache": 0.002,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "video",
+    "pdf",
+    "audio"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.923,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FeWS7GkVRBou456gV4bfgt6.eval"
+    },
+    "fm": {
+     "v": 0.8,
+     "setting": "max",
+     "log": null
+    },
+    "sqa": {
+     "v": 0.296,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FZkBM4S2PAWdY6jtakf4GcL.eval"
+    },
+    "aime": {
+     "v": 0.997,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FBG8YL9AucYUkjJNigaui3q.eval"
+    }
+   },
+   "eci": {
+    "v": 160.3,
+    "lo": 157.86,
+    "hi": 162.95
+   }
+  },
+  {
+   "id": "alibaba/qwen4-35b-a3b",
+   "name": "Qwen4 35B-A3B",
+   "lab": "Alibaba",
+   "labId": "alibaba",
+   "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
+   "released": "2026-12-04",
+   "knowledge": null,
+   "context": 1000000,
+   "output": 262144,
+   "input": 0.06,
+   "out": 0.36,
+   "cache": 0.003,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "video"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.88,
+     "setting": "xhigh",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FSZGDApfMM5CeyBWBD56CvT.eval"
+    },
+    "fm": {
+     "v": 0.495,
+     "setting": "xhigh",
+     "log": null
+    },
+    "sqa": {
+     "v": 0.129,
+     "setting": "xhigh",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F7RQ4abX6PfmL9cWTb8YQNV.eval"
+    },
+    "aime": {
+     "v": 0.967,
+     "setting": "xhigh",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FmhHE7HfJ2kcHVfZSBGdrbE.eval"
+    }
+   },
+   "eci": {
+    "v": 151.26,
+    "lo": 149.34,
+    "hi": 153.3
+   }
+  },
+  {
+   "id": "minimax/MiniMax-M4",
+   "name": "MiniMax-M4",
+   "lab": "MiniMax (minimax.io)",
+   "labId": "minimax",
+   "doc": "https://platform.minimax.io/docs/guides/quickstart",
+   "released": "2026-12-03",
+   "knowledge": null,
+   "context": 1000000,
+   "output": 262144,
+   "input": 0.8,
+   "out": 3.1,
+   "cache": 0.05,
+   "tools": true,
+   "reasoning": true,
+   "structured": false,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "video"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "openai/gpt-6-astra-healthcare",
+   "name": "GPT-6 Astra Healthcare",
+   "lab": "OpenAI",
+   "labId": "openai",
+   "doc": "https://platform.openai.com/docs/models",
+   "released": "2026-11-24",
+   "knowledge": "2026-04-30",
+   "context": 1050000,
+   "output": 128000,
+   "input": 10,
+   "out": 50,
+   "cache": 1,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "openai/gpt-6.1-sol-healthcare",
+   "name": "GPT-6.1 Sol Healthcare",
+   "lab": "OpenAI",
+   "labId": "openai",
+   "doc": "https://platform.openai.com/docs/models",
+   "released": "2026-11-24",
+   "knowledge": "2026-04-30",
+   "context": 1050000,
+   "output": 128000,
+   "input": 2,
+   "out": 10,
+   "cache": 0.1,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "openai/gpt-6.2-astra-healthcare",
+   "name": "GPT-6.2 Astra Healthcare",
+   "lab": "OpenAI",
+   "labId": "openai",
+   "doc": "https://platform.openai.com/docs/models",
+   "released": "2026-11-24",
+   "knowledge": "2026-05-18",
+   "context": 1050000,
+   "output": 128000,
+   "input": 8,
+   "out": 40,
+   "cache": 0.4,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "openai/gpt-6.2-sol-healthcare",
+   "name": "GPT-6.2 Sol Healthcare",
+   "lab": "OpenAI",
+   "labId": "openai",
+   "doc": "https://platform.openai.com/docs/models",
+   "released": "2026-11-24",
+   "knowledge": "2026-06-01",
+   "context": 1050000,
+   "output": 128000,
+   "input": 2,
+   "out": 10,
+   "cache": 0.1,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "zai/glm-5.4",
+   "name": "GLM-5.4",
+   "lab": "Z.AI",
+   "labId": "zai",
+   "doc": "https://docs.z.ai/guides/overview/pricing",
+   "released": "2026-11-23",
+   "knowledge": null,
+   "context": 1000000,
+   "output": 131072,
+   "input": 1.4,
+   "out": 4.4,
+   "cache": 0.26,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "video",
+    "pdf"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.905,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FiX99FekibijLF69a6xSPvf.eval"
+    },
+    "fm": {
+     "v": 0.674,
+     "setting": "max",
+     "log": null
+    },
+    "sqa": {
+     "v": 0.37,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FJjagkYRRaBuoTJpLYDh9De.eval"
+    },
+    "aime": {
+     "v": 0.972,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FfzUyoADBkyjvbCA9uBYHCU.eval"
+    }
+   },
+   "eci": {
+    "v": 156.77,
+    "lo": 154.68,
+    "hi": 159.02
+   }
+  },
+  {
+   "id": "google/gemini-4-neon",
+   "name": "Gemini 4 Neon",
+   "lab": "Google",
+   "labId": "google",
+   "doc": "https://ai.google.dev/gemini-api/docs/models",
+   "released": "2026-11-18",
+   "knowledge": "2026-03",
+   "context": 1048576,
+   "output": 65536,
+   "input": 3,
+   "out": 15,
+   "cache": 0.15,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "video",
+    "audio",
+    "pdf"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.963,
+     "setting": "xhigh",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FoRxFiWKdd7DmcfFkg999ph.eval"
+    },
+    "fm": {
+     "v": 0.912,
+     "setting": "xhigh",
+     "log": null
+    },
+    "sqa": {
+     "v": 0.752,
+     "setting": "xhigh",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FoNv3qiZwkezTmFHngNKsne.eval"
+    },
+    "aime": {
+     "v": 1,
+     "setting": "xhigh",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FYsAqrfCM6uNnSuhZn6VWg5.eval"
+    }
+   },
+   "eci": {
+    "v": 170.75,
+    "lo": 167.7,
+    "hi": 174.28
+   }
+  },
+  {
+   "id": "openai/gpt-6.2-astra",
+   "name": "GPT-6.2 Astra",
+   "lab": "OpenAI",
+   "labId": "openai",
+   "doc": "https://platform.openai.com/docs/models",
+   "released": "2026-11-17",
+   "knowledge": "2026-05-18",
+   "context": 1050000,
+   "output": 128000,
+   "input": 8,
+   "out": 40,
+   "cache": 0.4,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.968,
+     "setting": "max",
+     "log": null
+    },
+    "fm": {
+     "v": 0.926,
+     "setting": "max",
+     "log": null
+    },
+    "sqa": {
+     "v": 0.785,
+     "setting": "max",
+     "log": null
+    },
+    "aime": {
+     "v": 1,
+     "setting": "max",
+     "log": null
+    }
+   },
+   "eci": {
+    "v": 170.77,
+    "lo": 167.75,
+    "hi": 174.29
+   }
+  },
+  {
+   "id": "openai/gpt-6.2-sol",
+   "name": "GPT-6.2 Sol",
+   "lab": "OpenAI",
+   "labId": "openai",
+   "doc": "https://platform.openai.com/docs/models",
+   "released": "2026-11-17",
+   "knowledge": "2026-06-01",
+   "context": 1050000,
+   "output": 128000,
+   "input": 2,
+   "out": 10,
+   "cache": 0.1,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.962,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FD2iF9SqjZaKyP3dyi7vHDq.eval"
+    },
+    "fm": {
+     "v": 0.926,
+     "setting": "max",
+     "log": null
+    },
+    "sqa": {
+     "v": 0.708,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FF59Jq8ubsUwmvwK7q7xUfq.eval"
+    },
+    "aime": {
+     "v": 1,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FZA6kkyfAkRdACfwiGPgab8.eval"
+    }
+   },
+   "eci": {
+    "v": 167.58,
+    "lo": 164.86,
+    "hi": 170.73
+   }
+  },
+  {
+   "id": "alibaba/qwen4-max",
+   "name": "Qwen4 Max",
+   "lab": "Alibaba",
+   "labId": "alibaba",
+   "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
+   "released": "2026-11-16",
+   "knowledge": null,
+   "context": 1000000,
+   "output": 262144,
+   "input": 1.413,
+   "out": 4.24,
+   "cache": 0.071,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "video",
+    "pdf"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.94,
+     "setting": "xhigh",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FJymHNEjNLezBkB7xketUQW.eval"
+    },
+    "fm": {
+     "v": 0.786,
+     "setting": "xhigh",
+     "log": null
+    },
+    "sqa": {
+     "v": 0.541,
+     "setting": "xhigh",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FkJsZPr4qVFgYzKv39fBRk6.eval"
+    },
+    "aime": {
+     "v": 1,
+     "setting": "xhigh",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FKLBQVMFLGR3k2FuoHcKho8.eval"
+    }
+   },
+   "eci": {
+    "v": 159.81,
+    "lo": 157.73,
+    "hi": 162.27
+   }
+  },
+  {
+   "id": "google/gemini-4-hydrogen",
+   "name": "Gemini 4 Hydrogen",
+   "lab": "Google",
+   "labId": "google",
+   "doc": "https://ai.google.dev/gemini-api/docs/models",
+   "released": "2026-11-12",
+   "knowledge": "2026-03",
+   "context": 1048576,
+   "output": 65536,
+   "input": 1.5,
+   "out": 7.5,
+   "cache": 0.075,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "video",
+    "audio",
+    "pdf"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.968,
+     "setting": "xhigh",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FXRQWGQeJDNvVcvSYCn247P.eval"
+    },
+    "fm": {
+     "v": 0.881,
+     "setting": "xhigh",
+     "log": null
+    },
+    "sqa": {
+     "v": 0.709,
+     "setting": "xhigh",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FBTWvEjbekh8TC7kWurJnrR.eval"
+    },
+    "aime": {
+     "v": 1,
+     "setting": "xhigh",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F4UjF9rJBYSXuztFtjTmPWS.eval"
+    }
+   },
+   "eci": {
+    "v": 166.06,
+    "lo": 163.46,
+    "hi": 169.14
+   }
+  },
+  {
+   "id": "google/gemini-4-carbon",
+   "name": "Gemini 4 Carbon",
+   "lab": "Google",
+   "labId": "google",
+   "doc": "https://ai.google.dev/gemini-api/docs/models",
+   "released": "2026-11-10",
+   "knowledge": "2026-03",
+   "context": 1048576,
+   "output": 32768,
+   "input": 4,
+   "out": 20,
+   "cache": 0.2,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "video",
+    "audio",
+    "pdf"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.965,
+     "setting": "high",
+     "log": null
+    },
+    "fm": {
+     "v": 0.905,
+     "setting": "high",
+     "log": null
+    },
+    "sqa": {
+     "v": 0.777,
+     "setting": "high",
+     "log": null
+    },
+    "aime": {
+     "v": 1,
+     "setting": "high",
+     "log": null
+    }
+   },
+   "eci": {
+    "v": 168.45,
+    "lo": 165.69,
+    "hi": 171.67
+   }
+  },
+  {
+   "id": "anthropic/claude-fable-5-2",
+   "name": "Claude Fable 5.2",
+   "lab": "Anthropic",
+   "labId": "anthropic",
+   "doc": "https://docs.anthropic.com/en/docs/about-claude/models",
+   "released": "2026-11-09",
+   "knowledge": "2026-06",
+   "context": 1000000,
+   "output": 128000,
+   "input": 8,
+   "out": 40,
+   "cache": 0.2,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.96,
+     "setting": "max",
+     "log": null
+    },
+    "fm": {
+     "v": 0.951,
+     "setting": "max",
+     "log": null
+    },
+    "sqa": {
+     "v": 0.94,
+     "setting": "max",
+     "log": null
+    },
+    "aime": {
+     "v": 0.997,
+     "setting": "max",
+     "log": null
+    }
+   },
+   "eci": {
+    "v": 172.35,
+    "lo": 169.23,
+    "hi": 175.91
+   }
+  },
+  {
+   "id": "meta/muse-ember-1.0",
+   "name": "Muse Ember",
+   "lab": "Meta",
+   "labId": "meta",
+   "doc": "https://dev.meta.ai/docs",
+   "released": "2026-11-09",
+   "knowledge": null,
+   "context": 1048576,
+   "output": 524288,
+   "input": 0.1,
+   "out": 0.5,
+   "cache": 0.004,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "video",
+    "pdf",
+    "audio"
+   ],
+   "scores": {
+    "fm": {
+     "v": 0.726,
+     "setting": "max",
+     "log": null
+    },
+    "aime": {
+     "v": 0.989,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FnZUF7ahsSbH2hAZGWixCza.eval"
+    }
+   },
+   "eci": {
+    "v": 158.27,
+    "lo": 156.15,
+    "hi": 160.64
+   }
+  },
+  {
+   "id": "zai/glm-5.3-flashx-legal",
+   "name": "GLM-5.3-FlashX-Legal",
+   "lab": "Z.AI",
+   "labId": "zai",
+   "doc": "https://docs.z.ai/guides/overview/pricing",
+   "released": "2026-11-02",
+   "knowledge": null,
+   "context": 1000000,
+   "output": 131072,
+   "input": 0.37,
+   "out": 1.25,
+   "cache": 0.075,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "video",
+    "pdf"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "openai/gpt-6.1-terra",
+   "name": "GPT-6.1 Terra",
+   "lab": "OpenAI",
+   "labId": "openai",
+   "doc": "https://platform.openai.com/docs/models",
+   "released": "2026-10-26",
+   "knowledge": "2026-06-01",
+   "context": 1050000,
+   "output": 128000,
+   "input": 1,
+   "out": 5,
+   "cache": 0.05,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.943,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F5Jm2Rvv9sNx7M8nodinFAp.eval"
+    },
+    "fm": {
+     "v": 0.909,
+     "setting": "max",
+     "log": null
+    },
+    "sqa": {
+     "v": 0.573,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FBixeio8A6SejZtUzFXFSXK.eval"
+    },
+    "aime": {
+     "v": 1,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FYnwukT2gyJHGKzPNPU9hry.eval"
+    }
+   },
+   "eci": {
+    "v": 166.79,
+    "lo": 164.14,
+    "hi": 169.84
+   }
+  },
+  {
+   "id": "moonshotai/kimi-k3.1-pro",
+   "name": "Kimi K3.1 Pro",
+   "lab": "Moonshot AI",
+   "labId": "moonshotai",
+   "doc": "https://platform.kimi.ai/docs/api/chat",
+   "released": "2026-10-23",
+   "knowledge": null,
+   "context": 1048576,
+   "output": 1048576,
+   "input": 2,
+   "out": 10,
+   "cache": 0.2,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "video"
+   ],
+   "scores": {},
+   "eci": {
+    "v": 160.93,
+    "lo": 158.79,
+    "hi": 163.31
+   }
+  },
+  {
+   "id": "moonshotai/kimi-k3.1-pro-highspeed",
+   "name": "Kimi K3.1 Pro Highspeed",
+   "lab": "Moonshot AI",
+   "labId": "moonshotai",
+   "doc": "https://platform.kimi.ai/docs/api/chat",
+   "released": "2026-10-23",
+   "knowledge": null,
+   "context": 1048576,
+   "output": 1048576,
+   "input": 4,
+   "out": 20,
+   "cache": 0.2,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "video"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "minimax/MiniMax-M3.1-Flash",
+   "name": "MiniMax-M3.1-Flash",
+   "lab": "MiniMax (minimax.io)",
+   "labId": "minimax",
+   "doc": "https://platform.minimax.io/docs/guides/quickstart",
+   "released": "2026-10-19",
+   "knowledge": null,
+   "context": 1000000,
+   "output": 524288,
+   "input": 0.15,
+   "out": 0.6,
+   "cache": 0.015,
+   "tools": true,
+   "reasoning": true,
+   "structured": false,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "video"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "meta/muse-wonder-1.0",
+   "name": "Muse Wonder",
+   "lab": "Meta",
+   "labId": "meta",
+   "doc": "https://dev.meta.ai/docs",
+   "released": "2026-10-12",
+   "knowledge": null,
+   "context": 1048576,
+   "output": 131072,
+   "input": 4,
+   "out": 20,
+   "cache": 0.2,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": true,
+   "modalities": [
+    "text",
+    "image",
+    "video",
+    "pdf",
+    "audio"
+   ],
+   "scores": {
+    "fm": {
+     "v": 0.821,
+     "setting": "max",
+     "log": null
+    },
+    "aime": {
+     "v": 0.994,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FAFigcTGzpgZgMi6j2fpboa.eval"
+    }
+   },
+   "eci": {
+    "v": 161.59,
+    "lo": 159.49,
+    "hi": 164.11
+   }
+  },
+  {
+   "id": "anthropic/claude-haiku-5-5",
+   "name": "Claude Haiku 5.5",
+   "lab": "Anthropic",
+   "labId": "anthropic",
+   "doc": "https://docs.anthropic.com/en/docs/about-claude/models",
+   "released": "2026-10-07",
+   "knowledge": "2026-06",
+   "context": 1000000,
+   "output": 128000,
+   "input": 0.1,
+   "out": 0.5,
+   "cache": 0.01,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.896,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FZEKWTGJiWFscHimMkiUmec.eval"
+    },
+    "fm": {
+     "v": 0.751,
+     "setting": "max",
+     "log": null
+    },
+    "sqa": {
+     "v": 0.238,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FNwnrUMtveqHDYB2Um4ycmA.eval"
+    },
+    "aime": {
+     "v": 0.989,
+     "setting": "xhigh",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FiiEPrSjWXHH6Zq9CK4Zmcr.eval"
+    }
+   },
+   "eci": {
+    "v": 160.1,
+    "lo": 158.11,
+    "hi": 162.3
+   }
+  },
+  {
+   "id": "mistral/mistral-large-4",
+   "name": "Mistral Large 4",
+   "lab": "Mistral",
+   "labId": "mistral",
+   "doc": "https://docs.mistral.ai/getting-started/models/",
+   "released": "2026-10-05",
+   "knowledge": null,
+   "context": 1048576,
+   "output": 262144,
+   "input": 0.7,
+   "out": 2.1,
+   "cache": 0.07,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {},
+   "eci": {
+    "v": 154.93,
+    "lo": 152.52,
+    "hi": 157.54
+   }
+  },
+  {
+   "id": "openai/gpt-6.1-sol",
+   "name": "GPT-6.1 Sol",
+   "lab": "OpenAI",
+   "labId": "openai",
+   "doc": "https://platform.openai.com/docs/models",
+   "released": "2026-09-29",
+   "knowledge": "2026-04-30",
+   "context": 1050000,
+   "output": 128000,
+   "input": 2,
+   "out": 10,
+   "cache": 0.1,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.954,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FLspviLnbeZ82WCngWp6rwR.eval"
+    },
+    "fm": {
+     "v": 0.937,
+     "setting": "max",
+     "log": null
+    },
+    "sqa": {
+     "v": 0.739,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FdfT5VD7cQug8XW6GQHyJUF.eval"
+    },
+    "aime": {
+     "v": 1,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FDi7y6sES4PGQbXNkXYhdqM.eval"
+    }
+   },
+   "eci": {
+    "v": 167.96,
+    "lo": 165.22,
+    "hi": 171.05
+   }
+  },
+  {
+   "id": "anthropic/claude-sonnet-5-5",
+   "name": "Claude Sonnet 5.5",
+   "lab": "Anthropic",
+   "labId": "anthropic",
+   "doc": "https://docs.anthropic.com/en/docs/about-claude/models",
+   "released": "2026-09-28",
+   "knowledge": "2026-06",
+   "context": 1000000,
+   "output": 128000,
+   "input": 2,
+   "out": 10,
+   "cache": 0.1,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.956,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FQPk8jbJvo4986sbWtdte6J.eval"
+    },
+    "fm": {
+     "v": 0.888,
+     "setting": "max",
+     "log": null
+    },
+    "sqa": {
+     "v": 0.465,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FGtJ5yd3ZPQ7HVcm6Q9ssQz.eval"
+    },
+    "aime": {
+     "v": 1,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FbSEaZLPehiNVDQL7HP9EJS.eval"
+    }
+   },
+   "eci": {
+    "v": 165.86,
+    "lo": 163.44,
+    "hi": 168.71
+   }
+  },
+  {
+   "id": "anthropic/claude-opus-5-5",
+   "name": "Claude Opus 5.5",
+   "lab": "Anthropic",
+   "labId": "anthropic",
+   "doc": "https://docs.anthropic.com/en/docs/about-claude/models",
+   "released": "2026-09-22",
+   "knowledge": "2026-06",
+   "context": 1000000,
+   "output": 128000,
+   "input": 4,
+   "out": 20,
+   "cache": 0.2,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.941,
+     "setting": "max",
+     "log": null
+    },
+    "fm": {
+     "v": 0.912,
+     "setting": "max",
+     "log": null
+    },
+    "sqa": {
+     "v": 0.722,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FCgLfiGcNwMPVzxr8GdNUAK.eval"
+    },
+    "aime": {
+     "v": 1,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FLSfona7P3jCAnZFXJ2YA7F.eval"
+    }
+   },
+   "eci": {
+    "v": 167.89,
+    "lo": 165.29,
+    "hi": 170.88
+   }
+  },
+  {
+   "id": "openai/gpt-6-luna",
+   "name": "GPT-6 Luna",
+   "lab": "OpenAI",
+   "labId": "openai",
+   "doc": "https://platform.openai.com/docs/models",
+   "released": "2026-09-22",
+   "knowledge": "2026-05-18",
+   "context": 1050000,
+   "output": 128000,
+   "input": 0.1,
+   "out": 0.5,
+   "cache": 0.01,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.905,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F7F3QFMAkwnCV62HcvxP96q.eval"
+    },
+    "fm": {
+     "v": 0.789,
+     "setting": "max",
+     "log": null
+    },
+    "sqa": {
+     "v": 0.414,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FHX9sRVWJtZiNvneALnVzs8.eval"
+    },
+    "aime": {
+     "v": 0.989,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F4uDz9b6SosxDSZf7swMD9D.eval"
+    }
+   },
+   "eci": {
+    "v": 156.74,
+    "lo": 154.95,
+    "hi": 158.74
+   }
+  },
+  {
+   "id": "openai/gpt-6-sol",
+   "name": "GPT-6 Sol",
+   "lab": "OpenAI",
+   "labId": "openai",
+   "doc": "https://platform.openai.com/docs/models",
+   "released": "2026-09-22",
+   "knowledge": "2026-04-20",
+   "context": 1050000,
+   "output": 128000,
+   "input": 2,
+   "out": 10,
+   "cache": 0.2,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.943,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FaJD7ZfFftu2cZoToJhhzF7.eval"
+    },
+    "fm": {
+     "v": 0.898,
+     "setting": "max",
+     "log": null
+    },
+    "sqa": {
+     "v": 0.607,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FdonMeEKBZZdqpQsojKWJEm.eval"
+    },
+    "aime": {
+     "v": 1,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FVZAUcNkzeMSMm9paxBhj6B.eval"
+    }
+   },
+   "eci": {
+    "v": 163.54,
+    "lo": 161.26,
+    "hi": 166.15
+   }
+  },
+  {
+   "id": "xiaomi/mimo-v2.6-flash",
+   "name": "MiMo-V2.6-Flash",
+   "lab": "Xiaomi",
+   "labId": "xiaomi",
+   "doc": "https://platform.xiaomimimo.com/#/docs",
+   "released": "2026-09-22",
+   "knowledge": null,
+   "context": 1048576,
+   "output": 131072,
+   "input": 0.14,
+   "out": 0.28,
+   "cache": 0.0028,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "audio",
+    "video"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "xiaomi/mimo-v2.6-pro",
+   "name": "MiMo-V2.6-Pro",
+   "lab": "Xiaomi",
+   "labId": "xiaomi",
+   "doc": "https://platform.xiaomimimo.com/#/docs",
+   "released": "2026-09-22",
+   "knowledge": null,
+   "context": 1048576,
+   "output": 131072,
+   "input": 0.435,
+   "out": 0.87,
+   "cache": 0.0036,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "audio",
+    "video"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "xiaomi/mimo-v2.6-pro-ultraspeed",
+   "name": "MiMo-V2.6-Pro-UltraSpeed",
+   "lab": "Xiaomi",
+   "labId": "xiaomi",
+   "doc": "https://platform.xiaomimimo.com/#/docs",
+   "released": "2026-09-22",
+   "knowledge": null,
+   "context": 1048576,
+   "output": 131072,
+   "input": 4.35,
+   "out": 8.7,
+   "cache": 0.036,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "audio",
+    "video"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "xai/grok-4.7",
+   "name": "Grok 4.7",
+   "lab": "SpaceXSI",
+   "labId": "xai",
+   "doc": "https://docs.x.ai/docs/models",
+   "released": "2026-09-21",
+   "knowledge": "2026-05",
+   "context": 500000,
+   "output": 500000,
+   "input": 2,
+   "out": 6,
+   "cache": 0.5,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.927,
+     "setting": "xhigh",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FhxAhYJfXdPNanxatXpG5hC.eval"
+    },
+    "fm": {
+     "v": 0.53,
+     "setting": "xhigh",
+     "log": null
+    },
+    "sqa": {
+     "v": 0.56,
+     "setting": "xhigh",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F6izDCw5ygCLZJEKPS8jV5T.eval"
+    },
+    "aime": {
+     "v": 0.981,
+     "setting": "xhigh",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FJhgwm7QpspGcvm7DUVqUDg.eval"
+    }
+   },
+   "eci": {
+    "v": 156.46,
+    "lo": 154.65,
+    "hi": 158.43
+   }
+  },
+  {
+   "id": "zai/glm-5.3-flashx",
+   "name": "GLM-5.3-FlashX",
+   "lab": "Z.AI",
+   "labId": "zai",
+   "doc": "https://docs.z.ai/guides/overview/pricing",
+   "released": "2026-09-18",
+   "knowledge": null,
+   "context": 1000000,
+   "output": 131072,
+   "input": 0.37,
+   "out": 1.25,
+   "cache": 0.075,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "video",
+    "pdf"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "alibaba/qwen3.8-omni-flash",
+   "name": "Qwen3.8 Omni Flash",
+   "lab": "Alibaba",
+   "labId": "alibaba",
+   "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
+   "released": "2026-09-17",
+   "knowledge": null,
+   "context": 1000000,
+   "output": 131072,
+   "input": 0.15,
+   "out": 0.47,
+   "cache": 0.016,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "audio",
+    "video"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "cohere/north-small-translate-1.0",
+   "name": "North Small Translate",
+   "lab": "Cohere",
+   "labId": "cohere",
+   "doc": "https://docs.cohere.com/docs/models",
+   "released": "2026-09-09",
+   "knowledge": null,
+   "context": 32768,
+   "output": 16000,
+   "input": 0,
+   "out": 0,
+   "cache": null,
+   "tools": false,
+   "reasoning": false,
+   "structured": false,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "cohere/north-small-translate-09-2026",
+   "name": "North Small Translate",
+   "lab": "Cohere",
+   "labId": "cohere",
+   "doc": "https://docs.cohere.com/docs/models",
+   "released": "2026-09-09",
+   "knowledge": null,
+   "context": 32768,
+   "output": 16000,
+   "input": 0,
+   "out": 0,
+   "cache": null,
+   "tools": false,
+   "reasoning": false,
+   "structured": false,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "openai/gpt-6-astra",
+   "name": "GPT-6 Astra",
+   "lab": "OpenAI",
+   "labId": "openai",
+   "doc": "https://platform.openai.com/docs/models",
+   "released": "2026-09-04",
+   "knowledge": "2026-04-30",
+   "context": 1050000,
+   "output": 128000,
+   "input": 10,
+   "out": 50,
+   "cache": 1,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.958,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F3h8STJpG2VzY9LiBUzwotv.eval"
+    },
+    "fm": {
+     "v": 0.937,
+     "setting": "max",
+     "log": null
+    },
+    "sqa": {
+     "v": 0.756,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FPppwnX7EjXx2SeTcFN8Ujn.eval"
+    },
+    "aime": {
+     "v": 1,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FL7kW8yxFKCjVXhxNnt3VTq.eval"
+    }
+   },
+   "eci": {
+    "v": 168.5,
+    "lo": 165.84,
+    "hi": 171.53
+   }
+  },
+  {
+   "id": "google/gemini-3.8-flash",
+   "name": "Gemini 3.8 Flash",
+   "lab": "Google",
+   "labId": "google",
+   "doc": "https://ai.google.dev/gemini-api/docs/models",
+   "released": "2026-09-02",
+   "knowledge": null,
+   "context": 1048576,
+   "output": 65536,
+   "input": 0.75,
+   "out": 3.75,
+   "cache": 0.075,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "video",
+    "audio",
+    "pdf"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.954,
+     "setting": "high",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FBr3mjs2GrYcCwX9AMwcihU.eval"
+    },
+    "fm": {
+     "v": 0.684,
+     "setting": "high",
+     "log": null
+    },
+    "sqa": {
+     "v": 0.697,
+     "setting": "high",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FgZ4bwozTKtpmZTqnqX3a33.eval"
+    },
+    "aime": {
+     "v": 0.989,
+     "setting": "high",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FNeYuqgQyWtFWAHEjQYPm5Z.eval"
+    }
+   },
+   "eci": {
+    "v": 158.6,
+    "lo": 156.72,
+    "hi": 160.71
+   }
+  },
+  {
+   "id": "meta/muse-spark-1.3",
+   "name": "Muse Spark 1.3",
+   "lab": "Meta",
+   "labId": "meta",
+   "doc": "https://dev.meta.ai/docs",
+   "released": "2026-09-02",
+   "knowledge": null,
+   "context": 1048576,
+   "output": 131072,
+   "input": 1.25,
+   "out": 4.25,
+   "cache": 0.15,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "video",
+    "pdf",
+    "audio"
+   ],
+   "scores": {
+    "fm": {
+     "v": 0.744,
+     "setting": "xhigh",
+     "log": null
+    },
+    "aime": {
+     "v": 0.992,
+     "setting": "xhigh",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FWmxkx5m3qaQuwzem6gzZmg.eval"
+    }
+   },
+   "eci": {
+    "v": 158.33,
+    "lo": 156.36,
+    "hi": 160.54
+   }
+  },
+  {
+   "id": "anthropic/claude-fable-5-1",
+   "name": "Claude Fable 5.1",
+   "lab": "Anthropic",
+   "labId": "anthropic",
+   "doc": "https://docs.anthropic.com/en/docs/about-claude/models",
+   "released": "2026-09-01",
+   "knowledge": "2026-06",
+   "context": 1000000,
+   "output": 128000,
+   "input": 10,
+   "out": 50,
+   "cache": 0.25,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {
+    "fm": {
+     "v": 0.902,
+     "setting": "max",
+     "log": null
+    },
+    "sqa": {
+     "v": 0.708,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FExyL3GN8s34tizrXV3VmS3.eval"
+    },
+    "aime": {
+     "v": 1,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FmRAASXsUuoJmc2oR5G89zR.eval"
+    }
+   },
+   "eci": {
+    "v": 166.37,
+    "lo": 163.97,
+    "hi": 169.13
+   }
+  },
+  {
+   "id": "zai/glm-5.3-flash",
+   "name": "GLM-5.3-Flash",
+   "lab": "Z.AI",
+   "labId": "zai",
+   "doc": "https://docs.z.ai/guides/overview/pricing",
+   "released": "2026-08-26",
+   "knowledge": null,
+   "context": 1000000,
+   "output": 131072,
+   "input": 0.15,
+   "out": 0.5,
+   "cache": 0.03,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "video",
+    "pdf"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.902,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FJvt5BNr4ERbE9QGgMcEbmT.eval"
+    },
+    "fm": {
+     "v": 0.558,
+     "setting": "max",
+     "log": null
+    },
+    "aime": {
+     "v": 0.939,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FNCikvVWc5SEyMEbCqvVNb2.eval"
+    }
+   },
+   "eci": {
+    "v": 153.71,
+    "lo": 152.07,
+    "hi": 155.52
+   }
+  },
+  {
+   "id": "alibaba/qwen3.8-flash",
+   "name": "Qwen3.8 Flash",
+   "lab": "Alibaba",
+   "labId": "alibaba",
+   "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
+   "released": "2026-08-26",
+   "knowledge": null,
+   "context": 1000000,
+   "output": 131072,
+   "input": 0.113,
+   "out": 0.382,
+   "cache": 0.014,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "video"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "zai/glm-5.3",
+   "name": "GLM-5.3",
+   "lab": "Z.AI",
+   "labId": "zai",
+   "doc": "https://docs.z.ai/guides/overview/pricing",
+   "released": "2026-08-14",
+   "knowledge": null,
+   "context": 1000000,
+   "output": 131072,
+   "input": 1.4,
+   "out": 4.4,
+   "cache": 0.26,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.909,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FdLDBahYBTGRNjbsXA5pyr3.eval"
+    },
+    "fm": {
+     "v": 0.688,
+     "setting": "max",
+     "log": null
+    },
+    "sqa": {
+     "v": 0.41,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTY8R8FV7zCwByEipkqyg2P.eval"
+    },
+    "aime": {
+     "v": 0.911,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FgoZR5yGxZic9TZ23ezCL3w.eval"
+    }
+   },
+   "eci": {
+    "v": 157,
+    "lo": 155.1,
+    "hi": 159.11
+   }
+  },
+  {
+   "id": "deepseek/deepseek-v4-pro",
+   "name": "DeepSeek V4 Pro",
+   "lab": "DeepSeek",
+   "labId": "deepseek",
+   "doc": "https://api-docs.deepseek.com/quick_start/pricing",
+   "released": "2026-08-13",
+   "knowledge": null,
+   "context": 1048576,
+   "output": 393216,
+   "input": 0.66,
+   "out": 1.98,
+   "cache": 0.022,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text"
+   ],
+   "scores": {
+    "swe": {
+     "v": 0.776,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FWUk3f44JhxtAJaSxi6gFZR.eval"
+    },
+    "gpqa": {
+     "v": 0.909,
+     "setting": "high",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTPdRwHTJtaJYSu2Cxc5Czn.eval"
+    },
+    "fm": {
+     "v": 0.453,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FKUar3FaFjzq5SMKrEhtn8e.eval"
+    },
+    "sqa": {
+     "v": 0.47,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FSq9xqkVTmFvELpQy9KH5TM.eval"
+    },
+    "aime": {
+     "v": 0.967,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FHjTDENSpy9sancDzr7pccY.eval"
+    }
+   },
+   "eci": {
+    "v": 150.21,
+    "lo": 148.49,
+    "hi": 151.96
+   }
+  },
+  {
+   "id": "xai/grok-4.6",
+   "name": "Grok 4.6",
+   "lab": "SpaceXSI",
+   "labId": "xai",
+   "doc": "https://docs.x.ai/docs/models",
+   "released": "2026-08-12",
+   "knowledge": "2026-02-01",
+   "context": 500000,
+   "output": 500000,
+   "input": 2,
+   "out": 6,
+   "cache": 0.5,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.94,
+     "setting": "high",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FhnP6Z88x8bPEBRZ2PW6kps.eval"
+    },
+    "fm": {
+     "v": 0.66,
+     "setting": "xhigh",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FZb2AKwa942D7dBTTcebAba.eval"
+    },
+    "sqa": {
+     "v": 0.493,
+     "setting": "high",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTpHYtuPG6kYZFvMK7Z6Hqj.eval"
+    },
+    "aime": {
+     "v": 0.992,
+     "setting": "xhigh",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F7crLvnfQc987dC6mr3iGbf.eval"
+    }
+   },
+   "eci": {
+    "v": 157.75,
+    "lo": 155.91,
+    "hi": 159.85
+   }
+  },
+  {
+   "id": "meta/muse-spark-1.2",
+   "name": "Muse Spark 1.2",
+   "lab": "Meta",
+   "labId": "meta",
+   "doc": "https://dev.meta.ai/docs",
+   "released": "2026-08-05",
+   "knowledge": null,
+   "context": 1048576,
+   "output": 131072,
+   "input": 1.25,
+   "out": 4.25,
+   "cache": 0.15,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "video",
+    "pdf",
+    "audio"
+   ],
+   "scores": {
+    "sqa": {
+     "v": 0.603,
+     "setting": "xhigh",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FmLLmVVvo6t23MM5yxq7ryW.eval"
+    }
+   },
+   "eci": {
+    "v": 154.87,
+    "lo": 152.58,
+    "hi": 157.3
+   }
+  },
+  {
+   "id": "alibaba/qwen3.8-max",
+   "name": "Qwen3.8 Max",
+   "lab": "Alibaba",
+   "labId": "alibaba",
+   "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
+   "released": "2026-08-03",
+   "knowledge": null,
+   "context": 1000000,
+   "output": 131072,
+   "input": 2,
+   "out": 6,
+   "cache": 0.25,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "video",
+    "pdf"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.927,
+     "setting": "xhigh",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTEVNDC9QXBh7PQvX9kHZip.eval"
+    },
+    "fm": {
+     "v": 0.747,
+     "setting": "xhigh",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FABT89ieSWGnGj4RYMduHiG.eval"
+    },
+    "sqa": {
+     "v": 0.458,
+     "setting": "xhigh",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fbfftd5EzUK9yAekafEofvK.eval"
+    },
+    "aime": {
+     "v": 0.994,
+     "setting": "xhigh",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FaGRKHaq9uSawfYVpC565zU.eval"
+    }
+   },
+   "eci": {
+    "v": 157.43,
+    "lo": 155.48,
+    "hi": 159.64
+   }
+  },
+  {
+   "id": "anthropic/claude-opus-5",
+   "name": "Claude Opus 5",
+   "lab": "Anthropic",
+   "labId": "anthropic",
+   "doc": "https://docs.anthropic.com/en/docs/about-claude/models",
+   "released": "2026-07-24",
+   "knowledge": "2026-05",
+   "context": 1000000,
+   "output": 128000,
+   "input": 5,
+   "out": 25,
+   "cache": 0.5,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.939,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FD3mtasTumfvjR4fjmnHWRy.eval"
+    },
+    "fm": {
+     "v": 0.856,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fff7GeS7rdperjxSBZ7MHZY.eval"
+    },
+    "sqa": {
+     "v": 0.599,
+     "setting": "max",
+     "log": null
+    },
+    "aime": {
+     "v": 0.989,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FKxvHAT9SV2dTDn7jBnTk6f.eval"
+    }
+   },
+   "eci": {
+    "v": 164.16,
+    "lo": 161.92,
+    "hi": 166.81
+   }
+  },
+  {
+   "id": "google/gemini-3.5-flash-lite",
+   "name": "Gemini 3.5 Flash Lite",
+   "lab": "Google",
+   "labId": "google",
+   "doc": "https://ai.google.dev/gemini-api/docs/models",
+   "released": "2026-07-21",
+   "knowledge": "2026-03",
+   "context": 1048576,
+   "output": 65536,
+   "input": 0.3,
+   "out": 2.5,
+   "cache": 0.03,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "video",
+    "audio",
+    "pdf"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.833,
+     "setting": "high",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fchbh6XstiqtUa5W9zuyfjS.eval"
+    },
+    "fm": {
+     "v": 0.26,
+     "setting": "high",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F8o2J9uQLKDCTiCFwYdkJRK.eval"
+    },
+    "aime": {
+     "v": 0.711,
+     "setting": "high",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fmqsc4vFuKtAHXxbYyX9WwK.eval"
+    }
+   },
+   "eci": {
+    "v": 145.5,
+    "lo": 143.93,
+    "hi": 147.11
+   }
+  },
+  {
+   "id": "google/gemini-3.6-flash",
+   "name": "Gemini 3.6 Flash",
+   "lab": "Google",
+   "labId": "google",
+   "doc": "https://ai.google.dev/gemini-api/docs/models",
+   "released": "2026-07-21",
+   "knowledge": "2026-03",
+   "context": 1048576,
+   "output": 65536,
+   "input": 0.75,
+   "out": 3.75,
+   "cache": 0.075,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "video",
+    "audio",
+    "pdf"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.941,
+     "setting": "high",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F86SY5JbPB49xXhHFQW6tHu.eval"
+    },
+    "fm": {
+     "v": 0.589,
+     "setting": "high",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fnb9LnDeeQyvRCqsbsTANGD.eval"
+    },
+    "sqa": {
+     "v": 0.662,
+     "setting": "high",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FF83pa7Gfsb4UNVttTnS5Hk.eval"
+    },
+    "aime": {
+     "v": 0.942,
+     "setting": "high",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FajQFZGMjvyMTH2ULDZhwtz.eval"
+    }
+   },
+   "eci": {
+    "v": 155.12,
+    "lo": 153.4,
+    "hi": 157
+   }
+  },
+  {
+   "id": "moonshotai/kimi-k3",
+   "name": "Kimi K3",
+   "lab": "Moonshot AI",
+   "labId": "moonshotai",
+   "doc": "https://platform.kimi.ai/docs/api/chat",
+   "released": "2026-07-16",
+   "knowledge": null,
+   "context": 1048576,
+   "output": 1048576,
+   "input": 3,
+   "out": 15,
+   "cache": 0.3,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "video"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.931,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FB8MaPUe3EYwUZASsNqE7C9.eval"
+    },
+    "fm": {
+     "v": 0.722,
+     "setting": "max",
+     "log": null
+    },
+    "sqa": {
+     "v": 0.506,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FmZLWt2JSYvJyGhMvji7CT8.eval"
+    },
+    "aime": {
+     "v": 0.972,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FA33om9MTYMC7xYeLv9X7Ha.eval"
+    }
+   },
+   "eci": {
+    "v": 158.41,
+    "lo": 156.57,
+    "hi": 160.49
+   }
+  },
+  {
+   "id": "alibaba/qwen3.7-flash",
+   "name": "Qwen3.7 Flash",
+   "lab": "Alibaba",
+   "labId": "alibaba",
+   "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
+   "released": "2026-07-15",
+   "knowledge": null,
+   "context": 1000000,
+   "output": 131072,
+   "input": 0.03,
+   "out": 0.13,
+   "cache": 0.006,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "video"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.823,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fi6i3gQf3ng2aAipvowPpws.eval"
+    },
+    "fm": {
+     "v": 0.193,
+     "setting": "none",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FdoNrgGQY5SytQV22WRqw5L.eval"
+    },
+    "aime": {
+     "v": 0.867,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTjoS7sNuqVTc4LVyGRo4wa.eval"
+    }
+   }
+  },
+  {
+   "id": "openai/gpt-5.6",
+   "name": "GPT-5.6",
+   "lab": "OpenAI",
+   "labId": "openai",
+   "doc": "https://platform.openai.com/docs/models",
+   "released": "2026-07-09",
+   "knowledge": "2026-02-16",
+   "context": 1050000,
+   "output": 128000,
+   "input": 5,
+   "out": 30,
+   "cache": 0.5,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "openai/gpt-5.6-luna",
+   "name": "GPT-5.6 Luna",
+   "lab": "OpenAI",
+   "labId": "openai",
+   "doc": "https://platform.openai.com/docs/models",
+   "released": "2026-07-09",
+   "knowledge": "2026-02-16",
+   "context": 1050000,
+   "output": 128000,
+   "input": 0.2,
+   "out": 1.2,
+   "cache": 0.02,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.916,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FLWkDtkmd3TNmLzMhfZD5HW.eval"
+    },
+    "fm": {
+     "v": 0.821,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FYLAk5J3Wd8EruVXee8bAQb.eval"
+    },
+    "sqa": {
+     "v": 0.41,
+     "setting": "max",
+     "log": null
+    },
+    "aime": {
+     "v": 0.983,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FAhtQ5ggs4pTfLDqHFjueGy.eval"
+    }
+   },
+   "eci": {
+    "v": 156.8,
+    "lo": 155.04,
+    "hi": 158.77
+   }
+  },
+  {
+   "id": "openai/gpt-5.6-sol",
+   "name": "GPT-5.6 Sol",
+   "lab": "OpenAI",
+   "labId": "openai",
+   "doc": "https://platform.openai.com/docs/models",
+   "released": "2026-07-09",
+   "knowledge": "2026-02-16",
+   "context": 1050000,
+   "output": 128000,
+   "input": 5,
+   "out": 30,
+   "cache": 0.5,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.935,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FnuKCgZReCBsXKCkNj9bK37.eval"
+    },
+    "fm": {
+     "v": 0.891,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FVBpT2WWYKBZtUxG9Z3svGh.eval"
+    },
+    "sqa": {
+     "v": 0.697,
+     "setting": "max",
+     "log": null
+    },
+    "aime": {
+     "v": 1,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F7RjsANKwwsePSstcZeSMhX.eval"
+    }
+   },
+   "eci": {
+    "v": 162.72,
+    "lo": 160.58,
+    "hi": 165.21
+   }
+  },
+  {
+   "id": "openai/gpt-5.6-terra",
+   "name": "GPT-5.6 Terra",
+   "lab": "OpenAI",
+   "labId": "openai",
+   "doc": "https://platform.openai.com/docs/models",
+   "released": "2026-07-09",
+   "knowledge": "2026-02-16",
+   "context": 1050000,
+   "output": 128000,
+   "input": 2,
+   "out": 12,
+   "cache": 0.2,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.933,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F4bLcFNu5zF6YuZf3qVKoHE.eval"
+    },
+    "fm": {
+     "v": 0.86,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FJ6evjTMgHkrun8txnEvzdN.eval"
+    },
+    "sqa": {
+     "v": 0.432,
+     "setting": "max",
+     "log": null
+    },
+    "aime": {
+     "v": 0.997,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FjUmmCNezoW7jWiK72SVCaP.eval"
+    }
+   },
+   "eci": {
+    "v": 160.66,
+    "lo": 158.48,
+    "hi": 162.97
+   }
+  },
+  {
+   "id": "xai/grok-4.5",
+   "name": "Grok 4.5",
+   "lab": "SpaceXSI",
+   "labId": "xai",
+   "doc": "https://docs.x.ai/docs/models",
+   "released": "2026-07-08",
+   "knowledge": null,
+   "context": 500000,
+   "output": 500000,
+   "input": 2,
+   "out": 6,
+   "cache": 0.3,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.934,
+     "setting": "high",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F9kSgmUd9vh4CBXz3tJhctN.eval"
+    },
+    "fm": {
+     "v": 0.572,
+     "setting": "high",
+     "log": null
+    },
+    "sqa": {
+     "v": 0.483,
+     "setting": "high",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F7HWW3sjRstKzb9JpcnvLaV.eval"
+    },
+    "aime": {
+     "v": 0.978,
+     "setting": "high",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Ff8Pac6hqib4t7x2s4HCRoT.eval"
+    }
+   },
+   "eci": {
+    "v": 154.91,
+    "lo": 153.21,
+    "hi": 156.77
+   }
+  },
+  {
+   "id": "anthropic/claude-sonnet-5",
+   "name": "Claude Sonnet 5",
+   "lab": "Anthropic",
+   "labId": "anthropic",
+   "doc": "https://docs.anthropic.com/en/docs/about-claude/models",
+   "released": "2026-06-29",
+   "knowledge": "2026-01-31",
+   "context": 1000000,
+   "output": 128000,
+   "input": 2,
+   "out": 10,
+   "cache": 0.2,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.905,
+     "setting": "xhigh",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FHhiYxEx3Bf8YDPUh34K4DC.eval"
+    },
+    "fm": {
+     "v": 0.656,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FV6YuGpcu8MCbJNXKoJMA6b.eval"
+    },
+    "sqa": {
+     "v": 0.337,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FLPo74T9L3CawnKX5LLUrSZ.eval"
+    },
+    "aime": {
+     "v": 0.947,
+     "setting": "xhigh",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FT2wFfuSkUdyjpyqurxNmNK.eval"
+    }
+   },
+   "eci": {
+    "v": 156.74,
+    "lo": 154.84,
+    "hi": 158.91
+   }
+  },
+  {
+   "id": "zai/glm-5.2",
+   "name": "GLM-5.2",
+   "lab": "Z.AI",
+   "labId": "zai",
+   "doc": "https://docs.z.ai/guides/overview/pricing",
+   "released": "2026-06-16",
+   "knowledge": null,
+   "context": 1000000,
+   "output": 131072,
+   "input": 1.4,
+   "out": 4.4,
+   "cache": 0.26,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text"
+   ],
+   "scores": {
+    "swe": {
+     "v": 0.787,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F4AfhcmYVNrw6gM5u8CQsyy.eval"
+    },
+    "gpqa": {
+     "v": 0.919,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fc5kpB4axzmygRywWqBKFmv.eval"
+    },
+    "fm": {
+     "v": 0.592,
+     "setting": "max",
+     "log": null
+    },
+    "sqa": {
+     "v": 0.342,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FWgjFZzojpiv54XqUhvfuUG.eval"
+    },
+    "aime": {
+     "v": 0.864,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FXjFqou6MyT2XLpkUsCrgxM.eval"
+    }
+   },
+   "eci": {
+    "v": 153.1,
+    "lo": 151.56,
+    "hi": 154.8
+   }
+  },
+  {
+   "id": "cohere/north-mini-code-1.0",
+   "name": "North Mini Code",
+   "lab": "Cohere",
+   "labId": "cohere",
+   "doc": "https://docs.cohere.com/docs/models",
+   "released": "2026-06-09",
+   "knowledge": "2025-09-23",
+   "context": 256000,
+   "output": 64000,
+   "input": 0,
+   "out": 0,
+   "cache": null,
+   "tools": true,
+   "reasoning": true,
+   "structured": false,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "cohere/north-mini-code-1-0",
+   "name": "North Mini Code",
+   "lab": "Cohere",
+   "labId": "cohere",
+   "doc": "https://docs.cohere.com/docs/models",
+   "released": "2026-06-09",
+   "knowledge": "2025-09-23",
+   "context": 256000,
+   "output": 64000,
+   "input": 0,
+   "out": 0,
+   "cache": null,
+   "tools": true,
+   "reasoning": true,
+   "structured": false,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "anthropic/claude-fable-5",
+   "name": "Claude Fable 5",
+   "lab": "Anthropic",
+   "labId": "anthropic",
+   "doc": "https://docs.anthropic.com/en/docs/about-claude/models",
+   "released": "2026-06-07",
+   "knowledge": "2026-01-31",
+   "context": 1000000,
+   "output": 128000,
+   "input": 10,
+   "out": 50,
+   "cache": 1,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.939,
+     "setting": "max",
+     "log": null
+    },
+    "fm": {
+     "v": 0.87,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FE28uZiJvrPgKtawbJpoZQ8.eval"
+    },
+    "sqa": {
+     "v": 0.707,
+     "setting": "xhigh",
+     "log": null
+    },
+    "aime": {
+     "v": 1,
+     "setting": "high",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FhwrnvtEbDAocFtjcsHqsQh.eval"
+    }
+   },
+   "eci": {
+    "v": 163.76,
+    "lo": 161.51,
+    "hi": 166.37
+   }
+  },
+  {
+   "id": "alibaba/qwen3.7-plus",
+   "name": "Qwen3.7 Plus",
+   "lab": "Alibaba",
+   "labId": "alibaba",
+   "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
+   "released": "2026-06-02",
+   "knowledge": null,
+   "context": 1000000,
+   "output": 131072,
+   "input": 0.276,
+   "out": 1.101,
+   "cache": 0.056,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "video"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.879,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FURoWjw9Htc6QPwABVcrybw.eval"
+    },
+    "fm": {
+     "v": 0.344,
+     "setting": "none",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTt8tBXHoCEYqGLePWXkM8u.eval"
+    },
+    "aime": {
+     "v": 0.933,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FJvdw6GAXiS6T79bkpbk6Ra.eval"
+    }
+   },
+   "eci": {
+    "v": 147.99,
+    "lo": 146.02,
+    "hi": 150.08
+   }
+  },
+  {
+   "id": "minimax/MiniMax-M3",
+   "name": "MiniMax-M3",
+   "lab": "MiniMax (minimax.io)",
+   "labId": "minimax",
+   "doc": "https://platform.minimax.io/docs/guides/quickstart",
+   "released": "2026-06-01",
+   "knowledge": null,
+   "context": 1000000,
+   "output": 524288,
+   "input": 0.3,
+   "out": 1.2,
+   "cache": 0.06,
+   "tools": true,
+   "reasoning": true,
+   "structured": false,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "video"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.909,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FhDESmyGFrbZDomjff3rqzD.eval"
+    },
+    "aime": {
+     "v": 0.711,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F79ZP6iwoBaF5t9a5VRqPnw.eval"
+    }
+   },
+   "eci": {
+    "v": 148.87,
+    "lo": 146.87,
+    "hi": 150.93
+   }
+  },
+  {
+   "id": "anthropic/claude-opus-4-8",
+   "name": "Claude Opus 4.8",
+   "lab": "Anthropic",
+   "labId": "anthropic",
+   "doc": "https://docs.anthropic.com/en/docs/about-claude/models",
+   "released": "2026-05-28",
+   "knowledge": "2026-01",
+   "context": 1000000,
+   "output": 128000,
+   "input": 5,
+   "out": 25,
+   "cache": 0.5,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.91,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FdqgqP2uEPswfECCVj2Kbr9.eval"
+    },
+    "fm": {
+     "v": 0.8,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FGVmgtgKMwEqc54f3jA7auP.eval"
+    },
+    "sqa": {
+     "v": 0.53,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FViC6pxQZUVS3E9M9iEubF7.eval"
+    },
+    "aime": {
+     "v": 0.983,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F37pJqPpXTE6ia9ikmmGPJ4.eval"
+    }
+   },
+   "eci": {
+    "v": 159.67,
+    "lo": 157.79,
+    "hi": 161.81
+   }
+  },
+  {
+   "id": "alibaba/qwen3.7-max",
+   "name": "Qwen3.7 Max",
+   "lab": "Alibaba",
+   "labId": "alibaba",
+   "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
+   "released": "2026-05-21",
+   "knowledge": null,
+   "context": 1000000,
+   "output": 131072,
+   "input": 2.5,
+   "out": 7.5,
+   "cache": 0.5,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text"
+   ],
+   "scores": {
+    "swe": {
+     "v": 0.773,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F83hhDhcT9UUrZ2NiUbWSUU.eval"
+    },
+    "gpqa": {
+     "v": 0.909,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FW6mTanyjvXhasFBzHukv4S.eval"
+    },
+    "fm": {
+     "v": 0.646,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FRG2biwnmGybSVTVxxMdRWa.eval"
+    },
+    "sqa": {
+     "v": 0.558,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FDMjUrG6eZEqwcQ4SqUoViu.eval"
+    },
+    "aime": {
+     "v": 0.956,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FD3YDUZSfEUDsS4frLbEKDu.eval"
+    }
+   },
+   "eci": {
+    "v": 154.44,
+    "lo": 152.53,
+    "hi": 156.41
+   }
+  },
+  {
+   "id": "cohere/command-a-plus-05-2026",
+   "name": "Command A Plus",
+   "lab": "Cohere",
+   "labId": "cohere",
+   "doc": "https://docs.cohere.com/docs/models",
+   "released": "2026-05-20",
+   "knowledge": "2025-04-01",
+   "context": 128000,
+   "output": 64000,
+   "input": 0,
+   "out": 0,
+   "cache": null,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "alibaba/qwen3.6-flash",
+   "name": "Qwen3.6 Flash",
+   "lab": "Alibaba",
+   "labId": "alibaba",
+   "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
+   "released": "2026-04-27",
+   "knowledge": null,
+   "context": 1000000,
+   "output": 65536,
+   "input": 0.25,
+   "out": 1.5,
+   "cache": 0.025,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "video"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.833,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FH2FvRXagQRQmiNa7WrNMU2.eval"
+    },
+    "fm": {
+     "v": 0.225,
+     "setting": "none",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FRoscWx4NUGVqcHdko6QhKd.eval"
+    },
+    "sqa": {
+     "v": 0.159,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FFoMSS4FmH3VxpsvZiUJPCv.eval"
+    },
+    "aime": {
+     "v": 0.844,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F9zx2EXPTvPmxsL9qFCjP3x.eval"
+    }
+   },
+   "eci": {
+    "v": 143.9,
+    "lo": 142.01,
+    "hi": 145.78
+   }
+  },
+  {
+   "id": "openai/gpt-5.5",
+   "name": "GPT-5.5",
+   "lab": "OpenAI",
+   "labId": "openai",
+   "doc": "https://platform.openai.com/docs/models",
+   "released": "2026-04-23",
+   "knowledge": "2025-12-01",
+   "context": 1050000,
+   "output": 128000,
+   "input": 5,
+   "out": 30,
+   "cache": 0.5,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.907,
+     "setting": "low",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F2CdomqtBVz2it7a2Zx2G2t.eval"
+    },
+    "fm": {
+     "v": 0.853,
+     "setting": "xhigh",
+     "log": null
+    },
+    "sqa": {
+     "v": 0.63,
+     "setting": "xhigh",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTijCafTTJUFrJ6jPGvBbgq.eval"
+    },
+    "aime": {
+     "v": 0.844,
+     "setting": "low",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FCdmtwZ8NR8YeTXWiLVTRDJ.eval"
+    }
+   },
+   "eci": {
+    "v": 159.97,
+    "lo": 158.06,
+    "hi": 162.16
+   }
+  },
+  {
+   "id": "openai/gpt-5.5-pro",
+   "name": "GPT-5.5 Pro",
+   "lab": "OpenAI",
+   "labId": "openai",
+   "doc": "https://platform.openai.com/docs/models",
+   "released": "2026-04-23",
+   "knowledge": "2025-12-01",
+   "context": 1050000,
+   "output": 128000,
+   "input": 30,
+   "out": 180,
+   "cache": null,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {
+    "fm": {
+     "v": 0.877,
+     "setting": "xhigh",
+     "log": null
+    }
+   },
+   "eci": {
+    "v": 162.65,
+    "lo": 160.05,
+    "hi": 165.63
+   }
+  },
+  {
+   "id": "alibaba/qwen3.6-27b",
+   "name": "Qwen3.6 27B",
+   "lab": "Alibaba",
+   "labId": "alibaba",
+   "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
+   "released": "2026-04-22",
+   "knowledge": null,
+   "context": 262144,
+   "output": 65536,
+   "input": 0.6,
+   "out": 3.6,
+   "cache": null,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "video"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.859,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FbuLf8Ne29xmzMZBRQkvrQG.eval"
+    },
+    "fm": {
+     "v": 0.351,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FVonoEhAsGSJ2FHU33qnhui.eval"
+    },
+    "aime": {
+     "v": 0.911,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F452pB5w5ea6uy92e2q2NMv.eval"
+    }
+   },
+   "eci": {
+    "v": 146.83,
+    "lo": 144.73,
+    "hi": 148.88
+   }
+  },
+  {
+   "id": "google/deep-research-max-preview-04-2026",
+   "name": "Deep Research Max Preview (Apr-21-2026)",
+   "lab": "Google",
+   "labId": "google",
+   "doc": "https://ai.google.dev/gemini-api/docs/models",
+   "released": "2026-04-21",
+   "knowledge": "2025-01",
+   "context": 1048576,
+   "output": 65536,
+   "input": 2,
+   "out": 12,
+   "cache": 0.2,
+   "tools": true,
+   "reasoning": true,
+   "structured": false,
+   "open": false,
+   "beta": true,
+   "modalities": [
+    "text",
+    "image",
+    "video",
+    "audio",
+    "pdf"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "google/deep-research-preview-04-2026",
+   "name": "Deep Research Preview (Apr-21-2026)",
+   "lab": "Google",
+   "labId": "google",
+   "doc": "https://ai.google.dev/gemini-api/docs/models",
+   "released": "2026-04-21",
+   "knowledge": "2025-01",
+   "context": 1048576,
+   "output": 65536,
+   "input": 2,
+   "out": 12,
+   "cache": 0.2,
+   "tools": true,
+   "reasoning": true,
+   "structured": false,
+   "open": false,
+   "beta": true,
+   "modalities": [
+    "text",
+    "image",
+    "video",
+    "audio",
+    "pdf"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "xai/grok-4.3",
+   "name": "Grok 4.3",
+   "lab": "SpaceXSI",
+   "labId": "xai",
+   "doc": "https://docs.x.ai/docs/models",
+   "released": "2026-04-17",
+   "knowledge": null,
+   "context": 1000000,
+   "output": 30000,
+   "input": 1.25,
+   "out": 2.5,
+   "cache": 0.2,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.888,
+     "setting": "high",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FVw7spGUnJyf3vuzSjTcj2F.eval"
+    },
+    "fm": {
+     "v": 0.428,
+     "setting": "high",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FbdsZjrG4ayzP8NAJg5q586.eval"
+    },
+    "sqa": {
+     "v": 0.332,
+     "setting": "high",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FY39ZRp553ULpUDBV2XrBbc.eval"
+    },
+    "aime": {
+     "v": 0.933,
+     "setting": "high",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FfzoUFmy77NpEDtXyA6w6ap.eval"
+    }
+   },
+   "eci": {
+    "v": 150.01,
+    "lo": 148.14,
+    "hi": 151.93
+   }
+  },
+  {
+   "id": "alibaba/qwen3.6-35b-a3b",
+   "name": "Qwen3.6 35B-A3B",
+   "lab": "Alibaba",
+   "labId": "alibaba",
+   "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
+   "released": "2026-04-17",
+   "knowledge": null,
+   "context": 262144,
+   "output": 65536,
+   "input": 0.375,
+   "out": 2.25,
+   "cache": null,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "video"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.848,
+     "setting": "none",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F9kErpmgQ42wTvgJaFn478v.eval"
+    },
+    "fm": {
+     "v": 0.204,
+     "setting": "none",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FYRvn36dmMyDbS5e4XkF4Xi.eval"
+    },
+    "aime": {
+     "v": 0.867,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F3n5KDcBaKqJh3WTg7qU2rs.eval"
+    }
+   },
+   "eci": {
+    "v": 144.21,
+    "lo": 142.3,
+    "hi": 146.07
+   }
+  },
+  {
+   "id": "anthropic/claude-opus-4-7",
+   "name": "Claude Opus 4.7",
+   "lab": "Anthropic",
+   "labId": "anthropic",
+   "doc": "https://docs.anthropic.com/en/docs/about-claude/models",
+   "released": "2026-04-14",
+   "knowledge": "2026-01-31",
+   "context": 1000000,
+   "output": 128000,
+   "input": 5,
+   "out": 25,
+   "cache": 0.5,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {
+    "swe": {
+     "v": 0.835,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FnCmGWWMBip2s9AVEZNYXDX.eval"
+    },
+    "gpqa": {
+     "v": 0.902,
+     "setting": "xhigh",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FVJezHrJ5YPCbpui8pZgcJg.eval"
+    },
+    "fm": {
+     "v": 0.702,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FZkNQ7GER7Mc9FSPmpUzgKH.eval"
+    },
+    "sqa": {
+     "v": 0.517,
+     "setting": "xhigh",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F2c4rvmf5N7QXTugrFLMZ83.eval"
+    },
+    "aime": {
+     "v": 0.978,
+     "setting": "xhigh",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FjyCZnpXG2bh9G43X8pT75m.eval"
+    }
+   },
+   "eci": {
+    "v": 157.31,
+    "lo": 155.58,
+    "hi": 159.32
+   }
+  },
+  {
+   "id": "meta/muse-spark-1.1",
+   "name": "Muse Spark 1.1",
+   "lab": "Meta",
+   "labId": "meta",
+   "doc": "https://dev.meta.ai/docs",
+   "released": "2026-04-08",
+   "knowledge": null,
+   "context": 1048576,
+   "output": 131072,
+   "input": 1.25,
+   "out": 4.25,
+   "cache": 0.15,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf",
+    "video",
+    "audio"
+   ],
+   "scores": {
+    "sqa": {
+     "v": 0.578,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FbCdwpRXgZtvQLYC4wA9JXr.eval"
+    }
+   },
+   "eci": {
+    "v": 154.78,
+    "lo": 152.21,
+    "hi": 157.51
+   }
+  },
+  {
+   "id": "zai/glm-5.1",
+   "name": "GLM-5.1",
+   "lab": "Z.AI",
+   "labId": "zai",
+   "doc": "https://docs.z.ai/guides/overview/pricing",
+   "released": "2026-04-07",
+   "knowledge": null,
+   "context": 202752,
+   "output": 131072,
+   "input": 1.4,
+   "out": 4.4,
+   "cache": 0.26,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text"
+   ],
+   "scores": {
+    "swe": {
+     "v": 0.742,
+     "setting": null,
+     "log": null
+    },
+    "gpqa": {
+     "v": 0.899,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FCBbeMKRRSeRsXnvSfn7Png.eval"
+    },
+    "fm": {
+     "v": 0.368,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FMhwme9odWJMzMjoYkW8r6B.eval"
+    },
+    "sqa": {
+     "v": 0.34,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FR2fMFAtRXah864hMifdQGV.eval"
+    },
+    "aime": {
+     "v": 0.933,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fb7Lw9ExxAhVY3hdExoh4MP.eval"
+    }
+   },
+   "eci": {
+    "v": 150.68,
+    "lo": 148.67,
+    "hi": 152.73
+   }
+  },
+  {
+   "id": "google/gemma-4-26b-a4b-it",
+   "name": "Gemma 4 26B A4B IT",
+   "lab": "Google",
+   "labId": "google",
+   "doc": "https://ai.google.dev/gemini-api/docs/models",
+   "released": "2026-04-02",
+   "knowledge": null,
+   "context": 262144,
+   "output": 32768,
+   "input": 0,
+   "out": 0,
+   "cache": null,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.732,
+     "setting": "minimal",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FUsx9KaiXvHZU4qrzgc4sLg.eval"
+    },
+    "aime": {
+     "v": 0.822,
+     "setting": "minimal",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FmstwSH7noJfvhGcd6Lz5kd.eval"
+    }
+   },
+   "eci": {
+    "v": 141.77,
+    "lo": 139.59,
+    "hi": 143.98
+   }
+  },
+  {
+   "id": "google/gemma-4-31b-it",
+   "name": "Gemma 4 31B IT",
+   "lab": "Google",
+   "labId": "google",
+   "doc": "https://ai.google.dev/gemini-api/docs/models",
+   "released": "2026-04-02",
+   "knowledge": null,
+   "context": 262144,
+   "output": 32768,
+   "input": 0,
+   "out": 0,
+   "cache": null,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.758,
+     "setting": "minimal",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FP5L8qbXo42vTvbU3UvTNjk.eval"
+    },
+    "sqa": {
+     "v": 0.104,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FD5cbXacPnJ8akq2jAtifEQ.eval"
+    },
+    "aime": {
+     "v": 0.733,
+     "setting": "minimal",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FjFJucVunfLgoQqoFvPVQWP.eval"
+    }
+   },
+   "eci": {
+    "v": 145.5,
+    "lo": 143.52,
+    "hi": 147.45
+   }
+  },
+  {
+   "id": "zai/glm-5v-turbo",
+   "name": "GLM-5V-Turbo",
+   "lab": "Z.AI",
+   "labId": "zai",
+   "doc": "https://docs.z.ai/guides/overview/pricing",
+   "released": "2026-04-02",
+   "knowledge": null,
+   "context": 202752,
+   "output": 131072,
+   "input": 1.2,
+   "out": 4,
+   "cache": 0.24,
+   "tools": true,
+   "reasoning": true,
+   "structured": false,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "video",
+    "pdf"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "alibaba/qwen3.6-plus",
+   "name": "Qwen3.6 Plus",
+   "lab": "Alibaba",
+   "labId": "alibaba",
+   "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
+   "released": "2026-04-02",
+   "knowledge": null,
+   "context": 1000000,
+   "output": 65536,
+   "input": 0.5,
+   "out": 3,
+   "cache": 0.05,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "video"
+   ],
+   "scores": {
+    "swe": {
+     "v": 0.579,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F8HV4HP9EM5KuLSwzifuLye.eval"
+    },
+    "gpqa": {
+     "v": 0.884,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Ff6ZdMtRpdfskGbrBCzrKSn.eval"
+    },
+    "fm": {
+     "v": 0.382,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FjbyVWnEvvFVNNc8AEF6WcQ.eval"
+    },
+    "sqa": {
+     "v": 0.441,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F4LWNorP8Fy8V8doxirNFcH.eval"
+    },
+    "aime": {
+     "v": 0.933,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FjYiGAFfUQKJuRStPzU3PX3.eval"
+    }
+   },
+   "eci": {
+    "v": 148.93,
+    "lo": 146.95,
+    "hi": 150.98
+   }
+  },
+  {
+   "id": "alibaba/qwen3.5-omni-flash",
+   "name": "Qwen3.5 Omni Flash",
+   "lab": "Alibaba",
+   "labId": "alibaba",
+   "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
+   "released": "2026-03-30",
+   "knowledge": null,
+   "context": 262144,
+   "output": 65536,
+   "input": 0.4,
+   "out": 2.2,
+   "cache": null,
+   "tools": true,
+   "reasoning": false,
+   "structured": false,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "audio",
+    "video"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "alibaba/qwen3.5-omni-plus",
+   "name": "Qwen3.5 Omni Plus",
+   "lab": "Alibaba",
+   "labId": "alibaba",
+   "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
+   "released": "2026-03-30",
+   "knowledge": null,
+   "context": 262144,
+   "output": 65536,
+   "input": 1.4,
+   "out": 8.3,
+   "cache": null,
+   "tools": true,
+   "reasoning": false,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "audio",
+    "video"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "openai/gpt-5.4-mini",
+   "name": "GPT-5.4 mini",
+   "lab": "OpenAI",
+   "labId": "openai",
+   "doc": "https://platform.openai.com/docs/models",
+   "released": "2026-03-17",
+   "knowledge": "2025-08-31",
+   "context": 400000,
+   "output": 128000,
+   "input": 0.75,
+   "out": 4.5,
+   "cache": 0.075,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.869,
+     "setting": "xhigh",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FgKB2rCD7mHzFN2MCt2YCni.eval"
+    },
+    "fm": {
+     "v": 0.512,
+     "setting": "xhigh",
+     "log": null
+    },
+    "sqa": {
+     "v": 0.294,
+     "setting": "high",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FZ3pjKgAULY9j9wmzQpdqZG.eval"
+    },
+    "aime": {
+     "v": 0.889,
+     "setting": "xhigh",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FQGMk6JNCYuUkFMF4zdVCsM.eval"
+    }
+   },
+   "eci": {
+    "v": 149.47,
+    "lo": 147.82,
+    "hi": 151.12
+   }
+  },
+  {
+   "id": "mistral/mistral-small-2603",
+   "name": "Mistral Small 4",
+   "lab": "Mistral",
+   "labId": "mistral",
+   "doc": "https://docs.mistral.ai/getting-started/models/",
+   "released": "2026-03-16",
+   "knowledge": "2025-06",
+   "context": 262144,
+   "output": 256000,
+   "input": 0.15,
+   "out": 0.6,
+   "cache": 0.015,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "zai/glm-5-turbo",
+   "name": "GLM-5-Turbo",
+   "lab": "Z.AI",
+   "labId": "zai",
+   "doc": "https://docs.z.ai/guides/overview/pricing",
+   "released": "2026-03-15",
+   "knowledge": null,
+   "context": 202752,
+   "output": 131072,
+   "input": 1.2,
+   "out": 4,
+   "cache": 0.24,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "xai/grok-4.20-0309-non-reasoning",
+   "name": "Grok 4.20 (Non-Reasoning)",
+   "lab": "SpaceXSI",
+   "labId": "xai",
+   "doc": "https://docs.x.ai/docs/models",
+   "released": "2026-03-09",
+   "knowledge": null,
+   "context": 1000000,
+   "output": 30000,
+   "input": 1.25,
+   "out": 2.5,
+   "cache": 0.2,
+   "tools": true,
+   "reasoning": false,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "xai/grok-4.20-0309-reasoning",
+   "name": "Grok 4.20 (Reasoning)",
+   "lab": "SpaceXSI",
+   "labId": "xai",
+   "doc": "https://docs.x.ai/docs/models",
+   "released": "2026-03-09",
+   "knowledge": null,
+   "context": 1000000,
+   "output": 30000,
+   "input": 1.25,
+   "out": 2.5,
+   "cache": 0.2,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.893,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FSTxFZiSPAPScUuENvXBWLc.eval"
+    },
+    "fm": {
+     "v": 0.449,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FFLDt53waLTeshC7PK9uVy2.eval"
+    },
+    "sqa": {
+     "v": 0.302,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FGVm7khGvtdnQKGfkgAHD8q.eval"
+    },
+    "aime": {
+     "v": 0.922,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FmM6vdJpgjLY9prnetXzZJS.eval"
+    }
+   },
+   "eci": {
+    "v": 152.21,
+    "lo": 150.53,
+    "hi": 153.96
+   }
+  },
+  {
+   "id": "xai/grok-4.20-multi-agent-0309",
+   "name": "Grok 4.20 Multi-Agent",
+   "lab": "SpaceXSI",
+   "labId": "xai",
+   "doc": "https://docs.x.ai/docs/models",
+   "released": "2026-03-09",
+   "knowledge": null,
+   "context": 1000000,
+   "output": 30000,
+   "input": 1.25,
+   "out": 2.5,
+   "cache": 0.2,
+   "tools": false,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "openai/gpt-5.4",
+   "name": "GPT-5.4",
+   "lab": "OpenAI",
+   "labId": "openai",
+   "doc": "https://platform.openai.com/docs/models",
+   "released": "2026-03-05",
+   "knowledge": "2025-08-31",
+   "context": 1050000,
+   "output": 128000,
+   "input": 2.5,
+   "out": 15,
+   "cache": 0.25,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {
+    "swe": {
+     "v": 0.769,
+     "setting": "high",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fi9HTMbAxcwsrTf2w2FuJ6N.eval"
+    },
+    "gpqa": {
+     "v": 0.933,
+     "setting": "xhigh",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FfFatyce8UvpN7ZivdmrhAy.eval"
+    },
+    "fm": {
+     "v": 0.786,
+     "setting": "xhigh",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FPaYEQ37A2n6giYBwZGBnXY.eval"
+    },
+    "sqa": {
+     "v": 0.451,
+     "setting": "xhigh",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FAzCkm282PLhDdLJ8DnAQQc.eval"
+    },
+    "aime": {
+     "v": 0.978,
+     "setting": "high",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FDpPahiEawokzgidE3cNZbS.eval"
+    }
+   },
+   "eci": {
+    "v": 157.75,
+    "lo": 156.04,
+    "hi": 159.68
+   }
+  },
+  {
+   "id": "openai/gpt-5.4-pro",
+   "name": "GPT-5.4 Pro",
+   "lab": "OpenAI",
+   "labId": "openai",
+   "doc": "https://platform.openai.com/docs/models",
+   "released": "2026-03-05",
+   "knowledge": "2025-08-31",
+   "context": 1050000,
+   "output": 128000,
+   "input": 30,
+   "out": 180,
+   "cache": null,
+   "tools": true,
+   "reasoning": true,
+   "structured": false,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.946,
+     "setting": "xhigh",
+     "log": null
+    },
+    "fm": {
+     "v": 0.825,
+     "setting": "xhigh",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FZFVa8dw7oiir6PhcF8XZMo.eval"
+    },
+    "sqa": {
+     "v": 0.463,
+     "setting": "xhigh",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FRfSJbuuuMkeVHQj7xrth4u.eval"
+    }
+   },
+   "eci": {
+    "v": 160.17,
+    "lo": 157.84,
+    "hi": 162.75
+   }
+  },
+  {
+   "id": "google/gemini-3.1-pro-preview",
+   "name": "Gemini 3.1 Pro Preview",
+   "lab": "Google",
+   "labId": "google",
+   "doc": "https://ai.google.dev/gemini-api/docs/models",
+   "released": "2026-02-19",
+   "knowledge": "2025-01",
+   "context": 1048576,
+   "output": 65536,
+   "input": 2,
+   "out": 12,
+   "cache": 0.2,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": true,
+   "modalities": [
+    "text",
+    "image",
+    "video",
+    "audio",
+    "pdf"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.944,
+     "setting": "high",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FBgmrBFsbsaD8rNpebv49Da.eval"
+    },
+    "fm": {
+     "v": 0.596,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FhVifTUdQZrFEYabgCRu8Qq.eval"
+    },
+    "sqa": {
+     "v": 0.735,
+     "setting": "high",
+     "log": null
+    },
+    "aime": {
+     "v": 0.956,
+     "setting": "high",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fnhim2QCRgpir5cZdqrmUz3.eval"
+    }
+   },
+   "eci": {
+    "v": 156.07,
+    "lo": 154.38,
+    "hi": 157.89
+   }
+  },
+  {
+   "id": "google/gemini-3.1-pro-preview-customtools",
+   "name": "Gemini 3.1 Pro Preview Custom Tools",
+   "lab": "Google",
+   "labId": "google",
+   "doc": "https://ai.google.dev/gemini-api/docs/models",
+   "released": "2026-02-19",
+   "knowledge": "2025-01",
+   "context": 1048576,
+   "output": 65536,
+   "input": 2,
+   "out": 12,
+   "cache": 0.2,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": true,
+   "modalities": [
+    "text",
+    "image",
+    "video",
+    "audio",
+    "pdf"
+   ],
+   "scores": {
+    "swe": {
+     "v": 0.756,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F8QQQWDgmmEsmQVUJWcxx4P.eval"
+    }
+   }
+  },
+  {
+   "id": "anthropic/claude-sonnet-4-6",
+   "name": "Claude Sonnet 4.6",
+   "lab": "Anthropic",
+   "labId": "anthropic",
+   "doc": "https://docs.anthropic.com/en/docs/about-claude/models",
+   "released": "2026-02-17",
+   "knowledge": "2025-08-31",
+   "context": 1000000,
+   "output": 128000,
+   "input": 3,
+   "out": 15,
+   "cache": 0.3,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {
+    "swe": {
+     "v": 0.752,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FKEdgiMmtJKHxgGiS82agYj.eval"
+    },
+    "gpqa": {
+     "v": 0.874,
+     "setting": "32K",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F58eQmyCfPa3FufhXJFvAL2.eval"
+    },
+    "sqa": {
+     "v": 0.355,
+     "setting": "high",
+     "log": null
+    },
+    "aime": {
+     "v": 0.858,
+     "setting": "32K",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F9LWdzVN5w4ihNvncsaCWMu.eval"
+    }
+   },
+   "eci": {
+    "v": 152.77,
+    "lo": 151.13,
+    "hi": 154.46
+   }
+  },
+  {
+   "id": "zai/glm-5",
+   "name": "GLM-5",
+   "lab": "Z.AI",
+   "labId": "zai",
+   "doc": "https://docs.z.ai/guides/overview/pricing",
+   "released": "2026-02-12",
+   "knowledge": null,
+   "context": 202752,
+   "output": 131072,
+   "input": 1,
+   "out": 3.2,
+   "cache": 0.2,
+   "tools": true,
+   "reasoning": true,
+   "structured": false,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text"
+   ],
+   "scores": {
+    "swe": {
+     "v": 0.721,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FhKkJEu4ueLiNWsTtrJ78PS.eval"
+    },
+    "gpqa": {
+     "v": 0.878,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fn4hyz75SVpwPEisKVVjvNg.eval"
+    },
+    "aime": {
+     "v": 0.8,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fccbx7KQY9bTD563vzBXwSg.eval"
+    }
+   },
+   "eci": {
+    "v": 146.49,
+    "lo": 144.9,
+    "hi": 148.06
+   }
+  },
+  {
+   "id": "anthropic/claude-opus-4-6",
+   "name": "Claude Opus 4.6",
+   "lab": "Anthropic",
+   "labId": "anthropic",
+   "doc": "https://docs.anthropic.com/en/docs/about-claude/models",
+   "released": "2026-02-04",
+   "knowledge": "2025-05-31",
+   "context": 1000000,
+   "output": 128000,
+   "input": 5,
+   "out": 25,
+   "cache": 0.5,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {
+    "swe": {
+     "v": 0.787,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F2hH2GAPUFaJR7pfVKhhicg.eval"
+    },
+    "gpqa": {
+     "v": 0.905,
+     "setting": "32K",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FDiXCMhdfhcjaCUSzYWgACy.eval"
+    },
+    "fm": {
+     "v": 0.66,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FkgJ2d6XbKj3dZutDcBYSKU.eval"
+    },
+    "sqa": {
+     "v": 0.47,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F85fhMxLaebWtLoi6oLpTbi.eval"
+    },
+    "aime": {
+     "v": 0.944,
+     "setting": "64K",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTUPC8VdX4jApFa4MGfNP4t.eval"
+    }
+   },
+   "eci": {
+    "v": 156.16,
+    "lo": 154.5,
+    "hi": 158.02
+   }
+  },
+  {
+   "id": "alibaba/qwen-plus-character",
+   "name": "Qwen Plus Character",
+   "lab": "Alibaba",
+   "labId": "alibaba",
+   "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
+   "released": "2026-01-30",
+   "knowledge": null,
+   "context": 131072,
+   "output": 32768,
+   "input": 0.5,
+   "out": 1.4,
+   "cache": 0.1,
+   "tools": false,
+   "reasoning": false,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "zai/glm-4.7-flash",
+   "name": "GLM-4.7-Flash",
+   "lab": "Z.AI",
+   "labId": "zai",
+   "doc": "https://docs.z.ai/guides/overview/pricing",
+   "released": "2026-01-19",
+   "knowledge": "2025-04",
+   "context": 202752,
+   "output": 131072,
+   "input": 0,
+   "out": 0,
+   "cache": 0,
+   "tools": true,
+   "reasoning": true,
+   "structured": false,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.605,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FGL7htq7XRnbzqpAVK5f862.eval"
+    },
+    "aime": {
+     "v": 0.583,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F9ekki5tJhyjmA7ZMLoUxzo.eval"
+    }
+   }
+  },
+  {
+   "id": "zai/glm-4.7-flashx",
+   "name": "GLM-4.7-FlashX",
+   "lab": "Z.AI",
+   "labId": "zai",
+   "doc": "https://docs.z.ai/guides/overview/pricing",
+   "released": "2026-01-19",
+   "knowledge": "2025-04",
+   "context": 202752,
+   "output": 131072,
+   "input": 0.07,
+   "out": 0.4,
+   "cache": 0.01,
+   "tools": true,
+   "reasoning": true,
+   "structured": false,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "alibaba/qwen-flash-character",
+   "name": "Qwen Flash Character",
+   "lab": "Alibaba",
+   "labId": "alibaba",
+   "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
+   "released": "2026-01-13",
+   "knowledge": null,
+   "context": 32768,
+   "output": 32768,
+   "input": 0.05,
+   "out": 0.4,
+   "cache": 0.01,
+   "tools": false,
+   "reasoning": false,
+   "structured": false,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "zai/glm-4.7",
+   "name": "GLM-4.7",
+   "lab": "Z.AI",
+   "labId": "zai",
+   "doc": "https://docs.z.ai/guides/overview/pricing",
+   "released": "2025-12-22",
+   "knowledge": "2025-04",
+   "context": 202752,
+   "output": 131072,
+   "input": 0.6,
+   "out": 2.2,
+   "cache": 0.11,
+   "tools": true,
+   "reasoning": true,
+   "structured": false,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.833,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F6phXzd4aCbnBUSQmBsaywa.eval"
+    },
+    "sqa": {
+     "v": 0.322,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FaYau6EG7CCaWVSyVq3vvQc.eval"
+    },
+    "aime": {
+     "v": 0.833,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FGYzmrzMfeSjNjm2J6L9PeT.eval"
+    }
+   },
+   "eci": {
+    "v": 143.38,
+    "lo": 141.54,
+    "hi": 145.26
+   }
+  },
+  {
+   "id": "google/gemini-3-flash-preview",
+   "name": "Gemini 3 Flash Preview",
+   "lab": "Google",
+   "labId": "google",
+   "doc": "https://ai.google.dev/gemini-api/docs/models",
+   "released": "2025-12-17",
+   "knowledge": "2025-01",
+   "context": 1048576,
+   "output": 65536,
+   "input": 0.5,
+   "out": 3,
+   "cache": 0.05,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": true,
+   "modalities": [
+    "text",
+    "image",
+    "video",
+    "audio",
+    "pdf"
+   ],
+   "scores": {
+    "swe": {
+     "v": 0.754,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FjxoyMNmTnYirjLJN6wRNmG.eval"
+    },
+    "gpqa": {
+     "v": 0.894,
+     "setting": "high",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FgVdraDT3pXmaExP9VbqME4.eval"
+    },
+    "fm": {
+     "v": 0.512,
+     "setting": null,
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FEtgrDq6ei6kZe8K7QbXUe3.eval"
+    },
+    "sqa": {
+     "v": 0.668,
+     "setting": "high",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F7cc6cDCXjsPjtKt36bbeMR.eval"
+    },
+    "aime": {
+     "v": 0.956,
+     "setting": "high",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fa4uE6KgMhGSUjcnemRnbkA.eval"
+    }
+   },
+   "eci": {
+    "v": 152.3,
+    "lo": 150.74,
+    "hi": 153.99
+   }
+  },
+  {
+   "id": "openai/gpt-5.2",
+   "name": "GPT-5.2",
+   "lab": "OpenAI",
+   "labId": "openai",
+   "doc": "https://platform.openai.com/docs/models",
+   "released": "2025-12-11",
+   "knowledge": "2025-08-31",
+   "context": 400000,
+   "output": 128000,
+   "input": 1.75,
+   "out": 14,
+   "cache": 0.175,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image"
+   ],
+   "scores": {
+    "swe": {
+     "v": 0.738,
+     "setting": "high",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F9owdbpnWJ5pkQQC3GWKP5L.eval"
+    },
+    "gpqa": {
+     "v": 0.914,
+     "setting": "xhigh",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FEjo6Fy7XYxUDcCwbejfcYX.eval"
+    },
+    "fm": {
+     "v": 0.674,
+     "setting": "xhigh",
+     "log": null
+    },
+    "sqa": {
+     "v": 0.371,
+     "setting": "xhigh",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FE3325ytkSNYP8ez53VA4fE.eval"
+    },
+    "aime": {
+     "v": 0.961,
+     "setting": "high",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FLiUMZyNSM8q93KDubWgYCh.eval"
+    }
+   },
+   "eci": {
+    "v": 154.49,
+    "lo": 152.93,
+    "hi": 156.21
+   }
+  },
+  {
+   "id": "openai/gpt-5.2-pro",
+   "name": "GPT-5.2 Pro",
+   "lab": "OpenAI",
+   "labId": "openai",
+   "doc": "https://platform.openai.com/docs/models",
+   "released": "2025-12-11",
+   "knowledge": "2025-08-31",
+   "context": 400000,
+   "output": 128000,
+   "input": 21,
+   "out": 168,
+   "cache": null,
+   "tools": true,
+   "reasoning": true,
+   "structured": false,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image"
+   ],
+   "scores": {
+    "fm": {
+     "v": 0.74,
+     "setting": "xhigh",
+     "log": null
+    }
+   },
+   "eci": {
+    "v": 157.34,
+    "lo": 155.13,
+    "hi": 159.72
+   }
+  },
+  {
+   "id": "zai/glm-4.6v",
+   "name": "GLM-4.6V",
+   "lab": "Z.AI",
+   "labId": "zai",
+   "doc": "https://docs.z.ai/guides/overview/pricing",
+   "released": "2025-12-08",
+   "knowledge": "2025-04",
+   "context": 131072,
+   "output": 32768,
+   "input": 0.3,
+   "out": 0.9,
+   "cache": 0.05,
+   "tools": true,
+   "reasoning": true,
+   "structured": false,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "video"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "zai/glm-4.6v-flash",
+   "name": "GLM-4.6V-Flash",
+   "lab": "Z.AI",
+   "labId": "zai",
+   "doc": "https://docs.z.ai/guides/overview/pricing",
+   "released": "2025-12-08",
+   "knowledge": null,
+   "context": 131072,
+   "output": 32768,
+   "input": 0,
+   "out": 0,
+   "cache": 0,
+   "tools": true,
+   "reasoning": true,
+   "structured": false,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "video"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "mistral/ministral-14b-2512",
+   "name": "Ministral 3 14B",
+   "lab": "Mistral",
+   "labId": "mistral",
+   "doc": "https://docs.mistral.ai/getting-started/models/",
+   "released": "2025-12-02",
+   "knowledge": null,
+   "context": 262144,
+   "output": 262144,
+   "input": 0.2,
+   "out": 0.2,
+   "cache": 0.02,
+   "tools": true,
+   "reasoning": false,
+   "structured": true,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "mistral/ministral-3b-2512",
+   "name": "Ministral 3 3B",
+   "lab": "Mistral",
+   "labId": "mistral",
+   "doc": "https://docs.mistral.ai/getting-started/models/",
+   "released": "2025-12-02",
+   "knowledge": null,
+   "context": 131072,
+   "output": 131072,
+   "input": 0.1,
+   "out": 0.1,
+   "cache": 0.01,
+   "tools": true,
+   "reasoning": false,
+   "structured": true,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "mistral/ministral-8b-2512",
+   "name": "Ministral 3 8B",
+   "lab": "Mistral",
+   "labId": "mistral",
+   "doc": "https://docs.mistral.ai/getting-started/models/",
+   "released": "2025-12-02",
+   "knowledge": null,
+   "context": 262144,
+   "output": 262144,
+   "input": 0.15,
+   "out": 0.15,
+   "cache": 0.015,
+   "tools": true,
+   "reasoning": false,
+   "structured": true,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "alibaba/qwen-mt-lite",
+   "name": "Qwen-MT Lite",
+   "lab": "Alibaba",
+   "labId": "alibaba",
+   "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
+   "released": "2025-11-19",
+   "knowledge": null,
+   "context": 16384,
+   "output": 8192,
+   "input": 0.12,
+   "out": 0.36,
+   "cache": null,
+   "tools": false,
+   "reasoning": false,
+   "structured": false,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "alibaba/qwen-mt-flash",
+   "name": "Qwen-MT Flash",
+   "lab": "Alibaba",
+   "labId": "alibaba",
+   "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
+   "released": "2025-11-11",
+   "knowledge": null,
+   "context": 16384,
+   "output": 8192,
+   "input": 0.16,
+   "out": 0.49,
+   "cache": null,
+   "tools": false,
+   "reasoning": false,
+   "structured": false,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "anthropic/claude-haiku-4-5-20251001",
+   "name": "Claude Haiku 4.5",
+   "lab": "Anthropic",
+   "labId": "anthropic",
+   "doc": "https://docs.anthropic.com/en/docs/about-claude/models",
+   "released": "2025-10-15",
+   "knowledge": "2025-02-28",
+   "context": 200000,
+   "output": 64000,
+   "input": 1,
+   "out": 5,
+   "cache": 0.1,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {
+    "gpqa": {
+     "v": 0.712,
+     "setting": "32K",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FGEaAdb9UmoUFbEtBx7WzAR.eval"
+    },
+    "sqa": {
+     "v": 0.126,
+     "setting": "32K",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FVhBM9HgJ2RuSVwXriRXMVJ.eval"
+    },
+    "aime": {
+     "v": 0.667,
+     "setting": "32K",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FneZvEzLi6yeL9z5KjGef7H.eval"
+    }
+   },
+   "eci": {
+    "v": 142.02,
+    "lo": 140.29,
+    "hi": 143.59
+   }
+  },
+  {
+   "id": "anthropic/claude-haiku-4-5",
+   "name": "Claude Haiku 4.5 (latest)",
+   "lab": "Anthropic",
+   "labId": "anthropic",
+   "doc": "https://docs.anthropic.com/en/docs/about-claude/models",
+   "released": "2025-10-15",
+   "knowledge": "2025-02-28",
+   "context": 200000,
+   "output": 64000,
+   "input": 1,
+   "out": 5,
+   "cache": 0.1,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "zai/glm-4.6",
+   "name": "GLM-4.6",
+   "lab": "Z.AI",
+   "labId": "zai",
+   "doc": "https://docs.z.ai/guides/overview/pricing",
+   "released": "2025-09-30",
+   "knowledge": "2025-04",
+   "context": 202752,
+   "output": 131072,
+   "input": 0.6,
+   "out": 2.2,
+   "cache": 0.11,
+   "tools": true,
+   "reasoning": true,
+   "structured": false,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "cohere/command-a-translate-08-2025",
+   "name": "Command A Translate",
+   "lab": "Cohere",
+   "labId": "cohere",
+   "doc": "https://docs.cohere.com/docs/models",
+   "released": "2025-08-28",
+   "knowledge": "2024-06-01",
+   "context": 8000,
+   "output": 8000,
+   "input": 2.5,
+   "out": 10,
+   "cache": null,
+   "tools": true,
+   "reasoning": false,
+   "structured": true,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "cohere/command-a-reasoning-08-2025",
+   "name": "Command A Reasoning",
+   "lab": "Cohere",
+   "labId": "cohere",
+   "doc": "https://docs.cohere.com/docs/models",
+   "released": "2025-08-21",
+   "knowledge": "2024-06-01",
+   "context": 256000,
+   "output": 32000,
+   "input": 2.5,
+   "out": 10,
+   "cache": null,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "zai/glm-4.5v",
+   "name": "GLM-4.5V",
+   "lab": "Z.AI",
+   "labId": "zai",
+   "doc": "https://docs.z.ai/guides/overview/pricing",
+   "released": "2025-08-11",
+   "knowledge": "2025-04",
+   "context": 64000,
+   "output": 16384,
+   "input": 0.6,
+   "out": 1.8,
+   "cache": 0.11,
+   "tools": true,
+   "reasoning": true,
+   "structured": false,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "video"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "cohere/command-a-vision-07-2025",
+   "name": "Command A Vision",
+   "lab": "Cohere",
+   "labId": "cohere",
+   "doc": "https://docs.cohere.com/docs/models",
+   "released": "2025-07-31",
+   "knowledge": "2024-06-01",
+   "context": 128000,
+   "output": 8000,
+   "input": 2.5,
+   "out": 10,
+   "cache": null,
+   "tools": false,
+   "reasoning": false,
+   "structured": true,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "zai/glm-4.5",
+   "name": "GLM-4.5",
+   "lab": "Z.AI",
+   "labId": "zai",
+   "doc": "https://docs.z.ai/guides/overview/pricing",
+   "released": "2025-07-28",
+   "knowledge": "2025-04",
+   "context": 131072,
+   "output": 98304,
+   "input": 0.6,
+   "out": 2.2,
+   "cache": 0.11,
+   "tools": true,
+   "reasoning": true,
+   "structured": false,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "zai/glm-4.5-air",
+   "name": "GLM-4.5-Air",
+   "lab": "Z.AI",
+   "labId": "zai",
+   "doc": "https://docs.z.ai/guides/overview/pricing",
+   "released": "2025-07-28",
+   "knowledge": "2025-04",
+   "context": 131072,
+   "output": 98304,
+   "input": 0.2,
+   "out": 1.1,
+   "cache": 0.03,
+   "tools": true,
+   "reasoning": true,
+   "structured": false,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "zai/glm-4.5-flash",
+   "name": "GLM-4.5-Flash",
+   "lab": "Z.AI",
+   "labId": "zai",
+   "doc": "https://docs.z.ai/guides/overview/pricing",
+   "released": "2025-07-28",
+   "knowledge": "2025-04",
+   "context": 131072,
+   "output": 98304,
+   "input": 0,
+   "out": 0,
+   "cache": 0,
+   "tools": true,
+   "reasoning": true,
+   "structured": false,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "google/gemini-2.5-flash-lite",
+   "name": "Gemini 2.5 Flash-Lite",
+   "lab": "Google",
+   "labId": "google",
+   "doc": "https://ai.google.dev/gemini-api/docs/models",
+   "released": "2025-07-22",
+   "knowledge": "2025-01",
+   "context": 1048576,
+   "output": 65536,
+   "input": 0.1,
+   "out": 0.4,
+   "cache": 0.01,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image",
+    "audio",
+    "video",
+    "pdf"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "mistral/voxtral-small-2507",
+   "name": "Voxtral Small",
+   "lab": "Mistral",
+   "labId": "mistral",
+   "doc": "https://docs.mistral.ai/getting-started/models/",
+   "released": "2025-07-15",
+   "knowledge": null,
+   "context": 32768,
+   "output": 32000,
+   "input": 0.1,
+   "out": 0.3,
+   "cache": 0.01,
+   "tools": true,
+   "reasoning": false,
+   "structured": true,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text",
+    "audio",
+    "pdf"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "zai/glm-4-32b-0414-128k",
+   "name": "GLM-4-32B-0414-128K",
+   "lab": "Z.AI",
+   "labId": "zai",
+   "doc": "https://docs.z.ai/guides/overview/pricing",
+   "released": "2025-04-14",
+   "knowledge": null,
+   "context": 128000,
+   "output": 16384,
+   "input": 0.1,
+   "out": 0.1,
+   "cache": null,
+   "tools": true,
+   "reasoning": false,
+   "structured": true,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "cohere/command-a-03-2025",
+   "name": "Command A",
+   "lab": "Cohere",
+   "labId": "cohere",
+   "doc": "https://docs.cohere.com/docs/models",
+   "released": "2025-03-13",
+   "knowledge": "2024-06-01",
+   "context": 256000,
+   "output": 8000,
+   "input": 2.5,
+   "out": 10,
+   "cache": null,
+   "tools": true,
+   "reasoning": false,
+   "structured": true,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "cohere/command-r7b-arabic-02-2025",
+   "name": "Command R7B Arabic",
+   "lab": "Cohere",
+   "labId": "cohere",
+   "doc": "https://docs.cohere.com/docs/models",
+   "released": "2025-02-27",
+   "knowledge": "2024-06-01",
+   "context": 128000,
+   "output": 4000,
+   "input": 0.0375,
+   "out": 0.15,
+   "cache": null,
+   "tools": true,
+   "reasoning": false,
+   "structured": true,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "alibaba/qwen-mt-plus",
+   "name": "Qwen-MT Plus",
+   "lab": "Alibaba",
+   "labId": "alibaba",
+   "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
+   "released": "2025-01",
+   "knowledge": "2024-04",
+   "context": 16384,
+   "output": 8192,
+   "input": 2.46,
+   "out": 7.37,
+   "cache": null,
+   "tools": false,
+   "reasoning": false,
+   "structured": false,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "cohere/command-r7b-12-2024",
+   "name": "Command R7B",
+   "lab": "Cohere",
+   "labId": "cohere",
+   "doc": "https://docs.cohere.com/docs/models",
+   "released": "2024-12-13",
+   "knowledge": "2024-06-01",
+   "context": 128000,
+   "output": 4000,
+   "input": 0.0375,
+   "out": 0.15,
+   "cache": null,
+   "tools": true,
+   "reasoning": false,
+   "structured": true,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "alibaba/qwen-vl-ocr",
+   "name": "Qwen-VL OCR",
+   "lab": "Alibaba",
+   "labId": "alibaba",
+   "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
+   "released": "2024-10-28",
+   "knowledge": "2024-04",
+   "context": 38192,
+   "output": 8192,
+   "input": 0.07,
+   "out": 0.16,
+   "cache": null,
+   "tools": false,
+   "reasoning": false,
+   "structured": false,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text",
+    "image"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "cohere/c4ai-aya-expanse-32b",
+   "name": "Aya Expanse 32B",
+   "lab": "Cohere",
+   "labId": "cohere",
+   "doc": "https://docs.cohere.com/docs/models",
+   "released": "2024-10-24",
+   "knowledge": null,
+   "context": 128000,
+   "output": 4000,
+   "input": 0.5,
+   "out": 1.5,
+   "cache": null,
+   "tools": false,
+   "reasoning": false,
+   "structured": false,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "cohere/command-r-08-2024",
+   "name": "Command R",
+   "lab": "Cohere",
+   "labId": "cohere",
+   "doc": "https://docs.cohere.com/docs/models",
+   "released": "2024-08-30",
+   "knowledge": "2024-06-01",
+   "context": 128000,
+   "output": 4000,
+   "input": 0.15,
+   "out": 0.6,
+   "cache": null,
+   "tools": true,
+   "reasoning": false,
+   "structured": true,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "cohere/command-r-plus-08-2024",
+   "name": "Command R+",
+   "lab": "Cohere",
+   "labId": "cohere",
+   "doc": "https://docs.cohere.com/docs/models",
+   "released": "2024-08-30",
+   "knowledge": "2024-06-01",
+   "context": 128000,
+   "output": 4000,
+   "input": 2.5,
+   "out": 10,
+   "cache": null,
+   "tools": true,
+   "reasoning": false,
+   "structured": true,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text"
+   ],
+   "scores": {}
+  },
+  {
+   "id": "alibaba/qwen-plus-character-ja",
+   "name": "Qwen Plus Character (Japanese)",
+   "lab": "Alibaba",
+   "labId": "alibaba",
+   "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
+   "released": "2024-01",
+   "knowledge": "2024-04",
+   "context": 8192,
+   "output": 512,
+   "input": 0.5,
+   "out": 1.4,
+   "cache": 0.1,
+   "tools": false,
+   "reasoning": false,
+   "structured": false,
+   "open": false,
+   "beta": false,
+   "modalities": [
+    "text"
+   ],
+   "scores": {}
+  }
+ ]
+}

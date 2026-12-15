@@ -1,0 +1,168 @@
+// Refreshes site/_data/models.json, the data behind /models/.
+//
+//   npm run models
+//
+// Two sources, both published for reuse:
+//   models.dev  (MIT)       names, prices, context, tool calling, release dates
+//   Epoch AI    (CC BY 4.0) benchmark scores that Epoch ran itself, each with
+//                           a link to the log of the run
+// OpenRouter is not used: its terms forbid copying data from its site.
+//
+// Only the labs' own listings are read from models.dev, so every price is the
+// lab's list price, not a reseller's. Deprecated models are skipped.
+// The snapshot is committed. The build reads it and never fetches.
+
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+
+const OUT = path.join(import.meta.dirname, "..", "..", "site", "_data", "models.json");
+
+// Labs also resell each other's models (Alibaba lists Kimi, Mistral lists
+// GLM). A model is kept only under the lab that made it: canonical_model_id
+// names the maker, and without one the id must not name another lab.
+const OWN = { zai: "zhipuai" };
+const OTHER = /deepseek|kimi|glm|zhipu|minimax|macaron|mindlab|\//i;
+const LABS = ["anthropic", "openai", "google", "xai", "deepseek", "mistral", "alibaba",
+  "moonshotai", "zai", "minimax", "meta", "cohere", "xiaomi"];
+
+// Epoch's own runs only (the files without _external). Score column per
+// benchmark_metadata.csv. SWE-bench Verified has no row there; its file uses
+// the same column.
+const BENCH = [
+  { key: "swe", file: "swe_bench_verified.csv", name: "SWE-bench Verified", what: "Fixes real GitHub issues in Python repositories." },
+  { key: "gpqa", file: "gpqa_diamond.csv", name: "GPQA Diamond", what: "Graduate-level science questions written to resist search." },
+  { key: "fm", file: "frontiermath_tiers_1_3_v2.csv", name: "FrontierMath 1-3", what: "Unpublished research-level maths problems." },
+  { key: "sqa", file: "simpleqa_verified.csv", name: "SimpleQA Verified", what: "Short factual questions answered from memory." },
+  { key: "aime", file: "otis_mock_aime_2024_2025.csv", name: "OTIS Mock AIME", what: "Competition maths problems with one numeric answer." },
+];
+
+function csv(text) {
+  const rows = [];
+  let row = [], cell = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+      else if (c === '"') q = false;
+      else cell += c;
+    } else if (c === '"') q = true;
+    else if (c === ",") { row.push(cell); cell = ""; }
+    else if (c === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+    else if (c !== "\r") cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  const [head, ...body] = rows;
+  return body.filter((r) => r.length > 1).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ""])));
+}
+
+// "claude-opus-5_max" and "gpt-5.4-2026-03-05_high" name a model plus a
+// setting. The base is the part before "_", without a trailing date.
+const base = (v) => v.toLowerCase().split("_")[0].replace(/-fallback$/, "").replace(/-\d{4}-\d{2}-\d{2}$/, "");
+const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+async function get(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`${url}: ${res.status}`);
+  return res;
+}
+
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "models-"));
+const md = await (await get("https://models.dev/api.json")).json();
+fs.writeFileSync(path.join(tmp, "epoch.zip"), Buffer.from(await (await get("https://epoch.ai/data/benchmark_data.zip")).arrayBuffer()));
+execFileSync("unzip", ["-q", "-o", path.join(tmp, "epoch.zip"), "-d", path.join(tmp, "epoch")]);
+const epoch = (f) => csv(fs.readFileSync(path.join(tmp, "epoch", f), "utf8"));
+
+const models = [];
+for (const lab of LABS) {
+  const p = md[lab];
+  if (!p) { console.warn(`models.dev has no provider ${lab}`); continue; }
+  for (const m of Object.values(p.models)) {
+    if (m.status === "deprecated") continue;
+    if (!m.cost || m.cost.input == null || m.cost.output == null) continue;
+    if (!(m.modalities?.output || []).includes("text")) continue;
+    if (m.type && m.type !== "chat") continue;
+    if (/-latest$/.test(m.id)) continue;
+    const maker = m.canonical_model_id?.split("/")[0];
+    if (maker ? maker !== (OWN[lab] || lab) : OTHER.test(m.id) && !m.id.toLowerCase().includes(lab.slice(0, 4))) continue;
+    models.push({
+      id: `${lab}/${m.id}`,
+      key: base(m.id),
+      name: m.name,
+      lab: p.name,
+      labId: lab,
+      doc: p.doc,
+      released: m.release_date || null,
+      knowledge: m.knowledge || null,
+      context: m.limit?.context || null,
+      output: m.limit?.output || null,
+      input: m.cost.input,
+      out: m.cost.output,
+      cache: m.cost.cache_read ?? null,
+      tools: !!m.tool_call,
+      reasoning: !!m.reasoning,
+      structured: !!m.structured_output,
+      open: !!m.open_weights,
+      beta: m.status === "beta",
+      modalities: m.modalities?.input || ["text"],
+      scores: {},
+    });
+  }
+}
+
+// Match by base id first, then by normalised name.
+const byKey = new Map(), byName = new Map();
+for (const m of models) {
+  if (!byKey.has(m.key)) byKey.set(m.key, m);
+  byName.set(norm(m.name), m);
+}
+const unmatched = new Set();
+const recent = (d) => (d || "") >= "2026-01-01";
+
+for (const b of BENCH) {
+  const rows = epoch(b.file);
+  for (const r of rows) {
+    const m = byKey.get(base(r["Model version"]));
+    if (!m) { if (recent(r["Release date"])) unmatched.add(r["Model version"]); continue; }
+    const v = parseFloat(r["Best score (across scorers)"] || r.mean_score);
+    if (Number.isNaN(v)) continue;
+    const prev = m.scores[b.key];
+    if (prev && prev.v >= v) continue;
+    const setting = r["Model version"].includes("_") ? r["Model version"].split("_").pop() : null;
+    m.scores[b.key] = { v: Math.round(v * 1000) / 1000, setting, log: r["Log viewer"] || null };
+  }
+}
+
+// The ECI file names models by display name. processed_data_for_eci.csv
+// links each display name to the model versions behind it.
+const versions = new Map();
+for (const r of epoch("epoch_capabilities_index/processed_data_for_eci.csv")) {
+  if (!versions.has(r.Model)) versions.set(r.Model, new Set());
+  if (r.model_version) versions.get(r.Model).add(base(r.model_version));
+}
+for (const r of epoch("epoch_capabilities_index/eci_scores.csv")) {
+  let m = byName.get(norm(r["Display name"])) || byName.get(norm(r.Model));
+  for (const v of versions.get(r.Model) || []) m ||= byKey.get(v);
+  if (!m) { if (recent(r.date)) unmatched.add(`ECI: ${r["Display name"]}`); continue; }
+  m.eci = { v: +r.eci, lo: +r.eci_ci_low, hi: +r.eci_ci_high };
+}
+
+models.sort((a, b) => (b.released || "").localeCompare(a.released || "") || a.name.localeCompare(b.name));
+for (const m of models) delete m.key;
+
+const out = {
+  pulled: new Date().toISOString().slice(0, 10),
+  sources: {
+    modelsdev: { name: "models.dev", url: "https://models.dev", licence: "MIT", licenceUrl: "https://github.com/sst/models.dev/blob/dev/LICENSE" },
+    epoch: { name: "Epoch AI, Capabilities & benchmarking", url: "https://epoch.ai/benchmarks", licence: "CC BY 4.0", licenceUrl: "https://creativecommons.org/licenses/by/4.0/" },
+  },
+  benchmarks: BENCH.map(({ key, name, what }) => ({ key, name, what })),
+  models,
+};
+fs.writeFileSync(OUT, JSON.stringify(out, null, 1) + "\n");
+fs.rmSync(tmp, { recursive: true, force: true });
+
+const scored = models.filter((m) => Object.keys(m.scores).length || m.eci).length;
+console.log(`${models.length} models, ${scored} with an Epoch score, ${unmatched.size} Epoch rows unmatched`);
+if (process.argv.includes("--unmatched")) console.log([...unmatched].sort().join("\n"));
