@@ -26,7 +26,7 @@ const box = (x, y, w, h, cls = "") =>
 // The Arabic page reuses the drawings with its own labels. The scenes are laid
 // out left to right (.ls-scene is direction: ltr), so a label that mixes Arabic
 // and Latin is wrapped in a right-to-left isolate to keep its word order.
-const AR = process.argv.includes("--ar") ? {"app": "تطبيق", "provider": "مزوّد", "one format": "صيغة واحدة", "the right provider": "المزوّد المناسب", "provider keys": ["مفاتيح", "المزوّد"], "team key": "مفتاح الفريق", "team": "الفريق", "budget": "الميزانية", "team A": "الفريق أ", "team B": "الفريق ب", "team C": "الفريق ج", "spend log": "سجل الإنفاق", "per key": "لكل مفتاح", "per user": "لكل مستخدم", "per team": "لكل فريق", "model A": "نموذج أ", "fails": "يفشل", "model B": "نموذج ب", "same model": "النموذج نفسه", "on OpenAI": "&#x2067;على OpenAI&#x2069;", "on Azure": "&#x2067;على Azure&#x2069;", "request": "طلب", "model": "النموذج", "stored": "يُخزَّن", "same again": "الطلب نفسه", "agent": "الوكيل", "seen": "تُرى", "capped": "تُقيَّد", "switched": "تُحوَّل", "the gateway": "البوابة", "Keys": "المفاتيح", "budgets": "الميزانيات", "Routing": "التوجيه", "another one": "مثال آخر"} : {};
+const AR = process.argv.includes("--ar") ? {"gateway": "البوابة", "cache": "التخزين المؤقت", "fallbacks": "البدائل", "app": "تطبيق", "provider": "مزوّد", "one format": "صيغة واحدة", "the right provider": "المزوّد المناسب", "provider keys": ["مفاتيح", "المزوّد"], "team key": "مفتاح الفريق", "team": "الفريق", "budget": "الميزانية", "team A": "الفريق أ", "team B": "الفريق ب", "team C": "الفريق ج", "spend log": "سجل الإنفاق", "per key": "لكل مفتاح", "per user": "لكل مستخدم", "per team": "لكل فريق", "model A": "نموذج أ", "fails": "يفشل", "model B": "نموذج ب", "same model": "النموذج نفسه", "on OpenAI": "&#x2067;على OpenAI&#x2069;", "on Azure": "&#x2067;على Azure&#x2069;", "request": "طلب", "model": "النموذج", "stored": "يُخزَّن", "same again": "الطلب نفسه", "agent": "الوكيل", "seen": "تُرى", "capped": "تُقيَّد", "switched": "تُحوَّل", "the gateway": "البوابة", "Keys": "المفاتيح", "budgets": "الميزانيات", "Routing": "التوجيه", "another one": "مثال آخر"} : {};
 const tx = (x, y, s, cls = "dg-label", a = "middle") => (s = AR[s] ?? s, `<text class="${cls}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`);
 function head(x, y, dx, dy, cls = "dg-line") {
   const len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, s = 7, w = 5;
@@ -76,9 +76,9 @@ scenes.push(
 scenes.push(
   at(0, box(140, 50, 124, 140, "dg-human") + tx(202, 70, "gateway", "dg-label dg-human-text")) +
   at(0.4, box(156, 120, 92, 50, "dg-runtime") + (AR["provider keys"] ?? ["provider", "keys"]).map((s, i) => tx(202, 142 + i * 16, s, "dg-sub")).join("")) +
-  at(1.0, box(14, 50, 90, 34) + tx(59, 72, "team key", "dg-sub") + arrow(108, 67, 136, 90)) +
-  at(1.3, box(14, 104, 90, 34) + tx(59, 126, "team key", "dg-sub") + arrow(108, 121, 136, 121)) +
-  at(1.6, box(14, 158, 90, 34) + tx(59, 180, "team key", "dg-sub") + arrow(108, 175, 136, 150)) +
+  at(1.0, box(14, 50, 90, 34) + (AR.gateway ? tx(59, 64, "مفتاح", "dg-sub") + tx(59, 79, "الفريق", "dg-sub") : tx(59, 72, "team key", "dg-sub")) + arrow(108, 67, 136, 90)) +
+  at(1.3, box(14, 104, 90, 34) + (AR.gateway ? tx(59, 118, "مفتاح", "dg-sub") + tx(59, 133, "الفريق", "dg-sub") : tx(59, 126, "team key", "dg-sub")) + arrow(108, 121, 136, 121)) +
+  at(1.6, box(14, 158, 90, 34) + (AR.gateway ? tx(59, 172, "مفتاح", "dg-sub") + tx(59, 187, "الفريق", "dg-sub") : tx(59, 180, "team key", "dg-sub")) + arrow(108, 175, 136, 150)) +
   at(2.2, arrow(268, 120, 300, 120) + box(304, 102, 84, 36) + tx(346, 125, "provider", "dg-sub"))
 );
 
@@ -140,7 +140,7 @@ scenes.push(
 scenes.push(
   at(0, box(14, 40, 92, 34) + tx(60, 62, "request", "dg-sub")) +
   at(0.2, box(140, 30, 120, 170, "dg-human") + tx(200, 188, "gateway", "dg-label dg-human-text")) +
-  at(0.4, box(156, 112, 88, 40) + tx(200, 137, "cache", "dg-sub")) +
+  at(0.4, box(156, 112, 88, 40) + (AR.gateway ? tx(200, 129, "التخزين", "dg-sub") + tx(200, 144, "المؤقت", "dg-sub") : tx(200, 137, "cache", "dg-sub"))) +
   at(0.6, box(304, 40, 82, 34) + tx(345, 62, "model")) +
   at(0.8, arrow(110, 57, 300, 57)) +
   at(1.3, arrow(300, 68, 246, 120) + tx(300, 100, "stored", "dg-sub", "start")) +

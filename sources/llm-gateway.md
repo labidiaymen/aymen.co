@@ -24,9 +24,6 @@ change, so check the passages again before editing a slide.
 `site/ar/explain/llm-gateway.njk` translates the same 10 slides into Arabic. It
 makes no claim the English slides do not make, so the rows above cover it. The
 translation was written by Claude on 2026-12-12 and is not yet reviewed by
-Aymen. Technical terms stay in English: gateway, LLM gateway, API, client,
-endpoint, virtual keys, rate limit, fallbacks, load balancing, deployment,
-caching, prompt caching, cache (in the drawing), and the product names LiteLLM,
-OpenAI, Azure and Cloudflare. The link titles under "Read further" stay in
+Aymen. Technical terms follow the term table in `.claude/skills/translating/SKILL.md` (2026-12-14): the Arabic word, with the English in brackets on first use. Here that gives البوابة, نقطة نهاية, المفاتيح الافتراضية, حدود المعدّل, البدائل الاحتياطية, موازنة الأحمال and التخزين المؤقت, in the drawings too. API, prompt caching and the product names LiteLLM, OpenAI, Azure and Cloudflare stay in English. The link titles under "Read further" stay in
 English. "Code" is الكود, the word developers say, not الشيفرة (Aymen,
 2026-12-12). The word does not occur in this course.

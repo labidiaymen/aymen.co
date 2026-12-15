@@ -61,7 +61,7 @@ const axes = (x0, y0, w, h) =>
   scenes.push(
     at(0, box(14, 92, 92, 52) + tx(60, 123, "some text")) +
     at(0.4, arrow(112, 118, 140, 118)) +
-    at(0.6, box(146, 86, 100, 64) + tx(196, 114, "embedding") + tx(196, 132, "model", "dg-sub")) +
+    at(0.6, box(146, 86, 100, 64) + tx(196, 114, AR.model ? "نموذج" : "embedding") + tx(196, 132, AR.model ? "التضمين" : "model", "dg-sub")) +
     at(1.2, arrow(252, 118, 264, 118)) +
     at(1.4, line(266, 141, 384, 141, "dg-line dg-ghost")) + vec +
     at(2.6, tx(326, 168, "a list of numbers", "dg-sub")) +

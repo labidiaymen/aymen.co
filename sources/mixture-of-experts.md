@@ -24,7 +24,6 @@ Page: `site/explain/mixture-of-experts.njk`. Drawings: `scripts/diagrams/moe-sce
 `site/ar/explain/mixture-of-experts.njk` translates the same 8 slides into Arabic.
 It makes no claim the English slides do not make, so the rows above cover it.
 The translation was written by Claude on 2026-12-12 and is not yet reviewed by
-Aymen. Technical terms stay in English: token, router, feed-forward, GPU, dense,
-and the paper names (Sparse, GShard, Switch, Mixtral). The example words in the
+Aymen. Technical terms follow the term table in `.claude/skills/translating/SKILL.md` (2026-12-14): the Arabic word, with the English in brackets on first use. Here that gives الموجّه (router) and التغذية الأمامية (feed-forward). token, GPU and the paper names (Sparse, GShard, Switch, Mixtral) stay in English. The example words in the
 drawing for slide 4 ("The", "cat", "sat") also stay in English. "Code" is الكود,
 the word developers say, not الشيفرة (Aymen, 2026-12-12).

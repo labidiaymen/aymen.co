@@ -25,6 +25,5 @@ translation was written by Claude on 2026-12-12 and is not yet reviewed by
 Aymen. Technical terms stay in English: token, prompt, prefill, decode, KV
 cache, keys and values, GPU, batching, continuous batching, batch, prompt
 caching, Transformer. The example words in the drawings of slides 1 and 2
-("agent", "tokenization", "The cat sat on") stay in English, and the drawing
-labels write token as توكن. "Code" is الكود, the word developers say, not
+("agent", "tokenization", "The cat sat on") stay in English, and the drawing labels write token in English, as the text does. "Code" is الكود, the word developers say, not
 الشيفرة (Aymen, 2026-12-12).

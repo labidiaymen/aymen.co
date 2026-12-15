@@ -22,7 +22,5 @@ Page: `site/explain/embeddings.njk`. Drawings: `scripts/diagrams/embedding-scene
 `site/ar/explain/embeddings.njk` translates the same 8 slides into Arabic. It
 makes no claim the English slides do not make, so the rows above cover it. The
 translation was written by Claude on 2026-12-12 and is not yet reviewed by
-Aymen. Technical terms stay in English: embedding, vector, prompt, cosine
-similarity, retrieval-augmented generation, word2vec, and in the drawings SBERT
-and RAG. Paper titles stay in English. "Code" is الكود, the word developers
+Aymen. Technical terms follow the term table in `.claude/skills/translating/SKILL.md` (2026-12-14): the Arabic word, with the English in brackets on first use. Here that gives التضمين, متجه and التوليد المعزّز بالاسترجاع (retrieval-augmented generation), in the drawings too. prompt, cosine similarity, word2vec, SBERT and RAG stay in English. Paper titles stay in English. "Code" is الكود, the word developers
 say, not الشيفرة (Aymen, 2026-12-12).

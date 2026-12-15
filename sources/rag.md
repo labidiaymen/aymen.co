@@ -47,8 +47,7 @@ no claim the English slides do not make, so the rows above cover it. The
 translation was written by Claude on 2026-12-12 and is not yet reviewed by
 Aymen. It uses the same Arabic words as the embeddings translation, so the two
 read as one sequence: مقطع for chunk and passage, السياق for context.
-Technical terms stay in English: RAG, retrieval-augmented generation,
-embedding, vector, prompt, tokens, reranker, wiki, Claude Code, and in the
+Technical terms follow the term table in `.claude/skills/translating/SKILL.md` (2026-12-14): the Arabic word, with the English in brackets on first use. Here that gives التوليد المعزّز بالاسترجاع (retrieval-augmented generation), التضمين and متجه, in the drawings too. These stay in English: RAG, prompt, tokens, reranker, wiki, Claude Code, and in the
 drawings BM25, TS-999 and the file paths. Paper and page titles stay in
 English. The ACME example is translated: «نمت الإيرادات بنسبة 3%». "Code" is
 الكود, the word developers say, not الشيفرة (Aymen, 2026-12-12).
