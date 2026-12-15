@@ -2415,3 +2415,26 @@ html[dir="rtl"] .lesson-steps { padding-left: 0; padding-right: 1.2rem; }
   cursor: pointer;
 }
 .subscribe-btn:hover { color: var(--bg); background: var(--accent); }
+
+/* ---------- Glossary ---------- */
+.glossary-page { max-width: 46rem; }
+.gl-group {
+  margin: 2.6rem 0 0.4rem;
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+}
+.glossary { margin: 0; }
+.gl-item {
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--hairline);
+  scroll-margin-top: calc(var(--header-h, 3.5rem) + 1rem);
+}
+.gl-item:target .gl-term { color: var(--accent); }
+.gl-item dt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.9rem; }
+.gl-term { font-weight: 600; font-size: 1.05rem; }
+.gl-other { color: var(--text-muted); font-size: 0.98rem; }
+.gl-item dd { margin: 0.4rem 0 0; }
+.gl-item dd p { margin: 0 0 0.35rem; line-height: 1.6; text-wrap: pretty; }
+.gl-src { font-size: 0.86rem; color: var(--text-muted); text-decoration: none; }
+.gl-src:hover { color: var(--accent); }
