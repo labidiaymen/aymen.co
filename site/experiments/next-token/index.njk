@@ -2,7 +2,7 @@
 layout: layouts/experiment.njk
 title: "Next token"
 lede: "A small language model writes on your device, one word at a time. Under each word are the words it could have written instead, with their odds. Tap one of them to rewrite the answer from there."
-how: "At every step the model gives each word in its vocabulary a probability, and one word is drawn at random by those odds. That is why the same question gets a different answer each time. Temperature changes the odds before the draw. A low value makes the top choice almost certain, and a high value gives the others a real chance. Only choices of 5% or more are shown, so the words with none under them are the ones the model was sure of. The model is <a href=\"https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct\">SmolLM2-135M-Instruct</a> (Apache 2.0), run by <a href=\"https://huggingface.co/docs/transformers.js\">transformers.js</a> on your graphics card when the browser offers WebGPU. It downloads from Hugging Face when you press the button, and your browser keeps it for the next visit. Nothing you type leaves your device."
+how: "The answer shown when the page opens is one of ten this model wrote earlier to the same question, picked at random. The model itself downloads only when you load it or tap a small word. At every step the model gives each word in its vocabulary a probability, and one word is drawn at random by those odds. That is why the same question gets a different answer each time. Temperature changes the odds before the draw. A low value makes the top choice almost certain, and a high value gives the others a real chance. Only choices of 5% or more are shown, so the words with none under them are the ones the model was sure of. The model is <a href=\"https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct\">SmolLM2-135M-Instruct</a> (Apache 2.0), run by <a href=\"https://huggingface.co/docs/transformers.js\">transformers.js</a> on your graphics card when the browser offers WebGPU. It downloads from Hugging Face when you press the button, and your browser keeps it for the next visit. Nothing you type leaves your device."
 description: "Every word a small model writes, with the words it nearly wrote. Pick one and the answer changes."
 permalink: /experiments/next-token/
 back: { url: "/experiments/", label: "Experiments" }
@@ -90,7 +90,9 @@ og: /images/next-token.png
   // How many other choices to show under a word, and the smallest worth showing.
   const ALT = 3, MIN_P = 0.05;
   let gpu = { webgpu: false }, model = null, loading = false;
-  let steps = [], history = [], run = null, speed = "";
+  let steps = [], history = [], run = null, speed = "", replaying = null;
+  // The prompt that wrote the answer on screen. A rewrite continues that one.
+  let runPrompt = $("[data-prompt]").value.trim();
 
   function engine() { return model ? (model.device === "webgpu" ? "Your graphics card (WebGPU)" : "Your processor (WebAssembly)") : ""; }
   function setStatus(t) { status.textContent = t; }
@@ -101,8 +103,35 @@ og: /images/next-token.png
     gpu = g;
     go.textContent = "Load the model (" + sizeMB(g) + " MB)";
     go.disabled = false;
-    setStatus(g.webgpu ? "Runs on your graphics card." : "No WebGPU here, so it runs on your processor, more slowly.");
+    if (!replaying && !model) setStatus(recordedNote);
   });
+
+  // Before anything downloads, the page replays one of ten answers this
+  // model wrote to the default question, picked at random. Tapping a small
+  // word loads the model and rewrites from there.
+  const recordedNote = "A recorded answer from this model. Tap a small word, or load the model, to write your own.";
+  fetch("/experiments/next-token/runs.json").then((r) => r.json()).then((d) => {
+    if (model || run || steps.length) return;
+    const pick = d.runs[Math.floor(Math.random() * d.runs.length)];
+    runPrompt = d.prompt;
+    const words = pick.slice();
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    textEl.textContent = ""; group = null;
+    if (reduce) { steps = words; render(); setStatus(recordedNote); return; }
+    caret();
+    const token = (replaying = {});
+    let n = 0;
+    const next = () => {
+      if (replaying !== token) return;
+      if (n >= words.length) { replaying = null; textEl.querySelector(".caret")?.remove(); setStatus(recordedNote); return; }
+      const s = words[n++];
+      steps.push(s); append(s, steps.length - 1);
+      setTimeout(next, 70 + (1 - (s.p ?? 1)) * 240);
+    };
+    setStatus("Replaying a recorded answer…");
+    setTimeout(next, 300);
+  }).catch(() => {});
+  function stopReplay() { if (replaying) { replaying = null; textEl.querySelector(".caret")?.remove(); } }
   $("[data-temp]").addEventListener("input", (e) => { $("[data-temp-out]").textContent = e.target.value; });
 
   // One step: the word written, tinted by how unsure the model was, and
@@ -179,7 +208,7 @@ og: /images/next-token.png
     if (last && last.end) { finish(); return; }
     go.textContent = "Stop";
     setStatus("Writing…");
-    const prompt = $("[data-prompt]").value.trim() || "Explain what an AI agent is in two sentences.";
+    const prompt = runPrompt || "Explain what an AI agent is in two sentences.";
     const me = write(model, { prompt, prefix: steps.map((s) => s.id), temperature: +$("[data-temp]").value, k: 6, max: Math.max(8, 64 - steps.length) }, (s) => {
       steps.push(s); append(s, steps.length - 1);
     });
@@ -195,8 +224,9 @@ og: /images/next-token.png
     idle();
   }
 
-  function branch(i, c) {
-    if (!model) return;
+  async function branch(i, c) {
+    stopReplay();
+    if (!model && !(await ensureModel())) return;
     history.push(steps.slice());
     const s = steps[i];
     const rank = s.top.findIndex((t) => t.id === c.id);
@@ -208,18 +238,27 @@ og: /images/next-token.png
     steps = history.pop(); render(); finish();
   });
 
+  // Loads the model once. Returns false if it could not load.
+  let loadingModel = null;
+  function ensureModel() {
+    if (model) return Promise.resolve(true);
+    loadingModel ||= (async () => {
+      loading = true; go.disabled = true; go.textContent = "Loading…";
+      try {
+        const progress = (l, t) => { if (t) setStatus("Downloading the model, " + Math.round(l / 1e6) + " of " + Math.round(t / 1e6) + " MB"); };
+        try { model = await load(gpu, false, progress); }
+        catch (e) { if (!gpu.webgpu) throw e; console.warn("WebGPU failed, trying WebAssembly", e); model = await load(gpu, true, progress); }
+        return true;
+      } catch (e) { fail(e); go.textContent = "Try again"; loadingModel = null; return false; }
+      finally { loading = false; go.disabled = false; }
+    })();
+    return loadingModel;
+  }
+  function fresh() { stopReplay(); history = []; runPrompt = $("[data-prompt]").value.trim(); generate([]); }
   go.addEventListener("click", async () => {
     if (run) { await stopRun(); finish(); return; }
-    if (model) { history = []; generate([]); return; }
+    if (model) { fresh(); return; }
     if (loading) return;
-    loading = true; go.disabled = true; go.textContent = "Loading…";
-    try {
-      const progress = (l, t) => { if (t) setStatus("Downloading the model, " + Math.round(l / 1e6) + " of " + Math.round(t / 1e6) + " MB"); };
-      try { model = await load(gpu, false, progress); }
-      catch (e) { if (!gpu.webgpu) throw e; console.warn("WebGPU failed, trying WebAssembly", e); model = await load(gpu, true, progress); }
-      go.disabled = false;
-      generate([]);
-    } catch (e) { fail(e); go.disabled = false; go.textContent = "Try again"; }
-    loading = false;
+    if (await ensureModel()) fresh();
   });
 </script>
