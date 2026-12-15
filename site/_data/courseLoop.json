@@ -8,6 +8,7 @@
   "/explain/llm-gateway/",
   "/explain/embeddings/",
   "/explain/rag/",
+  "/explain/graph-rag/",
   "/explain/inference/",
   "/explain/quantization/",
   "/explain/compilers/",

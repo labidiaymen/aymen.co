@@ -17,7 +17,7 @@ here is published.
 
 ## Licenses
 
-Six papers carry a Creative Commons license and are committed with credit
+Seven papers carry a Creative Commons license and are committed with credit
 to their authors:
 
 | File | Paper | License |
@@ -28,6 +28,7 @@ to their authors:
 | `linguistic-regularities.pdf` | Mikolov, Yih and Zweig, Linguistic Regularities in Continuous Space Word Representations, NAACL 2013 | CC BY 4.0 |
 | `react.pdf` | Yao et al., ReAct: Synergizing Reasoning and Acting in Language Models, 2023 | CC BY 4.0 |
 | `swe-agent.pdf` | Yang et al., SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering, 2024 | CC BY 4.0 |
+| `graphrag.pdf` | Edge et al., From Local to Global: A GraphRAG Approach to Query-Focused Summarization, 2025 | CC BY 4.0 |
 
 The others are distributed under arXiv's or USENIX's own terms, which do not
 cover republishing them in a public repository. `fetch.sh` downloads them and
