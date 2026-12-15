@@ -1,15 +1,15 @@
 ---
 layout: layouts/base.njk
 title: "Experiments"
-description: "Small interfaces that run in the browser, each written by Claude and built on the site's own content."
+description: "Visual experiments that run in your browser, on your own graphics card. Claude wrote the code for each one."
 permalink: /experiments/
 unlisted: true
 ---
 {#- The list is every page tagged "experiment", in expOrder. A card's picture
     is a screenshot in public/images/experiments/<slug>.png. #}
-<section class="xpl" data-pagefind-body>
+<section class="xpl"{% if not unlisted %} data-pagefind-body{% endif %}>
   <h1>Experiments</h1>
-  <p class="xpl-lede">Small interfaces that run in your browser. Claude wrote each one, with no library, and most of them use this site's own glossary and explainers as their material.</p>
+  <p class="xpl-lede">Visual experiments that run in your browser, most of them on your graphics card. Claude wrote the code for each one.</p>
   <ul class="xpl-grid">
     {%- for x in collections.experiment | sort(false, false, "data.expOrder") %}
     <li>
