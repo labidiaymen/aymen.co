@@ -1,9 +1,9 @@
 ---
 layout: layouts/experiment.njk
 title: "Next token"
-lede: "A small language model writes on your device, one word at a time. Each word is shaded by how sure the model was. Tap a word to see what else it could have written, and tap another choice to rewrite the answer from there."
-how: "At every step the model gives each word in its vocabulary a probability, and one word is drawn at random by those odds. That is why the same question gets a different answer each time. Temperature changes the odds before the draw. A low value makes the top choice almost certain, and a high value gives the others a real chance. The model is <a href=\"https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct\">SmolLM2-135M-Instruct</a> (Apache 2.0), run by <a href=\"https://huggingface.co/docs/transformers.js\">transformers.js</a> on your graphics card when the browser offers WebGPU. It downloads from Hugging Face when you press the button, and your browser keeps it for the next visit. Nothing you type leaves your device."
-description: "Every word a small model writes, with the odds it was drawn from. Pick another word and the answer changes."
+lede: "A small language model writes on your device, one word at a time. Under each word are the words it could have written instead, with their odds. Tap one of them to rewrite the answer from there."
+how: "At every step the model gives each word in its vocabulary a probability, and one word is drawn at random by those odds. That is why the same question gets a different answer each time. Temperature changes the odds before the draw. A low value makes the top choice almost certain, and a high value gives the others a real chance. Choices under 1% are left out. The model is <a href=\"https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct\">SmolLM2-135M-Instruct</a> (Apache 2.0), run by <a href=\"https://huggingface.co/docs/transformers.js\">transformers.js</a> on your graphics card when the browser offers WebGPU. It downloads from Hugging Face when you press the button, and your browser keeps it for the next visit. Nothing you type leaves your device."
+description: "Every word a small model writes, with the words it nearly wrote. Pick one and the answer changes."
 permalink: /experiments/next-token/
 tags: experiment
 expOrder: 2
@@ -21,28 +21,14 @@ unlisted: true
     <span class="nx-status" data-status role="status">Checking your browser…</span>
   </div>
 
-  <div class="nx-views" role="group" aria-label="View">
-    <button type="button" class="xp-btn" data-view="text" aria-pressed="true">Text</button>
-    <button type="button" class="xp-btn" data-view="3d" aria-pressed="false">3D</button>
-  </div>
-  <div class="nx-3d" data-3d hidden>
-    <p class="nx-3d-hint"><span class="long">Each column is one step, with the top choice in front. The coloured bar is the word written. Drag to turn, scroll to zoom, click a bar to see its odds.</span><span class="short">One column per step, top choice in front. Drag to turn, pinch to zoom, tap a bar for its odds.</span></p>
-  </div>
   <div class="nx-page">
-    <p class="nx-text" data-text aria-live="polite"><span class="nx-empty">The answer appears here.</span></p>
+    <div class="nx-text" data-text aria-live="polite"><span class="nx-empty">The answer appears here.</span></div>
     <div class="nx-key" aria-hidden="true">
       <span class="nx-scale"><i style="--u:.02"></i><i style="--u:.25"></i><i style="--u:.5"></i><i style="--u:.75"></i><i style="--u:1"></i></span>
       <span>sure to unsure</span>
       <span class="nx-key-off">not its top choice</span>
-      <span class="nx-key-br">rewritten by you</span>
+      <span class="nx-key-br">picked by you</span>
     </div>
-  </div>
-
-  <div class="nx-panel" data-panel hidden>
-    <button type="button" class="nx-close" data-close aria-label="Close">×</button>
-    <p class="nx-panel-head" data-panel-head></p>
-    <ol class="nx-choices" data-choices></ol>
-    <p class="nx-panel-foot">Tap another word to rewrite the answer from this point.</p>
   </div>
   <p class="nx-err" data-err hidden></p>
 </div>
@@ -51,79 +37,61 @@ unlisted: true
 .nx-ask input { flex: 1; min-width: 0; font: inherit; font-size: 1rem; color: var(--text); background: var(--bg-elevated); border: 1px solid var(--hairline); border-radius: 999px; padding: .55rem 1rem; }
 .nx-go { background: var(--text) !important; color: var(--bg) !important; border-color: var(--text) !important; font-weight: 600; white-space: nowrap; padding: .55rem 1.1rem; }
 .nx-go:disabled { opacity: .4; cursor: default; }
-.nx-row { justify-content: flex-start; }
 .nx-row [hidden] { display: none; }
 .nx-status { margin-left: auto; font-variant-numeric: tabular-nums; }
-.nx-views { display: inline-flex; gap: .3rem; margin: 0 0 .7rem; }
-.nx-views [aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
-.nx-3d { position: relative; height: min(62vh, 540px); margin: 0 0 .8rem; border: 1px solid var(--hairline); border-radius: 16px; background: var(--bg-elevated); overflow: hidden; }
-.nx-3d[hidden] { display: none; }
-.nx-3d-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
-.nx-3d-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.nx-3d-tag { position: absolute; left: 0; top: 0; font-family: var(--serif); font-size: .95rem; line-height: 1.2; color: var(--text); background: var(--bg); border: 1px solid var(--hairline); border-radius: 6px; padding: .05rem .35rem; white-space: nowrap; will-change: transform; transition: opacity .2s; }
-.nx-3d-tag.off { text-decoration: underline dashed var(--accent-strong); text-underline-offset: .2em; }
-.nx-3d-tag.br { border-color: var(--accent-strong); border-width: 2px; }
-.nx-3d-tag.sel { border-color: var(--text); border-width: 2px; z-index: 1; }
-.nx-3d-hint .short { display: none; }
-@media (max-width: 640px) { .nx-3d-hint .short { display: inline; } }
-.nx-3d-hint { position: absolute; left: .8rem; bottom: .6rem; right: .8rem; margin: 0; font-size: .75rem; color: var(--text-muted); pointer-events: none; z-index: 1; }
-.nx-page { border: 1px solid var(--hairline); border-radius: 16px; background: var(--bg-elevated); padding: 1.4rem 1.5rem 1rem; }
-.nx-text { color: var(--text); font-family: var(--serif); font-size: 1.45rem; line-height: 1.75; margin: 0 0 1rem; min-height: 5.25em; white-space: pre-wrap; overflow-wrap: anywhere; }
-.nx-empty { color: var(--text-muted); }
-.nx-text .tk { font: inherit; color: inherit; border: 0; margin: 0; padding: .05em 0; cursor: pointer; border-radius: 4px; white-space: pre-wrap;
-  background: color-mix(in srgb, var(--accent) calc(var(--u) * 50%), transparent);
-  box-decoration-break: clone; -webkit-box-decoration-break: clone; transition: background-color .4s; }
-.nx-text .tk.off { text-decoration: underline dashed; text-decoration-color: var(--accent-strong); text-underline-offset: .22em; text-decoration-thickness: 1.5px; }
-.nx-text .tk.br { outline: 2px solid var(--accent-strong); outline-offset: 1px; }
-.nx-text .tk.sel { outline: 2px solid var(--text); outline-offset: 1px; }
-.nx-text .tk:focus-visible { outline: 2px solid var(--text); }
-.nx-text .tk.new { animation: nx-in .35s ease-out; }
-@keyframes nx-in { from { opacity: 0; } }
-.nx-text .caret { display: inline-block; width: .5em; height: 1em; vertical-align: -.12em; background: var(--text-muted); animation: nx-blink 1s steps(2) infinite; margin-left: .05em; }
+.nx-page { border: 1px solid var(--hairline); border-radius: 16px; background: var(--bg-elevated); padding: 1.3rem 1.4rem 1rem; }
+.nx-text { color: var(--text); display: flex; flex-wrap: wrap; align-items: flex-start; row-gap: .9rem; min-height: 6rem; margin: 0 0 1rem; }
+.nx-empty { color: var(--text-muted); font-family: var(--serif); font-size: 1.3rem; }
+.nx-br { flex-basis: 100%; height: 0; }
+
+/* One step: the word written, and under it the words it could have been. */
+.st { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.st.sp { margin-left: .32em; }
+.st .w { font-family: var(--serif); font-size: 1.4rem; line-height: 1.25; padding: 0 .08em; border-radius: 4px; white-space: pre;
+  background: color-mix(in srgb, var(--accent) calc(var(--u) * 50%), transparent); }
+.st.off .w { text-decoration: underline dashed var(--accent-strong); text-underline-offset: .2em; text-decoration-thickness: 1.5px; }
+.st.br .w { outline: 2px solid var(--accent-strong); outline-offset: 1px; }
+.st.new .w { animation: nx-in .35s ease-out; }
+.st .alt { display: flex; flex-direction: column; gap: 1px; }
+.st .alt button { position: relative; display: flex; align-items: baseline; gap: .3em; font: inherit; font-size: .72rem; line-height: 1.35; color: var(--text-muted); background: none; border: 0; border-radius: 3px; padding: 0 .25em; cursor: pointer; text-align: left; white-space: pre; overflow: hidden; }
+.st .alt button::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p); background: color-mix(in srgb, var(--accent) 22%, transparent); border-radius: 3px; }
+.st .alt button > * { position: relative; }
+.st .alt button:hover, .st .alt button:focus-visible { color: var(--text); outline: 1px solid var(--hairline); }
+.st .alt b { font-weight: 400; font-family: var(--serif); font-size: .9rem; color: var(--text); }
+.st .alt i { font-style: normal; font-variant-numeric: tabular-nums; }
+.st .alt em { font-style: italic; font-family: var(--serif); font-size: .85rem; }
+.st.new .alt { animation: nx-in .5s ease-out; }
+@keyframes nx-in { from { opacity: 0; transform: translateY(-3px); } }
+.caret { display: inline-block; width: .55rem; height: 1.3rem; margin: .2rem 0 0 .3rem; background: var(--text-muted); animation: nx-blink 1s steps(2) infinite; }
 @keyframes nx-blink { 50% { opacity: 0; } }
+
 .nx-key { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; font-size: .78rem; color: var(--text-muted); border-top: 1px solid var(--hairline); padding-top: .75rem; }
 .nx-scale { display: inline-flex; gap: 2px; }
 .nx-scale i { width: 1rem; height: .8rem; border-radius: 3px; background: color-mix(in srgb, var(--accent) calc(var(--u) * 50%), transparent); border: 1px solid var(--hairline); }
 .nx-key-off { text-decoration: underline dashed var(--accent-strong); text-underline-offset: .22em; text-decoration-thickness: 1.5px; }
 .nx-key-br { outline: 2px solid var(--accent-strong); outline-offset: 1px; border-radius: 3px; padding: 0 .2em; }
-.nx-panel { position: relative; margin-top: .8rem; border: 1px solid var(--hairline); border-radius: 16px; background: var(--bg); padding: 1rem 1.2rem; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
-.nx-close { position: absolute; top: .5rem; right: .5rem; font: inherit; font-size: 1.3rem; line-height: 1; color: var(--text-muted); background: none; border: 0; padding: .4rem .6rem; cursor: pointer; }
-.nx-panel-head { margin: 0 2rem .7rem 0; font-size: .95rem; line-height: 1.5; }
-.nx-panel-head q { font-family: var(--serif); quotes: "\201C" "\201D"; }
-.nx-choices { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; }
-.nx-choices button { width: 100%; display: grid; grid-template-columns: minmax(5rem, 9rem) 1fr 3.6rem; align-items: center; gap: .7rem; font: inherit; font-size: .9rem; color: var(--text); background: none; border: 1px solid transparent; border-radius: 8px; padding: .35rem .5rem; cursor: pointer; text-align: left; }
-.nx-choices button:hover { border-color: var(--hairline); }
-.nx-choices button[aria-current="true"] { border-color: var(--accent-strong); cursor: default; }
-.nx-choices .w { font-family: var(--serif); font-size: 1.05rem; white-space: pre; overflow: hidden; text-overflow: ellipsis; }
-.nx-choices .w em { font-style: normal; color: var(--text-muted); font-family: var(--sans, inherit); font-size: .85rem; }
-.nx-choices .bar { height: .6rem; border-radius: 0 4px 4px 0; background: var(--hairline); position: relative; overflow: hidden; }
-.nx-choices .bar i { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 0 4px 4px 0; }
-.nx-choices .pct { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-muted); }
-.nx-panel-foot { margin: .7rem 0 0; font-size: .8rem; color: var(--text-muted); }
 .nx-err { color: var(--fail); font-size: .9rem; }
 @media (max-width: 640px) {
   .nx-ask { flex-direction: column; }
   .nx-go { width: 100%; }
   .nx-status { margin-left: 0; width: 100%; }
-  .nx-page { padding: 1rem 1.1rem .8rem; }
-  .nx-3d { height: 380px; }
-  .nx-3d-hint .long { display: none; }
-  .nx-3d-tag { font-size: .85rem; }
-  .nx-text { font-size: 1.25rem; line-height: 1.7; }
-  .nx-panel { padding: .85rem .9rem; }
-  .nx-choices button { grid-template-columns: minmax(4.5rem, 7rem) 1fr 3.3rem; gap: .5rem; padding: .45rem .4rem; }
+  .nx-page { padding: 1rem .9rem .8rem; }
+  .st .w { font-size: 1.22rem; }
+  .st .alt button { font-size: .7rem; padding: .05em .25em; }
+  .st .alt b { font-size: .85rem; }
 }
-@media (prefers-reduced-motion: reduce) { .nx-text .tk.new, .nx-text .caret { animation: none; } .nx-text .tk { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .st.new .w, .st.new .alt, .caret { animation: none; } }
 </style>
 <script type="module">
   import { probe, sizeMB, load, write } from "/js/experiments/next-token.js";
   const $ = (s) => document.querySelector(s);
-  const go = $("[data-go]"), textEl = $("[data-text]"), panel = $("[data-panel]"), status = $("[data-status]"), back = $("[data-back]");
-  const pct = (p) => (p == null ? "?" : p >= 0.995 ? Math.round(p * 100) + "%" : (p * 100).toFixed(1) + "%");
-  const shown = (t) => (t === "\n" ? "a new line" : t.trim() === "" ? "a space" : t.trim());
-  const said = (c) => (c.end ? "to stop" : shown(c.text));
+  const go = $("[data-go]"), textEl = $("[data-text]"), status = $("[data-status]"), back = $("[data-back]");
+  const pct = (p) => (p == null ? "?" : p >= 0.1 ? Math.round(p * 100) + "%" : (p * 100).toFixed(1) + "%");
+  const shown = (c) => (c.end ? "stop" : c.text === "\n" ? "new line" : c.text.trim() === "" ? "space" : c.text.trim());
+  // How many other choices to show under a word, and the smallest worth showing.
+  const ALT = 3, MIN_P = 0.01;
   let gpu = { webgpu: false }, model = null, loading = false;
-  let steps = [], history = [], run = null, selected = -1, speed = "";
+  let steps = [], history = [], run = null, speed = "";
 
   function engine() { return model ? (model.device === "webgpu" ? "Your graphics card (WebGPU)" : "Your processor (WebAssembly)") : ""; }
   function setStatus(t) { status.textContent = t; }
@@ -138,95 +106,56 @@ unlisted: true
   });
   $("[data-temp]").addEventListener("input", (e) => { $("[data-temp-out]").textContent = e.target.value; });
 
-  // The text: one button per token, tinted by how unsure the model was.
-  function tokenEl(s, i) {
-    const frag = document.createDocumentFragment();
-    const m = s.text.match(/^(\s*)([\s\S]*?)$/);
-    if (m[1]) frag.appendChild(document.createTextNode(m[1]));
-    if (!m[2]) return frag;
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "tk"; b.dataset.i = i;
-    b.textContent = m[2];
-    frag.appendChild(b);
-    b.style.setProperty("--u", (1 - (s.p ?? 1)).toFixed(3));
-    if (s.rank !== 0) b.classList.add("off");
-    if (s.branch) b.classList.add("br");
-    b.setAttribute("aria-label", shown(s.text) + ", " + pct(s.p));
-    return frag;
+  // One step: the word written, tinted by how unsure the model was, and
+  // under it the other choices, each a button that rewrites from here.
+  function stepEl(s, i) {
+    if (s.end) return null;
+    if (s.text.includes("\n") && s.text.trim() === "") { const b = document.createElement("span"); b.className = "nx-br"; return b; }
+    const el = document.createElement("span");
+    el.className = "st";
+    if (/^\s/.test(s.text)) el.classList.add("sp");
+    if (s.rank !== 0) el.classList.add("off");
+    if (s.branch) el.classList.add("br");
+    const w = document.createElement("span");
+    w.className = "w";
+    w.textContent = s.text.trim() || s.text;
+    w.style.setProperty("--u", (1 - (s.p ?? 1)).toFixed(3));
+    w.title = pct(s.p);
+    el.appendChild(w);
+    const others = s.top.filter((c) => c.id !== s.id && (c.p ?? 0) >= MIN_P).slice(0, ALT);
+    if (others.length) {
+      const alt = document.createElement("span");
+      alt.className = "alt";
+      others.forEach((c) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.style.setProperty("--p", Math.min(100, c.p * 100).toFixed(1) + "%");
+        const t = document.createElement(c.end || !c.text.trim() ? "em" : "b");
+        t.textContent = shown(c);
+        const p = document.createElement("i");
+        p.textContent = pct(c.p);
+        b.append(t, p);
+        b.setAttribute("aria-label", "Rewrite from here with " + shown(c) + ", " + pct(c.p));
+        b.addEventListener("click", () => branch(i, c));
+        alt.appendChild(b);
+      });
+      el.appendChild(alt);
+    }
+    return el;
   }
   function render() {
     textEl.textContent = "";
-    steps.forEach((s, i) => { if (!s.end) textEl.appendChild(tokenEl(s, i)); });
+    steps.forEach((s, i) => { const e = stepEl(s, i); if (e) textEl.appendChild(e); });
     if (run) caret();
-    mark();
-    if (view3d) view3d.set(steps);
   }
   function caret() { const c = document.createElement("span"); c.className = "caret"; textEl.appendChild(c); }
   function append(s, i) {
     textEl.querySelector(".nx-empty")?.remove();
     textEl.querySelector(".caret")?.remove();
-    if (view3d) view3d.push(s);
-    if (!s.end) { const f = tokenEl(s, i); f.querySelector?.(".tk")?.classList.add("new"); textEl.appendChild(f); }
+    const e = stepEl(s, i);
+    if (e) { e.classList.add("new"); textEl.appendChild(e); }
     caret();
   }
-  function mark() {
-    textEl.querySelectorAll(".tk").forEach((b) => b.classList.toggle("sel", +b.dataset.i === selected));
-    if (view3d) view3d.select(selected);
-  }
-
-  // The 3D view loads three.js only when it is opened.
-  let view3d = null, loading3d = null;
-  const host3d = $("[data-3d]");
-  async function show3d(on) {
-    document.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.view === "3d") === on)));
-    host3d.hidden = !on;
-    if (!on) { view3d && view3d.pause(true); return; }
-    if (!view3d) {
-      loading3d ||= import("/js/experiments/next-token-3d.js").then((m) => { view3d = m.field(host3d, { k: 6, onPick: (i) => open(i) }); view3d.set(steps); view3d.select(selected); });
-      try { await loading3d; } catch (e) { fail(e); }
-    } else view3d.pause(false);
-  }
-  document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => show3d(b.dataset.view === "3d")));
-
-  // The panel: what the model could have written at one step.
-  function open(i) {
-    selected = i; mark();
-    const s = steps[i];
-    const top = s.top[0];
-    const head = $("[data-panel-head]");
-    head.textContent = "";
-    const q = (c) => { const e = document.createElement(c.end ? "span" : "q"); e.textContent = said(c); return e; };
-    const who = s.branch ? "You picked " : "The model picked ";
-    if (s.rank === 0) head.append(who, q(s), " at " + pct(s.p) + ", its top choice.");
-    else head.append(who, q(s), " at " + pct(s.p) + ". Its top choice was ", q(top), " at " + pct(top.p) + ".");
-    const list = $("[data-choices]");
-    list.textContent = "";
-    const rows = s.rank === -1 ? [...s.top, { id: s.id, p: s.p, text: s.text, end: s.end }] : s.top;
-    rows.forEach((c) => {
-      const li = document.createElement("li");
-      const b = document.createElement("button");
-      b.type = "button";
-      const cur = c.id === s.id;
-      b.setAttribute("aria-current", cur ? "true" : "false");
-      const w = document.createElement("span"); w.className = "w";
-      if (c.end) { const em = document.createElement("em"); em.textContent = "stop here"; w.appendChild(em); }
-      else if (c.text.trim() === "") { const em = document.createElement("em"); em.textContent = c.text === "\n" ? "new line" : "space"; w.appendChild(em); }
-      else w.textContent = c.text;
-      const bar = document.createElement("span"); bar.className = "bar";
-      const fill = document.createElement("i"); fill.style.width = Math.max(1, (c.p ?? 0) * 100) + "%"; bar.appendChild(fill);
-      const p = document.createElement("span"); p.className = "pct"; p.textContent = pct(c.p);
-      b.append(w, bar, p);
-      b.setAttribute("aria-label", (c.end ? "stop here" : shown(c.text)) + ", " + pct(c.p) + (cur ? ", picked" : ", rewrite from here"));
-      if (!cur) b.addEventListener("click", () => branch(i, c));
-      li.appendChild(b); list.appendChild(li);
-    });
-    panel.hidden = false;
-    panel.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  }
-  function close() { selected = -1; mark(); panel.hidden = true; }
-  textEl.addEventListener("click", (e) => { const b = e.target.closest(".tk"); if (b) open(+b.dataset.i); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
-  $("[data-close]").addEventListener("click", close);
 
   async function stopRun() { if (run) { run.stop(); try { await run.promise; } catch {} run = null; } }
 
@@ -261,19 +190,17 @@ unlisted: true
     history.push(steps.slice());
     const s = steps[i];
     const rank = s.top.findIndex((t) => t.id === c.id);
-    const alt = { top: s.top, id: c.id, p: c.p, text: c.end ? "" : c.text, end: c.end, rank, branch: true };
-    close();
-    generate([...steps.slice(0, i), alt]);
+    generate([...steps.slice(0, i), { top: s.top, id: c.id, p: c.p, text: c.end ? "" : c.text, end: c.end, rank, branch: true }]);
   }
   back.addEventListener("click", async () => {
     if (!history.length) return;
     await stopRun();
-    steps = history.pop(); close(); render(); finish();
+    steps = history.pop(); render(); finish();
   });
 
   go.addEventListener("click", async () => {
     if (run) { await stopRun(); finish(); return; }
-    if (model) { history = []; close(); generate([]); return; }
+    if (model) { history = []; generate([]); return; }
     if (loading) return;
     loading = true; go.disabled = true; go.textContent = "Loading…";
     try {
