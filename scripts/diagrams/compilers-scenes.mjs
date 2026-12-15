@@ -26,7 +26,7 @@ const box = (x, y, w, h, cls = "") =>
 // The Arabic page, if one is written, reuses the drawings with its own labels.
 // Numbers and format names stay as they are. A label that mixes Arabic and
 // Latin is wrapped in an RTL isolate, because the scenes are laid out left to right.
-const AR = process.argv.includes("--ar") ? {"text": "نص", "machine code": "كود الآلة", "chip": "رقاقة", "tokens": "tokens", "tree": "الشجرة", "type check": "فحص الأنواع", "interpreter": "المفسّر", "on every run": "في كل تشغيل", "compiler": "المترجم", "once, when you build": "مرة واحدة، عند البناء", "runs alone": "يعمل وحده", "virtual": "آلة", "machine": "افتراضية", "a program that": "برنامج", "plays the chip": "يؤدّي دور الرقاقة", "each instruction simulated on every run": "كل تعليمة تُحاكى في كل تشغيل", "tsc checks and erases the types": "&#x2067;&#x2066;tsc&#x2069; يفحص الأنواع ويمحوها&#x2069;", "the output is another language": "الناتج لغة أخرى", "hot code": "كود كثير التشغيل", "optimizing compiler": "مترجم مُحسِّن", "what runs with your code": "ما يعمل مع كودك", "your code": "كودك", "garbage collector": "جامع القمامة", "the runtime runs beside your code": "بيئة التشغيل تعمل بجانب كودك", "ahead of time": "مسبقًا", "just in time": "أثناء التشغيل", "engine compiles on the user's machine": "المحرّك يترجم على جهاز المستخدم", "handbook": "الدليل", "spec": "المواصفة", "agent": "الوكيل", "the new code": "الكود الجديد", "output": "ناتج"} : {};
+const AR = process.argv.includes("--ar") ? {"text": "نص", "machine code": "كود الآلة", "chip": "رقاقة", "tokens": "tokens", "tree": "الشجرة", "type check": "فحص الأنواع", "interpreter": "المفسّر", "on every run": "في كل تشغيل", "compiler": "المترجم", "once, when you build": "مرة واحدة، عند البناء", "runs alone": "يعمل وحده", "virtual": "آلة", "machine": "افتراضية", "a program that": "برنامج", "plays the chip": "يؤدّي دور الرقاقة", "each instruction simulated on every run": "كل تعليمة تُحاكى في كل تشغيل", "tsc checks and erases the types": "&#x2067;&#x2066;tsc&#x2069; يفحص الأنواع ويمحوها&#x2069;", "the output is another language": "الناتج لغة أخرى", "hot code": "كود كثير التشغيل", "runs often": "يعمل كثيرًا", "fast compilers": "مترجمان سريعان", "hottest code": "الأكثر تشغيلًا", "optimizing compiler": "مترجم مُحسِّن", "what runs with your code": "ما يعمل مع كودك", "your code": "كودك", "garbage collector": "جامع القمامة", "the runtime runs beside your code": "بيئة التشغيل تعمل بجانب كودك", "ahead of time": "مسبقًا", "just in time": "أثناء التشغيل", "engine compiles on the user's machine": "المحرّك يترجم على جهاز المستخدم", "handbook": "الدليل", "spec": "المواصفة", "agent": "الوكيل", "the new code": "الكود الجديد", "output": "ناتج"} : {};
 const tx = (x, y, s, cls = "dg-label", a = "middle") => (s = AR[s] ?? s, `<text class="${cls}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`);
 function head(x, y, dx, dy, cls = "dg-line") {
   const len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, s = 7, w = 5;
@@ -133,17 +133,22 @@ scenes.push(
   at(2.4, tx(201, 220, "the output is another language", "dg-sub"))
 );
 
-// 7. JavaScript in V8: interpreted first, hot code compiled while it runs.
+// 7. JavaScript in V8: interpreted first. Code that runs often goes to the fast
+// compilers, Sparkplug and Maglev. The hottest code goes to TurboFan.
 scenes.push(
-  at(0, box(8, 80, 86, 44) + tx(51, 107, "bytecode", "dg-label")) +
-  at(0.4, arrow(98, 102, 116, 102)) +
-  at(0.6, box(120, 80, 100, 44) + tx(170, 107, "Ignition", "dg-label")) +
-  at(0.8, tx(170, 144, "interpreter", "dg-sub")) +
-  at(1.3, `<path class="dg-line dg-human sd" pathLength="1" d="M180,78 Q196,38 250,42 Q300,46 310,76"/>` + head(310, 78, 0.2, 1, "dg-line dg-human")) +
-  at(1.5, tx(245, 30, "hot code", "dg-sub")) +
-  at(1.8, box(260, 80, 130, 44, "dg-human") + tx(325, 107, "TurboFan", "dg-label dg-human-text")) +
-  at(2.0, tx(325, 144, "optimizing compiler", "dg-sub")) +
-  at(2.5, arrow(325, 154, 325, 182) + tx(325, 206, "machine code", "dg-sub"))
+  at(0, box(8, 20, 86, 36) + tx(51, 43, "bytecode", "dg-label")) +
+  at(0.3, arrow(98, 38, 120, 38)) +
+  at(0.5, box(124, 20, 96, 36) + tx(172, 43, "Ignition", "dg-label")) +
+  at(0.6, tx(232, 43, "interpreter", "dg-sub", "start")) +
+  at(1.0, arrow(172, 60, 196, 92)) +
+  at(1.1, tx(196, 78, "runs often", "dg-sub", "start")) +
+  at(1.3, box(140, 96, 150, 36) + tx(215, 119, "Sparkplug, Maglev", "dg-label")) +
+  at(1.4, tx(302, 119, "fast compilers", "dg-sub", "start")) +
+  at(1.9, arrow(250, 136, 290, 166, "dg-line dg-human")) +
+  at(2.0, tx(206, 158, "hottest code", "dg-sub dg-human-text", "end")) +
+  at(2.2, box(250, 170, 130, 36, "dg-human") + tx(315, 193, "TurboFan", "dg-label dg-human-text")) +
+  at(2.3, tx(315, 226, "optimizing compiler", "dg-sub")) +
+  at(2.7, arrow(246, 188, 176, 188) + tx(100, 192, "machine code", "dg-sub"))
 );
 
 

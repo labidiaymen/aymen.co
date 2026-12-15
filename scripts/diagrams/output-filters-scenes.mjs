@@ -65,7 +65,7 @@ const ghosts = (x, y, w, n, step = 12) => {
 
 // 0. Output fills the context: every line a command prints goes in.
 {
-  let out = at(0, node(14, 30, 96, 40, "npm test")) +
+  let out = at(0, node(14, 30, 96, 40, "go test")) +
     at(0.3, box(14, 84, 96, 136) + tx(62, 236, "output", "dg-sub")) +
     at(0.5, ghosts(24, 98, 76, 10));
   out += at(1.0, arrow(116, 150, 196, 150));

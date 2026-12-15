@@ -26,7 +26,7 @@ const box = (x, y, w, h, cls = "") =>
 // The Arabic page reuses the drawings with its own labels. The scenes are laid out
 // left to right, so a label that mixes Arabic and a Latin word sits in a
 // right-to-left isolate (U+2067 ... U+2069) to read in the right order.
-const AR = process.argv.includes("--ar") ? {"one block": "كتلة واحدة", "copied into": "تُنسخ إلى", "picks a few": "يختار قليلًا منهم", "without balancing": "بلا موازنة", "with balancing": "مع الموازنة", "too many": "كثيرة جدًا", "even": "متوازن", "GPU memory: every expert loaded": "⁧ذاكرة الـ GPU: كل الخبراء محمّلون⁩", "GPU one": "⁧GPU الأول⁩", "GPU two": "⁧GPU الثاني⁩", "goes over": "يذهب", "comes back": "يعود", "the idea": "الفكرة", "many chips": "رقاقات كثيرة", "one expert": "خبير واحد", "routing": "التوجيه", "router": "الموجّه"} : {};
+const AR = process.argv.includes("--ar") ? {"one block": "كتلة واحدة", "copied into": "تُنسخ إلى", "picks a few": "يختار قليلًا منهم", "without balancing": "بلا موازنة", "with balancing": "مع الموازنة", "too many": "كثيرة جدًا", "even": "متوازن", "GPU memory: every expert loaded": "⁧ذاكرة الـ GPU: كل الخبراء محمّلون⁩", "GPU one": "⁧GPU الأول⁩", "GPU two": "⁧GPU الثاني⁩", "goes over": "يذهب", "comes back": "يعود", "the idea": "الفكرة", "many chips": "رقاقات كثيرة", "one expert": "خبير واحد", "routing": "التوجيه", "router": "الموجّه", "next layer": "الطبقة التالية"} : {};
 const tx = (x, y, s, cls = "dg-label", a = "middle") => (s = AR[s] ?? s, `<text class="${cls}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`);
 function head(x, y, dx, dy, cls = "dg-line") {
   const len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, s = 7, w = 5;
@@ -86,14 +86,18 @@ const busy = (i) => `<circle class="ls-dot ls-wait" cx="${EX + 24}" cy="${expert
   );
 }
 
-// 3. Only the chosen experts compute; their results are added together.
+// 3. Only the chosen experts compute. Their results are combined and passed on.
 {
   let ex = "";
   for (let i = 0; i < 8; i++) ex += expert(i, i === 2 || i === 5 ? "dg-human" : "dg-ghost");
   scenes.push(
     at(0, tok(12, 104, 60, "token") + arrow(78, 119, 100, 119) + box(104, 96, 74, 46) + tx(141, 124, "router")) +
     at(0, ex + arrow(178, 112, EX - 6, expertMid(2), "dg-line dg-human") + arrow(178, 128, EX - 6, expertMid(5), "dg-line dg-human")) +
-    at(0.8, busy(2) + busy(5))
+    at(0.8, busy(2) + busy(5)) +
+    at(1.8, arrow(EX + EW + 2, expertMid(2), 386, 108, "dg-line dg-human") + arrow(EX + EW + 2, expertMid(5), 386, 130, "dg-line dg-human")) +
+    at(2.1, `<circle class="dg-line dg-human" cx="389" cy="119" r="8" fill="none"/>` + tx(389, 123, "+", "dg-sub dg-human-text")) +
+    at(2.5, arrow(389, 129, 389, 212, "dg-line dg-human")) +
+    at(2.7, tx(396, 232, "next layer", "dg-sub dg-human-text", "end"))
   );
 }
 
