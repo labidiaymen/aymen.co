@@ -96,8 +96,8 @@ const busy = (i) => `<circle class="ls-dot ls-wait" cx="${EX + 24}" cy="${expert
     at(0.8, busy(2) + busy(5)) +
     at(1.8, arrow(EX + EW + 2, expertMid(2), 386, 108, "dg-line dg-human") + arrow(EX + EW + 2, expertMid(5), 386, 130, "dg-line dg-human")) +
     at(2.1, `<circle class="dg-line dg-human" cx="389" cy="119" r="8" fill="none"/>` + tx(389, 123, "+", "dg-sub dg-human-text")) +
-    at(2.5, arrow(389, 129, 389, 212, "dg-line dg-human")) +
-    at(2.7, tx(396, 232, "next layer", "dg-sub dg-human-text", "end"))
+    at(2.5, arrow(389, 129, 389, 206, "dg-line dg-human")) +
+    at(2.7, tx(396, 236, "next layer", "dg-sub dg-human-text", "end"))
   );
 }
 

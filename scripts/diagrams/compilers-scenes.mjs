@@ -142,10 +142,10 @@ scenes.push(
   at(0.6, tx(232, 43, "interpreter", "dg-sub", "start")) +
   at(1.0, arrow(172, 60, 196, 92)) +
   at(1.1, tx(196, 78, "runs often", "dg-sub", "start")) +
-  at(1.3, box(140, 96, 150, 36) + tx(215, 119, "Sparkplug, Maglev", "dg-label")) +
-  at(1.4, tx(302, 119, "fast compilers", "dg-sub", "start")) +
-  at(1.9, arrow(250, 136, 290, 166, "dg-line dg-human")) +
-  at(2.0, tx(206, 158, "hottest code", "dg-sub dg-human-text", "end")) +
+  at(1.3, box(122, 96, 150, 36) + tx(197, 119, "Sparkplug, Maglev", "dg-label")) +
+  at(1.4, tx(280, 119, "fast compilers", "dg-sub", "start")) +
+  at(1.9, arrow(236, 136, 286, 166, "dg-line dg-human")) +
+  at(2.0, tx(226, 162, "hottest code", "dg-sub dg-human-text", "end")) +
   at(2.2, box(250, 170, 130, 36, "dg-human") + tx(315, 193, "TurboFan", "dg-label dg-human-text")) +
   at(2.3, tx(315, 226, "optimizing compiler", "dg-sub")) +
   at(2.7, arrow(246, 188, 176, 188) + tx(100, 192, "machine code", "dg-sub"))
