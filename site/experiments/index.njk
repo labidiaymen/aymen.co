@@ -1,13 +1,17 @@
 ---
 layout: layouts/base.njk
 title: "Experiments"
-description: "A daily comparison of AI models, and art in 3D that runs on your graphics card."
+description: "A daily comparison of AI models, a small model that writes on your device, and art in 3D."
 permalink: /experiments/
 sections:
   - title: "Models"
     url: /experiments/models/
     image: /images/experiments/models.png
     text: "Prices, features and benchmark scores for the main labs, side by side, with a page per model and its history. Refreshed every day."
+  - title: "Next token"
+    url: /experiments/next-token/
+    image: /images/next-token.png
+    text: "A small language model writes on your device, one word at a time, with the words it nearly wrote under each one. Pick one and the answer changes."
   - title: "3D art"
     url: /experiments/3d-art/
     image: /images/3d-art/murmuration.png
@@ -17,7 +21,7 @@ sections:
     site.json. Each card's picture is 1200 by 750. #}
 <section class="xpl" data-pagefind-body>
   <h1>Experiments</h1>
-  <p class="xpl-lede">A comparison of AI models and pieces of art in 3D. Claude wrote the code for each one.</p>
+  <p class="xpl-lede">A comparison of AI models, a small model that writes in your browser, and pieces of art in 3D. Claude wrote the code for each one.</p>
   <ul class="xpl-grid">
     {%- for x in sections %}
     <li>

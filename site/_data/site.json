@@ -29,6 +29,11 @@
           "note": "Prices, features and benchmark scores, side by side"
         },
         {
+          "label": "Next token",
+          "url": "/experiments/next-token/",
+          "note": "A small model writes on your device, with the words it nearly wrote"
+        },
+        {
           "label": "3D art",
           "url": "/experiments/3d-art/",
           "note": "Pieces in 3D that run on your graphics card"
