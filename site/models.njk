@@ -26,13 +26,15 @@ permalink: /models/
   </section>
   {%- endif %}
 
-  <div class="mx-work" role="group" aria-labelledby="mx-work-title">
-    <h2 id="mx-work-title" class="mx-h">Your workload</h2>
+  <details class="mx-work" data-work open>
+    <summary><h2 id="mx-work-title" class="mx-h">Your workload</h2><span class="mx-work-sum" data-work-sum></span></summary>
+    <div class="mx-work-grid" role="group" aria-labelledby="mx-work-title">
     <label class="mx-num"><span>Input tokens per run</span><input type="number" min="0" step="1000" value="10000" data-w="in"></label>
     <label class="mx-num"><span>Output tokens per run</span><input type="number" min="0" step="100" value="1000" data-w="out"></label>
     <label class="mx-num"><span>Input read from cache</span><span class="mx-range"><input type="range" min="0" max="100" step="5" value="0" data-w="cache"><output data-w-out="cache">0%</output></span></label>
     <label class="mx-num"><span>Runs per month</span><input type="number" min="0" step="100" value="1000" data-w="runs"></label>
-  </div>
+    </div>
+  </details>
 
   <div class="mx-filters" role="group" aria-label="Filters">
     <input class="mx-search" type="search" placeholder="Search models" aria-label="Search models" data-f="q">
@@ -139,8 +141,14 @@ permalink: /models/
 .mx-table .mx-name a, .mx-cmp-name a { color: inherit; text-decoration: none; }
 .mx-table .mx-name a:hover, .mx-cmp-name a:hover { text-decoration: underline; }
 .mx-h { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 .75rem; }
-.mx-work { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem 1rem; padding: 1rem 1.1rem 1.1rem; border: 1px solid var(--hairline); border-radius: 12px; background: var(--bg-elevated); margin-bottom: 1rem; }
-.mx-work .mx-h { grid-column: 1 / -1; margin: 0; }
+.mx-work { padding: 1rem 1.1rem 1.1rem; border: 1px solid var(--hairline); border-radius: 12px; background: var(--bg-elevated); margin-bottom: 1rem; }
+.mx-work summary { list-style: none; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; cursor: pointer; }
+.mx-work summary::-webkit-details-marker { display: none; }
+.mx-work .mx-h { margin: 0; }
+.mx-work-sum { color: var(--text-muted); font-size: .85rem; font-variant-numeric: tabular-nums; text-align: right; }
+.mx-work[open] .mx-work-sum { display: none; }
+.mx-work-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem 1rem; margin-top: .75rem; }
+.mx-tray[hidden] { display: none; }
 .mx-num { display: flex; flex-direction: column; gap: .35rem; font-size: .85rem; color: var(--text-muted); min-width: 0; }
 .mx-num input[type=number] { font: inherit; font-size: 1rem; color: var(--text); background: var(--bg); border: 1px solid var(--hairline); border-radius: 8px; padding: .45rem .6rem; width: 100%; box-sizing: border-box; font-variant-numeric: tabular-nums; }
 .mx-range { display: flex; align-items: center; gap: .6rem; height: 2.3rem; }
@@ -260,13 +268,35 @@ permalink: /models/
 .mx-sources p { margin: 0 0 .75rem; }
 .mx-visually { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 760px) {
-  .mx { padding-top: 1.5rem; }
+  .mx { padding-top: 1.25rem; }
   .mx-head h1 { font-size: 2rem; }
-  .mx-work { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mx-work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mx-work { padding: .75rem .9rem; }
+  .mx-work:not([open]) .mx-work-sum::after { content: " · Edit"; color: var(--accent-strong); }
+  .mx-lead { display: none; }
+  .mx-head h1 { margin-bottom: .2rem; }
+  .mx-work .mx-h { white-space: nowrap; }
+  .mx-work summary { gap: .6rem; }
+  .mx-work-sum { white-space: nowrap; font-size: .78rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .mx-bar { flex-wrap: nowrap; overflow-x: auto; margin: 0 -1.25rem .75rem; padding: 0 1.25rem .25rem; scrollbar-width: none; }
+  .mx-bar::-webkit-scrollbar { display: none; }
+  .mx-bar > * { flex: none; }
+  .mx-bar .mx-count { display: none; }
+  .mx-legend { display: none; }
+  .mx-stamp { margin-bottom: 1.25rem; }
+  .mx-new { margin-bottom: 1rem; }
+  .mx-new-row { grid-auto-columns: minmax(10.5rem, 46%); }
+  .mx-new-row a { padding: .55rem .7rem; }
+  .mx-new-row b { font-size: .875rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mx-new-row .mx-new-p { display: none; }
+  .mx-filters { flex-wrap: nowrap; overflow-x: auto; margin: 0 -1.25rem 1rem; padding: 0 1.25rem .25rem; scrollbar-width: none; }
+  .mx-filters::-webkit-scrollbar { display: none; }
+  .mx-filters > * { flex: none; }
+  .mx-search { min-width: 11rem; max-width: none; }
   .mx-count { margin-left: 0; width: 100%; }
   .mx-cmp { grid-template-columns: 6.5rem repeat(var(--n), minmax(0, 1fr)); font-size: .8rem; }
   .mx-cmp > div { padding: .5rem .5rem; }
-  .mx-labs-list { grid-template-columns: max-content; }
+  .mx-labs-list { position: fixed; top: 22vh; left: 1rem; right: 1rem; max-height: 56vh; overflow-y: auto; grid-template-columns: 1fr 1fr; z-index: 30; }
   .mx-tray-list span { display: none; }
   .mx-tray-n { display: inline !important; }
   .mx-bar-row { flex-direction: column-reverse; align-items: stretch; gap: .3rem; }
@@ -399,6 +429,7 @@ permalink: /models/
     $("[data-sortbox]").hidden = state.view !== "cards";
     ["in", "out", "cache", "runs"].forEach(function (k) { $("[data-w=" + k + "]").value = state.w[k]; });
     $("[data-w-out=cache]").textContent = state.w.cache + "%";
+    $("[data-work-sum]").textContent = tokens(state.w.in) + " in, " + tokens(state.w.out) + " out, " + state.w.runs.toLocaleString("en-US") + " a month";
     $$("[data-labs-list] input").forEach(function (i) { i.checked = state.labs.indexOf(i.value) >= 0; });
     $("[data-labs-count]").textContent = state.labs.length ? "(" + state.labs.length + ")" : "";
   }
@@ -697,6 +728,7 @@ permalink: /models/
       return '<label><input type="checkbox" value="' + esc(k) + '"> ' + esc(labs[k].name) + " <small>" + labs[k].n + "</small></label>";
     }).join("");
     load();
+    if (matchMedia("(max-width: 760px)").matches) $("[data-work]").removeAttribute("open");
 
     var typing;
     $("[data-f=q]").addEventListener("input", function (e) { clearTimeout(typing); typing = setTimeout(function () { state.q = e.target.value; render(); }, 120); });
