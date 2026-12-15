@@ -71,6 +71,7 @@ Docs used:
 `site/ar/explain/coding-agent.njk` translates the same 14 slides into Arabic. It
 makes no claim the English slides do not make, so the rows above cover it. The
 translation was written by Claude on 2026-12-12 and is not yet reviewed by
-Aymen. Technical terms stay in English: harness, hook, `npm test`, `CLAUDE.md`,
-CI, git, subagents. "Code" is الكود, the word developers say, not الشيفرة
+Aymen. Technical terms follow the term table in `.claude/skills/translating/SKILL.md` (2026-12-14): the Arabic word, with the English in brackets on first use. Here that gives وكيل فرعي for subagent. harness, hook, `npm test`,
+`CLAUDE.md`, CI and git stay in English, and so does the link title "subagents"
+under "Read further". "Code" is الكود, the word developers say, not الشيفرة
 (Aymen, 2026-12-12).

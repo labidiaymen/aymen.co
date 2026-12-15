@@ -47,8 +47,8 @@ which the provider runs, are left out. The names in the drawings
 `site/ar/explain/tool-calling.njk` translates the same 10 slides into Arabic. It
 makes no claim the English slides do not make, so the rows above cover it. The
 translation was written by Claude on 2026-12-12 and is not yet reviewed by
-Aymen. Technical terms stay in English: API, prompt, JSON, JSON Schema, tokens,
-strict, and the code identifiers in the drawings (`get_weather`, `tool_use`,
+Aymen. Technical terms follow the term table in `.claude/skills/translating/SKILL.md` (2026-12-14): the Arabic word, with the English in brackets on first use. Here that gives مخطط (JSON Schema) and الوضع الصارم (strict).
+API, prompt, JSON, tokens, and the code identifiers in the drawings (`get_weather`, `tool_use`,
 `tool_result`, `stop_reason`, `is_error`, the JSON keys and the `toolu_` ids).
 The link titles under "Read further" and the document titles in the last
 drawing stay in English, as they are the titles of the pages they link to.

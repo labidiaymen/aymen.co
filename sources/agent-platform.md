@@ -24,5 +24,5 @@ stand for the others and name nothing.
 `site/ar/explain/agent-platform.njk` translates the same 12 slides into Arabic.
 It makes no claim the English slides do not make, so the notes above cover it.
 The translation was written by Claude on 2026-12-12 and is not yet reviewed by
-Aymen. Technical terms follow the term table in `.claude/skills/translating/SKILL.md` (2026-12-14): the Arabic word, with the English in brackets on first use. Here that gives سير العمل, الحاوية, and «نموذج أ / ب» in the drawing for slide 6, in the drawings too. skill, issue, MCP server, MCP client and commit stay in English. Agent is وكيل and node is عقدة, as in the coding agent explainer.
+Aymen. Technical terms follow the term table in `.claude/skills/translating/SKILL.md` (2026-12-14): the Arabic word, with the English in brackets on first use. Here that gives سير العمل, الحاوية, and «نموذج أ / ب» in the drawing for slide 6, in the drawings too, and خادم MCP and عميل MCP for MCP server and MCP client. skill, issue and commit stay in English. Agent is وكيل and node is عقدة, as in the coding agent explainer.
 "Code" is الكود, the word developers say, not الشيفرة (Aymen, 2026-12-12).

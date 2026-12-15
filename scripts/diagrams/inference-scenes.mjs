@@ -26,7 +26,7 @@ const box = (x, y, w, h, cls = "") =>
 // The Arabic page reuses the drawings with its own labels. The example words
 // stay in English. A label that mixes Arabic and Latin is wrapped in an RTL
 // isolate (&#x2067; ... &#x2069;), because the scenes are laid out left to right.
-const AR = process.argv.includes("--ar") ? {"one token": "&#x2067;token واحد&#x2069;", "two tokens": "&#x2067;اثنان من الـ tokens&#x2069;", "reads all": "يقرأ الكل", "model": "النموذج", "next token": "&#x2067;الـ token التالي&#x2069;", "all at once": "دفعة واحدة", "reads": "يقرأ", "you wait": "تنتظر", "first token": "&#x2067;أول token&#x2069;", "GPU memory": "&#x2067;ذاكرة الـ GPU&#x2069;", "keeps": "يحفظ", "one GPU": "&#x2067;GPU واحد&#x2069;", "done": "انتهى", "new": "جديد", "each call to the model": "كل استدعاء للنموذج", "reused": "يُستعاد", "the model": "النموذج", "the cache": "KV cache"} : {};
+const AR = process.argv.includes("--ar") ? {"one token": "&#x2067;token واحد&#x2069;", "two tokens": "&#x2067;اثنان من الـ tokens&#x2069;", "reads all": "يقرأ الكل", "model": "النموذج", "next token": "&#x2067;الـ token التالي&#x2069;", "all at once": "دفعة واحدة", "reads": "يقرأ", "you wait": "تنتظر", "first token": "&#x2067;أول token&#x2069;", "GPU memory": "&#x2067;ذاكرة الـ GPU&#x2069;", "keeps": "يحفظ", "one GPU": "&#x2067;GPU واحد&#x2069;", "done": "انتهى", "new": "جديد", "each call to the model": "كل استدعاء للنموذج", "reused": "يُستعاد", "the model": "النموذج", "the cache": "KV cache", "batching": ["المعالجة", "على دفعات"]} : {};
 const tx = (x, y, s, cls = "dg-label", a = "middle") => (s = AR[s] ?? s, `<text class="${cls}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`);
 function head(x, y, dx, dy, cls = "dg-line") {
   const len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, s = 7, w = 5;
@@ -159,17 +159,23 @@ scenes.push(
   );
 }
 
-// 8. Read further: the papers behind the slides.
+// 8. Read further: the papers behind the slides, and the prompt caching docs.
 {
-  const paper = (x, y, name, sub, d) => at(d,
-    box(x, y, 104, 128) + `<path class="dg-line" d="M${x + 80},${y} L${x + 104},${y + 24}"/>` +
-    line(x + 14, y + 72, x + 90, y + 72, "dg-line dg-ghost") + line(x + 14, y + 88, x + 80, y + 88, "dg-line dg-ghost") +
-    line(x + 14, y + 104, x + 86, y + 104, "dg-line dg-ghost") +
-    tx(x + 52, y + 36, name) + tx(x + 52, y + 54, sub, "dg-sub"));
+  // A sub-label the Arabic map splits over two lines comes as an array.
+  const paper = (x, y, name, sub, d) => {
+    const s = AR[sub] ?? sub;
+    return at(d,
+      box(x, y, 90, 128) + `<path class="dg-line" d="M${x + 66},${y} L${x + 90},${y + 24}"/>` +
+      line(x + 12, y + 84, x + 78, y + 84, "dg-line dg-ghost") + line(x + 12, y + 100, x + 68, y + 100, "dg-line dg-ghost") +
+      line(x + 12, y + 116, x + 74, y + 116, "dg-line dg-ghost") +
+      tx(x + 45, y + 36, name) +
+      (Array.isArray(s) ? s.map((t, i) => tx(x + 45, y + 54 + i * 16, t, "dg-sub")).join("") : tx(x + 45, y + 54, s, "dg-sub")));
+  };
   scenes.push(
-    paper(20, 46, "Attention", "the model", 0) +
-    paper(148, 46, "Orca", "batching", 0.3) +
-    paper(276, 46, "vLLM", "the cache", 0.6)
+    paper(8, 46, "Attention", "the model", 0) +
+    paper(106, 46, "Orca", "batching", 0.2) +
+    paper(204, 46, "vLLM", "the cache", 0.4) +
+    paper(302, 46, "Prompt", "caching", 0.6)
   );
 }
 
