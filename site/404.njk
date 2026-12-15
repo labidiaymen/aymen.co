@@ -64,7 +64,7 @@ permalink: /404.html
       others.forEach(function (c, n) {
         var a = document.createElement("span");
         a.style.setProperty("--p", Math.min(100, c.p * 100).toFixed(1) + "%");
-        a.style.animationDelay = 120 + n * 70 + "ms";
+        a.style.animationDelay = 40 + n * 40 + "ms";
         var t = document.createElement(c.end || !c.text.trim() ? "em" : "b");
         t.textContent = shown(c);
         var i = document.createElement("i");
