@@ -3,14 +3,12 @@ layout: layouts/base.njk
 title: "Glossary"
 description: "The terms my explainers use, in English and in Arabic, each with the slide it comes from."
 permalink: /glossary/
-# Draft: built at its URL, kept out of every list until Aymen publishes it.
-unlisted: true
 translation: { url: "/ar/glossary/", lang: "ar", label: "عربي" }
 ---
 {#- The terms come from _data/glossary.json. Each definition is copied from
     the slide it links to, so the explainer's source notes cover it. The
     Arabic page at /ar/glossary/ reads the same file. #}
-<section class="container page glossary-page">
+<section class="container page glossary-page" data-pagefind-body>
   <header class="page-head">
     <h1>Glossary</h1>
     <p class="page-lead">The terms my explainers use, with the Arabic I use for them. Each definition is a sentence from a slide, and links to that slide.</p>

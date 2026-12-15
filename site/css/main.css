@@ -2417,6 +2417,9 @@ html[dir="rtl"] .lesson-steps { padding-left: 0; padding-right: 1.2rem; }
 .subscribe-btn:hover { color: var(--bg); background: var(--accent); }
 
 /* ---------- Glossary ---------- */
+.page-more { margin: 0.9rem 0 0; font-size: 0.95rem; }
+.page-more a { color: var(--accent); text-decoration: none; }
+.page-more a:hover { text-decoration: underline; }
 .glossary-page { max-width: 46rem; }
 .gl-group {
   margin: 2.6rem 0 0.4rem;
