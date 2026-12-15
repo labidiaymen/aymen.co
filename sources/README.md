@@ -47,3 +47,4 @@ cover republishing them in a public repository. `fetch.sh` downloads them and
 | How output filters for coding agents work | `output-filters.md` | https://aymen.co/explain/output-filters/ |
 | How interpreters and compilers work | `compilers.md` | https://aymen.co/explain/compilers/ |
 | How Lumen compiles TypeScript | `lumen.md` | https://aymen.co/explain/lumen/ |
+| How GraphRAG works | `graph-rag.md` | https://aymen.co/explain/graph-rag/ |
