@@ -20,12 +20,17 @@
       "url": "/explain/"
     },
     {
-      "label": "Tools",
+      "label": "Experiments",
       "children": [
         {
           "label": "Models",
           "url": "/models/",
           "note": "Prices, features and benchmark scores, side by side"
+        },
+        {
+          "label": "3D art",
+          "url": "/3d-art/",
+          "note": "Pieces in 3D that run on your graphics card"
         }
       ]
     },
