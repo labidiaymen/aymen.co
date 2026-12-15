@@ -21,6 +21,13 @@ unlisted: true
     <span class="nx-status" data-status role="status">Checking your browser…</span>
   </div>
 
+  <div class="nx-views" role="group" aria-label="View">
+    <button type="button" class="xp-btn" data-view="text" aria-pressed="true">Text</button>
+    <button type="button" class="xp-btn" data-view="3d" aria-pressed="false">3D</button>
+  </div>
+  <div class="nx-3d" data-3d hidden>
+    <p class="nx-3d-hint"><span class="long">Each column is one step, with the top choice in front. The coloured bar is the word written. Drag to turn, scroll to zoom, click a bar to see its odds.</span><span class="short">One column per step, top choice in front. Drag to turn, pinch to zoom, tap a bar for its odds.</span></p>
+  </div>
   <div class="nx-page">
     <p class="nx-text" data-text aria-live="polite"><span class="nx-empty">The answer appears here.</span></p>
     <div class="nx-key" aria-hidden="true">
@@ -47,6 +54,19 @@ unlisted: true
 .nx-row { justify-content: flex-start; }
 .nx-row [hidden] { display: none; }
 .nx-status { margin-left: auto; font-variant-numeric: tabular-nums; }
+.nx-views { display: inline-flex; gap: .3rem; margin: 0 0 .7rem; }
+.nx-views [aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.nx-3d { position: relative; height: min(62vh, 540px); margin: 0 0 .8rem; border: 1px solid var(--hairline); border-radius: 16px; background: var(--bg-elevated); overflow: hidden; }
+.nx-3d[hidden] { display: none; }
+.nx-3d-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.nx-3d-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.nx-3d-tag { position: absolute; left: 0; top: 0; font-family: var(--serif); font-size: .95rem; line-height: 1.2; color: var(--text); background: var(--bg); border: 1px solid var(--hairline); border-radius: 6px; padding: .05rem .35rem; white-space: nowrap; will-change: transform; transition: opacity .2s; }
+.nx-3d-tag.off { text-decoration: underline dashed var(--accent-strong); text-underline-offset: .2em; }
+.nx-3d-tag.br { border-color: var(--accent-strong); border-width: 2px; }
+.nx-3d-tag.sel { border-color: var(--text); border-width: 2px; z-index: 1; }
+.nx-3d-hint .short { display: none; }
+@media (max-width: 640px) { .nx-3d-hint .short { display: inline; } }
+.nx-3d-hint { position: absolute; left: .8rem; bottom: .6rem; right: .8rem; margin: 0; font-size: .75rem; color: var(--text-muted); pointer-events: none; z-index: 1; }
 .nx-page { border: 1px solid var(--hairline); border-radius: 16px; background: var(--bg-elevated); padding: 1.4rem 1.5rem 1rem; }
 .nx-text { color: var(--text); font-family: var(--serif); font-size: 1.45rem; line-height: 1.75; margin: 0 0 1rem; min-height: 5.25em; white-space: pre-wrap; overflow-wrap: anywhere; }
 .nx-empty { color: var(--text-muted); }
@@ -86,6 +106,9 @@ unlisted: true
   .nx-go { width: 100%; }
   .nx-status { margin-left: 0; width: 100%; }
   .nx-page { padding: 1rem 1.1rem .8rem; }
+  .nx-3d { height: 380px; }
+  .nx-3d-hint .long { display: none; }
+  .nx-3d-tag { font-size: .85rem; }
   .nx-text { font-size: 1.25rem; line-height: 1.7; }
   .nx-panel { padding: .85rem .9rem; }
   .nx-choices button { grid-template-columns: minmax(4.5rem, 7rem) 1fr 3.3rem; gap: .5rem; padding: .45rem .4rem; }
@@ -98,6 +121,7 @@ unlisted: true
   const go = $("[data-go]"), textEl = $("[data-text]"), panel = $("[data-panel]"), status = $("[data-status]"), back = $("[data-back]");
   const pct = (p) => (p == null ? "?" : p >= 0.995 ? Math.round(p * 100) + "%" : (p * 100).toFixed(1) + "%");
   const shown = (t) => (t === "\n" ? "a new line" : t.trim() === "" ? "a space" : t.trim());
+  const said = (c) => (c.end ? "to stop" : shown(c.text));
   let gpu = { webgpu: false }, model = null, loading = false;
   let steps = [], history = [], run = null, selected = -1, speed = "";
 
@@ -135,15 +159,34 @@ unlisted: true
     steps.forEach((s, i) => { if (!s.end) textEl.appendChild(tokenEl(s, i)); });
     if (run) caret();
     mark();
+    if (view3d) view3d.set(steps);
   }
   function caret() { const c = document.createElement("span"); c.className = "caret"; textEl.appendChild(c); }
   function append(s, i) {
     textEl.querySelector(".nx-empty")?.remove();
     textEl.querySelector(".caret")?.remove();
+    if (view3d) view3d.push(s);
     if (!s.end) { const f = tokenEl(s, i); f.querySelector?.(".tk")?.classList.add("new"); textEl.appendChild(f); }
     caret();
   }
-  function mark() { textEl.querySelectorAll(".tk").forEach((b) => b.classList.toggle("sel", +b.dataset.i === selected)); }
+  function mark() {
+    textEl.querySelectorAll(".tk").forEach((b) => b.classList.toggle("sel", +b.dataset.i === selected));
+    if (view3d) view3d.select(selected);
+  }
+
+  // The 3D view loads three.js only when it is opened.
+  let view3d = null, loading3d = null;
+  const host3d = $("[data-3d]");
+  async function show3d(on) {
+    document.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.view === "3d") === on)));
+    host3d.hidden = !on;
+    if (!on) { view3d && view3d.pause(true); return; }
+    if (!view3d) {
+      loading3d ||= import("/js/experiments/next-token-3d.js").then((m) => { view3d = m.field(host3d, { k: 6, onPick: (i) => open(i) }); view3d.set(steps); view3d.select(selected); });
+      try { await loading3d; } catch (e) { fail(e); }
+    } else view3d.pause(false);
+  }
+  document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => show3d(b.dataset.view === "3d")));
 
   // The panel: what the model could have written at one step.
   function open(i) {
@@ -152,10 +195,10 @@ unlisted: true
     const top = s.top[0];
     const head = $("[data-panel-head]");
     head.textContent = "";
-    const q = (t) => { const e = document.createElement("q"); e.textContent = shown(t); return e; };
+    const q = (c) => { const e = document.createElement(c.end ? "span" : "q"); e.textContent = said(c); return e; };
     const who = s.branch ? "You picked " : "The model picked ";
-    if (s.rank === 0) head.append(who, q(s.text), " at " + pct(s.p) + ", its top choice.");
-    else head.append(who, q(s.text), " at " + pct(s.p) + ". Its top choice was ", q(top.text), " at " + pct(top.p) + ".");
+    if (s.rank === 0) head.append(who, q(s), " at " + pct(s.p) + ", its top choice.");
+    else head.append(who, q(s), " at " + pct(s.p) + ". Its top choice was ", q(top), " at " + pct(top.p) + ".");
     const list = $("[data-choices]");
     list.textContent = "";
     const rows = s.rank === -1 ? [...s.top, { id: s.id, p: s.p, text: s.text, end: s.end }] : s.top;
