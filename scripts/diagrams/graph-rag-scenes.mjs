@@ -4,9 +4,11 @@
 // Same grammar as the other course scenes: parts carry class "sa" (fade in) or
 // "sd" (draw the stroke) with a --d delay, and play when the lesson script marks
 // the scene "is-on". Seeded, so re-running prints byte-identical output.
-// English only for now. An Arabic page would add its labels to AR.
+// The Arabic page reuses the drawings with its own labels. The scenes are laid
+// out left to right, so a label that mixes Arabic and Latin is wrapped in a
+// right-to-left isolate to keep its word order.
 let seed = 20261215;
-const AR = process.argv.includes("--ar") ? {} : {};
+const AR = process.argv.includes("--ar") ? {"main themes?": "أهم الموضوعات؟", "vector RAG": "&#x2067;RAG بالمتجهات&#x2069;", "a few closest chunks": "أقرب بضعة مقاطع", "the answer": "الإجابة", "spread across all of them": "موزّعة عليها كلها", "NeoChip was": "استحوذت", "acquired by": "Quantum Systems", "chunk": "مقطع", "model": "النموذج", "acquired": "استحواذ", "entities and relationships, each described": "كيانات وعلاقات، ولكل منها وصف", "one node": "عقدة واحدة", "reported often": "تتكرّر كثيرًا", "community": "مجتمع", "split again": "تقسيم من جديد", "the whole collection": "المجموعة كلها", "one small cluster each, written first": "كلٌّ عن مجموعة عُقد صغيرة، ويُكتب أولًا", "answer": "إجابة", "score 80": "&#x2067;الدرجة 80&#x2069;", "score 45": "&#x2067;الدرجة 45&#x2069;", "score 0": "&#x2067;الدرجة 0&#x2069;", "score 60": "&#x2067;الدرجة 60&#x2069;", "final answer": "الإجابة النهائية", "entities": "الكيانات", "relations": "العلاقات", "reports": "التقارير", "chunks": "المقاطع", "one call per chunk": "استدعاء واحد لكل مقطع", "reports read per question": "ما يُقرأ لكل سؤال", "top": "الأعلى", "bottom": "الأسفل", "a few passages": "بضعة مقاطع", "model only at question time": "النموذج وقت السؤال فقط", "paper": "ورقة بحثية", "docs": "توثيق"} : {};
 const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
 const j = (n = 2) => (rnd() - 0.5) * n * 2;
 const r1 = (n) => Math.round(n * 10) / 10;
@@ -90,7 +92,7 @@ const scenes = [];
 scenes.push(
   at(0, box(14, 64, 122, 92) + `<path class="dg-line" d="M124,64 L136,76"/>` +
     tx(24, 92, "NeoChip was", "dg-sub", "start") + tx(24, 112, "acquired by", "dg-sub", "start") +
-    tx(24, 132, "Quantum Systems", "dg-sub", "start") + tx(75, 178, "chunk", "dg-sub")) +
+    tx(24, 132, AR.chunk ? "&#x2067;على NeoChip&#x2069;" : "Quantum Systems", "dg-sub", "start") + tx(75, 178, "chunk", "dg-sub")) +
   at(0.5, arrow(140, 110, 166, 110) + node(170, 88, 70, 44, "model")) +
   at(1.0, arrow(244, 110, 266, 110)) +
   at(1.3, ent(300, 64, 7, "dg-human") + tx(300, 46, "NeoChip", "dg-sub dg-human-text")) +
@@ -131,7 +133,7 @@ scenes.push(
   s += at(1.2, loop(72, 106, 50, 48) + loop(214, 66, 50, 38) + loop(320, 170, 62, 48));
   s += at(1.8, loop(296, 172, 30, 34, "dg-line") + loop(348, 176, 24, 34, "dg-line"));
   s += at(1.4, tx(72, 178, "community", "dg-sub dg-human-text"));
-  s += at(2.1, tx(320, 236, "split again", "dg-sub"));
+  s += at(2.1, tx(320, AR.chunk ? 230 : 236, "split again", "dg-sub"));
   scenes.push(s);
 }
 
