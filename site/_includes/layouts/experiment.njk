@@ -1,0 +1,35 @@
+---
+layout: layouts/base.njk
+---
+{#- One experiment: a short header, the stage, and a line on how it works.
+    Each page carries its own script and needs no library. #}
+<section class="xp" data-pagefind-body>
+  <header class="xp-head">
+    <p class="xp-back"><a href="/experiments/">← Experiments</a></p>
+    <h1>{{ title }}</h1>
+    <p class="xp-lede">{{ lede }}</p>
+  </header>
+  <div class="xp-stage">
+{{ content | safe }}
+  </div>
+  {%- if how %}
+  <p class="xp-how">{{ how | safe }}</p>
+  {%- endif %}
+</section>
+<style>
+.xp { max-width: 64rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+.xp a { color: var(--accent-strong); }
+.xp-back { font-size: .875rem; margin: 0 0 1.5rem; }
+.xp-back a { text-decoration: none; }
+.xp-head h1 { font-family: var(--serif); font-weight: 500; font-size: 2.3rem; margin: 0 0 .5rem; }
+.xp-lede { font-size: 1.05rem; line-height: 1.55; max-width: 42rem; margin: 0 0 1.5rem; }
+.xp-stage { position: relative; }
+.xp-canvas { display: block; width: 100%; border: 1px solid var(--hairline); border-radius: 16px; background: var(--bg-elevated); touch-action: none; }
+.xp-how { color: var(--text-muted); font-size: .875rem; line-height: 1.6; max-width: 42rem; margin: 1rem 0 0; }
+.xp-row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: 0 0 .9rem; font-size: .875rem; color: var(--text-muted); }
+.xp-row input[type=text] { font: inherit; font-size: 1rem; color: var(--text); background: var(--bg-elevated); border: 1px solid var(--hairline); border-radius: 999px; padding: .45rem .9rem; min-width: 12rem; }
+.xp-row input[type=range] { accent-color: var(--accent); }
+.xp-btn { font: inherit; font-size: .85rem; color: var(--text); background: var(--bg-elevated); border: 1px solid var(--hairline); border-radius: 999px; padding: .4rem .85rem; cursor: pointer; }
+.xp-btn:hover { border-color: var(--dots); }
+@media (max-width: 640px) { .xp-head h1 { font-size: 1.9rem; } }
+</style>

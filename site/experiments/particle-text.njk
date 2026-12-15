@@ -1,0 +1,89 @@
+---
+layout: layouts/experiment.njk
+title: "Words made of particles"
+lede: "Type a word and it is drawn in thousands of dots. Move your pointer through them and they scatter, then find their way back."
+how: "The word is drawn once on a hidden canvas, and each filled pixel on a grid becomes a dot with a home position. The pointer pushes dots away, and a spring pulls each one back home, with some friction so it settles."
+description: "Type a word, and it turns into dots that scatter from your pointer and spring back."
+permalink: /experiments/particle-text/
+tags: experiment
+expOrder: 3
+unlisted: true
+---
+<div class="xp-row">
+  <input type="text" value="agents" maxlength="14" aria-label="Word to draw" data-word>
+  <button type="button" class="xp-btn" data-burst>Scatter</button>
+</div>
+<canvas class="xp-canvas" data-pt height="420" aria-label="The word you typed, drawn in moving dots"></canvas>
+<script>
+(function () {
+  "use strict";
+  var cv = document.querySelector("[data-pt]"), ctx = cv.getContext("2d");
+  var input = document.querySelector("[data-word]");
+  var css = getComputedStyle(document.documentElement);
+  var col = function (n) { return css.getPropertyValue(n).trim(); };
+  var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var dpr = Math.max(1, window.devicePixelRatio || 1), W = 0, H = 0, dots = [];
+  var mouse = { x: -1e4, y: -1e4, on: false };
+
+  function size() {
+    W = cv.clientWidth; H = Math.round(Math.max(300, Math.min(460, W * .45)));
+    cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function build() {
+    var word = (input.value || " ").trim() || " ";
+    var off = document.createElement("canvas"); off.width = W; off.height = H;
+    var o = off.getContext("2d");
+    var fs = Math.min(H * .62, W * 1.5 / Math.max(3, word.length));
+    o.font = "700 " + fs + "px " + col("--sans");
+    o.textAlign = "center"; o.textBaseline = "middle"; o.fillStyle = "#000";
+    o.fillText(word, W / 2, H / 2 + fs * .04);
+    var img = o.getImageData(0, 0, W, H).data;
+    var gap = W < 600 ? 4 : 5, next = [];
+    for (var y = 0; y < H; y += gap) for (var x = 0; x < W; x += gap) {
+      if (img[(y * W + x) * 4 + 3] > 128) next.push({ hx: x, hy: y });
+    }
+    // Keep existing dots where they are, so a new word morphs from the old one.
+    next.forEach(function (n, i) {
+      var d = dots[i] || { x: Math.random() * W, y: Math.random() * H, vx: 0, vy: 0 };
+      d.hx = n.hx; d.hy = n.hy; d.t = Math.random(); next[i] = d;
+    });
+    dots = next;
+  }
+  function frame() {
+    var text = col("--text"), acc = col("--accent");
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < dots.length; i++) {
+      var d = dots[i];
+      var dx = d.x - mouse.x, dy = d.y - mouse.y, d2 = dx * dx + dy * dy, R = 90;
+      if (d2 < R * R) {
+        var dist = Math.sqrt(d2) || 1, f = (R - dist) / R * 5;
+        d.vx += dx / dist * f; d.vy += dy / dist * f;
+      }
+      d.vx += (d.hx - d.x) * .045; d.vy += (d.hy - d.y) * .045;
+      d.vx *= .84; d.vy *= .84;
+      d.x += d.vx; d.y += d.vy;
+      var speed = Math.abs(d.vx) + Math.abs(d.vy);
+      ctx.fillStyle = speed > 1.2 ? acc : text;
+      ctx.globalAlpha = .55 + .45 * Math.min(1, speed / 3 + d.t * .4);
+      ctx.fillRect(d.x - 1.2, d.y - 1.2, 2.4, 2.4);
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(frame);
+  }
+  function pos(e) { var r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; }
+  cv.addEventListener("pointermove", pos);
+  cv.addEventListener("pointerdown", pos);
+  cv.addEventListener("pointerleave", function () { mouse.x = mouse.y = -1e4; });
+  cv.addEventListener("pointerup", function (e) { if (e.pointerType !== "mouse") mouse.x = mouse.y = -1e4; });
+  document.querySelector("[data-burst]").addEventListener("click", function () {
+    dots.forEach(function (d) { var a = Math.random() * Math.PI * 2, s = 8 + Math.random() * 18; d.vx += Math.cos(a) * s; d.vy += Math.sin(a) * s; });
+  });
+  var t;
+  input.addEventListener("input", function () { clearTimeout(t); t = setTimeout(build, 150); });
+  window.addEventListener("resize", function () { size(); build(); });
+  size(); build();
+  if (still) dots.forEach(function (d) { d.x = d.hx; d.y = d.hy; });
+  frame();
+})();
+</script>
