@@ -20,6 +20,7 @@ with each release, so check them again before editing a slide.
 - NIB: Wikipedia, Nibble. https://en.wikipedia.org/wiki/Nibble
 - QSP: Wikipedia, Quantization (signal processing). https://en.wikipedia.org/wiki/Quantization_(signal_processing)
 - BF16: Kurtic et al., "Give Me BF16 or Give Me Death"? Accuracy-Performance Trade-Offs in LLM Quantization. https://arxiv.org/abs/2411.02355
+- QHR: Liu et al., Quantization Hurts Reasoning? An Empirical Study on Quantized Reasoning Models. https://arxiv.org/abs/2504.04823
 - SQ also from the full paper, Figure 2 caption: https://arxiv.org/html/2211.10438
 
 | # | Slide | Claim | Source | Passage |
@@ -51,7 +52,7 @@ with each release, so check them again before editing a slide.
 | 9 | Check the quality | Compare the quantized model with the original, with perplexity and KL divergence. | QZ | "accuracy loss which is usually measured in Perplexity (ppl) and/or Kullback–Leibler Divergence (kld)." |
 | 9 | Check the quality | Perplexity: how well the model predicts the text. | PPL | "Perplexity measures how well the model can predict the next token with lower values being better." / "the perplexity of base models is used primarily to judge the quality loss from e.g. quantized models vs. FP16." |
 | 9 | Check the quality | KL divergence: how far the two models' predictions differ. | PPL | "This is a measure of how similar the FP16 and the quantized logit distributions are with a value of 0 indicating that the distribution are the same." |
-| 9 | Check the quality | A quantized model is a different model. How much it loses depends on the task. | **ours**, close to BF16 | The BF16 passage is about choosing a format for a workload, not about accuracy loss by task, so it does not carry this line on its own: "evaluating FP8, INT8, and INT4 quantization across academic benchmarks and real-world tasks" / "For mixed workloads, the optimal choice depends on the specific use case." Marked **ours** on 2026-12-14. Needs Aymen's approval. |
+| 9 | Check the quality | A quantized model is a different model. How much it loses depends on the task. | QHR, BF16 | QHR abstract: "We further identify model size, model origin, and task difficulty as critical determinants of performance." BF16, p5: "The lowest task recovery occurs on TruthfulQA, reaching 96.88% for W4A16-INT at 8B" against "a competitive 99.36%" on average. Sourced on 2026-12-15. "A quantized model is a different model" is **ours**. |
 
 Every line is sourced. The six lines first marked **ours** were sourced on 2026-12-12 (ACC, NIB, QSP, SQ, OPT, BF16).
 

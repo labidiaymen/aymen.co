@@ -13,7 +13,7 @@ Page: `site/explain/embeddings.njk`. Drawings: `scripts/diagrams/embedding-scene
 | 5 | Search by meaning | Embed documents once, embed the question, return the closest. | rag.pdf, p1 | "the non-parametric memory is a dense vector index of Wikipedia, accessed with a pre-trained neural retriever." |
 | 5 | Search by meaning | "cancel my plan" finds "ending your subscription". | **ours** | Illustration, not from a source. |
 | 6 | Retrieval for agents | Retrieve passages and add them to the prompt. The pattern is called retrieval-augmented generation. | rag.pdf, p1 | "We introduce RAG models where the parametric memory is a pre-trained seq2seq model and the non-parametric memory is a dense vector index of Wikipedia" |
-| 7 | Limits | Vectors from two models cannot be compared. Changing the model means embedding again. | **ours** | General knowledge, no source here. |
+| 7 | Limits | Vectors from two models cannot be compared. Changing the model means embedding again. | https://www.mongodb.com/docs/voyageai/tutorials/migrate-embedding-model/ ; https://qdrant.tech/documentation/tutorials-operations/embedding-model-migration/ | "Embeddings that different models generate aren't comparable, so a migration involves more than changing a model name. Always regenerate the embeddings for your entire corpus with the successor model" / "Switching models requires re-embedding all vectors in your collection". The MongoDB page names one exception: the voyage-4 models share one space. Read on 2026-12-15. |
 | 7 | Limits | "An embedding finds what is close. It does not know what is true." | **ours** | Closing line. Needs Aymen's approval. |
 | 8 | Read further | Links to the four papers above. | | |
 

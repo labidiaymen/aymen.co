@@ -24,6 +24,7 @@ Docs used:
 - XSM: https://code.claude.com/docs/en/cross-session-messaging
 - COMPACT: https://platform.claude.com/docs/en/build-with-claude/compaction
 - SDK: https://code.claude.com/docs/en/agent-sdk/agent-loop
+- COSTS: https://code.claude.com/docs/en/costs (Why usage climbs in a long session), read on 2026-12-15
 
 | # | Slide | Claim | Source | Passage |
 |---|---|---|---|---|
@@ -46,7 +47,7 @@ Docs used:
 | 7 | Code that always runs | Format each edited file, check and block a command before it runs. | HOOKS | "format files after edits, block commands before they execute" |
 | 8 | Waiting for a build | A long command runs in the background and returns a task ID at once. | BG | "it runs the command asynchronously and immediately returns a background task ID." |
 | 8 | Waiting for a build | The agent writes a small script that polls the status, and each new line goes back to the model. | MON | "For most watches, Claude writes a small script, runs it in the background, and receives each output line as it arrives." / "Poll a PR or CI job and report when its status changes" |
-| 8 | Waiting for a build | No model call runs while the script waits. A task can take an hour while the model works only part of it. | **ours** | Follows from the two passages above and from TOOLS: the model is called again only when a result comes back. Needs Aymen's approval. |
+| 8 | Waiting for a build | The script does the waiting, not the model. A task can take an hour while the model works only part of it. | SCHED, COSTS | SCHED: "Monitor runs a background script and streams each output line back, which avoids polling altogether and is often more token-efficient". The earlier line, "No model call runs while the script waits", was wrong and was changed on 2026-12-15. COSTS: "Background command check-ins: on some accounts, Claude checks on a background command that stops producing output while you're away from the terminal. Each check-in is a turn that sends the full context." The second sentence is **ours** and needs Aymen's approval. |
 | 9 | Timers and loops | A scheduled prompt runs again on an interval, for example every ten minutes, to check a deploy or a pull request. | SCHED | "re-run a prompt automatically on an interval within a Claude Code session. Use them to poll a deployment, babysit a PR" / "every 10 minutes" |
 | 9 | Timers and loops | It fires between turns, and waits if the agent is busy. | SCHED | "A scheduled prompt fires between your turns, not while Claude is mid-response. If Claude is busy when a task comes due, the prompt waits until the current turn ends." |
 | 10 | Subagents | Its own context window, its own instructions and tools. | SUB | "Each subagent runs in its own context window with a custom system prompt, specific tool access, and your permission rules." |
