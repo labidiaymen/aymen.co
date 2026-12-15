@@ -67,7 +67,22 @@
       <nav class="site-nav" aria-label="Main">
         {#- A course keeps only the way back to the list of courses: its own menu does the rest. #}
         {%- for item in site.nav %}
-        {%- if bodyClass != "is-course" or item.url == "/explain/" %}
+        {%- if item.children %}
+        {%- if bodyClass != "is-course" %}
+        {#- A menu with children opens a small panel. A child is current for
+            its own page and every page under it (/models/ and each model). #}
+        {%- set inMenu = false %}
+        {%- for c in item.children %}{% if page.url.startsWith(c.url) %}{% set inMenu = true %}{% endif %}{% endfor %}
+        <details class="nav-menu" data-nav-menu>
+          <summary{% if inMenu %} class="is-current"{% endif %}>{{ item.label }}<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <div class="nav-sub"{% if lang == "ar" %} dir="ltr" lang="en"{% endif %}>
+            {%- for c in item.children %}
+            <a href="{{ c.url }}"{% if page.url.startsWith(c.url) %} aria-current="page"{% endif %}><b>{{ c.label }}</b>{% if c.note %}<span>{{ c.note }}</span>{% endif %}</a>
+            {%- endfor %}
+          </div>
+        </details>
+        {%- endif %}
+        {%- elif bodyClass != "is-course" or item.url == "/explain/" %}
         {#- Notes only appears once at least one note exists #}
         {%- if item.url != "/notes/" or collections.notes.length %}
         {%- set navUrl = "/ar/explain/" if (lang == "ar" and item.url == "/explain/") else item.url %}
@@ -87,6 +102,25 @@
       </nav>
     </div>
   </header>
+  <script>
+    // Menus in the top bar: one open at a time, closed by Escape or a click elsewhere.
+    (function () {
+      var menus = document.querySelectorAll("[data-nav-menu]");
+      if (!menus.length) return;
+      menus.forEach(function (m) {
+        m.addEventListener("toggle", function () {
+          if (m.open) menus.forEach(function (o) { if (o !== m) o.open = false; });
+        });
+      });
+      document.addEventListener("click", function (e) {
+        menus.forEach(function (m) { if (m.open && !m.contains(e.target)) m.open = false; });
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape") return;
+        menus.forEach(function (m) { if (m.open) { m.open = false; m.querySelector("summary").focus(); } });
+      });
+    })();
+  </script>
 
   <main id="main">
     {{ content | safe }}

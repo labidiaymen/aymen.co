@@ -20,8 +20,14 @@
       "url": "/explain/"
     },
     {
-      "label": "Models",
-      "url": "/models/"
+      "label": "Tools",
+      "children": [
+        {
+          "label": "Models",
+          "url": "/models/",
+          "note": "Prices, features and benchmark scores, side by side"
+        }
+      ]
     },
     {
       "label": "Work",

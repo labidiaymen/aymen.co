@@ -240,6 +240,54 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .site-nav a:hover,
 .site-nav a[aria-current="page"] { color: var(--text); }
 
+/* A top-bar entry with children: a summary that opens a small panel. */
+.nav-menu { position: relative; }
+.nav-menu summary {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  user-select: none;
+}
+.nav-menu summary::-webkit-details-marker { display: none; }
+.nav-menu summary:hover,
+.nav-menu[open] summary,
+.nav-menu summary.is-current { color: var(--text); }
+.nav-menu summary svg { transition: transform 0.15s; }
+.nav-menu[open] summary svg { transform: rotate(180deg); }
+.nav-sub {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 0.75rem);
+  right: -0.75rem;
+  width: max-content;
+  max-width: min(18rem, calc(100vw - 2rem));
+  padding: 0.4rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.12);
+}
+.site-nav .nav-sub a {
+  display: block;
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+.site-nav .nav-sub a:hover,
+.site-nav .nav-sub a[aria-current="page"] { background: var(--code-bg); }
+.nav-sub b { display: block; font-weight: 600; }
+.nav-sub span { display: block; margin-top: 0.1rem; color: var(--text-muted); font-size: 0.8rem; font-weight: 400; line-height: 1.35; white-space: normal; }
+[dir="rtl"] .nav-sub { right: auto; left: -0.75rem; }
+@media (max-width: 640px) {
+  .nav-sub, [dir="rtl"] .nav-sub { position: fixed; top: 3.6rem; left: 1rem; right: 1rem; width: auto; max-width: none; }
+}
+
 .theme-toggle {
   display: grid;
   place-items: center;
@@ -1185,7 +1233,7 @@ a.lesson-btn { text-decoration: none; display: inline-block; }
   .brand-first { display: none; }
   .brand { font-size: 1.05rem; gap: 0.45rem; }
   .site-nav { gap: 0.95rem; }
-  .site-nav a { font-size: 0.85rem; }
+  .site-nav a, .site-nav summary { font-size: 0.85rem; }
   .theme-toggle { width: 1.75rem; height: 1.75rem; }
 }
 
@@ -1199,7 +1247,7 @@ a.lesson-btn { text-decoration: none; display: inline-block; }
   .post-row-title { width: 100%; }
   .post-row-meta { font-size: 0.72rem; }
   .site-nav { gap: 0.8rem; }
-  .site-nav a { font-size: 0.8rem; }
+  .site-nav a, .site-nav summary { font-size: 0.8rem; }
   .page, .post { padding-top: 2rem; }
   .footer-inner { flex-direction: column; align-items: flex-start; gap: 0.9rem; padding-top: 1.25rem; padding-bottom: 1.75rem; }
   .footer-left a, .footer-right a { min-height: 2rem; display: inline-grid; place-items: center; }
@@ -1214,7 +1262,7 @@ a.lesson-btn { text-decoration: none; display: inline-block; }
   .brand { font-size: 0.98rem; gap: 0.4rem; }
   .brand-avatar { width: 1.6rem; height: 1.6rem; }
   .site-nav { gap: 0.7rem; }
-  .site-nav a { font-size: 0.78rem; }
+  .site-nav a, .site-nav summary { font-size: 0.78rem; }
   .theme-toggle { width: 1.5rem; height: 1.5rem; }
 }
 
@@ -1225,7 +1273,7 @@ a.lesson-btn { text-decoration: none; display: inline-block; }
   .site-header .container { padding: 0 1rem; }
   .header-inner { gap: 0.6rem; }
   .site-nav { gap: 0.55rem; }
-  .site-nav a { font-size: 0.76rem; }
+  .site-nav a, .site-nav summary { font-size: 0.76rem; }
   .brand { font-size: 1rem; gap: 0.4rem; }
 }
 
@@ -1240,7 +1288,7 @@ a.lesson-btn { text-decoration: none; display: inline-block; }
    to stay inside a 320px viewport. */
 @media (max-width: 344px) {
   .site-nav { gap: 0.4rem; }
-  .site-nav a { font-size: 0.72rem; }
+  .site-nav a, .site-nav summary { font-size: 0.72rem; }
 }
 
 /* Tap-driven :hover would leave the enlarged photo stuck open on touch. */
@@ -2273,20 +2321,20 @@ html[lang="ar"] .course-art svg text { font-family: var(--sans); letter-spacing:
    carries it sets the row tighter so the name still fits. */
 @media (max-width: 480px) {
   .header-inner:has(.lang-switch) .site-nav { gap: 0.35rem; }
-  .header-inner:has(.lang-switch) .site-nav a { font-size: 0.7rem; }
+  .header-inner:has(.lang-switch) .site-nav a, .header-inner:has(.lang-switch) .site-nav summary { font-size: 0.7rem; }
 }
 @media (max-width: 344px) {
   .header-inner:has(.lang-switch) .site-nav { gap: 0.25rem; }
-  .header-inner:has(.lang-switch) .site-nav a { font-size: 0.66rem; }
+  .header-inner:has(.lang-switch) .site-nav a, .header-inner:has(.lang-switch) .site-nav summary { font-size: 0.66rem; }
   .header-inner:has(.lang-switch) .site-nav .lang-switch { padding-left: 0.4rem; padding-right: 0.4rem; }
 }
 /* Between the point where the name hides (384px) and the larger phones, six
    items and the name share the row, so the setting goes one step tighter. */
 @media (min-width: 385px) and (max-width: 400px) {
   .site-nav { gap: 0.45rem; }
-  .site-nav a { font-size: 0.74rem; }
+  .site-nav a, .site-nav summary { font-size: 0.74rem; }
   .header-inner:has(.lang-switch) .site-nav { gap: 0.3rem; }
-  .header-inner:has(.lang-switch) .site-nav a { font-size: 0.68rem; }
+  .header-inner:has(.lang-switch) .site-nav a, .header-inner:has(.lang-switch) .site-nav summary { font-size: 0.68rem; }
   .header-inner:has(.lang-switch) .site-nav .lang-switch { padding-left: 0.35rem; padding-right: 0.35rem; }
 }
 @media (max-width: 359px) {
