@@ -48,7 +48,7 @@ translation: { url: "/ar/explain/graph-rag/", lang: "ar", label: "عربي" }
       <li data-title="What vector RAG misses">
         <h2 class="lesson-step-title">What vector RAG misses</h2>
         <p>Vector RAG returns the chunks closest to the question. That works when the answer sits in a few of them, as in the <a href="/explain/rag/">RAG explainer</a>.</p>
-        <p>Some questions are about the whole collection. “What are the main themes?” is close to no chunk in particular, so search has nothing to find. GraphRAG builds a different index for these questions.</p>
+        <p>Some questions are about the whole collection. “What are the main themes?” asks for a summary of the whole collection, not for a passage to retrieve. GraphRAG builds a different index for these questions.</p>
       </li>
       <li data-title="A model reads every chunk">
         <h2 class="lesson-step-title">A model reads every chunk</h2>
@@ -58,7 +58,7 @@ translation: { url: "/ar/explain/graph-rag/", lang: "ar", label: "عربي" }
       <li data-title="The graph">
         <h2 class="lesson-step-title">The graph</h2>
         <p>The same entity turns up in many chunks. Its mentions become one node, and the model merges their descriptions into one. Each relationship becomes an edge, and the edge is heavier when many chunks report it.</p>
-        <p>A node now gathers what every document says about one entity. Facts from separate documents meet through the entities they share.</p>
+        <p>A node now gathers what every document says about one entity.</p>
       </li>
       <li data-title="Communities">
         <h2 class="lesson-step-title">Communities</h2>
