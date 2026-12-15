@@ -12,7 +12,7 @@ unlisted: true
 <section class="mx" data-mx>
   <header class="mx-head">
     <h1>Models</h1>
-    <p class="mx-lead">Set your workload and see what each model would cost you, what it can do and how it scored. Click a model to put it beside up to two others.</p>
+    <p class="mx-lead">Set your workload and see what each model would cost you, what it can do and how it scored. Pick up to three models to see them side by side.</p>
     <p class="mx-stamp" data-mx-stamp>Data pulled {{ models.pulled }}.</p>
   </header>
 
@@ -48,14 +48,28 @@ unlisted: true
 
   <div class="mx-bar">
     <div class="mx-tabs" role="tablist" aria-label="View">
-      <button type="button" role="tab" aria-selected="true" data-view="chart">Chart</button>
+      <button type="button" role="tab" aria-selected="true" data-view="cards">Cards</button>
+      <button type="button" role="tab" aria-selected="false" data-view="chart">Chart</button>
       <button type="button" role="tab" aria-selected="false" data-view="table">Table</button>
     </div>
     <label class="mx-sel"><span>Score</span><select data-f="metric"></select></label>
+    <label class="mx-sel" data-sortbox><span>Sort</span>
+      <select data-f="sort">
+        <option value="score">Best score</option>
+        <option value="released">Newest</option>
+        <option value="run">Cheapest for your workload</option>
+        <option value="context">Largest context</option>
+        <option value="name">Name</option>
+      </select>
+    </label>
     <p class="mx-count" data-count aria-live="polite"></p>
   </div>
 
-  <div class="mx-view" data-pane="chart">
+  <div class="mx-view" data-pane="cards">
+    <div class="mx-cards" data-cards></div>
+  </div>
+
+  <div class="mx-view" data-pane="chart" hidden>
     <div class="mx-chart-wrap">
       <svg class="mx-chart" data-chart role="img" aria-labelledby="mx-chart-title"><title id="mx-chart-title">Score against the cost of one run of your workload</title></svg>
       <div class="mx-tip" data-tip hidden></div>
@@ -70,6 +84,13 @@ unlisted: true
         <thead><tr data-head></tr></thead>
         <tbody data-rows></tbody>
       </table>
+    </div>
+  </div>
+
+  <div class="mx-tray" data-tray hidden>
+    <div class="mx-tray-in">
+      <span class="mx-tray-list" data-tray-list></span>
+      <a class="mx-tray-go" href="#mx-cmp-title" data-tray-go>Side by side ↓</a>
     </div>
   </div>
 
@@ -160,7 +181,44 @@ unlisted: true
 .mx-meter { display: inline-flex; align-items: center; gap: .45rem; justify-content: flex-end; }
 .mx-meter i { display: inline-block; width: 3.5rem; height: 6px; border-radius: 3px; background: var(--hairline); position: relative; overflow: hidden; }
 .mx-meter i b { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 3px; }
-.mx-compare { margin-top: 2rem; }
+.mx-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr)); gap: 1rem; }
+.mx-card { display: flex; flex-direction: column; gap: .9rem; border: 1px solid var(--hairline); border-radius: 16px; background: var(--bg-elevated); padding: 1.1rem 1.1rem 1rem; transition: border-color .15s, box-shadow .15s; }
+.mx-card:hover { border-color: var(--dots); box-shadow: 0 6px 22px rgb(0 0 0 / .06); }
+.mx-card.is-picked { border-color: var(--pick); box-shadow: 0 0 0 1px var(--pick); }
+.mx-card-head { display: grid; grid-template-columns: 2.5rem 1fr auto; gap: .75rem; align-items: start; }
+.mx-badge { width: 2.5rem; height: 2.5rem; border-radius: 10px; background: var(--code-bg); border: 1px solid var(--hairline); display: grid; place-items: center; font-weight: 600; font-size: .8rem; color: var(--text); letter-spacing: .02em; }
+.mx-card .mx-title { font-size: 1.15rem; line-height: 1.2; font-weight: 600; margin: 0; color: var(--text); overflow-wrap: anywhere; }
+.mx-card .mx-by { margin: .15rem 0 0; color: var(--text-muted); font-size: .8rem; }
+.mx-card .mx-tag { font-size: .7rem; border: 1px solid var(--hairline); border-radius: 4px; padding: 0 .3rem; margin-left: .3rem; }
+.mx-scorepill { font-size: .75rem; color: var(--text-muted); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; line-height: 1.3; }
+.mx-scorepill b { display: block; color: var(--text); font-size: .95rem; }
+.mx-prices { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.mx-k { display: block; font-size: .68rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: .2rem; }
+.mx-prices b { font-size: 1.35rem; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+.mx-prices small { color: var(--text-muted); font-size: .75rem; }
+.mx-cachehit { margin: -.5rem 0 0; color: var(--text-muted); font-size: .78rem; min-height: 1.1em; font-variant-numeric: tabular-nums; }
+.mx-specs { display: grid; grid-template-columns: auto 1fr; gap: .45rem .75rem; align-items: center; margin: 0; }
+.mx-specs dt { font-size: .68rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
+.mx-specs dd { margin: 0; display: flex; justify-content: flex-end; gap: .35rem; font-size: .85rem; color: var(--text); font-variant-numeric: tabular-nums; }
+.mx-ic { width: 18px; height: 18px; display: inline-block; color: var(--text); }
+.mx-ic.off { opacity: .22; }
+.mx-ic svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; display: block; }
+.mx-run { border-top: 1px solid var(--hairline); padding-top: .75rem; display: flex; justify-content: space-between; gap: .5rem; font-size: .85rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.mx-run b { color: var(--text); font-weight: 600; }
+.mx-pickbtn { margin-top: auto; font: inherit; font-size: .9rem; font-weight: 600; border-radius: 999px; padding: .65rem 1rem; cursor: pointer; border: 1px solid var(--text); background: var(--text); color: var(--bg); }
+.mx-pickbtn:hover { opacity: .88; }
+.mx-pickbtn[aria-pressed=true] { background: transparent; color: var(--text); border-color: var(--pick); box-shadow: inset 0 0 0 1px var(--pick); }
+.mx-legend { display: flex; flex-wrap: wrap; gap: .4rem 1rem; color: var(--text-muted); font-size: .78rem; margin: 0 0 .9rem; }
+.mx-legend span { display: inline-flex; align-items: center; gap: .3rem; }
+.mx-legend .mx-ic { width: 15px; height: 15px; color: var(--text-muted); }
+.mx-compare { margin-top: 2rem; scroll-margin-top: 5rem; }
+.mx-tray { position: sticky; bottom: 1rem; z-index: 8; display: flex; justify-content: center; margin-top: 1rem; pointer-events: none; }
+.mx-tray-in { pointer-events: auto; display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; justify-content: center; background: var(--text); color: var(--bg); border-radius: 999px; padding: .45rem .5rem .45rem 1rem; box-shadow: 0 10px 30px rgb(0 0 0 / .25); max-width: 100%; }
+.mx-tray-list { display: inline-flex; gap: .6rem; flex-wrap: wrap; font-size: .85rem; }
+.mx-tray-list span { display: inline-flex; align-items: center; gap: .35rem; }
+.mx-tray-list i { width: .6rem; height: .6rem; border-radius: 50%; background: var(--pick); display: inline-block; }
+.mx-tray-n { display: none; font-weight: 500; }
+.mx-tray-go { background: var(--bg); color: var(--text); border-radius: 999px; padding: .4rem .85rem; font-size: .85rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
 .mx-cmp-head { display: flex; align-items: baseline; justify-content: space-between; }
 .mx-cmp { display: grid; grid-template-columns: 11rem repeat(var(--n), minmax(0, 1fr)); border: 1px solid var(--hairline); border-radius: 12px; background: var(--bg-elevated); overflow: hidden; font-size: .875rem; }
 .mx-cmp > div { padding: .6rem .8rem; border-bottom: 1px solid var(--hairline); min-width: 0; font-variant-numeric: tabular-nums; }
@@ -187,6 +245,8 @@ unlisted: true
   .mx-cmp { grid-template-columns: 6.5rem repeat(var(--n), minmax(0, 1fr)); font-size: .8rem; }
   .mx-cmp > div { padding: .5rem .5rem; }
   .mx-labs-list { grid-template-columns: max-content; }
+  .mx-tray-list span { display: none; }
+  .mx-tray-n { display: inline !important; }
   .mx-bar-row { flex-direction: column-reverse; align-items: stretch; gap: .3rem; }
   .mx-bar-row span { text-align: left; }
   .mx-bar-row i { min-width: 0; flex: none; }
@@ -203,9 +263,11 @@ unlisted: true
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var SVGNS = "http://www.w3.org/2000/svg";
   var MAX = 3;
+  // Sort keys the cards offer, with their natural direction (1 = ascending).
+  var SORTS = { score: -1, released: -1, run: 1, context: -1, name: 1, input: 1, out: 1, month: 1 };
 
   var D, byId = {};
-  var state = { q: "", labs: [], tools: false, reasoning: false, open: false, scored: false, ctx: 0, metric: "eci", view: "chart", sort: "score", dir: -1, picks: [], w: { in: 10000, out: 1000, cache: 0, runs: 1000 } };
+  var state = { q: "", labs: [], tools: false, reasoning: false, open: false, scored: false, ctx: 0, metric: "eci", view: "cards", sort: "score", dir: -1, picks: [], w: { in: 10000, out: 1000, cache: 0, runs: 1000 } };
 
   // ---- formatting ----
   function money(v) {
@@ -278,7 +340,8 @@ unlisted: true
     ["tools", "reasoning", "open", "scored"].forEach(function (k) { if (state[k]) p.set(k, "1"); });
     if (state.ctx) p.set("ctx", state.ctx);
     if (state.metric !== "eci") p.set("score", state.metric);
-    if (state.view !== "chart") p.set("view", state.view);
+    if (state.view !== "cards") p.set("view", state.view);
+    if (state.sort !== "score") p.set("sort", state.sort);
     if (state.picks.length) p.set("compare", state.picks.join(","));
     var w = state.w;
     if (w.in !== 10000) p.set("in", w.in);
@@ -296,7 +359,9 @@ unlisted: true
     state.ctx = +p.get("ctx") || 0;
     state.metric = p.get("score") || "eci";
     if (!metricDef(state.metric)) state.metric = "eci";
-    state.view = p.get("view") === "table" ? "table" : "chart";
+    state.view = ["table", "chart"].indexOf(p.get("view")) >= 0 ? p.get("view") : "cards";
+    state.sort = SORTS[p.get("sort")] ? p.get("sort") : "score";
+    state.dir = SORTS[state.sort];
     state.picks = (p.get("compare") || "").split(",").filter(function (id) { return byId[id]; }).slice(0, MAX);
     ["in", "out", "cache", "runs"].forEach(function (k) { if (p.has(k) && !isNaN(+p.get(k))) state.w[k] = Math.max(0, +p.get(k)); });
     state.w.cache = Math.min(100, state.w.cache);
@@ -306,6 +371,9 @@ unlisted: true
     ["tools", "reasoning", "open", "scored"].forEach(function (k) { $("[data-f=" + k + "]").checked = state[k]; });
     $("[data-f=ctx]").value = String(state.ctx);
     $("[data-f=metric]").value = state.metric;
+    var so = $("[data-f=sort]");
+    so.value = SORTS[state.sort] ? state.sort : "";
+    $("[data-sortbox]").hidden = state.view !== "cards";
     ["in", "out", "cache", "runs"].forEach(function (k) { $("[data-w=" + k + "]").value = state.w[k]; });
     $("[data-w-out=cache]").textContent = state.w.cache + "%";
     $$("[data-labs-list] input").forEach(function (i) { i.checked = state.labs.indexOf(i.value) >= 0; });
@@ -447,14 +515,17 @@ unlisted: true
       return '<th scope="col" class="' + (c.num ? "num" : "") + '"' + (sorted ? ' aria-sort="' + (state.dir > 0 ? "ascending" : "descending") + '"' : "") + '><button type="button" data-sort="' + c.k + '">' + esc(lbl) + (sorted ? (state.dir > 0 ? " ↑" : " ↓") : "") + "</button></th>";
     }).join("");
   }
-  function table(list) {
-    head();
+  function sorted(list) {
     var col = COLS.filter(function (c) { return c.k === state.sort; })[0] || COLS[7];
-    var rows = list.slice().sort(function (a, b) {
+    return list.slice().sort(function (a, b) {
       var x = col.get(a), y = col.get(b);
       if (x < y) return -state.dir; if (x > y) return state.dir;
       return a.name.localeCompare(b.name);
     });
+  }
+  function table(list) {
+    head();
+    var rows = sorted(list);
     var top = Math.max.apply(null, rows.map(function (m) { return score(m) || 0; }).concat([state.metric === "eci" ? 1 : 0.01]));
     var bottom = state.metric === "eci" ? Math.min.apply(null, rows.map(function (m) { var v = score(m); return v == null ? Infinity : v; })) - 5 : 0;
     $("[data-rows]").innerHTML = rows.map(function (m) {
@@ -474,11 +545,57 @@ unlisted: true
     }).join("");
   }
 
+  // ---- cards ----
+  var ICONS = {
+    text: ["Text", '<path d="M4 5h16v11H9l-5 4z"/>'],
+    image: ["Images", '<rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M20 16l-5-5-9 8"/>'],
+    audio: ["Audio", '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'],
+    video: ["Video", '<rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 11l6-3v8l-6-3"/>'],
+    pdf: ["PDF", '<path d="M6 3h9l4 4v14H6zM14 3v5h5"/>'],
+    tools: ["Tool calling", '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8 7.2 20l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>'],
+    reasoning: ["Reasoning", '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>'],
+    structured: ["Structured output", '<path d="M8 4c-2 0-2 1-2 3v2c0 1-1 2-2 2 1 0 2 1 2 2v2c0 2 0 3 2 3M16 4c2 0 2 1 2 3v2c0 1 1 2 2 2-1 0-2 1-2 2v2c0 2 0 3-2 3"/>'],
+    open: ["Open weights", '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/>'],
+  };
+  function icon(k, on) {
+    var i = ICONS[k], label = (on ? "" : "No ") + (on ? i[0] : i[0].toLowerCase());
+    return '<span class="mx-ic' + (on ? "" : " off") + '" role="img" aria-label="' + label + '" title="' + label + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + i[1] + "</svg></span>";
+  }
+  function initials(lab) {
+    var w = lab.replace(/\(.*\)/, "").trim().split(/[\s.]+/).filter(Boolean);
+    return (w.length > 1 ? w[0][0] + w[1][0] : w[0].slice(0, 2)).toUpperCase();
+  }
+  function legend() {
+    return '<p class="mx-legend">' + Object.keys(ICONS).map(function (k) { return "<span>" + icon(k, true).replace(/ role="img"[^>]*title="[^"]*"/, ' aria-hidden="true"') + ICONS[k][0] + "</span>"; }).join("") + "</p>";
+  }
+  function cards(list) {
+    var def = metricDef(state.metric);
+    var box = $("[data-cards]");
+    if (!list.length) { box.innerHTML = '<p class="mx-note">No model matches these filters.</p>'; return; }
+    box.innerHTML = sorted(list).map(function (m) {
+      var s = slot(m.id), v = score(m), c = costRun(m);
+      var reads = ["text", "image", "audio", "video", "pdf"].map(function (k) { return icon(k, m.modalities.indexOf(k) >= 0); }).join("");
+      var can = ["tools", "reasoning", "structured", "open"].map(function (k) { return icon(k, m[k]); }).join("");
+      return '<article class="mx-card' + (s ? " is-picked" : "") + '"' + (s ? ' style="--pick:var(--c' + s + ')"' : "") + ">" +
+        '<header class="mx-card-head"><span class="mx-badge" aria-hidden="true">' + esc(initials(m.lab)) + "</span>" +
+        "<div><div class=\"mx-title\" role=\"heading\" aria-level=\"3\">" + esc(m.name) + '</div><p class="mx-by">by ' + esc(m.lab) + (m.beta ? '<span class="mx-tag">beta</span>' : "") + "</p></div>" +
+        '<span class="mx-scorepill">' + (v == null ? "No " + esc(def.short || "score") : "<b>" + fmtScore(v) + "</b>" + esc(def.short || def.name)) + "</span></header>" +
+        '<div class="mx-prices"><div><span class="mx-k">Input</span><b>' + price(m.input) + '</b> <small>/M</small></div><div><span class="mx-k">Output</span><b>' + price(m.out) + "</b> <small>/M</small></div></div>" +
+        '<p class="mx-cachehit">' + (m.cache != null ? price(m.cache) + " /M cached input" : "") + "</p>" +
+        '<dl class="mx-specs"><dt>Reads</dt><dd>' + reads + "</dd><dt>Can</dt><dd>" + can + "</dd><dt>Context</dt><dd>" + tokens(m.context) + "</dd><dt>Released</dt><dd>" + date(m.released) + "</dd></dl>" +
+        '<div class="mx-run"><span>Your workload</span><span><b>' + money(c) + "</b> a run, " + money(c * state.w.runs) + " a month</span></div>" +
+        '<button type="button" class="mx-pickbtn" data-pick="' + esc(m.id) + '" aria-pressed="' + (s ? "true" : "false") + '">' + (s ? "In comparison" : "Compare") + "</button></article>";
+    }).join("");
+  }
+
   // ---- comparison ----
   function compare() {
     var box = $("[data-compare]"), grid = $("[data-cmp]");
     var ms = state.picks.map(function (id) { return byId[id]; });
     box.hidden = !ms.length;
+    var tray = $("[data-tray]");
+    tray.hidden = !ms.length;
+    $("[data-tray-list]").innerHTML = '<b class="mx-tray-n">' + ms.length + " picked</b>" + ms.map(function (m, i) { return '<span style="--pick:var(--c' + (i + 1) + ')"><i></i>' + esc(m.name) + "</span>"; }).join("");
     if (!ms.length) { grid.innerHTML = ""; return; }
     grid.style.setProperty("--n", ms.length);
     var cells = function (fn, opts) {
@@ -539,7 +656,7 @@ unlisted: true
     $("[data-count]").textContent = list.length + " of " + D.models.length + " models, " + scored + " with this score";
     $$("[data-view]").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.view === state.view)); });
     $$("[data-pane]").forEach(function (p) { p.hidden = p.dataset.pane !== state.view; });
-    if (state.view === "chart") chart(list); else table(list);
+    if (state.view === "chart") chart(list); else if (state.view === "table") table(list); else cards(list);
     compare();
     syncControls();
     save();
@@ -563,6 +680,9 @@ unlisted: true
     ["tools", "reasoning", "open", "scored"].forEach(function (k) { $("[data-f=" + k + "]").addEventListener("change", function (e) { state[k] = e.target.checked; render(); }); });
     $("[data-f=ctx]").addEventListener("change", function (e) { state.ctx = +e.target.value; render(); });
     sel.addEventListener("change", function (e) { state.metric = e.target.value; render(); });
+    $("[data-f=sort]").addEventListener("change", function (e) { state.sort = e.target.value; state.dir = SORTS[state.sort]; render(); });
+    $("[data-cards]").addEventListener("click", function (e) { var b = e.target.closest("[data-pick]"); if (b) toggle(b.dataset.pick); });
+    $("[data-pane=cards]").insertAdjacentHTML("afterbegin", legend());
     $("[data-labs-list]").addEventListener("change", function () { state.labs = $$("[data-labs-list] input:checked").map(function (i) { return i.value; }); render(); });
     document.addEventListener("click", function (e) { var d = $("[data-labs]"); if (d.open && !d.contains(e.target)) d.open = false; });
     $$("[data-w]").forEach(function (i) {
@@ -584,6 +704,7 @@ unlisted: true
       toggle(tr.dataset.id);
     });
     $("[data-cmp]").addEventListener("click", function (e) { var b = e.target.closest("[data-unpick]"); if (b) toggle(b.dataset.unpick); });
+    $("[data-tray-go]").addEventListener("click", function (e) { e.preventDefault(); $("[data-compare]").scrollIntoView({ behavior: "smooth", block: "start" }); });
     $("[data-clear]").addEventListener("click", function () { state.picks = []; render(); });
     $("[data-reset]").addEventListener("click", function () {
       state.q = ""; state.labs = []; state.tools = state.reasoning = state.open = state.scored = false; state.ctx = 0;
