@@ -2,7 +2,7 @@
 layout: layouts/experiment.njk
 title: "Next token"
 lede: "A small language model writes on your device, one word at a time. Under each word are the words it could have written instead, with their odds. Tap one of them to rewrite the answer from there."
-how: "At every step the model gives each word in its vocabulary a probability, and one word is drawn at random by those odds. That is why the same question gets a different answer each time. Temperature changes the odds before the draw. A low value makes the top choice almost certain, and a high value gives the others a real chance. Choices under 1% are left out. The model is <a href=\"https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct\">SmolLM2-135M-Instruct</a> (Apache 2.0), run by <a href=\"https://huggingface.co/docs/transformers.js\">transformers.js</a> on your graphics card when the browser offers WebGPU. It downloads from Hugging Face when you press the button, and your browser keeps it for the next visit. Nothing you type leaves your device."
+how: "At every step the model gives each word in its vocabulary a probability, and one word is drawn at random by those odds. That is why the same question gets a different answer each time. Temperature changes the odds before the draw. A low value makes the top choice almost certain, and a high value gives the others a real chance. Only choices of 5% or more are shown, so the words with none under them are the ones the model was sure of. The model is <a href=\"https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct\">SmolLM2-135M-Instruct</a> (Apache 2.0), run by <a href=\"https://huggingface.co/docs/transformers.js\">transformers.js</a> on your graphics card when the browser offers WebGPU. It downloads from Hugging Face when you press the button, and your browser keeps it for the next visit. Nothing you type leaves your device."
 description: "Every word a small model writes, with the words it nearly wrote. Pick one and the answer changes."
 permalink: /experiments/next-token/
 tags: experiment
@@ -28,6 +28,7 @@ unlisted: true
       <span>sure to unsure</span>
       <span class="nx-key-off">not its top choice</span>
       <span class="nx-key-br">picked by you</span>
+      <span>small words: what it nearly wrote</span>
     </div>
   </div>
   <p class="nx-err" data-err hidden></p>
@@ -46,12 +47,12 @@ unlisted: true
 
 /* One step: the word written, and under it the words it could have been. */
 .st { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; }
-.st.sp { margin-left: .32em; }
+.wg { display: inline-flex; flex-wrap: nowrap; align-items: flex-start; }
+.wg.sp { margin-left: .32em; }
 .st .w { font-family: var(--serif); font-size: 1.4rem; line-height: 1.25; padding: 0 .08em; border-radius: 4px; white-space: pre;
   background: color-mix(in srgb, var(--accent) calc(var(--u) * 50%), transparent); }
 .st.off .w { text-decoration: underline dashed var(--accent-strong); text-underline-offset: .2em; text-decoration-thickness: 1.5px; }
 .st.br .w { outline: 2px solid var(--accent-strong); outline-offset: 1px; }
-.st.new .w { animation: nx-in .35s ease-out; }
 .st .alt { display: flex; flex-direction: column; gap: 1px; }
 .st .alt button { position: relative; display: flex; align-items: baseline; gap: .3em; font: inherit; font-size: .72rem; line-height: 1.35; color: var(--text-muted); background: none; border: 0; border-radius: 3px; padding: 0 .25em; cursor: pointer; text-align: left; white-space: pre; overflow: hidden; }
 .st .alt button::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p); background: color-mix(in srgb, var(--accent) 22%, transparent); border-radius: 3px; }
@@ -80,7 +81,7 @@ unlisted: true
   .st .alt button { font-size: .7rem; padding: .05em .25em; }
   .st .alt b { font-size: .85rem; }
 }
-@media (prefers-reduced-motion: reduce) { .st.new .w, .st.new .alt, .caret { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .st.new .alt, .caret { animation: none; } }
 </style>
 <script type="module">
   import { probe, sizeMB, load, write } from "/js/experiments/next-token.js";
@@ -89,7 +90,7 @@ unlisted: true
   const pct = (p) => (p == null ? "?" : p >= 0.1 ? Math.round(p * 100) + "%" : (p * 100).toFixed(1) + "%");
   const shown = (c) => (c.end ? "stop" : c.text === "\n" ? "new line" : c.text.trim() === "" ? "space" : c.text.trim());
   // How many other choices to show under a word, and the smallest worth showing.
-  const ALT = 3, MIN_P = 0.01;
+  const ALT = 3, MIN_P = 0.05;
   let gpu = { webgpu: false }, model = null, loading = false;
   let steps = [], history = [], run = null, speed = "";
 
@@ -113,7 +114,6 @@ unlisted: true
     if (s.text.includes("\n") && s.text.trim() === "") { const b = document.createElement("span"); b.className = "nx-br"; return b; }
     const el = document.createElement("span");
     el.className = "st";
-    if (/^\s/.test(s.text)) el.classList.add("sp");
     if (s.rank !== 0) el.classList.add("off");
     if (s.branch) el.classList.add("br");
     const w = document.createElement("span");
@@ -143,9 +143,21 @@ unlisted: true
     }
     return el;
   }
+  // A word and the punctuation stuck to it share one group, so a line
+  // never starts with a comma or a full stop.
+  let group = null;
+  function place(e, s) {
+    if (e.classList.contains("nx-br")) { textEl.appendChild(e); group = null; return; }
+    if (!group || /^\s/.test(s.text)) {
+      group = document.createElement("span");
+      group.className = "wg" + (/^\s/.test(s.text) ? " sp" : "");
+      textEl.appendChild(group);
+    }
+    group.appendChild(e);
+  }
   function render() {
-    textEl.textContent = "";
-    steps.forEach((s, i) => { const e = stepEl(s, i); if (e) textEl.appendChild(e); });
+    textEl.textContent = ""; group = null;
+    steps.forEach((s, i) => { const e = stepEl(s, i); if (e) place(e, s); });
     if (run) caret();
   }
   function caret() { const c = document.createElement("span"); c.className = "caret"; textEl.appendChild(c); }
@@ -153,7 +165,7 @@ unlisted: true
     textEl.querySelector(".nx-empty")?.remove();
     textEl.querySelector(".caret")?.remove();
     const e = stepEl(s, i);
-    if (e) { e.classList.add("new"); textEl.appendChild(e); }
+    if (e) { e.classList.add("new"); place(e, s); }
     caret();
   }
 
@@ -164,7 +176,7 @@ unlisted: true
     $("[data-err]").hidden = true;
     steps = prefixSteps;
     render();
-    if (!steps.length) { textEl.textContent = ""; caret(); }
+    if (!steps.length) { textEl.textContent = ""; group = null; caret(); }
     const last = steps[steps.length - 1];
     if (last && last.end) { finish(); return; }
     go.textContent = "Stop";

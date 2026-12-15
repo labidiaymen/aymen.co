@@ -17,7 +17,8 @@ permalink: /404.html
 .nf-h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .nf-run { display: flex; flex-wrap: wrap; align-items: flex-start; row-gap: .9rem; min-height: 8.5rem; margin: .4rem 0 1.2rem; }
 .nf-run .st { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; }
-.nf-run .st.sp { margin-left: .3em; }
+.nf-run .wg { display: inline-flex; flex-wrap: nowrap; align-items: flex-start; }
+.nf-run .wg.sp { margin-left: .3em; }
 .nf-run .w { font-family: var(--serif); font-size: 2.6rem; line-height: 1.15; padding: 0 .06em; border-radius: 5px; white-space: pre;
   background: color-mix(in srgb, var(--accent) calc(var(--u) * 50%), transparent); animation: nf-in .35s ease-out both; }
 .nf-run .st.off .w { text-decoration: underline dashed var(--accent-strong); text-underline-offset: .18em; text-decoration-thickness: 2px; }
@@ -50,13 +51,13 @@ permalink: /404.html
   var shown = function (c) { return c.end ? "stop" : c.text.trim() === "" ? "space" : c.text.trim(); };
   function step(s) {
     var st = document.createElement("span");
-    st.className = "st" + (/^\s/.test(s.text) ? " sp" : "") + (s.rank !== 0 ? " off" : "");
+    st.className = "st" + (s.rank !== 0 ? " off" : "");
     var w = document.createElement("span");
     w.className = "w";
     w.textContent = s.text.trim();
     w.style.setProperty("--u", (1 - s.p).toFixed(3));
     st.appendChild(w);
-    var others = s.top.filter(function (c) { return c.text !== s.text && c.p >= 0.01; }).slice(0, 3);
+    var others = s.top.filter(function (c) { return c.text !== s.text && c.p >= 0.05; }).slice(0, 3);
     if (others.length) {
       var alt = document.createElement("span");
       alt.className = "alt";
@@ -75,9 +76,19 @@ permalink: /404.html
     }
     return st;
   }
+  // A word and the punctuation stuck to it share one group.
+  var group = null;
+  function place(st, s, before) {
+    if (!group || /^\s/.test(s.text)) {
+      group = document.createElement("span");
+      group.className = "wg" + (/^\s/.test(s.text) ? " sp" : "");
+      el.insertBefore(group, before);
+    }
+    group.appendChild(st);
+  }
   var words = run.filter(function (s) { return !s.end; });
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    words.forEach(function (s) { el.appendChild(step(s)); });
+    words.forEach(function (s) { place(step(s), s, null); });
     return;
   }
   var caret = document.createElement("span");
@@ -88,7 +99,7 @@ permalink: /404.html
   function next() {
     if (n >= words.length) { setTimeout(function () { caret.remove(); }, 1600); return; }
     var s = words[n++];
-    el.insertBefore(step(s), caret);
+    place(step(s), s, caret);
     setTimeout(next, 260 + (1 - s.p) * 900);
   }
   setTimeout(next, 600);
