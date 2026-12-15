@@ -1,11 +1,14 @@
 ---
 layout: layouts/base.njk
 ---
-{#- One experiment: a short header, the stage, and a line on how it works.
+{#- One interactive page (3D art, Next token): a short header, the stage, and
+    a line on how it works. `back` in the front matter adds a link above it.
     Each page carries its own script and needs no library. #}
 <section class="xp"{% if not unlisted %} data-pagefind-body{% endif %}>
   <header class="xp-head">
-    <p class="xp-back"><a href="/experiments/">← Experiments</a></p>
+    {%- if back %}
+    <p class="xp-back"><a href="{{ back.url }}">← {{ back.label }}</a></p>
+    {%- endif %}
     <h1>{{ title }}</h1>
     <p class="xp-lede">{{ lede }}</p>
   </header>

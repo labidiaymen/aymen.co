@@ -1,20 +1,20 @@
 ---
 layout: layouts/base.njk
-title: "Experiments"
-description: "Visual experiments that run in your browser, on your own graphics card. Claude wrote the code for each one."
-permalink: /experiments/
+title: "3D art"
+description: "Art in 3D that runs in your browser, on your own graphics card. Claude wrote the code for each one."
+permalink: /3d-art/
 unlisted: true
 ---
-{#- The list is every page tagged "experiment", in expOrder. A card's picture
-    is a screenshot in public/images/experiments/<slug>.png. #}
+{#- The list is every page tagged "art", in artOrder. A card's picture is a
+    screenshot in public/images/3d-art/<slug>.png. #}
 <section class="xpl"{% if not unlisted %} data-pagefind-body{% endif %}>
-  <h1>Experiments</h1>
-  <p class="xpl-lede">Visual experiments that run in your browser, most of them on your graphics card. Claude wrote the code for each one.</p>
+  <h1>3D art</h1>
+  <p class="xpl-lede">Pieces in 3D, built with three.js. They run in your browser, on your own graphics card. Claude wrote the code for each one.</p>
   <ul class="xpl-grid">
-    {%- for x in collections.experiment | sort(false, false, "data.expOrder") %}
+    {%- for x in collections.art | sort(false, false, "data.artOrder") %}
     <li>
       <a href="{{ x.url }}">
-        <img src="/images/experiments/{{ x.fileSlug }}.png" alt="" width="1200" height="750" loading="lazy">
+        <img src="/images/3d-art/{{ x.fileSlug }}.png" alt="" width="1200" height="750" loading="lazy">
         <b>{{ x.data.title }}</b>
         <span>{{ x.data.lede }}</span>
       </a>

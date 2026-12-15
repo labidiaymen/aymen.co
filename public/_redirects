@@ -39,3 +39,13 @@
 # Model news moved onto each model page
 /models/news/ /models/ 301
 /models/news /models/ 301
+
+# Experiments split into 3D art and Next token
+/experiments/ /3d-art/ 301
+/experiments /3d-art/ 301
+/experiments/murmuration/ /3d-art/murmuration/ 301
+/experiments/murmuration /3d-art/murmuration/ 301
+/experiments/next-token/ /next-token/ 301
+/experiments/next-token /next-token/ 301
+/experiments/next-token-test/ /next-token/test/ 301
+/experiments/next-token-test /next-token/test/ 301
