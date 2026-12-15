@@ -165,17 +165,17 @@ scenes.push(
 // 9. Read further.
 {
   const paper = (x, name, sub, d) => at(d,
-    box(x, 50, 72, 118) + `<path class="dg-line" d="M${x + 56},50 L${x + 72},66"/>` +
-    line(x + 9, 118, x + 62, 118, "dg-line dg-ghost") + line(x + 9, 134, x + 50, 134, "dg-line dg-ghost") +
-    line(x + 9, 150, x + 56, 150, "dg-line dg-ghost") +
+    box(x, 50, 76, 118) + `<path class="dg-line" d="M${x + 60},50 L${x + 76},66"/>` +
+    line(x + 10, 118, x + 64, 118, "dg-line dg-ghost") + line(x + 10, 134, x + 52, 134, "dg-line dg-ghost") +
+    line(x + 10, 150, x + 58, 150, "dg-line dg-ghost") +
     // Link titles stay in English on both pages, so they skip the Arabic map.
-    [name, sub].map((s, i) => `<text class="dg-sub" x="${x + 36}" y="${86 + i * 18}" text-anchor="middle">${s}</text>`).join(""));
+    [name, sub].map((s, i) => `<text class="dg-sub" x="${x + 38}" y="${86 + i * 18}" text-anchor="middle">${s}</text>`).join(""));
   scenes.push(
-    paper(8, "How tool", "use works", 0) +
-    paper(86, "Define", "tools", 0.15) +
-    paper(164, "Handle", "tool calls", 0.3) +
+    paper(5, "How tool", "use works", 0) +
+    paper(84, "Define", "tools", 0.15) +
+    paper(163, "Handle", "tool calls", 0.3) +
     paper(242, "Strict", "tool use", 0.45) +
-    paper(320, "Function", "calling", 0.6)
+    paper(321, "Function", "calling", 0.6)
   );
 }
 
