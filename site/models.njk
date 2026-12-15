@@ -13,7 +13,7 @@ unlisted: true
   <header class="mx-head">
     <h1>Models</h1>
     <p class="mx-lead">Set your workload and see what each model would cost you, what it can do and how it scored. Pick up to three models to see them side by side.</p>
-    <p class="mx-stamp" data-mx-stamp>Data pulled {{ models.pulled }}.</p>
+    <p class="mx-stamp" data-mx-stamp>Data pulled {{ models.pulled }}. <a href="/models/news/">Model news →</a></p>
   </header>
 
   <div class="mx-work" role="group" aria-labelledby="mx-work-title">
@@ -116,6 +116,11 @@ unlisted: true
 .mx-head h1 { font-family: var(--serif); font-size: 2.4rem; font-weight: 500; margin: 0 0 .75rem; }
 .mx-lead { max-width: 44rem; color: var(--text); font-size: 1.05rem; line-height: 1.55; margin: 0 0 .5rem; }
 .mx-stamp { color: var(--text-muted); font-size: .85rem; margin: 0 0 2rem; }
+.mx-stamp a { color: var(--accent-strong); margin-left: .5rem; }
+.mx-card .mx-title a { color: inherit; text-decoration: none; }
+.mx-card .mx-title a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.mx-table .mx-name a, .mx-cmp-name a { color: inherit; text-decoration: none; }
+.mx-table .mx-name a:hover, .mx-cmp-name a:hover { text-decoration: underline; }
 .mx-h { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 .75rem; }
 .mx-work { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem 1rem; padding: 1rem 1.1rem 1.1rem; border: 1px solid var(--hairline); border-radius: 12px; background: var(--bg-elevated); margin-bottom: 1rem; }
 .mx-work .mx-h { grid-column: 1 / -1; margin: 0; }
@@ -363,6 +368,7 @@ unlisted: true
     state.sort = SORTS[p.get("sort")] ? p.get("sort") : "score";
     state.dir = SORTS[state.sort];
     state.picks = (p.get("compare") || "").split(",").filter(function (id) { return byId[id]; }).slice(0, MAX);
+    try { var sw = JSON.parse(localStorage.getItem("models-workload") || "null"); if (sw) ["in", "out", "cache", "runs"].forEach(function (k) { if (typeof sw[k] === "number") state.w[k] = sw[k]; }); } catch (e) {}
     ["in", "out", "cache", "runs"].forEach(function (k) { if (p.has(k) && !isNaN(+p.get(k))) state.w[k] = Math.max(0, +p.get(k)); });
     state.w.cache = Math.min(100, state.w.cache);
   }
@@ -534,7 +540,7 @@ unlisted: true
       var flags = (m.tools ? '<span class="mx-flag" title="Tool calling">tools</span>' : "") + (m.reasoning ? '<span class="mx-flag" title="Reasoning">reasoning</span>' : "") + (m.open ? '<span class="mx-flag" title="Open weights">open</span>' : "");
       return '<tr data-id="' + esc(m.id) + '"' + (s ? ' class="is-picked" style="--pick:var(--c' + s + ')"' : "") + ">" +
         '<td><input type="checkbox" aria-label="Compare ' + esc(m.name) + '"' + (s ? " checked" : "") + "></td>" +
-        '<td><span class="mx-name">' + esc(m.name) + '</span><span class="mx-sub">' + esc(m.lab) + ' <span class="mx-flags">' + flags + "</span></span></td>" +
+        '<td><span class="mx-name"><a href="' + esc(m.url) + '">' + esc(m.name) + '</a></span><span class="mx-sub">' + esc(m.lab) + ' <span class="mx-flags">' + flags + "</span></span></td>" +
         '<td class="mx-dim">' + date(m.released) + "</td>" +
         '<td class="num">' + tokens(m.context) + "</td>" +
         '<td class="num">' + price(m.input) + "</td>" +
@@ -578,7 +584,7 @@ unlisted: true
       var can = ["tools", "reasoning", "structured", "open"].map(function (k) { return icon(k, m[k]); }).join("");
       return '<article class="mx-card' + (s ? " is-picked" : "") + '"' + (s ? ' style="--pick:var(--c' + s + ')"' : "") + ">" +
         '<header class="mx-card-head"><span class="mx-badge" aria-hidden="true">' + esc(initials(m.lab)) + "</span>" +
-        "<div><div class=\"mx-title\" role=\"heading\" aria-level=\"3\">" + esc(m.name) + '</div><p class="mx-by">by ' + esc(m.lab) + (m.beta ? '<span class="mx-tag">beta</span>' : "") + "</p></div>" +
+        "<div><div class=\"mx-title\" role=\"heading\" aria-level=\"3\"><a href=\"" + esc(m.url) + "\">" + esc(m.name) + '</a></div><p class="mx-by">by ' + esc(m.lab) + (m.beta ? '<span class="mx-tag">beta</span>' : "") + "</p></div>" +
         '<span class="mx-scorepill">' + (v == null ? "No " + esc(def.short || "score") : "<b>" + fmtScore(v) + "</b>" + esc(def.short || def.name)) + "</span></header>" +
         '<div class="mx-prices"><div><span class="mx-k">Input</span><b>' + price(m.input) + '</b> <small>/M</small></div><div><span class="mx-k">Output</span><b>' + price(m.out) + "</b> <small>/M</small></div></div>" +
         '<p class="mx-cachehit">' + (m.cache != null ? price(m.cache) + " /M cached input" : "") + "</p>" +
@@ -613,7 +619,7 @@ unlisted: true
     var row = function (label, fn, opts) { return '<div class="k">' + label + "</div>" + cells(fn, opts); };
     var yes = function (b) { return b ? "Yes" : "No"; };
     var html = '<div class="k"></div>' + ms.map(function (m, i) {
-      return '<div class="mx-cmp-name" style="--pick:var(--c' + (i + 1) + ')"><span>' + esc(m.name) + "<small>" + esc(m.lab) + '</small></span><button type="button" class="mx-x" data-unpick="' + esc(m.id) + '" aria-label="Remove ' + esc(m.name) + '">×</button></div>';
+      return '<div class="mx-cmp-name" style="--pick:var(--c' + (i + 1) + ')"><span><a href="' + esc(m.url) + '">' + esc(m.name) + "</a><small>" + esc(m.lab) + '</small></span><button type="button" class="mx-x" data-unpick="' + esc(m.id) + '" aria-label="Remove ' + esc(m.name) + '">×</button></div>';
     }).join("");
     html += '<div class="sec">Your workload</div>';
     html += row("Per run", function (m) { return money(costRun(m)); }, { best: costRun, low: true });
@@ -689,6 +695,7 @@ unlisted: true
       i.addEventListener("input", function () {
         var v = Math.max(0, +i.value || 0);
         state.w[i.dataset.w] = i.dataset.w === "cache" ? Math.min(100, v) : v;
+        try { localStorage.setItem("models-workload", JSON.stringify(state.w)); } catch (e) {}
         render();
       });
     });

@@ -1,0 +1,72 @@
+---
+layout: layouts/base.njk
+title: "Model news"
+description: "Which labs released which models, and when their list prices changed."
+permalink: /models/news/
+unlisted: true
+---
+{#- Releases come from each model's release date in site/_data/models.json.
+    Changes come from site/_data/modelNews.json, which scripts/models/update.mjs
+    appends to on every refresh. #}
+<section class="mn">
+  <p class="mp-back"><a href="/models/">← All models</a></p>
+  <h1>Model news</h1>
+  <p class="mn-lead">New models from the labs, newest first, and every change to a list price since this page started.</p>
+
+  <h2 class="mn-h2">Changes</h2>
+  {%- if modelNews.length %}
+  <ul class="mn-list">
+    {%- for n in modelNews | reverse %}
+    {%- set x = models.models | modelById(n.id) %}
+    <li>
+      <time datetime="{{ n.date }}">{{ n.date | dayStamp }}</time>
+      <div>
+        {%- if x %}<a href="{{ x.url }}"><b>{{ n.name }}</b></a>{% else %}<b>{{ n.name }}</b>{% endif %} <span class="mn-lab">{{ n.lab }}</span>
+        <p>{% if n.type == "price" %}{{ n.which | capitalize }} price changed from {{ n.from | usd }} to {{ n.to | usd }} per million tokens.{% elif n.type == "added" %}Added to the lab's listing.{% else %}Removed from the lab's listing, or marked deprecated.{% endif %}</p>
+      </div>
+    </li>
+    {%- endfor %}
+  </ul>
+  {%- else %}
+  <p class="mn-muted">Nothing has changed yet. Each data refresh compares every list price and every listed model with the refresh before, starting 15 December 2026.</p>
+  {%- endif %}
+
+  <h2 class="mn-h2">Releases</h2>
+  {%- for g in models.models | byMonth("released") %}
+  <h3 class="mn-month">{{ g.month | monthYear }}</h3>
+  <ul class="mn-list">
+    {%- for x in g.items %}
+    <li>
+      <time datetime="{{ x.released }}">{{ x.released | dayStamp }}</time>
+      <div>
+        <a href="{{ x.url }}"><b>{{ x.name }}</b></a> <span class="mn-lab">{{ x.lab }}</span>
+        <p>{{ x.input | usd }} in, {{ x.out | usd }} out per million tokens, {{ x.context | tokensShort }} context{% if x.eci %}, Epoch index {{ x.eci.v | round(1) }}{% endif %}.</p>
+      </div>
+    </li>
+    {%- endfor %}
+  </ul>
+  {%- endfor %}
+
+  <p class="mp-src">Release dates and prices from <a href="https://models.dev">models.dev</a> (MIT). Only models still listed by their lab appear here.</p>
+</section>
+
+<style>
+.mn { max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+.mn a { color: var(--accent-strong); }
+.mn .mp-back { font-size: .875rem; margin: 0 0 1.75rem; }
+.mn .mp-back a { text-decoration: none; }
+.mn h1 { font-family: var(--serif); font-weight: 500; font-size: 2.3rem; margin: 0 0 .6rem; }
+.mn-lead { font-size: 1.05rem; line-height: 1.55; margin: 0; }
+.mn-h2 { font-size: 1.15rem; font-weight: 600; margin: 2.5rem 0 .75rem; }
+.mn-month { font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); margin: 1.75rem 0 .5rem; }
+.mn-list { list-style: none; margin: 0; padding: 0; }
+.mn-list li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--hairline); }
+.mn-list time { color: var(--text-muted); font-size: .85rem; font-variant-numeric: tabular-nums; padding-top: .1rem; }
+.mn-list a { text-decoration: none; }
+.mn-list b { color: var(--text); }
+.mn-lab { color: var(--text-muted); font-size: .85rem; }
+.mn-list p { margin: .15rem 0 0; color: var(--text-muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
+.mn-muted { color: var(--text-muted); font-size: .9rem; }
+.mn .mp-src { margin-top: 3rem; color: var(--text-muted); font-size: .85rem; }
+@media (max-width: 560px) { .mn-list li { grid-template-columns: 1fr; gap: .1rem; } }
+</style>

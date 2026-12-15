@@ -1,0 +1,202 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: models.models
+  size: 1
+  alias: m
+permalink: "{{ m.url }}"
+unlisted: true
+eleventyComputed:
+  title: "{{ m.name }}"
+  description: "{{ m.name }} by {{ m.lab }}: list price, context window, features and Epoch AI benchmark scores."
+---
+{#- One page per model in site/_data/models.json. Same sources and rules as
+    /models/: models.dev for prices and specs, Epoch AI for scores. #}
+<article class="mp" data-mp data-input="{{ m.input }}" data-out="{{ m.out }}" data-cache="{{ m.cache if m.cache != null else m.input }}">
+  <p class="mp-back"><a href="/models/">← All models</a> <span aria-hidden="true">·</span> <a href="/models/news/">Model news</a></p>
+
+  <header class="mp-head">
+    <span class="mp-badge" aria-hidden="true">{{ m.lab | labInitials }}</span>
+    <div>
+      <h1>{{ m.name }}</h1>
+      <p class="mp-by">by {{ m.lab }}{% if m.released %}, released {{ m.released | monthYear }}{% endif %}{% if m.beta %} <span class="mp-tag">beta</span>{% endif %}{% if m.open %} <span class="mp-tag">open weights</span>{% endif %}</p>
+    </div>
+  </header>
+  {%- if m.description %}
+  <p class="mp-desc">{{ m.description }}.</p>
+  {%- endif %}
+
+  <section class="mp-grid">
+    <div class="mp-box">
+      <h2 class="mp-h">Price per million tokens</h2>
+      <dl class="mp-prices">
+        <div><dt>Input</dt><dd>{{ m.input | usd }}</dd></div>
+        <div><dt>Output</dt><dd>{{ m.out | usd }}</dd></div>
+        <div><dt>Cached input</dt><dd>{{ m.cache | usd if m.cache != null else "–" }}</dd></div>
+      </dl>
+    </div>
+    <div class="mp-box">
+      <h2 class="mp-h">Model</h2>
+      <dl class="mp-specs">
+        <div><dt>Context</dt><dd>{{ m.context | tokensShort }}</dd></div>
+        <div><dt>Max output</dt><dd>{{ m.output | tokensShort }}</dd></div>
+        <div><dt>Knowledge to</dt><dd>{{ m.knowledge | monthYear if m.knowledge else "–" }}</dd></div>
+        <div><dt>Reads</dt><dd>{{ m.modalities | join(", ") }}</dd></div>
+        <div><dt>Tool calling</dt><dd>{{ "Yes" if m.tools else "No" }}</dd></div>
+        <div><dt>Reasoning</dt><dd>{{ "Yes" if m.reasoning else "No" }}</dd></div>
+        <div><dt>Structured output</dt><dd>{{ "Yes" if m.structured else "No" }}</dd></div>
+        <div><dt>Open weights</dt><dd>{{ "Yes" if m.open else "No" }}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="mp-box mp-work" aria-labelledby="mp-work-h">
+    <h2 class="mp-h" id="mp-work-h">What your workload costs</h2>
+    <div class="mp-work-in">
+      <label><span>Input tokens per run</span><input type="number" min="0" step="1000" value="10000" data-w="in"></label>
+      <label><span>Output tokens per run</span><input type="number" min="0" step="100" value="1000" data-w="out"></label>
+      <label><span>Input read from cache, %</span><input type="number" min="0" max="100" step="5" value="0" data-w="cache"></label>
+      <label><span>Runs per month</span><input type="number" min="0" step="100" value="1000" data-w="runs"></label>
+    </div>
+    <p class="mp-work-out" aria-live="polite"><b data-run>–</b> a run, <b data-month>–</b> a month</p>
+  </section>
+
+  <section aria-labelledby="mp-scores-h">
+    <h2 class="mp-h2" id="mp-scores-h">Scores from Epoch AI</h2>
+    {%- if not m.eci and not (m.scores | dictsort | length) %}
+    <p class="mp-muted">Epoch AI has no run of this model under this name.</p>
+    {%- else %}
+    <ul class="mp-scores">
+      {%- if m.eci %}
+      <li>
+        <div class="mp-sc-name"><b>Epoch Capabilities Index</b><span>Epoch's single number that combines many benchmarks.</span></div>
+        <div class="mp-sc-val"><b>{{ m.eci.v | round(1) }}</b><span>{{ m.eci.rank | ordinal }} of {{ m.eci.of }}</span></div>
+        <div class="mp-sc-bar"><i style="width:{{ ((m.eci.of - m.eci.rank + 1) / m.eci.of * 100) | round(1) }}%"></i></div>
+        <p class="mp-sc-meta">90% range {{ m.eci.lo | round(1) }} to {{ m.eci.hi | round(1) }}</p>
+      </li>
+      {%- endif %}
+      {%- for b in models.benchmarks %}
+      {%- set s = m.scores[b.key] %}
+      <li{% if not s %} class="is-none"{% endif %}>
+        <div class="mp-sc-name"><b>{{ b.name }}</b><span>{{ b.what }}</span></div>
+        {%- if s %}
+        <div class="mp-sc-val"><b>{{ (s.v * 100) | round(1) }}%</b><span>{{ s.rank | ordinal }} of {{ s.of }}</span></div>
+        <div class="mp-sc-bar"><i style="width:{{ (s.v * 100) | round(1) }}%"></i></div>
+        <p class="mp-sc-meta">{% if s.setting %}Setting: {{ s.setting }}{% endif %}{% if s.log %}{% if s.setting %}, {% endif %}<a href="{{ s.log }}">log of the run ↗</a>{% endif %}</p>
+        {%- else %}
+        <div class="mp-sc-val"><span>Not run by Epoch</span></div>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+    <p class="mp-muted">A rank compares this model only with the models on this site that have the same score, not with every model Epoch tested.</p>
+    {%- endif %}
+  </section>
+
+  <p class="mp-actions">
+    <a class="mp-btn" href="/models/#compare={{ m.id }}">Compare with other models</a>
+    {%- if m.doc %}<a class="mp-link" href="{{ m.doc }}">{{ m.lab }}'s model page ↗</a>{% endif %}
+  </p>
+
+  {%- if m.similar.length %}
+  <section aria-labelledby="mp-sim-h">
+    <h2 class="mp-h2" id="mp-sim-h">{{ "Close on the Epoch index" if m.eci else "More from " + m.lab }}</h2>
+    <ul class="mp-sim">
+      {%- for id in m.similar %}{% set x = models.models | modelById(id) %}
+      <li><a href="{{ x.url }}"><b>{{ x.name }}</b><span>{{ x.lab }}</span><span class="mp-sim-n">{{ x.input | usd }} in, {{ x.out | usd }} out{% if x.eci %}, ECI {{ x.eci.v | round(1) }}{% endif %}</span></a></li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+
+  <p class="mp-src">Prices and specs from <a href="https://models.dev">models.dev</a> (MIT), scores from <a href="https://epoch.ai/benchmarks">Epoch AI</a> (CC BY 4.0). Data pulled {{ models.pulled }}.</p>
+</article>
+
+<style>
+.mp { max-width: 50rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+.mp a { color: var(--accent-strong); }
+.mp-back { font-size: .875rem; margin: 0 0 1.75rem; color: var(--text-muted); }
+.mp-back a { text-decoration: none; }
+.mp-head { display: grid; grid-template-columns: 3.25rem 1fr; gap: 1rem; align-items: center; }
+.mp-badge { width: 3.25rem; height: 3.25rem; border-radius: 12px; background: var(--code-bg); border: 1px solid var(--hairline); display: grid; place-items: center; font-weight: 600; }
+.mp h1 { font-family: var(--serif); font-weight: 500; font-size: 2.3rem; line-height: 1.1; margin: 0; }
+.mp-by { margin: .3rem 0 0; color: var(--text-muted); font-size: .9rem; }
+.mp-tag { font-size: .72rem; border: 1px solid var(--hairline); border-radius: 4px; padding: 0 .35rem; margin-left: .25rem; }
+.mp-desc { font-size: 1.05rem; line-height: 1.55; margin: 1.25rem 0 0; max-width: 40rem; }
+.mp-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 1rem; margin-top: 2rem; }
+.mp-box { border: 1px solid var(--hairline); border-radius: 14px; background: var(--bg-elevated); padding: 1.1rem 1.2rem; }
+.mp-h { font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 .9rem; }
+.mp-h2 { font-size: 1.15rem; font-weight: 600; margin: 2.5rem 0 1rem; }
+.mp-prices { display: grid; gap: .8rem; margin: 0; }
+.mp-prices dt { font-size: .8rem; color: var(--text-muted); }
+.mp-prices dd { margin: 0; font-size: 1.6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.mp-specs { margin: 0; display: grid; }
+.mp-specs div { display: flex; justify-content: space-between; gap: 1rem; padding: .45rem 0; border-bottom: 1px solid var(--hairline); font-size: .9rem; }
+.mp-specs div:last-child { border-bottom: 0; }
+.mp-specs dt { color: var(--text-muted); }
+.mp-specs dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.mp-work { margin-top: 1rem; }
+.mp-work-in { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+.mp-work-in label { display: flex; flex-direction: column; gap: .3rem; font-size: .8rem; color: var(--text-muted); }
+.mp-work-in input { font: inherit; font-size: .95rem; color: var(--text); background: var(--bg); border: 1px solid var(--hairline); border-radius: 8px; padding: .4rem .55rem; width: 100%; box-sizing: border-box; font-variant-numeric: tabular-nums; }
+.mp-work-out { margin: 1rem 0 0; font-size: 1rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.mp-work-out b { color: var(--text); font-size: 1.35rem; }
+.mp-scores { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.mp-scores li { display: grid; grid-template-columns: 1fr auto; gap: .35rem 1rem; padding: .9rem 1rem; border: 1px solid var(--hairline); border-radius: 12px; background: var(--bg-elevated); }
+.mp-scores li.is-none { background: transparent; }
+.mp-sc-name b { display: block; font-size: .95rem; }
+.mp-sc-name span, .mp-sc-val span, .mp-sc-meta, .mp-muted { color: var(--text-muted); font-size: .8rem; }
+.mp-sc-val { text-align: right; font-variant-numeric: tabular-nums; }
+.mp-sc-val b { display: block; font-size: 1.15rem; }
+.mp-sc-bar { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--hairline); overflow: hidden; }
+.mp-sc-bar i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+.mp-sc-meta { grid-column: 1 / -1; margin: 0; }
+.mp-muted { margin: .75rem 0 0; }
+.mp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin: 2rem 0 0; }
+.mp-btn { background: var(--text); color: var(--bg) !important; text-decoration: none; border-radius: 999px; padding: .65rem 1.2rem; font-weight: 600; font-size: .9rem; }
+.mp-sim { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.mp-sim a { display: block; border: 1px solid var(--hairline); border-radius: 12px; padding: .8rem 1rem; text-decoration: none; color: var(--text) !important; background: var(--bg-elevated); }
+.mp-sim a:hover { border-color: var(--dots); }
+.mp-sim b { display: block; }
+.mp-sim span { display: block; color: var(--text-muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.mp-src { margin-top: 3rem; color: var(--text-muted); font-size: .85rem; }
+@media (max-width: 640px) {
+  .mp h1 { font-size: 1.85rem; }
+  .mp-grid, .mp-sim { grid-template-columns: 1fr; }
+  .mp-work-in { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+<script>
+(function () {
+  "use strict";
+  var el = document.querySelector("[data-mp]");
+  if (!el) return;
+  var P = { input: +el.dataset.input, out: +el.dataset.out, cache: +el.dataset.cache };
+  var KEY = "models-workload";
+  var w = { in: 10000, out: 1000, cache: 0, runs: 1000 };
+  try { var saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved) for (var k in w) if (typeof saved[k] === "number") w[k] = saved[k]; } catch (e) {}
+  function money(v) {
+    if (v === 0) return "$0";
+    if (v < 0.01) return "$" + v.toFixed(4);
+    if (v < 1) return "$" + v.toFixed(3);
+    if (v < 100) return "$" + v.toFixed(2);
+    return "$" + Math.round(v).toLocaleString("en-US");
+  }
+  function draw() {
+    var c = w.cache / 100;
+    var run = (w.in * (1 - c) * P.input + w.in * c * P.cache + w.out * P.out) / 1e6;
+    el.querySelector("[data-run]").textContent = money(run);
+    el.querySelector("[data-month]").textContent = money(run * w.runs);
+  }
+  Array.prototype.forEach.call(el.querySelectorAll("[data-w]"), function (i) {
+    i.value = w[i.dataset.w];
+    i.addEventListener("input", function () {
+      var v = Math.max(0, +i.value || 0);
+      w[i.dataset.w] = i.dataset.w === "cache" ? Math.min(100, v) : v;
+      try { localStorage.setItem(KEY, JSON.stringify(w)); } catch (e) {}
+      draw();
+    });
+  });
+  draw();
+})();
+</script>

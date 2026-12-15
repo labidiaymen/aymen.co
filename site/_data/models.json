@@ -45,6 +45,8 @@
   {
    "id": "deepseek/deepseek-flash",
    "name": "DeepSeek V4.1 Flash 1214",
+   "url": "/models/deepseek/deepseek-flash/",
+   "description": "December 14 update of DeepSeek V4.1 Flash with improved long-horizon agentic tasks, computer use, and project building",
    "lab": "DeepSeek",
    "labId": "deepseek",
    "doc": "https://api-docs.deepseek.com/quick_start/pricing",
@@ -64,11 +66,16 @@
     "text",
     "image"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "deepseek/deepseek-v4-pro"
+   ]
   },
   {
    "id": "minimax/MiniMax-M4-Highspeed",
    "name": "MiniMax-M4-Highspeed",
+   "url": "/models/minimax/minimax-m4-highspeed/",
+   "description": "High-speed MiniMax-M4 with the same performance and about 2-3x output speed",
    "lab": "MiniMax (minimax.io)",
    "labId": "minimax",
    "doc": "https://platform.minimax.io/docs/guides/quickstart",
@@ -89,11 +96,18 @@
     "image",
     "video"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "minimax/MiniMax-M4",
+    "minimax/MiniMax-M3.1-Flash",
+    "minimax/MiniMax-M3"
+   ]
   },
   {
    "id": "openai/gpt-6-luna-healthcare",
    "name": "GPT-6 Luna Healthcare",
+   "url": "/models/openai/gpt-6-luna-healthcare/",
+   "description": "GPT-6 Luna paired with a harness tailored to clinical questions; its web search uses a dedicated index of medical sources.",
    "lab": "OpenAI",
    "labId": "openai",
    "doc": "https://platform.openai.com/docs/models",
@@ -114,11 +128,19 @@
     "image",
     "pdf"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "openai/gpt-6.1-terra-healthcare",
+    "openai/gpt-6.3-astra",
+    "openai/gpt-6.3-astra-healthcare",
+    "openai/gpt-6-astra-healthcare"
+   ]
   },
   {
    "id": "openai/gpt-6.1-terra-healthcare",
    "name": "GPT-6.1 Terra Healthcare",
+   "url": "/models/openai/gpt-6.1-terra-healthcare/",
+   "description": "GPT-6.1 Terra paired with a harness tailored to clinical questions; its web search uses a dedicated index of medical sources.",
    "lab": "OpenAI",
    "labId": "openai",
    "doc": "https://platform.openai.com/docs/models",
@@ -139,11 +161,19 @@
     "image",
     "pdf"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "openai/gpt-6-luna-healthcare",
+    "openai/gpt-6.3-astra",
+    "openai/gpt-6.3-astra-healthcare",
+    "openai/gpt-6-astra-healthcare"
+   ]
   },
   {
    "id": "openai/gpt-6.3-astra",
    "name": "GPT-6.3 Astra",
+   "url": "/models/openai/gpt-6.3-astra/",
+   "description": "OpenAI's flagship reasoning model for complex coding, visual design, research and professional work, with native audio understanding.",
    "lab": "OpenAI",
    "labId": "openai",
    "doc": "https://platform.openai.com/docs/models",
@@ -169,28 +199,51 @@
     "gpqa": {
      "v": 0.965,
      "setting": "max",
-     "log": null
+     "log": null,
+     "rank": 3,
+     "of": 65
     },
     "fm": {
      "v": 0.944,
      "setting": "max",
-     "log": null
+     "log": null,
+     "rank": 2,
+     "of": 63
     },
     "sqa": {
      "v": 0.764,
      "setting": "max",
-     "log": null
+     "log": null,
+     "rank": 4,
+     "of": 58
     },
     "aime": {
      "v": 1,
      "setting": "max",
-     "log": null
+     "log": null,
+     "rank": 1,
+     "of": 68
     }
-   }
+   },
+   "eci": {
+    "v": 174.91,
+    "lo": 170.94,
+    "hi": 179.3,
+    "rank": 1,
+    "of": 73
+   },
+   "similar": [
+    "anthropic/claude-fable-5-2",
+    "openai/gpt-6.2-astra",
+    "google/gemini-4-neon",
+    "openai/gpt-6-astra"
+   ]
   },
   {
    "id": "openai/gpt-6.3-astra-healthcare",
    "name": "GPT-6.3 Astra Healthcare",
+   "url": "/models/openai/gpt-6.3-astra-healthcare/",
+   "description": "GPT-6.3 Astra paired with a harness tailored to clinical questions; its web search uses a dedicated index of medical sources.",
    "lab": "OpenAI",
    "labId": "openai",
    "doc": "https://platform.openai.com/docs/models",
@@ -212,11 +265,19 @@
     "pdf",
     "audio"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "openai/gpt-6-luna-healthcare",
+    "openai/gpt-6.1-terra-healthcare",
+    "openai/gpt-6.3-astra",
+    "openai/gpt-6-astra-healthcare"
+   ]
   },
   {
    "id": "meta/muse-ember-1.1",
    "name": "Muse Ember 1.1",
+   "url": "/models/meta/muse-ember-1.1/",
+   "description": "Muse Ember 1.1 is Meta's efficient reasoning model for high-volume agent work: tool calls, coding subtasks, routing, extraction, and document and image understanding. It improves agentic task completion over Muse Ember 1.0.",
    "lab": "Meta",
    "labId": "meta",
    "doc": "https://dev.meta.ai/docs",
@@ -243,33 +304,51 @@
     "gpqa": {
      "v": 0.923,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FeWS7GkVRBou456gV4bfgt6.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FeWS7GkVRBou456gV4bfgt6.eval",
+     "rank": 29,
+     "of": 65
     },
     "fm": {
      "v": 0.8,
      "setting": "max",
-     "log": null
+     "log": null,
+     "rank": 24,
+     "of": 63
     },
     "sqa": {
      "v": 0.296,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FZkBM4S2PAWdY6jtakf4GcL.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FZkBM4S2PAWdY6jtakf4GcL.eval",
+     "rank": 52,
+     "of": 58
     },
     "aime": {
      "v": 0.997,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FBG8YL9AucYUkjJNigaui3q.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FBG8YL9AucYUkjJNigaui3q.eval",
+     "rank": 17,
+     "of": 68
     }
    },
    "eci": {
-    "v": 160.3,
-    "lo": 157.86,
-    "hi": 162.95
-   }
+    "v": 160.16,
+    "lo": 157.7,
+    "hi": 162.85,
+    "rank": 22,
+    "of": 73
+   },
+   "similar": [
+    "openai/gpt-5.4-pro",
+    "anthropic/claude-haiku-5-5",
+    "openai/gpt-5.5",
+    "alibaba/qwen4-max"
+   ]
   },
   {
    "id": "alibaba/qwen4-35b-a3b",
    "name": "Qwen4 35B-A3B",
+   "url": "/models/alibaba/qwen4-35b-a3b/",
+   "description": "Qwen 4 small MoE (35B total, 3B active) with vision, tool calling and reasoning",
    "lab": "Alibaba",
    "labId": "alibaba",
    "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
@@ -294,33 +373,51 @@
     "gpqa": {
      "v": 0.88,
      "setting": "xhigh",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FSZGDApfMM5CeyBWBD56CvT.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FSZGDApfMM5CeyBWBD56CvT.eval",
+     "rank": 51,
+     "of": 65
     },
     "fm": {
      "v": 0.495,
      "setting": "xhigh",
-     "log": null
+     "log": null,
+     "rank": 52,
+     "of": 63
     },
     "sqa": {
      "v": 0.129,
      "setting": "xhigh",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F7RQ4abX6PfmL9cWTb8YQNV.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F7RQ4abX6PfmL9cWTb8YQNV.eval",
+     "rank": 56,
+     "of": 58
     },
     "aime": {
      "v": 0.967,
      "setting": "xhigh",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FmhHE7HfJ2kcHVfZSBGdrbE.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FmhHE7HfJ2kcHVfZSBGdrbE.eval",
+     "rank": 37,
+     "of": 68
     }
    },
    "eci": {
-    "v": 151.26,
-    "lo": 149.34,
-    "hi": 153.3
-   }
+    "v": 151.21,
+    "lo": 149.21,
+    "hi": 153.33,
+    "rank": 57,
+    "of": 73
+   },
+   "similar": [
+    "zai/glm-5.1",
+    "xai/grok-4.20-0309-reasoning",
+    "deepseek/deepseek-v4-pro",
+    "google/gemini-3-flash-preview"
+   ]
   },
   {
    "id": "minimax/MiniMax-M4",
    "name": "MiniMax-M4",
+   "url": "/models/minimax/minimax-m4/",
+   "description": "MiniMax flagship natively multimodal model for long-horizon coding and agentic tasks",
    "lab": "MiniMax (minimax.io)",
    "labId": "minimax",
    "doc": "https://platform.minimax.io/docs/guides/quickstart",
@@ -341,11 +438,18 @@
     "image",
     "video"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "minimax/MiniMax-M4-Highspeed",
+    "minimax/MiniMax-M3.1-Flash",
+    "minimax/MiniMax-M3"
+   ]
   },
   {
    "id": "openai/gpt-6-astra-healthcare",
    "name": "GPT-6 Astra Healthcare",
+   "url": "/models/openai/gpt-6-astra-healthcare/",
+   "description": "GPT-6 Astra paired with a harness tailored to clinical questions; its web search uses a dedicated index of medical sources.",
    "lab": "OpenAI",
    "labId": "openai",
    "doc": "https://platform.openai.com/docs/models",
@@ -366,11 +470,19 @@
     "image",
     "pdf"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "openai/gpt-6-luna-healthcare",
+    "openai/gpt-6.1-terra-healthcare",
+    "openai/gpt-6.3-astra",
+    "openai/gpt-6.3-astra-healthcare"
+   ]
   },
   {
    "id": "openai/gpt-6.1-sol-healthcare",
    "name": "GPT-6.1 Sol Healthcare",
+   "url": "/models/openai/gpt-6.1-sol-healthcare/",
+   "description": "GPT-6.1 Sol paired with a harness tailored to clinical questions; its web search uses a dedicated index of medical sources.",
    "lab": "OpenAI",
    "labId": "openai",
    "doc": "https://platform.openai.com/docs/models",
@@ -391,11 +503,19 @@
     "image",
     "pdf"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "openai/gpt-6-luna-healthcare",
+    "openai/gpt-6.1-terra-healthcare",
+    "openai/gpt-6.3-astra",
+    "openai/gpt-6.3-astra-healthcare"
+   ]
   },
   {
    "id": "openai/gpt-6.2-astra-healthcare",
    "name": "GPT-6.2 Astra Healthcare",
+   "url": "/models/openai/gpt-6.2-astra-healthcare/",
+   "description": "GPT-6.2 Astra paired with a harness tailored to clinical questions; its web search uses a dedicated index of medical sources.",
    "lab": "OpenAI",
    "labId": "openai",
    "doc": "https://platform.openai.com/docs/models",
@@ -416,11 +536,19 @@
     "image",
     "pdf"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "openai/gpt-6-luna-healthcare",
+    "openai/gpt-6.1-terra-healthcare",
+    "openai/gpt-6.3-astra",
+    "openai/gpt-6.3-astra-healthcare"
+   ]
   },
   {
    "id": "openai/gpt-6.2-sol-healthcare",
    "name": "GPT-6.2 Sol Healthcare",
+   "url": "/models/openai/gpt-6.2-sol-healthcare/",
+   "description": "GPT-6.2 Sol paired with a harness tailored to clinical questions; its web search uses a dedicated index of medical sources.",
    "lab": "OpenAI",
    "labId": "openai",
    "doc": "https://platform.openai.com/docs/models",
@@ -441,11 +569,19 @@
     "image",
     "pdf"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "openai/gpt-6-luna-healthcare",
+    "openai/gpt-6.1-terra-healthcare",
+    "openai/gpt-6.3-astra",
+    "openai/gpt-6.3-astra-healthcare"
+   ]
   },
   {
    "id": "zai/glm-5.4",
    "name": "GLM-5.4",
+   "url": "/models/zai/glm-5.4/",
+   "description": "Multimodal GLM flagship model for coding, agents, and complex project delivery",
    "lab": "Z.AI",
    "labId": "zai",
    "doc": "https://docs.z.ai/guides/overview/pricing",
@@ -471,33 +607,51 @@
     "gpqa": {
      "v": 0.905,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FiX99FekibijLF69a6xSPvf.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FiX99FekibijLF69a6xSPvf.eval",
+     "rank": 39,
+     "of": 65
     },
     "fm": {
      "v": 0.674,
      "setting": "max",
-     "log": null
+     "log": null,
+     "rank": 38,
+     "of": 63
     },
     "sqa": {
      "v": 0.37,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FJjagkYRRaBuoTJpLYDh9De.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FJjagkYRRaBuoTJpLYDh9De.eval",
+     "rank": 44,
+     "of": 58
     },
     "aime": {
      "v": 0.972,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FfzUyoADBkyjvbCA9uBYHCU.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FfzUyoADBkyjvbCA9uBYHCU.eval",
+     "rank": 35,
+     "of": 68
     }
    },
    "eci": {
-    "v": 156.77,
-    "lo": 154.68,
-    "hi": 159.02
-   }
+    "v": 156.68,
+    "lo": 154.59,
+    "hi": 158.96,
+    "rank": 40,
+    "of": 73
+   },
+   "similar": [
+    "openai/gpt-6-luna",
+    "anthropic/claude-sonnet-5",
+    "openai/gpt-5.6-luna",
+    "zai/glm-5.3"
+   ]
   },
   {
    "id": "google/gemini-4-neon",
    "name": "Gemini 4 Neon",
+   "url": "/models/google/gemini-4-neon/",
+   "description": "Google's Gemini 4 model for fast, frontier-level coding, knowledge work and science workflows, with four thinking levels and a 1M-token context window",
    "lab": "Google",
    "labId": "google",
    "doc": "https://ai.google.dev/gemini-api/docs/models",
@@ -524,33 +678,51 @@
     "gpqa": {
      "v": 0.963,
      "setting": "xhigh",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FoRxFiWKdd7DmcfFkg999ph.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FoRxFiWKdd7DmcfFkg999ph.eval",
+     "rank": 5,
+     "of": 65
     },
     "fm": {
      "v": 0.912,
      "setting": "xhigh",
-     "log": null
+     "log": null,
+     "rank": 7,
+     "of": 63
     },
     "sqa": {
      "v": 0.752,
      "setting": "xhigh",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FoNv3qiZwkezTmFHngNKsne.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FoNv3qiZwkezTmFHngNKsne.eval",
+     "rank": 6,
+     "of": 58
     },
     "aime": {
      "v": 1,
      "setting": "xhigh",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FYsAqrfCM6uNnSuhZn6VWg5.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FYsAqrfCM6uNnSuhZn6VWg5.eval",
+     "rank": 1,
+     "of": 68
     }
    },
    "eci": {
-    "v": 170.75,
-    "lo": 167.7,
-    "hi": 174.28
-   }
+    "v": 170.44,
+    "lo": 167.4,
+    "hi": 173.75,
+    "rank": 4,
+    "of": 73
+   },
+   "similar": [
+    "openai/gpt-6.2-astra",
+    "anthropic/claude-fable-5-2",
+    "openai/gpt-6-astra",
+    "google/gemini-4-carbon"
+   ]
   },
   {
    "id": "openai/gpt-6.2-astra",
    "name": "GPT-6.2 Astra",
+   "url": "/models/openai/gpt-6.2-astra/",
+   "description": "A frontier reasoning model for coding, computer use, and professional work such as slides, spreadsheets, and documents.",
    "lab": "OpenAI",
    "labId": "openai",
    "doc": "https://platform.openai.com/docs/models",
@@ -575,33 +747,51 @@
     "gpqa": {
      "v": 0.968,
      "setting": "max",
-     "log": null
+     "log": null,
+     "rank": 1,
+     "of": 65
     },
     "fm": {
      "v": 0.926,
      "setting": "max",
-     "log": null
+     "log": null,
+     "rank": 5,
+     "of": 63
     },
     "sqa": {
      "v": 0.785,
      "setting": "max",
-     "log": null
+     "log": null,
+     "rank": 2,
+     "of": 58
     },
     "aime": {
      "v": 1,
      "setting": "max",
-     "log": null
+     "log": null,
+     "rank": 1,
+     "of": 68
     }
    },
    "eci": {
-    "v": 170.77,
-    "lo": 167.75,
-    "hi": 174.29
-   }
+    "v": 170.58,
+    "lo": 167.57,
+    "hi": 173.95,
+    "rank": 3,
+    "of": 73
+   },
+   "similar": [
+    "google/gemini-4-neon",
+    "anthropic/claude-fable-5-2",
+    "openai/gpt-6-astra",
+    "google/gemini-4-carbon"
+   ]
   },
   {
    "id": "openai/gpt-6.2-sol",
    "name": "GPT-6.2 Sol",
+   "url": "/models/openai/gpt-6.2-sol/",
+   "description": "An efficient reasoning model for everyday work, multistep agentic workflows, and coding.",
    "lab": "OpenAI",
    "labId": "openai",
    "doc": "https://platform.openai.com/docs/models",
@@ -626,33 +816,51 @@
     "gpqa": {
      "v": 0.962,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FD2iF9SqjZaKyP3dyi7vHDq.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FD2iF9SqjZaKyP3dyi7vHDq.eval",
+     "rank": 6,
+     "of": 65
     },
     "fm": {
      "v": 0.926,
      "setting": "max",
-     "log": null
+     "log": null,
+     "rank": 5,
+     "of": 63
     },
     "sqa": {
      "v": 0.708,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FF59Jq8ubsUwmvwK7q7xUfq.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FF59Jq8ubsUwmvwK7q7xUfq.eval",
+     "rank": 11,
+     "of": 58
     },
     "aime": {
      "v": 1,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FZA6kkyfAkRdACfwiGPgab8.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FZA6kkyfAkRdACfwiGPgab8.eval",
+     "rank": 1,
+     "of": 68
     }
    },
    "eci": {
-    "v": 167.58,
-    "lo": 164.86,
-    "hi": 170.73
-   }
+    "v": 167.49,
+    "lo": 164.71,
+    "hi": 170.53,
+    "rank": 9,
+    "of": 73
+   },
+   "similar": [
+    "anthropic/claude-opus-5-5",
+    "openai/gpt-6.1-sol",
+    "google/gemini-4-carbon",
+    "openai/gpt-6.1-terra"
+   ]
   },
   {
    "id": "alibaba/qwen4-max",
    "name": "Qwen4 Max",
+   "url": "/models/alibaba/qwen4-max/",
+   "description": "Flagship multimodal model for coding, office productivity, frontend design, and complex agentic tasks",
    "lab": "Alibaba",
    "labId": "alibaba",
    "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
@@ -678,33 +886,51 @@
     "gpqa": {
      "v": 0.94,
      "setting": "xhigh",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FJymHNEjNLezBkB7xketUQW.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FJymHNEjNLezBkB7xketUQW.eval",
+     "rank": 18,
+     "of": 65
     },
     "fm": {
      "v": 0.786,
      "setting": "xhigh",
-     "log": null
+     "log": null,
+     "rank": 27,
+     "of": 63
     },
     "sqa": {
      "v": 0.541,
      "setting": "xhigh",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FkJsZPr4qVFgYzKv39fBRk6.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FkJsZPr4qVFgYzKv39fBRk6.eval",
+     "rank": 26,
+     "of": 58
     },
     "aime": {
      "v": 1,
      "setting": "xhigh",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FKLBQVMFLGR3k2FuoHcKho8.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FKLBQVMFLGR3k2FuoHcKho8.eval",
+     "rank": 1,
+     "of": 68
     }
    },
    "eci": {
-    "v": 159.81,
-    "lo": 157.73,
-    "hi": 162.27
-   }
+    "v": 159.73,
+    "lo": 157.61,
+    "hi": 162.08,
+    "rank": 26,
+    "of": 73
+   },
+   "similar": [
+    "anthropic/claude-opus-4-8",
+    "openai/gpt-5.5",
+    "anthropic/claude-haiku-5-5",
+    "openai/gpt-5.4-pro"
+   ]
   },
   {
    "id": "google/gemini-4-hydrogen",
    "name": "Gemini 4 Hydrogen",
+   "url": "/models/google/gemini-4-hydrogen/",
+   "description": "Google's Gemini 4 model for everyday coding and agentic workflows, with four thinking levels and a 1M-token context window",
    "lab": "Google",
    "labId": "google",
    "doc": "https://ai.google.dev/gemini-api/docs/models",
@@ -731,33 +957,51 @@
     "gpqa": {
      "v": 0.968,
      "setting": "xhigh",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FXRQWGQeJDNvVcvSYCn247P.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FXRQWGQeJDNvVcvSYCn247P.eval",
+     "rank": 1,
+     "of": 65
     },
     "fm": {
      "v": 0.881,
      "setting": "xhigh",
-     "log": null
+     "log": null,
+     "rank": 15,
+     "of": 63
     },
     "sqa": {
      "v": 0.709,
      "setting": "xhigh",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FBTWvEjbekh8TC7kWurJnrR.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FBTWvEjbekh8TC7kWurJnrR.eval",
+     "rank": 10,
+     "of": 58
     },
     "aime": {
      "v": 1,
      "setting": "xhigh",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F4UjF9rJBYSXuztFtjTmPWS.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F4UjF9rJBYSXuztFtjTmPWS.eval",
+     "rank": 1,
+     "of": 68
     }
    },
    "eci": {
-    "v": 166.06,
-    "lo": 163.46,
-    "hi": 169.14
-   }
+    "v": 165.92,
+    "lo": 163.3,
+    "hi": 168.8,
+    "rank": 12,
+    "of": 73
+   },
+   "similar": [
+    "anthropic/claude-sonnet-5-5",
+    "anthropic/claude-fable-5-1",
+    "openai/gpt-6.1-terra",
+    "openai/gpt-6.2-sol"
+   ]
   },
   {
    "id": "google/gemini-4-carbon",
    "name": "Gemini 4 Carbon",
+   "url": "/models/google/gemini-4-carbon/",
+   "description": "Google's most capable reasoning model for complex software engineering, deep math and science, high factual accuracy, and long-horizon autonomous agents",
    "lab": "Google",
    "labId": "google",
    "doc": "https://ai.google.dev/gemini-api/docs/models",
@@ -784,33 +1028,51 @@
     "gpqa": {
      "v": 0.965,
      "setting": "high",
-     "log": null
+     "log": null,
+     "rank": 3,
+     "of": 65
     },
     "fm": {
      "v": 0.905,
      "setting": "high",
-     "log": null
+     "log": null,
+     "rank": 10,
+     "of": 63
     },
     "sqa": {
      "v": 0.777,
      "setting": "high",
-     "log": null
+     "log": null,
+     "rank": 3,
+     "of": 58
     },
     "aime": {
      "v": 1,
      "setting": "high",
-     "log": null
+     "log": null,
+     "rank": 1,
+     "of": 68
     }
    },
    "eci": {
-    "v": 168.45,
-    "lo": 165.69,
-    "hi": 171.67
-   }
+    "v": 168.29,
+    "lo": 165.53,
+    "hi": 171.41,
+    "rank": 6,
+    "of": 73
+   },
+   "similar": [
+    "openai/gpt-6-astra",
+    "openai/gpt-6.1-sol",
+    "anthropic/claude-opus-5-5",
+    "openai/gpt-6.2-sol"
+   ]
   },
   {
    "id": "anthropic/claude-fable-5-2",
    "name": "Claude Fable 5.2",
+   "url": "/models/anthropic/claude-fable-5-2/",
+   "description": "Claude model for demanding reasoning and long-horizon agentic work",
    "lab": "Anthropic",
    "labId": "anthropic",
    "doc": "https://docs.anthropic.com/en/docs/about-claude/models",
@@ -835,33 +1097,51 @@
     "gpqa": {
      "v": 0.96,
      "setting": "max",
-     "log": null
+     "log": null,
+     "rank": 7,
+     "of": 65
     },
     "fm": {
      "v": 0.951,
      "setting": "max",
-     "log": null
+     "log": null,
+     "rank": 1,
+     "of": 63
     },
     "sqa": {
      "v": 0.94,
      "setting": "max",
-     "log": null
+     "log": null,
+     "rank": 1,
+     "of": 58
     },
     "aime": {
      "v": 0.997,
      "setting": "max",
-     "log": null
+     "log": null,
+     "rank": 17,
+     "of": 68
     }
    },
    "eci": {
-    "v": 172.35,
-    "lo": 169.23,
-    "hi": 175.91
-   }
+    "v": 172.26,
+    "lo": 169.14,
+    "hi": 175.77,
+    "rank": 2,
+    "of": 73
+   },
+   "similar": [
+    "openai/gpt-6.2-astra",
+    "google/gemini-4-neon",
+    "openai/gpt-6.3-astra",
+    "openai/gpt-6-astra"
+   ]
   },
   {
    "id": "meta/muse-ember-1.0",
    "name": "Muse Ember",
+   "url": "/models/meta/muse-ember-1.0/",
+   "description": "Muse Ember is Meta's smallest and most efficient reasoning model, built for the work agents repeat all day: tool calls, coding subtasks, routing, extraction, and long-document parsing. It pairs with Muse Wonder or Muse Spark, which plan while Muse Ember handles the volume.",
    "lab": "Meta",
    "labId": "meta",
    "doc": "https://dev.meta.ai/docs",
@@ -888,23 +1168,37 @@
     "fm": {
      "v": 0.726,
      "setting": "max",
-     "log": null
+     "log": null,
+     "rank": 33,
+     "of": 63
     },
     "aime": {
      "v": 0.989,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FnZUF7ahsSbH2hAZGWixCza.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FnZUF7ahsSbH2hAZGWixCza.eval",
+     "rank": 24,
+     "of": 68
     }
    },
    "eci": {
-    "v": 158.27,
+    "v": 158.21,
     "lo": 156.15,
-    "hi": 160.64
-   }
+    "hi": 160.44,
+    "rank": 31,
+    "of": 73
+   },
+   "similar": [
+    "meta/muse-spark-1.3",
+    "moonshotai/kimi-k3",
+    "google/gemini-3.8-flash",
+    "xai/grok-4.6"
+   ]
   },
   {
    "id": "zai/glm-5.3-flashx-legal",
    "name": "GLM-5.3-FlashX-Legal",
+   "url": "/models/zai/glm-5.3-flashx-legal/",
+   "description": "GLM-5.3-FlashX tuned for legal workflows: legal research, contract review and document drafting",
    "lab": "Z.AI",
    "labId": "zai",
    "doc": "https://docs.z.ai/guides/overview/pricing",
@@ -926,11 +1220,19 @@
     "video",
     "pdf"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "zai/glm-5.4",
+    "zai/glm-5.3-flashx",
+    "zai/glm-5.3-flash",
+    "zai/glm-5.3"
+   ]
   },
   {
    "id": "openai/gpt-6.1-terra",
    "name": "GPT-6.1 Terra",
+   "url": "/models/openai/gpt-6.1-terra/",
+   "description": "Fast, efficient model for visual reasoning, precise computer use, and clear, natural writing.",
    "lab": "OpenAI",
    "labId": "openai",
    "doc": "https://platform.openai.com/docs/models",
@@ -955,33 +1257,51 @@
     "gpqa": {
      "v": 0.943,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F5Jm2Rvv9sNx7M8nodinFAp.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F5Jm2Rvv9sNx7M8nodinFAp.eval",
+     "rank": 14,
+     "of": 65
     },
     "fm": {
      "v": 0.909,
      "setting": "max",
-     "log": null
+     "log": null,
+     "rank": 9,
+     "of": 63
     },
     "sqa": {
      "v": 0.573,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FBixeio8A6SejZtUzFXFSXK.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FBixeio8A6SejZtUzFXFSXK.eval",
+     "rank": 23,
+     "of": 58
     },
     "aime": {
      "v": 1,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FYnwukT2gyJHGKzPNPU9hry.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FYnwukT2gyJHGKzPNPU9hry.eval",
+     "rank": 1,
+     "of": 68
     }
    },
    "eci": {
-    "v": 166.79,
-    "lo": 164.14,
-    "hi": 169.84
-   }
+    "v": 166.65,
+    "lo": 164.06,
+    "hi": 169.57,
+    "rank": 10,
+    "of": 73
+   },
+   "similar": [
+    "anthropic/claude-fable-5-1",
+    "google/gemini-4-hydrogen",
+    "anthropic/claude-sonnet-5-5",
+    "openai/gpt-6.2-sol"
+   ]
   },
   {
    "id": "moonshotai/kimi-k3.1-pro",
    "name": "Kimi K3.1 Pro",
+   "url": "/models/moonshotai/kimi-k3.1-pro/",
+   "description": "Multimodal Kimi model with a 1M-token context window and always-on reasoning, for coding, 3D creation and financial research",
    "lab": "Moonshot AI",
    "labId": "moonshotai",
    "doc": "https://platform.kimi.ai/docs/api/chat",
@@ -1004,14 +1324,24 @@
    ],
    "scores": {},
    "eci": {
-    "v": 160.93,
-    "lo": 158.79,
-    "hi": 163.31
-   }
+    "v": 160.82,
+    "lo": 158.67,
+    "hi": 163.13,
+    "rank": 20,
+    "of": 73
+   },
+   "similar": [
+    "openai/gpt-5.6-terra",
+    "meta/muse-ember-1.1",
+    "openai/gpt-5.4-pro",
+    "meta/muse-wonder-1.0"
+   ]
   },
   {
    "id": "moonshotai/kimi-k3.1-pro-highspeed",
    "name": "Kimi K3.1 Pro Highspeed",
+   "url": "/models/moonshotai/kimi-k3.1-pro-highspeed/",
+   "description": "Faster-serving Kimi K3.1 Pro with a 1M-token context window and always-on reasoning",
    "lab": "Moonshot AI",
    "labId": "moonshotai",
    "doc": "https://platform.kimi.ai/docs/api/chat",
@@ -1032,11 +1362,17 @@
     "image",
     "video"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "moonshotai/kimi-k3.1-pro",
+    "moonshotai/kimi-k3"
+   ]
   },
   {
    "id": "minimax/MiniMax-M3.1-Flash",
    "name": "MiniMax-M3.1-Flash",
+   "url": "/models/minimax/minimax-m3.1-flash/",
+   "description": "Frontier multimodal coding model with 1M context window and tunable thinking depth",
    "lab": "MiniMax (minimax.io)",
    "labId": "minimax",
    "doc": "https://platform.minimax.io/docs/guides/quickstart",
@@ -1057,11 +1393,18 @@
     "image",
     "video"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "minimax/MiniMax-M4-Highspeed",
+    "minimax/MiniMax-M4",
+    "minimax/MiniMax-M3"
+   ]
   },
   {
    "id": "meta/muse-wonder-1.0",
    "name": "Muse Wonder",
+   "url": "/models/meta/muse-wonder-1.0/",
+   "description": "Muse Wonder is a frontier multimodal reasoning model from Meta for personal and professional agents, long-horizon coding, and computer use. It combines Active Memory, which carries relevant context across conversations, with Active Focus, which keeps it working through blockers toward a goal.",
    "lab": "Meta",
    "labId": "meta",
    "doc": "https://dev.meta.ai/docs",
@@ -1088,23 +1431,37 @@
     "fm": {
      "v": 0.821,
      "setting": "max",
-     "log": null
+     "log": null,
+     "rank": 22,
+     "of": 63
     },
     "aime": {
      "v": 0.994,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FAFigcTGzpgZgMi6j2fpboa.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FAFigcTGzpgZgMi6j2fpboa.eval",
+     "rank": 20,
+     "of": 68
     }
    },
    "eci": {
-    "v": 161.59,
-    "lo": 159.49,
-    "hi": 164.11
-   }
+    "v": 161.51,
+    "lo": 159.42,
+    "hi": 163.83,
+    "rank": 19,
+    "of": 73
+   },
+   "similar": [
+    "moonshotai/kimi-k3.1-pro",
+    "openai/gpt-5.6-terra",
+    "openai/gpt-5.5-pro",
+    "openai/gpt-5.6-sol"
+   ]
   },
   {
    "id": "anthropic/claude-haiku-5-5",
    "name": "Claude Haiku 5.5",
+   "url": "/models/anthropic/claude-haiku-5-5/",
+   "description": "Fast Claude model for responsive assistance, classification, and lightweight agents",
    "lab": "Anthropic",
    "labId": "anthropic",
    "doc": "https://docs.anthropic.com/en/docs/about-claude/models",
@@ -1129,33 +1486,51 @@
     "gpqa": {
      "v": 0.896,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FZEKWTGJiWFscHimMkiUmec.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FZEKWTGJiWFscHimMkiUmec.eval",
+     "rank": 46,
+     "of": 65
     },
     "fm": {
      "v": 0.751,
      "setting": "max",
-     "log": null
+     "log": null,
+     "rank": 29,
+     "of": 63
     },
     "sqa": {
      "v": 0.238,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FNwnrUMtveqHDYB2Um4ycmA.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FNwnrUMtveqHDYB2Um4ycmA.eval",
+     "rank": 54,
+     "of": 58
     },
     "aime": {
      "v": 0.989,
      "setting": "xhigh",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FiiEPrSjWXHH6Zq9CK4Zmcr.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FiiEPrSjWXHH6Zq9CK4Zmcr.eval",
+     "rank": 24,
+     "of": 68
     }
    },
    "eci": {
-    "v": 160.1,
-    "lo": 158.11,
-    "hi": 162.3
-   }
+    "v": 160.01,
+    "lo": 157.98,
+    "hi": 162.21,
+    "rank": 24,
+    "of": 73
+   },
+   "similar": [
+    "openai/gpt-5.5",
+    "openai/gpt-5.4-pro",
+    "meta/muse-ember-1.1",
+    "alibaba/qwen4-max"
+   ]
   },
   {
    "id": "mistral/mistral-large-4",
    "name": "Mistral Large 4",
+   "url": "/models/mistral/mistral-large-4/",
+   "description": "Mistral's 1T-parameter multimodal MoE for reasoning, coding, and agentic work",
    "lab": "Mistral",
    "labId": "mistral",
    "doc": "https://docs.mistral.ai/getting-started/models/",
@@ -1178,14 +1553,24 @@
    ],
    "scores": {},
    "eci": {
-    "v": 154.93,
-    "lo": 152.52,
-    "hi": 157.54
-   }
+    "v": 154.9,
+    "lo": 152.6,
+    "hi": 157.29,
+    "rank": 46,
+    "of": 73
+   },
+   "similar": [
+    "xai/grok-4.5",
+    "meta/muse-spark-1.2",
+    "meta/muse-spark-1.1",
+    "google/gemini-3.6-flash"
+   ]
   },
   {
    "id": "openai/gpt-6.1-sol",
    "name": "GPT-6.1 Sol",
+   "url": "/models/openai/gpt-6.1-sol/",
+   "description": "Near-Astra performance for complex coding, computer use, and professional work at a lower cost.",
    "lab": "OpenAI",
    "labId": "openai",
    "doc": "https://platform.openai.com/docs/models",
@@ -1210,33 +1595,51 @@
     "gpqa": {
      "v": 0.954,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FLspviLnbeZ82WCngWp6rwR.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FLspviLnbeZ82WCngWp6rwR.eval",
+     "rank": 10,
+     "of": 65
     },
     "fm": {
      "v": 0.937,
      "setting": "max",
-     "log": null
+     "log": null,
+     "rank": 3,
+     "of": 63
     },
     "sqa": {
      "v": 0.739,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FdfT5VD7cQug8XW6GQHyJUF.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FdfT5VD7cQug8XW6GQHyJUF.eval",
+     "rank": 7,
+     "of": 58
     },
     "aime": {
      "v": 1,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FDi7y6sES4PGQbXNkXYhdqM.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FDi7y6sES4PGQbXNkXYhdqM.eval",
+     "rank": 1,
+     "of": 68
     }
    },
    "eci": {
-    "v": 167.96,
-    "lo": 165.22,
-    "hi": 171.05
-   }
+    "v": 167.89,
+    "lo": 165.24,
+    "hi": 170.91,
+    "rank": 7,
+    "of": 73
+   },
+   "similar": [
+    "anthropic/claude-opus-5-5",
+    "openai/gpt-6.2-sol",
+    "google/gemini-4-carbon",
+    "openai/gpt-6-astra"
+   ]
   },
   {
    "id": "anthropic/claude-sonnet-5-5",
    "name": "Claude Sonnet 5.5",
+   "url": "/models/anthropic/claude-sonnet-5-5/",
+   "description": "Fast Claude model for everyday coding, agents, and knowledge work",
    "lab": "Anthropic",
    "labId": "anthropic",
    "doc": "https://docs.anthropic.com/en/docs/about-claude/models",
@@ -1261,33 +1664,51 @@
     "gpqa": {
      "v": 0.956,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FQPk8jbJvo4986sbWtdte6J.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FQPk8jbJvo4986sbWtdte6J.eval",
+     "rank": 9,
+     "of": 65
     },
     "fm": {
      "v": 0.888,
      "setting": "max",
-     "log": null
+     "log": null,
+     "rank": 14,
+     "of": 63
     },
     "sqa": {
      "v": 0.465,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FGtJ5yd3ZPQ7HVcm6Q9ssQz.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FGtJ5yd3ZPQ7HVcm6Q9ssQz.eval",
+     "rank": 34,
+     "of": 58
     },
     "aime": {
      "v": 1,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FbSEaZLPehiNVDQL7HP9EJS.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FbSEaZLPehiNVDQL7HP9EJS.eval",
+     "rank": 1,
+     "of": 68
     }
    },
    "eci": {
-    "v": 165.86,
-    "lo": 163.44,
-    "hi": 168.71
-   }
+    "v": 165.82,
+    "lo": 163.34,
+    "hi": 168.66,
+    "rank": 13,
+    "of": 73
+   },
+   "similar": [
+    "google/gemini-4-hydrogen",
+    "anthropic/claude-fable-5-1",
+    "openai/gpt-6.1-terra",
+    "openai/gpt-6.2-sol"
+   ]
   },
   {
    "id": "anthropic/claude-opus-5-5",
    "name": "Claude Opus 5.5",
+   "url": "/models/anthropic/claude-opus-5-5/",
+   "description": "Claude model for long-running agentic coding and knowledge work",
    "lab": "Anthropic",
    "labId": "anthropic",
    "doc": "https://docs.anthropic.com/en/docs/about-claude/models",
@@ -1312,33 +1733,51 @@
     "gpqa": {
      "v": 0.941,
      "setting": "max",
-     "log": null
+     "log": null,
+     "rank": 16,
+     "of": 65
     },
     "fm": {
      "v": 0.912,
      "setting": "max",
-     "log": null
+     "log": null,
+     "rank": 7,
+     "of": 63
     },
     "sqa": {
      "v": 0.722,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FCgLfiGcNwMPVzxr8GdNUAK.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FCgLfiGcNwMPVzxr8GdNUAK.eval",
+     "rank": 9,
+     "of": 58
     },
     "aime": {
      "v": 1,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FLSfona7P3jCAnZFXJ2YA7F.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FLSfona7P3jCAnZFXJ2YA7F.eval",
+     "rank": 1,
+     "of": 68
     }
    },
    "eci": {
-    "v": 167.89,
-    "lo": 165.29,
-    "hi": 170.88
-   }
+    "v": 167.79,
+    "lo": 165.12,
+    "hi": 170.78,
+    "rank": 8,
+    "of": 73
+   },
+   "similar": [
+    "openai/gpt-6.1-sol",
+    "openai/gpt-6.2-sol",
+    "google/gemini-4-carbon",
+    "openai/gpt-6-astra"
+   ]
   },
   {
    "id": "openai/gpt-6-luna",
    "name": "GPT-6 Luna",
+   "url": "/models/openai/gpt-6-luna/",
+   "description": "OpenAI's most efficient model for focused, high-volume tasks",
    "lab": "OpenAI",
    "labId": "openai",
    "doc": "https://platform.openai.com/docs/models",
@@ -1363,33 +1802,51 @@
     "gpqa": {
      "v": 0.905,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F7F3QFMAkwnCV62HcvxP96q.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F7F3QFMAkwnCV62HcvxP96q.eval",
+     "rank": 39,
+     "of": 65
     },
     "fm": {
      "v": 0.789,
      "setting": "max",
-     "log": null
+     "log": null,
+     "rank": 26,
+     "of": 63
     },
     "sqa": {
      "v": 0.414,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FHX9sRVWJtZiNvneALnVzs8.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FHX9sRVWJtZiNvneALnVzs8.eval",
+     "rank": 40,
+     "of": 58
     },
     "aime": {
      "v": 0.989,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F4uDz9b6SosxDSZf7swMD9D.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F4uDz9b6SosxDSZf7swMD9D.eval",
+     "rank": 24,
+     "of": 68
     }
    },
    "eci": {
-    "v": 156.74,
-    "lo": 154.95,
-    "hi": 158.74
-   }
+    "v": 156.63,
+    "lo": 154.85,
+    "hi": 158.5,
+    "rank": 41,
+    "of": 73
+   },
+   "similar": [
+    "zai/glm-5.4",
+    "anthropic/claude-sonnet-5",
+    "openai/gpt-5.6-luna",
+    "xai/grok-4.7"
+   ]
   },
   {
    "id": "openai/gpt-6-sol",
    "name": "GPT-6 Sol",
+   "url": "/models/openai/gpt-6-sol/",
+   "description": "OpenAI model for complex coding and agentic workflows",
    "lab": "OpenAI",
    "labId": "openai",
    "doc": "https://platform.openai.com/docs/models",
@@ -1414,33 +1871,51 @@
     "gpqa": {
      "v": 0.943,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FaJD7ZfFftu2cZoToJhhzF7.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FaJD7ZfFftu2cZoToJhhzF7.eval",
+     "rank": 14,
+     "of": 65
     },
     "fm": {
      "v": 0.898,
      "setting": "max",
-     "log": null
+     "log": null,
+     "rank": 12,
+     "of": 63
     },
     "sqa": {
      "v": 0.607,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FdonMeEKBZZdqpQsojKWJEm.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FdonMeEKBZZdqpQsojKWJEm.eval",
+     "rank": 19,
+     "of": 58
     },
     "aime": {
      "v": 1,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FVZAUcNkzeMSMm9paxBhj6B.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FVZAUcNkzeMSMm9paxBhj6B.eval",
+     "rank": 1,
+     "of": 68
     }
    },
    "eci": {
-    "v": 163.54,
-    "lo": 161.26,
-    "hi": 166.15
-   }
+    "v": 163.44,
+    "lo": 161.14,
+    "hi": 165.98,
+    "rank": 16,
+    "of": 73
+   },
+   "similar": [
+    "anthropic/claude-fable-5",
+    "anthropic/claude-opus-5",
+    "openai/gpt-5.6-sol",
+    "openai/gpt-5.5-pro"
+   ]
   },
   {
    "id": "xiaomi/mimo-v2.6-flash",
    "name": "MiMo-V2.6-Flash",
+   "url": "/models/xiaomi/mimo-v2.6-flash/",
+   "description": "MiMo Flash model for multimodal coding agents and long-context automation",
    "lab": "Xiaomi",
    "labId": "xiaomi",
    "doc": "https://platform.xiaomimimo.com/#/docs",
@@ -1462,11 +1937,17 @@
     "audio",
     "video"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "xiaomi/mimo-v2.6-pro",
+    "xiaomi/mimo-v2.6-pro-ultraspeed"
+   ]
   },
   {
    "id": "xiaomi/mimo-v2.6-pro",
    "name": "MiMo-V2.6-Pro",
+   "url": "/models/xiaomi/mimo-v2.6-pro/",
+   "description": "MiMo Pro model for multimodal coding agents and long-context automation",
    "lab": "Xiaomi",
    "labId": "xiaomi",
    "doc": "https://platform.xiaomimimo.com/#/docs",
@@ -1488,11 +1969,17 @@
     "audio",
     "video"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "xiaomi/mimo-v2.6-flash",
+    "xiaomi/mimo-v2.6-pro-ultraspeed"
+   ]
   },
   {
    "id": "xiaomi/mimo-v2.6-pro-ultraspeed",
    "name": "MiMo-V2.6-Pro-UltraSpeed",
+   "url": "/models/xiaomi/mimo-v2.6-pro-ultraspeed/",
+   "description": "MiMo pro model for strong multimodal reasoning and agent execution",
    "lab": "Xiaomi",
    "labId": "xiaomi",
    "doc": "https://platform.xiaomimimo.com/#/docs",
@@ -1514,11 +2001,17 @@
     "audio",
     "video"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "xiaomi/mimo-v2.6-flash",
+    "xiaomi/mimo-v2.6-pro"
+   ]
   },
   {
    "id": "xai/grok-4.7",
    "name": "Grok 4.7",
+   "url": "/models/xai/grok-4.7/",
+   "description": "xAI's frontier model for long-running agents, coding, knowledge work, and visual projects",
    "lab": "SpaceXSI",
    "labId": "xai",
    "doc": "https://docs.x.ai/docs/models",
@@ -1543,33 +2036,51 @@
     "gpqa": {
      "v": 0.927,
      "setting": "xhigh",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FhxAhYJfXdPNanxatXpG5hC.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FhxAhYJfXdPNanxatXpG5hC.eval",
+     "rank": 27,
+     "of": 65
     },
     "fm": {
      "v": 0.53,
      "setting": "xhigh",
-     "log": null
+     "log": null,
+     "rank": 49,
+     "of": 63
     },
     "sqa": {
      "v": 0.56,
      "setting": "xhigh",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F6izDCw5ygCLZJEKPS8jV5T.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F6izDCw5ygCLZJEKPS8jV5T.eval",
+     "rank": 24,
+     "of": 58
     },
     "aime": {
      "v": 0.981,
      "setting": "xhigh",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FJhgwm7QpspGcvm7DUVqUDg.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FJhgwm7QpspGcvm7DUVqUDg.eval",
+     "rank": 31,
+     "of": 68
     }
    },
    "eci": {
-    "v": 156.46,
-    "lo": 154.65,
-    "hi": 158.43
-   }
+    "v": 156.4,
+    "lo": 154.57,
+    "hi": 158.31,
+    "rank": 42,
+    "of": 73
+   },
+   "similar": [
+    "openai/gpt-6-luna",
+    "anthropic/claude-opus-4-6",
+    "zai/glm-5.4",
+    "anthropic/claude-sonnet-5"
+   ]
   },
   {
    "id": "zai/glm-5.3-flashx",
    "name": "GLM-5.3-FlashX",
+   "url": "/models/zai/glm-5.3-flashx/",
+   "description": "High-speed GLM-5.3-Flash serving option for coding and agent workflows",
    "lab": "Z.AI",
    "labId": "zai",
    "doc": "https://docs.z.ai/guides/overview/pricing",
@@ -1591,11 +2102,19 @@
     "video",
     "pdf"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "zai/glm-5.4",
+    "zai/glm-5.3-flashx-legal",
+    "zai/glm-5.3-flash",
+    "zai/glm-5.3"
+   ]
   },
   {
    "id": "alibaba/qwen3.8-omni-flash",
    "name": "Qwen3.8 Omni Flash",
+   "url": "/models/alibaba/qwen3.8-omni-flash/",
+   "description": "Qwen omni model for text, vision, audio, and multimodal agent tasks",
    "lab": "Alibaba",
    "labId": "alibaba",
    "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
@@ -1617,11 +2136,19 @@
     "audio",
     "video"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "alibaba/qwen4-35b-a3b",
+    "alibaba/qwen4-max",
+    "alibaba/qwen3.8-flash",
+    "alibaba/qwen3.8-max"
+   ]
   },
   {
    "id": "cohere/north-small-translate-1.0",
    "name": "North Small Translate",
+   "url": "/models/cohere/north-small-translate-1.0/",
+   "description": "Open-weight translation model for more than 50 languages and locale variants",
    "lab": "Cohere",
    "labId": "cohere",
    "doc": "https://docs.cohere.com/docs/models",
@@ -1640,11 +2167,19 @@
    "modalities": [
     "text"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "cohere/north-small-translate-09-2026",
+    "cohere/north-mini-code-1.0",
+    "cohere/north-mini-code-1-0",
+    "cohere/command-a-plus-05-2026"
+   ]
   },
   {
    "id": "cohere/north-small-translate-09-2026",
    "name": "North Small Translate",
+   "url": "/models/cohere/north-small-translate-09-2026/",
+   "description": "Open-weight translation model for more than 50 languages and locale variants",
    "lab": "Cohere",
    "labId": "cohere",
    "doc": "https://docs.cohere.com/docs/models",
@@ -1663,11 +2198,19 @@
    "modalities": [
     "text"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "cohere/north-small-translate-1.0",
+    "cohere/north-mini-code-1.0",
+    "cohere/north-mini-code-1-0",
+    "cohere/command-a-plus-05-2026"
+   ]
   },
   {
    "id": "openai/gpt-6-astra",
    "name": "GPT-6 Astra",
+   "url": "/models/openai/gpt-6-astra/",
+   "description": "GPT-6 Astra is OpenAI's most capable model for complex reasoning, coding, computer use, research, and document creation.",
    "lab": "OpenAI",
    "labId": "openai",
    "doc": "https://platform.openai.com/docs/models",
@@ -1692,33 +2235,51 @@
     "gpqa": {
      "v": 0.958,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F3h8STJpG2VzY9LiBUzwotv.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F3h8STJpG2VzY9LiBUzwotv.eval",
+     "rank": 8,
+     "of": 65
     },
     "fm": {
      "v": 0.937,
      "setting": "max",
-     "log": null
+     "log": null,
+     "rank": 3,
+     "of": 63
     },
     "sqa": {
      "v": 0.756,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FPppwnX7EjXx2SeTcFN8Ujn.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FPppwnX7EjXx2SeTcFN8Ujn.eval",
+     "rank": 5,
+     "of": 58
     },
     "aime": {
      "v": 1,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FL7kW8yxFKCjVXhxNnt3VTq.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FL7kW8yxFKCjVXhxNnt3VTq.eval",
+     "rank": 1,
+     "of": 68
     }
    },
    "eci": {
-    "v": 168.5,
-    "lo": 165.84,
-    "hi": 171.53
-   }
+    "v": 168.35,
+    "lo": 165.68,
+    "hi": 171.36,
+    "rank": 5,
+    "of": 73
+   },
+   "similar": [
+    "google/gemini-4-carbon",
+    "openai/gpt-6.1-sol",
+    "anthropic/claude-opus-5-5",
+    "openai/gpt-6.2-sol"
+   ]
   },
   {
    "id": "google/gemini-3.8-flash",
    "name": "Gemini 3.8 Flash",
+   "url": "/models/google/gemini-3.8-flash/",
+   "description": "Google's most intelligent Flash model, engineered for long-horizon software engineering, autonomous agents, and complex enterprise workflows",
    "lab": "Google",
    "labId": "google",
    "doc": "https://ai.google.dev/gemini-api/docs/models",
@@ -1745,33 +2306,51 @@
     "gpqa": {
      "v": 0.954,
      "setting": "high",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FBr3mjs2GrYcCwX9AMwcihU.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FBr3mjs2GrYcCwX9AMwcihU.eval",
+     "rank": 10,
+     "of": 65
     },
     "fm": {
      "v": 0.684,
      "setting": "high",
-     "log": null
+     "log": null,
+     "rank": 37,
+     "of": 63
     },
     "sqa": {
      "v": 0.697,
      "setting": "high",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FgZ4bwozTKtpmZTqnqX3a33.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FgZ4bwozTKtpmZTqnqX3a33.eval",
+     "rank": 14,
+     "of": 58
     },
     "aime": {
      "v": 0.989,
      "setting": "high",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FNeYuqgQyWtFWAHEjQYPm5Z.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FNeYuqgQyWtFWAHEjQYPm5Z.eval",
+     "rank": 24,
+     "of": 68
     }
    },
    "eci": {
-    "v": 158.6,
-    "lo": 156.72,
-    "hi": 160.71
-   }
+    "v": 158.56,
+    "lo": 156.7,
+    "hi": 160.63,
+    "rank": 28,
+    "of": 73
+   },
+   "similar": [
+    "moonshotai/kimi-k3",
+    "meta/muse-spark-1.3",
+    "meta/muse-ember-1.0",
+    "xai/grok-4.6"
+   ]
   },
   {
    "id": "meta/muse-spark-1.3",
    "name": "Muse Spark 1.3",
+   "url": "/models/meta/muse-spark-1.3/",
+   "description": "Muse Spark 1.3 is a multimodal reasoning model from Meta for long-running agentic, multi-agent, and coding workflows. It improves long-horizon agent collaboration, instruction following, and coding efficiency relative to Muse Spark 1.2.",
    "lab": "Meta",
    "labId": "meta",
    "doc": "https://dev.meta.ai/docs",
@@ -1798,23 +2377,37 @@
     "fm": {
      "v": 0.744,
      "setting": "xhigh",
-     "log": null
+     "log": null,
+     "rank": 31,
+     "of": 63
     },
     "aime": {
      "v": 0.992,
      "setting": "xhigh",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FWmxkx5m3qaQuwzem6gzZmg.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FWmxkx5m3qaQuwzem6gzZmg.eval",
+     "rank": 22,
+     "of": 68
     }
    },
    "eci": {
-    "v": 158.33,
-    "lo": 156.36,
-    "hi": 160.54
-   }
+    "v": 158.26,
+    "lo": 156.34,
+    "hi": 160.37,
+    "rank": 30,
+    "of": 73
+   },
+   "similar": [
+    "meta/muse-ember-1.0",
+    "moonshotai/kimi-k3",
+    "google/gemini-3.8-flash",
+    "xai/grok-4.6"
+   ]
   },
   {
    "id": "anthropic/claude-fable-5-1",
    "name": "Claude Fable 5.1",
+   "url": "/models/anthropic/claude-fable-5-1/",
+   "description": "Claude model for demanding reasoning and long-horizon agentic work",
    "lab": "Anthropic",
    "labId": "anthropic",
    "doc": "https://docs.anthropic.com/en/docs/about-claude/models",
@@ -1839,28 +2432,44 @@
     "fm": {
      "v": 0.902,
      "setting": "max",
-     "log": null
+     "log": null,
+     "rank": 11,
+     "of": 63
     },
     "sqa": {
      "v": 0.708,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FExyL3GN8s34tizrXV3VmS3.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FExyL3GN8s34tizrXV3VmS3.eval",
+     "rank": 11,
+     "of": 58
     },
     "aime": {
      "v": 1,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FmRAASXsUuoJmc2oR5G89zR.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FmRAASXsUuoJmc2oR5G89zR.eval",
+     "rank": 1,
+     "of": 68
     }
    },
    "eci": {
-    "v": 166.37,
-    "lo": 163.97,
-    "hi": 169.13
-   }
+    "v": 166.3,
+    "lo": 163.83,
+    "hi": 169.09,
+    "rank": 11,
+    "of": 73
+   },
+   "similar": [
+    "openai/gpt-6.1-terra",
+    "google/gemini-4-hydrogen",
+    "anthropic/claude-sonnet-5-5",
+    "openai/gpt-6.2-sol"
+   ]
   },
   {
    "id": "zai/glm-5.3-flash",
    "name": "GLM-5.3-Flash",
+   "url": "/models/zai/glm-5.3-flash/",
+   "description": "Native multimodal GLM model for efficient coding and long-horizon agent tasks",
    "lab": "Z.AI",
    "labId": "zai",
    "doc": "https://docs.z.ai/guides/overview/pricing",
@@ -1886,28 +2495,44 @@
     "gpqa": {
      "v": 0.902,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FJvt5BNr4ERbE9QGgMcEbmT.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FJvt5BNr4ERbE9QGgMcEbmT.eval",
+     "rank": 43,
+     "of": 65
     },
     "fm": {
      "v": 0.558,
      "setting": "max",
-     "log": null
+     "log": null,
+     "rank": 48,
+     "of": 63
     },
     "aime": {
      "v": 0.939,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FNCikvVWc5SEyMEbCqvVNb2.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FNCikvVWc5SEyMEbCqvVNb2.eval",
+     "rank": 46,
+     "of": 68
     }
    },
    "eci": {
-    "v": 153.71,
-    "lo": 152.07,
-    "hi": 155.52
-   }
+    "v": 153.66,
+    "lo": 152.03,
+    "hi": 155.41,
+    "rank": 52,
+    "of": 73
+   },
+   "similar": [
+    "zai/glm-5.2",
+    "alibaba/qwen3.7-max",
+    "openai/gpt-5.2",
+    "anthropic/claude-sonnet-4-6"
+   ]
   },
   {
    "id": "alibaba/qwen3.8-flash",
    "name": "Qwen3.8 Flash",
+   "url": "/models/alibaba/qwen3.8-flash/",
+   "description": "Qwen vision-language model for visual reasoning, documents, and agent tasks",
    "lab": "Alibaba",
    "labId": "alibaba",
    "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
@@ -1928,11 +2553,19 @@
     "image",
     "video"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "alibaba/qwen4-35b-a3b",
+    "alibaba/qwen4-max",
+    "alibaba/qwen3.8-omni-flash",
+    "alibaba/qwen3.8-max"
+   ]
   },
   {
    "id": "zai/glm-5.3",
    "name": "GLM-5.3",
+   "url": "/models/zai/glm-5.3/",
+   "description": "Flagship GLM model for long-horizon coding, agents, and complex project delivery",
    "lab": "Z.AI",
    "labId": "zai",
    "doc": "https://docs.z.ai/guides/overview/pricing",
@@ -1955,33 +2588,51 @@
     "gpqa": {
      "v": 0.909,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FdLDBahYBTGRNjbsXA5pyr3.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FdLDBahYBTGRNjbsXA5pyr3.eval",
+     "rank": 34,
+     "of": 65
     },
     "fm": {
      "v": 0.688,
      "setting": "max",
-     "log": null
+     "log": null,
+     "rank": 36,
+     "of": 63
     },
     "sqa": {
      "v": 0.41,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTY8R8FV7zCwByEipkqyg2P.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTY8R8FV7zCwByEipkqyg2P.eval",
+     "rank": 41,
+     "of": 58
     },
     "aime": {
      "v": 0.911,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FgoZR5yGxZic9TZ23ezCL3w.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FgoZR5yGxZic9TZ23ezCL3w.eval",
+     "rank": 52,
+     "of": 68
     }
    },
    "eci": {
-    "v": 157,
-    "lo": 155.1,
-    "hi": 159.11
-   }
+    "v": 156.94,
+    "lo": 155.05,
+    "hi": 159,
+    "rank": 37,
+    "of": 73
+   },
+   "similar": [
+    "openai/gpt-5.6-luna",
+    "anthropic/claude-sonnet-5",
+    "zai/glm-5.4",
+    "openai/gpt-6-luna"
+   ]
   },
   {
    "id": "deepseek/deepseek-v4-pro",
    "name": "DeepSeek V4 Pro",
+   "url": "/models/deepseek/deepseek-v4-pro/",
+   "description": "DeepSeek V4 Pro snapshot with million-token context and support for thinking and non-thinking modes",
    "lab": "DeepSeek",
    "labId": "deepseek",
    "doc": "https://api-docs.deepseek.com/quick_start/pricing",
@@ -2004,38 +2655,58 @@
     "swe": {
      "v": 0.776,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FWUk3f44JhxtAJaSxi6gFZR.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FWUk3f44JhxtAJaSxi6gFZR.eval",
+     "rank": 4,
+     "of": 13
     },
     "gpqa": {
      "v": 0.909,
      "setting": "high",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTPdRwHTJtaJYSu2Cxc5Czn.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTPdRwHTJtaJYSu2Cxc5Czn.eval",
+     "rank": 34,
+     "of": 65
     },
     "fm": {
      "v": 0.453,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FKUar3FaFjzq5SMKrEhtn8e.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FKUar3FaFjzq5SMKrEhtn8e.eval",
+     "rank": 53,
+     "of": 63
     },
     "sqa": {
      "v": 0.47,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FSq9xqkVTmFvELpQy9KH5TM.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FSq9xqkVTmFvELpQy9KH5TM.eval",
+     "rank": 32,
+     "of": 58
     },
     "aime": {
      "v": 0.967,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FHjTDENSpy9sancDzr7pccY.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FHjTDENSpy9sancDzr7pccY.eval",
+     "rank": 37,
+     "of": 68
     }
    },
    "eci": {
-    "v": 150.21,
-    "lo": 148.49,
-    "hi": 151.96
-   }
+    "v": 150.2,
+    "lo": 148.59,
+    "hi": 151.94,
+    "rank": 59,
+    "of": 73
+   },
+   "similar": [
+    "xai/grok-4.3",
+    "zai/glm-5.1",
+    "openai/gpt-5.4-mini",
+    "alibaba/qwen4-35b-a3b"
+   ]
   },
   {
    "id": "xai/grok-4.6",
    "name": "Grok 4.6",
+   "url": "/models/xai/grok-4.6/",
+   "description": "xAI's frontier model for long-running agents, coding, knowledge work, and visual projects",
    "lab": "SpaceXSI",
    "labId": "xai",
    "doc": "https://docs.x.ai/docs/models",
@@ -2060,33 +2731,51 @@
     "gpqa": {
      "v": 0.94,
      "setting": "high",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FhnP6Z88x8bPEBRZ2PW6kps.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FhnP6Z88x8bPEBRZ2PW6kps.eval",
+     "rank": 18,
+     "of": 65
     },
     "fm": {
      "v": 0.66,
      "setting": "xhigh",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FZb2AKwa942D7dBTTcebAba.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FZb2AKwa942D7dBTTcebAba.eval",
+     "rank": 40,
+     "of": 63
     },
     "sqa": {
      "v": 0.493,
      "setting": "high",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTpHYtuPG6kYZFvMK7Z6Hqj.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTpHYtuPG6kYZFvMK7Z6Hqj.eval",
+     "rank": 30,
+     "of": 58
     },
     "aime": {
      "v": 0.992,
      "setting": "xhigh",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F7crLvnfQc987dC6mr3iGbf.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F7crLvnfQc987dC6mr3iGbf.eval",
+     "rank": 22,
+     "of": 68
     }
    },
    "eci": {
-    "v": 157.75,
-    "lo": 155.91,
-    "hi": 159.85
-   }
+    "v": 157.68,
+    "lo": 155.84,
+    "hi": 159.72,
+    "rank": 32,
+    "of": 73
+   },
+   "similar": [
+    "openai/gpt-5.4",
+    "alibaba/qwen3.8-max",
+    "anthropic/claude-opus-4-7",
+    "openai/gpt-5.2-pro"
+   ]
   },
   {
    "id": "meta/muse-spark-1.2",
    "name": "Muse Spark 1.2",
+   "url": "/models/meta/muse-spark-1.2/",
+   "description": "Muse Spark 1.2 is a coding-focused update to Muse Spark 1.1 with improvements in code generation, complex debugging, codebase understanding, and end-to-end developer workflows.",
    "lab": "Meta",
    "labId": "meta",
    "doc": "https://dev.meta.ai/docs",
@@ -2113,18 +2802,30 @@
     "sqa": {
      "v": 0.603,
      "setting": "xhigh",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FmLLmVVvo6t23MM5yxq7ryW.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FmLLmVVvo6t23MM5yxq7ryW.eval",
+     "rank": 20,
+     "of": 58
     }
    },
    "eci": {
-    "v": 154.87,
-    "lo": 152.58,
-    "hi": 157.3
-   }
+    "v": 154.79,
+    "lo": 152.48,
+    "hi": 157.19,
+    "rank": 48,
+    "of": 73
+   },
+   "similar": [
+    "meta/muse-spark-1.1",
+    "xai/grok-4.5",
+    "mistral/mistral-large-4",
+    "google/gemini-3.6-flash"
+   ]
   },
   {
    "id": "alibaba/qwen3.8-max",
    "name": "Qwen3.8 Max",
+   "url": "/models/alibaba/qwen3.8-max/",
+   "description": "2.4-trillion-parameter MoE flagship for coding, professional work, multimodal understanding, and long-horizon agentic workflows",
    "lab": "Alibaba",
    "labId": "alibaba",
    "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
@@ -2150,33 +2851,51 @@
     "gpqa": {
      "v": 0.927,
      "setting": "xhigh",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTEVNDC9QXBh7PQvX9kHZip.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTEVNDC9QXBh7PQvX9kHZip.eval",
+     "rank": 27,
+     "of": 65
     },
     "fm": {
      "v": 0.747,
      "setting": "xhigh",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FABT89ieSWGnGj4RYMduHiG.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FABT89ieSWGnGj4RYMduHiG.eval",
+     "rank": 30,
+     "of": 63
     },
     "sqa": {
      "v": 0.458,
      "setting": "xhigh",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fbfftd5EzUK9yAekafEofvK.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fbfftd5EzUK9yAekafEofvK.eval",
+     "rank": 36,
+     "of": 58
     },
     "aime": {
      "v": 0.994,
      "setting": "xhigh",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FaGRKHaq9uSawfYVpC565zU.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FaGRKHaq9uSawfYVpC565zU.eval",
+     "rank": 20,
+     "of": 68
     }
    },
    "eci": {
-    "v": 157.43,
-    "lo": 155.48,
-    "hi": 159.64
-   }
+    "v": 157.42,
+    "lo": 155.47,
+    "hi": 159.57,
+    "rank": 34,
+    "of": 73
+   },
+   "similar": [
+    "anthropic/claude-opus-4-7",
+    "openai/gpt-5.2-pro",
+    "openai/gpt-5.4",
+    "xai/grok-4.6"
+   ]
   },
   {
    "id": "anthropic/claude-opus-5",
    "name": "Claude Opus 5",
+   "url": "/models/anthropic/claude-opus-5/",
+   "description": "Strongest Claude Opus model for coding, agents, and professional work",
    "lab": "Anthropic",
    "labId": "anthropic",
    "doc": "https://docs.anthropic.com/en/docs/about-claude/models",
@@ -2201,33 +2920,51 @@
     "gpqa": {
      "v": 0.939,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FD3mtasTumfvjR4fjmnHWRy.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FD3mtasTumfvjR4fjmnHWRy.eval",
+     "rank": 20,
+     "of": 65
     },
     "fm": {
      "v": 0.856,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fff7GeS7rdperjxSBZ7MHZY.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fff7GeS7rdperjxSBZ7MHZY.eval",
+     "rank": 19,
+     "of": 63
     },
     "sqa": {
      "v": 0.599,
      "setting": "max",
-     "log": null
+     "log": null,
+     "rank": 21,
+     "of": 58
     },
     "aime": {
      "v": 0.989,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FKxvHAT9SV2dTDn7jBnTk6f.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FKxvHAT9SV2dTDn7jBnTk6f.eval",
+     "rank": 24,
+     "of": 68
     }
    },
    "eci": {
-    "v": 164.16,
-    "lo": 161.92,
-    "hi": 166.81
-   }
+    "v": 164.1,
+    "lo": 161.8,
+    "hi": 166.69,
+    "rank": 14,
+    "of": 73
+   },
+   "similar": [
+    "anthropic/claude-fable-5",
+    "openai/gpt-6-sol",
+    "openai/gpt-5.6-sol",
+    "openai/gpt-5.5-pro"
+   ]
   },
   {
    "id": "google/gemini-3.5-flash-lite",
    "name": "Gemini 3.5 Flash Lite",
+   "url": "/models/google/gemini-3.5-flash-lite/",
+   "description": "Fast Gemini model balancing multimodal reasoning, tool use, and cost",
    "lab": "Google",
    "labId": "google",
    "doc": "https://ai.google.dev/gemini-api/docs/models",
@@ -2254,28 +2991,44 @@
     "gpqa": {
      "v": 0.833,
      "setting": "high",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fchbh6XstiqtUa5W9zuyfjS.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fchbh6XstiqtUa5W9zuyfjS.eval",
+     "rank": 58,
+     "of": 65
     },
     "fm": {
      "v": 0.26,
      "setting": "high",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F8o2J9uQLKDCTiCFwYdkJRK.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F8o2J9uQLKDCTiCFwYdkJRK.eval",
+     "rank": 60,
+     "of": 63
     },
     "aime": {
      "v": 0.711,
      "setting": "high",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fmqsc4vFuKtAHXxbYyX9WwK.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fmqsc4vFuKtAHXxbYyX9WwK.eval",
+     "rank": 65,
+     "of": 68
     }
    },
    "eci": {
     "v": 145.5,
     "lo": 143.93,
-    "hi": 147.11
-   }
+    "hi": 147.08,
+    "rank": 67,
+    "of": 73
+   },
+   "similar": [
+    "google/gemma-4-31b-it",
+    "zai/glm-5",
+    "alibaba/qwen3.6-35b-a3b",
+    "alibaba/qwen3.6-27b"
+   ]
   },
   {
    "id": "google/gemini-3.6-flash",
    "name": "Gemini 3.6 Flash",
+   "url": "/models/google/gemini-3.6-flash/",
+   "description": "Fast Gemini model balancing multimodal reasoning, tool use, and cost",
    "lab": "Google",
    "labId": "google",
    "doc": "https://ai.google.dev/gemini-api/docs/models",
@@ -2302,33 +3055,51 @@
     "gpqa": {
      "v": 0.941,
      "setting": "high",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F86SY5JbPB49xXhHFQW6tHu.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F86SY5JbPB49xXhHFQW6tHu.eval",
+     "rank": 16,
+     "of": 65
     },
     "fm": {
      "v": 0.589,
      "setting": "high",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fnb9LnDeeQyvRCqsbsTANGD.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fnb9LnDeeQyvRCqsbsTANGD.eval",
+     "rank": 46,
+     "of": 63
     },
     "sqa": {
      "v": 0.662,
      "setting": "high",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FF83pa7Gfsb4UNVttTnS5Hk.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FF83pa7Gfsb4UNVttTnS5Hk.eval",
+     "rank": 17,
+     "of": 58
     },
     "aime": {
      "v": 0.942,
      "setting": "high",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FajQFZGMjvyMTH2ULDZhwtz.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FajQFZGMjvyMTH2ULDZhwtz.eval",
+     "rank": 45,
+     "of": 68
     }
    },
    "eci": {
-    "v": 155.12,
-    "lo": 153.4,
-    "hi": 157
-   }
+    "v": 155.09,
+    "lo": 153.31,
+    "hi": 156.98,
+    "rank": 45,
+    "of": 73
+   },
+   "similar": [
+    "mistral/mistral-large-4",
+    "xai/grok-4.5",
+    "meta/muse-spark-1.2",
+    "meta/muse-spark-1.1"
+   ]
   },
   {
    "id": "moonshotai/kimi-k3",
    "name": "Kimi K3",
+   "url": "/models/moonshotai/kimi-k3/",
+   "description": "Multimodal Kimi model with 1M context and always-on thinking for long-horizon agent work",
    "lab": "Moonshot AI",
    "labId": "moonshotai",
    "doc": "https://platform.kimi.ai/docs/api/chat",
@@ -2353,33 +3124,51 @@
     "gpqa": {
      "v": 0.931,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FB8MaPUe3EYwUZASsNqE7C9.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FB8MaPUe3EYwUZASsNqE7C9.eval",
+     "rank": 26,
+     "of": 65
     },
     "fm": {
      "v": 0.722,
      "setting": "max",
-     "log": null
+     "log": null,
+     "rank": 34,
+     "of": 63
     },
     "sqa": {
      "v": 0.506,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FmZLWt2JSYvJyGhMvji7CT8.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FmZLWt2JSYvJyGhMvji7CT8.eval",
+     "rank": 29,
+     "of": 58
     },
     "aime": {
      "v": 0.972,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FA33om9MTYMC7xYeLv9X7Ha.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FA33om9MTYMC7xYeLv9X7Ha.eval",
+     "rank": 35,
+     "of": 68
     }
    },
    "eci": {
-    "v": 158.41,
-    "lo": 156.57,
-    "hi": 160.49
-   }
+    "v": 158.35,
+    "lo": 156.52,
+    "hi": 160.42,
+    "rank": 29,
+    "of": 73
+   },
+   "similar": [
+    "meta/muse-spark-1.3",
+    "meta/muse-ember-1.0",
+    "google/gemini-3.8-flash",
+    "xai/grok-4.6"
+   ]
   },
   {
    "id": "alibaba/qwen3.7-flash",
    "name": "Qwen3.7 Flash",
+   "url": "/models/alibaba/qwen3.7-flash/",
+   "description": "Lightweight multimodal Qwen model for high-throughput text, image, and video tasks",
    "lab": "Alibaba",
    "labId": "alibaba",
    "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
@@ -2404,23 +3193,37 @@
     "gpqa": {
      "v": 0.823,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fi6i3gQf3ng2aAipvowPpws.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fi6i3gQf3ng2aAipvowPpws.eval",
+     "rank": 61,
+     "of": 65
     },
     "fm": {
      "v": 0.193,
      "setting": "none",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FdoNrgGQY5SytQV22WRqw5L.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FdoNrgGQY5SytQV22WRqw5L.eval",
+     "rank": 63,
+     "of": 63
     },
     "aime": {
      "v": 0.867,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTjoS7sNuqVTc4LVyGRo4wa.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTjoS7sNuqVTc4LVyGRo4wa.eval",
+     "rank": 55,
+     "of": 68
     }
-   }
+   },
+   "similar": [
+    "alibaba/qwen4-35b-a3b",
+    "alibaba/qwen4-max",
+    "alibaba/qwen3.8-omni-flash",
+    "alibaba/qwen3.8-flash"
+   ]
   },
   {
    "id": "openai/gpt-5.6",
    "name": "GPT-5.6",
+   "url": "/models/openai/gpt-5.6/",
+   "description": "Frontier GPT-5.6 model for complex professional work, coding, and agentic workflows",
    "lab": "OpenAI",
    "labId": "openai",
    "doc": "https://platform.openai.com/docs/models",
@@ -2441,11 +3244,19 @@
     "image",
     "pdf"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "openai/gpt-6-luna-healthcare",
+    "openai/gpt-6.1-terra-healthcare",
+    "openai/gpt-6.3-astra",
+    "openai/gpt-6.3-astra-healthcare"
+   ]
   },
   {
    "id": "openai/gpt-5.6-luna",
    "name": "GPT-5.6 Luna",
+   "url": "/models/openai/gpt-5.6-luna/",
+   "description": "Cost-efficient GPT-5.6 model for fast, high-volume workloads",
    "lab": "OpenAI",
    "labId": "openai",
    "doc": "https://platform.openai.com/docs/models",
@@ -2470,33 +3281,51 @@
     "gpqa": {
      "v": 0.916,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FLWkDtkmd3TNmLzMhfZD5HW.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FLWkDtkmd3TNmLzMhfZD5HW.eval",
+     "rank": 31,
+     "of": 65
     },
     "fm": {
      "v": 0.821,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FYLAk5J3Wd8EruVXee8bAQb.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FYLAk5J3Wd8EruVXee8bAQb.eval",
+     "rank": 22,
+     "of": 63
     },
     "sqa": {
      "v": 0.41,
      "setting": "max",
-     "log": null
+     "log": null,
+     "rank": 41,
+     "of": 58
     },
     "aime": {
      "v": 0.983,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FAhtQ5ggs4pTfLDqHFjueGy.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FAhtQ5ggs4pTfLDqHFjueGy.eval",
+     "rank": 29,
+     "of": 68
     }
    },
    "eci": {
-    "v": 156.8,
-    "lo": 155.04,
-    "hi": 158.77
-   }
+    "v": 156.75,
+    "lo": 155,
+    "hi": 158.64,
+    "rank": 38,
+    "of": 73
+   },
+   "similar": [
+    "anthropic/claude-sonnet-5",
+    "zai/glm-5.4",
+    "openai/gpt-6-luna",
+    "zai/glm-5.3"
+   ]
   },
   {
    "id": "openai/gpt-5.6-sol",
    "name": "GPT-5.6 Sol",
+   "url": "/models/openai/gpt-5.6-sol/",
+   "description": "Frontier GPT-5.6 model for complex professional work, coding, and agentic workflows",
    "lab": "OpenAI",
    "labId": "openai",
    "doc": "https://platform.openai.com/docs/models",
@@ -2521,33 +3350,51 @@
     "gpqa": {
      "v": 0.935,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FnuKCgZReCBsXKCkNj9bK37.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FnuKCgZReCBsXKCkNj9bK37.eval",
+     "rank": 22,
+     "of": 65
     },
     "fm": {
      "v": 0.891,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FVBpT2WWYKBZtUxG9Z3svGh.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FVBpT2WWYKBZtUxG9Z3svGh.eval",
+     "rank": 13,
+     "of": 63
     },
     "sqa": {
      "v": 0.697,
      "setting": "max",
-     "log": null
+     "log": null,
+     "rank": 14,
+     "of": 58
     },
     "aime": {
      "v": 1,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F7RjsANKwwsePSstcZeSMhX.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F7RjsANKwwsePSstcZeSMhX.eval",
+     "rank": 1,
+     "of": 68
     }
    },
    "eci": {
-    "v": 162.72,
-    "lo": 160.58,
-    "hi": 165.21
-   }
+    "v": 162.76,
+    "lo": 160.6,
+    "hi": 165.19,
+    "rank": 17,
+    "of": 73
+   },
+   "similar": [
+    "openai/gpt-5.5-pro",
+    "openai/gpt-6-sol",
+    "anthropic/claude-fable-5",
+    "meta/muse-wonder-1.0"
+   ]
   },
   {
    "id": "openai/gpt-5.6-terra",
    "name": "GPT-5.6 Terra",
+   "url": "/models/openai/gpt-5.6-terra/",
+   "description": "Balanced GPT-5.6 model for capable, cost-efficient everyday work",
    "lab": "OpenAI",
    "labId": "openai",
    "doc": "https://platform.openai.com/docs/models",
@@ -2572,33 +3419,51 @@
     "gpqa": {
      "v": 0.933,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F4bLcFNu5zF6YuZf3qVKoHE.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F4bLcFNu5zF6YuZf3qVKoHE.eval",
+     "rank": 24,
+     "of": 65
     },
     "fm": {
      "v": 0.86,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FJ6evjTMgHkrun8txnEvzdN.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FJ6evjTMgHkrun8txnEvzdN.eval",
+     "rank": 18,
+     "of": 63
     },
     "sqa": {
      "v": 0.432,
      "setting": "max",
-     "log": null
+     "log": null,
+     "rank": 39,
+     "of": 58
     },
     "aime": {
      "v": 0.997,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FjUmmCNezoW7jWiK72SVCaP.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FjUmmCNezoW7jWiK72SVCaP.eval",
+     "rank": 17,
+     "of": 68
     }
    },
    "eci": {
-    "v": 160.66,
-    "lo": 158.48,
-    "hi": 162.97
-   }
+    "v": 160.59,
+    "lo": 158.51,
+    "hi": 162.9,
+    "rank": 21,
+    "of": 73
+   },
+   "similar": [
+    "moonshotai/kimi-k3.1-pro",
+    "meta/muse-ember-1.1",
+    "openai/gpt-5.4-pro",
+    "anthropic/claude-haiku-5-5"
+   ]
   },
   {
    "id": "xai/grok-4.5",
    "name": "Grok 4.5",
+   "url": "/models/xai/grok-4.5/",
+   "description": "xAI's Grok model for chat, coding, agentic tools, and lower hallucination risk",
    "lab": "SpaceXSI",
    "labId": "xai",
    "doc": "https://docs.x.ai/docs/models",
@@ -2623,33 +3488,51 @@
     "gpqa": {
      "v": 0.934,
      "setting": "high",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F9kSgmUd9vh4CBXz3tJhctN.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F9kSgmUd9vh4CBXz3tJhctN.eval",
+     "rank": 23,
+     "of": 65
     },
     "fm": {
      "v": 0.572,
      "setting": "high",
-     "log": null
+     "log": null,
+     "rank": 47,
+     "of": 63
     },
     "sqa": {
      "v": 0.483,
      "setting": "high",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F7HWW3sjRstKzb9JpcnvLaV.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F7HWW3sjRstKzb9JpcnvLaV.eval",
+     "rank": 31,
+     "of": 58
     },
     "aime": {
      "v": 0.978,
      "setting": "high",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Ff8Pac6hqib4t7x2s4HCRoT.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Ff8Pac6hqib4t7x2s4HCRoT.eval",
+     "rank": 32,
+     "of": 68
     }
    },
    "eci": {
-    "v": 154.91,
-    "lo": 153.21,
-    "hi": 156.77
-   }
+    "v": 154.85,
+    "lo": 153.18,
+    "hi": 156.64,
+    "rank": 47,
+    "of": 73
+   },
+   "similar": [
+    "mistral/mistral-large-4",
+    "meta/muse-spark-1.2",
+    "meta/muse-spark-1.1",
+    "google/gemini-3.6-flash"
+   ]
   },
   {
    "id": "anthropic/claude-sonnet-5",
    "name": "Claude Sonnet 5",
+   "url": "/models/anthropic/claude-sonnet-5/",
+   "description": "Everyday Claude agent model for coding, planning, browsing, and general work",
    "lab": "Anthropic",
    "labId": "anthropic",
    "doc": "https://docs.anthropic.com/en/docs/about-claude/models",
@@ -2674,33 +3557,51 @@
     "gpqa": {
      "v": 0.905,
      "setting": "xhigh",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FHhiYxEx3Bf8YDPUh34K4DC.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FHhiYxEx3Bf8YDPUh34K4DC.eval",
+     "rank": 39,
+     "of": 65
     },
     "fm": {
      "v": 0.656,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FV6YuGpcu8MCbJNXKoJMA6b.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FV6YuGpcu8MCbJNXKoJMA6b.eval",
+     "rank": 42,
+     "of": 63
     },
     "sqa": {
      "v": 0.337,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FLPo74T9L3CawnKX5LLUrSZ.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FLPo74T9L3CawnKX5LLUrSZ.eval",
+     "rank": 48,
+     "of": 58
     },
     "aime": {
      "v": 0.947,
      "setting": "xhigh",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FT2wFfuSkUdyjpyqurxNmNK.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FT2wFfuSkUdyjpyqurxNmNK.eval",
+     "rank": 43,
+     "of": 68
     }
    },
    "eci": {
     "v": 156.74,
-    "lo": 154.84,
-    "hi": 158.91
-   }
+    "lo": 154.83,
+    "hi": 158.78,
+    "rank": 39,
+    "of": 73
+   },
+   "similar": [
+    "openai/gpt-5.6-luna",
+    "zai/glm-5.4",
+    "openai/gpt-6-luna",
+    "zai/glm-5.3"
+   ]
   },
   {
    "id": "zai/glm-5.2",
    "name": "GLM-5.2",
+   "url": "/models/zai/glm-5.2/",
+   "description": "Open flagship GLM for long-horizon coding agents and million-token context work",
    "lab": "Z.AI",
    "labId": "zai",
    "doc": "https://docs.z.ai/guides/overview/pricing",
@@ -2723,38 +3624,58 @@
     "swe": {
      "v": 0.787,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F4AfhcmYVNrw6gM5u8CQsyy.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F4AfhcmYVNrw6gM5u8CQsyy.eval",
+     "rank": 2,
+     "of": 13
     },
     "gpqa": {
      "v": 0.919,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fc5kpB4axzmygRywWqBKFmv.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fc5kpB4axzmygRywWqBKFmv.eval",
+     "rank": 30,
+     "of": 65
     },
     "fm": {
      "v": 0.592,
      "setting": "max",
-     "log": null
+     "log": null,
+     "rank": 45,
+     "of": 63
     },
     "sqa": {
      "v": 0.342,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FWgjFZzojpiv54XqUhvfuUG.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FWgjFZzojpiv54XqUhvfuUG.eval",
+     "rank": 46,
+     "of": 58
     },
     "aime": {
      "v": 0.864,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FXjFqou6MyT2XLpkUsCrgxM.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FXjFqou6MyT2XLpkUsCrgxM.eval",
+     "rank": 57,
+     "of": 68
     }
    },
    "eci": {
-    "v": 153.1,
-    "lo": 151.56,
-    "hi": 154.8
-   }
+    "v": 153.09,
+    "lo": 151.52,
+    "hi": 154.85,
+    "rank": 53,
+    "of": 73
+   },
+   "similar": [
+    "anthropic/claude-sonnet-4-6",
+    "zai/glm-5.3-flash",
+    "google/gemini-3-flash-preview",
+    "xai/grok-4.20-0309-reasoning"
+   ]
   },
   {
    "id": "cohere/north-mini-code-1.0",
    "name": "North Mini Code",
+   "url": "/models/cohere/north-mini-code-1.0/",
+   "description": "Cohere coding model for practical software engineering and agentic edits",
    "lab": "Cohere",
    "labId": "cohere",
    "doc": "https://docs.cohere.com/docs/models",
@@ -2773,11 +3694,19 @@
    "modalities": [
     "text"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "cohere/north-small-translate-1.0",
+    "cohere/north-small-translate-09-2026",
+    "cohere/north-mini-code-1-0",
+    "cohere/command-a-plus-05-2026"
+   ]
   },
   {
    "id": "cohere/north-mini-code-1-0",
    "name": "North Mini Code",
+   "url": "/models/cohere/north-mini-code-1-0/",
+   "description": "Cohere coding model for practical software engineering and agentic edits",
    "lab": "Cohere",
    "labId": "cohere",
    "doc": "https://docs.cohere.com/docs/models",
@@ -2796,11 +3725,19 @@
    "modalities": [
     "text"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "cohere/north-small-translate-1.0",
+    "cohere/north-small-translate-09-2026",
+    "cohere/north-mini-code-1.0",
+    "cohere/command-a-plus-05-2026"
+   ]
   },
   {
    "id": "anthropic/claude-fable-5",
    "name": "Claude Fable 5",
+   "url": "/models/anthropic/claude-fable-5/",
+   "description": "Claude model for creative writing, analysis, and controlled agent workflows",
    "lab": "Anthropic",
    "labId": "anthropic",
    "doc": "https://docs.anthropic.com/en/docs/about-claude/models",
@@ -2825,33 +3762,51 @@
     "gpqa": {
      "v": 0.939,
      "setting": "max",
-     "log": null
+     "log": null,
+     "rank": 20,
+     "of": 65
     },
     "fm": {
      "v": 0.87,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FE28uZiJvrPgKtawbJpoZQ8.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FE28uZiJvrPgKtawbJpoZQ8.eval",
+     "rank": 17,
+     "of": 63
     },
     "sqa": {
      "v": 0.707,
      "setting": "xhigh",
-     "log": null
+     "log": null,
+     "rank": 13,
+     "of": 58
     },
     "aime": {
      "v": 1,
      "setting": "high",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FhwrnvtEbDAocFtjcsHqsQh.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FhwrnvtEbDAocFtjcsHqsQh.eval",
+     "rank": 1,
+     "of": 68
     }
    },
    "eci": {
-    "v": 163.76,
-    "lo": 161.51,
-    "hi": 166.37
-   }
+    "v": 163.7,
+    "lo": 161.42,
+    "hi": 166.17,
+    "rank": 15,
+    "of": 73
+   },
+   "similar": [
+    "openai/gpt-6-sol",
+    "anthropic/claude-opus-5",
+    "openai/gpt-5.6-sol",
+    "openai/gpt-5.5-pro"
+   ]
   },
   {
    "id": "alibaba/qwen3.7-plus",
    "name": "Qwen3.7 Plus",
+   "url": "/models/alibaba/qwen3.7-plus/",
+   "description": "Multimodal Qwen workhorse for long-context agents, visual inputs, and coding",
    "lab": "Alibaba",
    "labId": "alibaba",
    "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
@@ -2876,28 +3831,44 @@
     "gpqa": {
      "v": 0.879,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FURoWjw9Htc6QPwABVcrybw.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FURoWjw9Htc6QPwABVcrybw.eval",
+     "rank": 52,
+     "of": 65
     },
     "fm": {
      "v": 0.344,
      "setting": "none",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTt8tBXHoCEYqGLePWXkM8u.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTt8tBXHoCEYqGLePWXkM8u.eval",
+     "rank": 59,
+     "of": 63
     },
     "aime": {
      "v": 0.933,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FJvdw6GAXiS6T79bkpbk6Ra.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FJvdw6GAXiS6T79bkpbk6Ra.eval",
+     "rank": 47,
+     "of": 68
     }
    },
    "eci": {
-    "v": 147.99,
-    "lo": 146.02,
-    "hi": 150.08
-   }
+    "v": 148.02,
+    "lo": 146.07,
+    "hi": 150.1,
+    "rank": 64,
+    "of": 73
+   },
+   "similar": [
+    "minimax/MiniMax-M3",
+    "alibaba/qwen3.6-plus",
+    "alibaba/qwen3.6-27b",
+    "openai/gpt-5.4-mini"
+   ]
   },
   {
    "id": "minimax/MiniMax-M3",
    "name": "MiniMax-M3",
+   "url": "/models/minimax/minimax-m3/",
+   "description": "MiniMax multimodal model for long-context coding, perception, and agent planning",
    "lab": "MiniMax (minimax.io)",
    "labId": "minimax",
    "doc": "https://platform.minimax.io/docs/guides/quickstart",
@@ -2922,23 +3893,37 @@
     "gpqa": {
      "v": 0.909,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FhDESmyGFrbZDomjff3rqzD.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FhDESmyGFrbZDomjff3rqzD.eval",
+     "rank": 34,
+     "of": 65
     },
     "aime": {
      "v": 0.711,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F79ZP6iwoBaF5t9a5VRqPnw.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F79ZP6iwoBaF5t9a5VRqPnw.eval",
+     "rank": 65,
+     "of": 68
     }
    },
    "eci": {
-    "v": 148.87,
-    "lo": 146.87,
-    "hi": 150.93
-   }
+    "v": 148.83,
+    "lo": 146.86,
+    "hi": 150.79,
+    "rank": 63,
+    "of": 73
+   },
+   "similar": [
+    "alibaba/qwen3.6-plus",
+    "openai/gpt-5.4-mini",
+    "alibaba/qwen3.7-plus",
+    "xai/grok-4.3"
+   ]
   },
   {
    "id": "anthropic/claude-opus-4-8",
    "name": "Claude Opus 4.8",
+   "url": "/models/anthropic/claude-opus-4-8/",
+   "description": "Top Claude Opus tier for the hardest reasoning, coding, and long-horizon agents",
    "lab": "Anthropic",
    "labId": "anthropic",
    "doc": "https://docs.anthropic.com/en/docs/about-claude/models",
@@ -2963,33 +3948,51 @@
     "gpqa": {
      "v": 0.91,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FdqgqP2uEPswfECCVj2Kbr9.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FdqgqP2uEPswfECCVj2Kbr9.eval",
+     "rank": 33,
+     "of": 65
     },
     "fm": {
      "v": 0.8,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FGVmgtgKMwEqc54f3jA7auP.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FGVmgtgKMwEqc54f3jA7auP.eval",
+     "rank": 24,
+     "of": 63
     },
     "sqa": {
      "v": 0.53,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FViC6pxQZUVS3E9M9iEubF7.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FViC6pxQZUVS3E9M9iEubF7.eval",
+     "rank": 27,
+     "of": 58
     },
     "aime": {
      "v": 0.983,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F37pJqPpXTE6ia9ikmmGPJ4.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F37pJqPpXTE6ia9ikmmGPJ4.eval",
+     "rank": 29,
+     "of": 68
     }
    },
    "eci": {
-    "v": 159.67,
-    "lo": 157.79,
-    "hi": 161.81
-   }
+    "v": 159.63,
+    "lo": 157.64,
+    "hi": 161.78,
+    "rank": 27,
+    "of": 73
+   },
+   "similar": [
+    "alibaba/qwen4-max",
+    "openai/gpt-5.5",
+    "anthropic/claude-haiku-5-5",
+    "openai/gpt-5.4-pro"
+   ]
   },
   {
    "id": "alibaba/qwen3.7-max",
    "name": "Qwen3.7 Max",
+   "url": "/models/alibaba/qwen3.7-max/",
+   "description": "Qwen frontier model tuned for agent frameworks, coding assistants, and long tasks",
    "lab": "Alibaba",
    "labId": "alibaba",
    "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
@@ -3012,38 +4015,58 @@
     "swe": {
      "v": 0.773,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F83hhDhcT9UUrZ2NiUbWSUU.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F83hhDhcT9UUrZ2NiUbWSUU.eval",
+     "rank": 5,
+     "of": 13
     },
     "gpqa": {
      "v": 0.909,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FW6mTanyjvXhasFBzHukv4S.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FW6mTanyjvXhasFBzHukv4S.eval",
+     "rank": 34,
+     "of": 65
     },
     "fm": {
      "v": 0.646,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FRG2biwnmGybSVTVxxMdRWa.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FRG2biwnmGybSVTVxxMdRWa.eval",
+     "rank": 43,
+     "of": 63
     },
     "sqa": {
      "v": 0.558,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FDMjUrG6eZEqwcQ4SqUoViu.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FDMjUrG6eZEqwcQ4SqUoViu.eval",
+     "rank": 25,
+     "of": 58
     },
     "aime": {
      "v": 0.956,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FD3YDUZSfEUDsS4frLbEKDu.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FD3YDUZSfEUDsS4frLbEKDu.eval",
+     "rank": 40,
+     "of": 68
     }
    },
    "eci": {
-    "v": 154.44,
-    "lo": 152.53,
-    "hi": 156.41
-   }
+    "v": 154.4,
+    "lo": 152.55,
+    "hi": 156.34,
+    "rank": 51,
+    "of": 73
+   },
+   "similar": [
+    "openai/gpt-5.2",
+    "meta/muse-spark-1.1",
+    "meta/muse-spark-1.2",
+    "xai/grok-4.5"
+   ]
   },
   {
    "id": "cohere/command-a-plus-05-2026",
    "name": "Command A Plus",
+   "url": "/models/cohere/command-a-plus-05-2026/",
+   "description": "Cohere's stronger command model for multilingual agents and enterprise workflows",
    "lab": "Cohere",
    "labId": "cohere",
    "doc": "https://docs.cohere.com/docs/models",
@@ -3063,11 +4086,19 @@
     "text",
     "image"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "cohere/north-small-translate-1.0",
+    "cohere/north-small-translate-09-2026",
+    "cohere/north-mini-code-1.0",
+    "cohere/north-mini-code-1-0"
+   ]
   },
   {
    "id": "alibaba/qwen3.6-flash",
    "name": "Qwen3.6 Flash",
+   "url": "/models/alibaba/qwen3.6-flash/",
+   "description": "Qwen vision-language model for visual reasoning, documents, and agent tasks",
    "lab": "Alibaba",
    "labId": "alibaba",
    "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
@@ -3092,33 +4123,51 @@
     "gpqa": {
      "v": 0.833,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FH2FvRXagQRQmiNa7WrNMU2.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FH2FvRXagQRQmiNa7WrNMU2.eval",
+     "rank": 58,
+     "of": 65
     },
     "fm": {
      "v": 0.225,
      "setting": "none",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FRoscWx4NUGVqcHdko6QhKd.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FRoscWx4NUGVqcHdko6QhKd.eval",
+     "rank": 61,
+     "of": 63
     },
     "sqa": {
      "v": 0.159,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FFoMSS4FmH3VxpsvZiUJPCv.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FFoMSS4FmH3VxpsvZiUJPCv.eval",
+     "rank": 55,
+     "of": 58
     },
     "aime": {
      "v": 0.844,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F9zx2EXPTvPmxsL9qFCjP3x.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F9zx2EXPTvPmxsL9qFCjP3x.eval",
+     "rank": 59,
+     "of": 68
     }
    },
    "eci": {
-    "v": 143.9,
-    "lo": 142.01,
-    "hi": 145.78
-   }
+    "v": 143.93,
+    "lo": 142.02,
+    "hi": 145.81,
+    "rank": 70,
+    "of": 73
+   },
+   "similar": [
+    "alibaba/qwen3.6-35b-a3b",
+    "zai/glm-4.7",
+    "google/gemma-4-31b-it",
+    "google/gemini-3.5-flash-lite"
+   ]
   },
   {
    "id": "openai/gpt-5.5",
    "name": "GPT-5.5",
+   "url": "/models/openai/gpt-5.5/",
+   "description": "Default frontier GPT for coding, computer use, research, and knowledge work",
    "lab": "OpenAI",
    "labId": "openai",
    "doc": "https://platform.openai.com/docs/models",
@@ -3143,33 +4192,51 @@
     "gpqa": {
      "v": 0.907,
      "setting": "low",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F2CdomqtBVz2it7a2Zx2G2t.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F2CdomqtBVz2it7a2Zx2G2t.eval",
+     "rank": 38,
+     "of": 65
     },
     "fm": {
      "v": 0.853,
      "setting": "xhigh",
-     "log": null
+     "log": null,
+     "rank": 20,
+     "of": 63
     },
     "sqa": {
      "v": 0.63,
      "setting": "xhigh",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTijCafTTJUFrJ6jPGvBbgq.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTijCafTTJUFrJ6jPGvBbgq.eval",
+     "rank": 18,
+     "of": 58
     },
     "aime": {
      "v": 0.844,
      "setting": "low",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FCdmtwZ8NR8YeTXWiLVTRDJ.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FCdmtwZ8NR8YeTXWiLVTRDJ.eval",
+     "rank": 59,
+     "of": 68
     }
    },
    "eci": {
-    "v": 159.97,
-    "lo": 158.06,
-    "hi": 162.16
-   }
+    "v": 159.89,
+    "lo": 158.04,
+    "hi": 162.01,
+    "rank": 25,
+    "of": 73
+   },
+   "similar": [
+    "anthropic/claude-haiku-5-5",
+    "alibaba/qwen4-max",
+    "anthropic/claude-opus-4-8",
+    "openai/gpt-5.4-pro"
+   ]
   },
   {
    "id": "openai/gpt-5.5-pro",
    "name": "GPT-5.5 Pro",
+   "url": "/models/openai/gpt-5.5-pro/",
+   "description": "Highest-accuracy GPT-5.5 tier for slower, precision-heavy reasoning and coding",
    "lab": "OpenAI",
    "labId": "openai",
    "doc": "https://platform.openai.com/docs/models",
@@ -3194,18 +4261,30 @@
     "fm": {
      "v": 0.877,
      "setting": "xhigh",
-     "log": null
+     "log": null,
+     "rank": 16,
+     "of": 63
     }
    },
    "eci": {
-    "v": 162.65,
-    "lo": 160.05,
-    "hi": 165.63
-   }
+    "v": 162.56,
+    "lo": 159.95,
+    "hi": 165.43,
+    "rank": 18,
+    "of": 73
+   },
+   "similar": [
+    "openai/gpt-5.6-sol",
+    "openai/gpt-6-sol",
+    "meta/muse-wonder-1.0",
+    "anthropic/claude-fable-5"
+   ]
   },
   {
    "id": "alibaba/qwen3.6-27b",
    "name": "Qwen3.6 27B",
+   "url": "/models/alibaba/qwen3.6-27b/",
+   "description": "Qwen vision-language model for visual reasoning, documents, and agent tasks",
    "lab": "Alibaba",
    "labId": "alibaba",
    "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
@@ -3230,28 +4309,44 @@
     "gpqa": {
      "v": 0.859,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FbuLf8Ne29xmzMZBRQkvrQG.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FbuLf8Ne29xmzMZBRQkvrQG.eval",
+     "rank": 56,
+     "of": 65
     },
     "fm": {
      "v": 0.351,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FVonoEhAsGSJ2FHU33qnhui.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FVonoEhAsGSJ2FHU33qnhui.eval",
+     "rank": 58,
+     "of": 63
     },
     "aime": {
      "v": 0.911,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F452pB5w5ea6uy92e2q2NMv.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F452pB5w5ea6uy92e2q2NMv.eval",
+     "rank": 52,
+     "of": 68
     }
    },
    "eci": {
-    "v": 146.83,
-    "lo": 144.73,
-    "hi": 148.88
-   }
+    "v": 146.86,
+    "lo": 144.88,
+    "hi": 148.87,
+    "rank": 65,
+    "of": 73
+   },
+   "similar": [
+    "zai/glm-5",
+    "alibaba/qwen3.7-plus",
+    "google/gemini-3.5-flash-lite",
+    "google/gemma-4-31b-it"
+   ]
   },
   {
    "id": "google/deep-research-max-preview-04-2026",
    "name": "Deep Research Max Preview (Apr-21-2026)",
+   "url": "/models/google/deep-research-max-preview-04-2026/",
+   "description": "Maximum-comprehensiveness agentic researcher for multi-step investigation, synthesis, and cited reports",
    "lab": "Google",
    "labId": "google",
    "doc": "https://ai.google.dev/gemini-api/docs/models",
@@ -3274,11 +4369,19 @@
     "audio",
     "pdf"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "google/gemini-4-neon",
+    "google/gemini-4-hydrogen",
+    "google/gemini-4-carbon",
+    "google/gemini-3.8-flash"
+   ]
   },
   {
    "id": "google/deep-research-preview-04-2026",
    "name": "Deep Research Preview (Apr-21-2026)",
+   "url": "/models/google/deep-research-preview-04-2026/",
+   "description": "Agentic model for autonomous multi-step research, synthesis, and cited reports",
    "lab": "Google",
    "labId": "google",
    "doc": "https://ai.google.dev/gemini-api/docs/models",
@@ -3301,11 +4404,19 @@
     "audio",
     "pdf"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "google/gemini-4-neon",
+    "google/gemini-4-hydrogen",
+    "google/gemini-4-carbon",
+    "google/gemini-3.8-flash"
+   ]
   },
   {
    "id": "xai/grok-4.3",
    "name": "Grok 4.3",
+   "url": "/models/xai/grok-4.3/",
+   "description": "xAI's Grok for chat, coding, agentic tools, and lower hallucination risk",
    "lab": "SpaceXSI",
    "labId": "xai",
    "doc": "https://docs.x.ai/docs/models",
@@ -3330,33 +4441,51 @@
     "gpqa": {
      "v": 0.888,
      "setting": "high",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FVw7spGUnJyf3vuzSjTcj2F.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FVw7spGUnJyf3vuzSjTcj2F.eval",
+     "rank": 49,
+     "of": 65
     },
     "fm": {
      "v": 0.428,
      "setting": "high",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FbdsZjrG4ayzP8NAJg5q586.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FbdsZjrG4ayzP8NAJg5q586.eval",
+     "rank": 55,
+     "of": 63
     },
     "sqa": {
      "v": 0.332,
      "setting": "high",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FY39ZRp553ULpUDBV2XrBbc.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FY39ZRp553ULpUDBV2XrBbc.eval",
+     "rank": 49,
+     "of": 58
     },
     "aime": {
      "v": 0.933,
      "setting": "high",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FfzoUFmy77NpEDtXyA6w6ap.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FfzoUFmy77NpEDtXyA6w6ap.eval",
+     "rank": 47,
+     "of": 68
     }
    },
    "eci": {
     "v": 150.01,
-    "lo": 148.14,
-    "hi": 151.93
-   }
+    "lo": 148.17,
+    "hi": 151.87,
+    "rank": 60,
+    "of": 73
+   },
+   "similar": [
+    "deepseek/deepseek-v4-pro",
+    "openai/gpt-5.4-mini",
+    "zai/glm-5.1",
+    "alibaba/qwen3.6-plus"
+   ]
   },
   {
    "id": "alibaba/qwen3.6-35b-a3b",
    "name": "Qwen3.6 35B-A3B",
+   "url": "/models/alibaba/qwen3.6-35b-a3b/",
+   "description": "Open multimodal Qwen MoE for local agents that need vision, audio, and code",
    "lab": "Alibaba",
    "labId": "alibaba",
    "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
@@ -3381,28 +4510,44 @@
     "gpqa": {
      "v": 0.848,
      "setting": "none",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F9kErpmgQ42wTvgJaFn478v.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F9kErpmgQ42wTvgJaFn478v.eval",
+     "rank": 57,
+     "of": 65
     },
     "fm": {
      "v": 0.204,
      "setting": "none",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FYRvn36dmMyDbS5e4XkF4Xi.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FYRvn36dmMyDbS5e4XkF4Xi.eval",
+     "rank": 62,
+     "of": 63
     },
     "aime": {
      "v": 0.867,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F3n5KDcBaKqJh3WTg7qU2rs.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F3n5KDcBaKqJh3WTg7qU2rs.eval",
+     "rank": 55,
+     "of": 68
     }
    },
    "eci": {
-    "v": 144.21,
-    "lo": 142.3,
-    "hi": 146.07
-   }
+    "v": 144.22,
+    "lo": 142.38,
+    "hi": 146.02,
+    "rank": 69,
+    "of": 73
+   },
+   "similar": [
+    "alibaba/qwen3.6-flash",
+    "zai/glm-4.7",
+    "google/gemma-4-31b-it",
+    "google/gemini-3.5-flash-lite"
+   ]
   },
   {
    "id": "anthropic/claude-opus-4-7",
    "name": "Claude Opus 4.7",
+   "url": "/models/anthropic/claude-opus-4-7/",
+   "description": "Stronger Opus tier for advanced software work and high-stakes reasoning",
    "lab": "Anthropic",
    "labId": "anthropic",
    "doc": "https://docs.anthropic.com/en/docs/about-claude/models",
@@ -3427,38 +4572,58 @@
     "swe": {
      "v": 0.835,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FnCmGWWMBip2s9AVEZNYXDX.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FnCmGWWMBip2s9AVEZNYXDX.eval",
+     "rank": 1,
+     "of": 13
     },
     "gpqa": {
      "v": 0.902,
      "setting": "xhigh",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FVJezHrJ5YPCbpui8pZgcJg.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FVJezHrJ5YPCbpui8pZgcJg.eval",
+     "rank": 43,
+     "of": 65
     },
     "fm": {
      "v": 0.702,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FZkNQ7GER7Mc9FSPmpUzgKH.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FZkNQ7GER7Mc9FSPmpUzgKH.eval",
+     "rank": 35,
+     "of": 63
     },
     "sqa": {
      "v": 0.517,
      "setting": "xhigh",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F2c4rvmf5N7QXTugrFLMZ83.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F2c4rvmf5N7QXTugrFLMZ83.eval",
+     "rank": 28,
+     "of": 58
     },
     "aime": {
      "v": 0.978,
      "setting": "xhigh",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FjyCZnpXG2bh9G43X8pT75m.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FjyCZnpXG2bh9G43X8pT75m.eval",
+     "rank": 32,
+     "of": 68
     }
    },
    "eci": {
-    "v": 157.31,
-    "lo": 155.58,
-    "hi": 159.32
-   }
+    "v": 157.28,
+    "lo": 155.49,
+    "hi": 159.19,
+    "rank": 35,
+    "of": 73
+   },
+   "similar": [
+    "openai/gpt-5.2-pro",
+    "alibaba/qwen3.8-max",
+    "zai/glm-5.3",
+    "openai/gpt-5.4"
+   ]
   },
   {
    "id": "meta/muse-spark-1.1",
    "name": "Muse Spark 1.1",
+   "url": "/models/meta/muse-spark-1.1/",
+   "description": "Muse Spark is a natively multimodal reasoning model with support for tool-use, visual chain of thought, and multi-agent orchestration.",
    "lab": "Meta",
    "labId": "meta",
    "doc": "https://dev.meta.ai/docs",
@@ -3485,18 +4650,30 @@
     "sqa": {
      "v": 0.578,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FbCdwpRXgZtvQLYC4wA9JXr.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FbCdwpRXgZtvQLYC4wA9JXr.eval",
+     "rank": 22,
+     "of": 58
     }
    },
    "eci": {
-    "v": 154.78,
-    "lo": 152.21,
-    "hi": 157.51
-   }
+    "v": 154.74,
+    "lo": 152.22,
+    "hi": 157.36,
+    "rank": 49,
+    "of": 73
+   },
+   "similar": [
+    "meta/muse-spark-1.2",
+    "xai/grok-4.5",
+    "mistral/mistral-large-4",
+    "openai/gpt-5.2"
+   ]
   },
   {
    "id": "zai/glm-5.1",
    "name": "GLM-5.1",
+   "url": "/models/zai/glm-5.1/",
+   "description": "Strong GLM coding model for agentic engineering, terminals, and repository generation",
    "lab": "Z.AI",
    "labId": "zai",
    "doc": "https://docs.z.ai/guides/overview/pricing",
@@ -3519,38 +4696,58 @@
     "swe": {
      "v": 0.742,
      "setting": null,
-     "log": null
+     "log": null,
+     "rank": 10,
+     "of": 13
     },
     "gpqa": {
      "v": 0.899,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FCBbeMKRRSeRsXnvSfn7Png.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FCBbeMKRRSeRsXnvSfn7Png.eval",
+     "rank": 45,
+     "of": 65
     },
     "fm": {
      "v": 0.368,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FMhwme9odWJMzMjoYkW8r6B.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FMhwme9odWJMzMjoYkW8r6B.eval",
+     "rank": 57,
+     "of": 63
     },
     "sqa": {
      "v": 0.34,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FR2fMFAtRXah864hMifdQGV.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FR2fMFAtRXah864hMifdQGV.eval",
+     "rank": 47,
+     "of": 58
     },
     "aime": {
      "v": 0.933,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fb7Lw9ExxAhVY3hdExoh4MP.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fb7Lw9ExxAhVY3hdExoh4MP.eval",
+     "rank": 47,
+     "of": 68
     }
    },
    "eci": {
-    "v": 150.68,
-    "lo": 148.67,
-    "hi": 152.73
-   }
+    "v": 150.66,
+    "lo": 148.7,
+    "hi": 152.73,
+    "rank": 58,
+    "of": 73
+   },
+   "similar": [
+    "deepseek/deepseek-v4-pro",
+    "alibaba/qwen4-35b-a3b",
+    "xai/grok-4.3",
+    "openai/gpt-5.4-mini"
+   ]
   },
   {
    "id": "google/gemma-4-26b-a4b-it",
    "name": "Gemma 4 26B A4B IT",
+   "url": "/models/google/gemma-4-26b-a4b-it/",
+   "description": "Open Gemma instruction model for efficient chat and self-hosted deployments",
    "lab": "Google",
    "labId": "google",
    "doc": "https://ai.google.dev/gemini-api/docs/models",
@@ -3574,23 +4771,37 @@
     "gpqa": {
      "v": 0.732,
      "setting": "minimal",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FUsx9KaiXvHZU4qrzgc4sLg.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FUsx9KaiXvHZU4qrzgc4sLg.eval",
+     "rank": 63,
+     "of": 65
     },
     "aime": {
      "v": 0.822,
      "setting": "minimal",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FmstwSH7noJfvhGcd6Lz5kd.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FmstwSH7noJfvhGcd6Lz5kd.eval",
+     "rank": 62,
+     "of": 68
     }
    },
    "eci": {
-    "v": 141.77,
-    "lo": 139.59,
-    "hi": 143.98
-   }
+    "v": 141.78,
+    "lo": 139.6,
+    "hi": 144.06,
+    "rank": 73,
+    "of": 73
+   },
+   "similar": [
+    "anthropic/claude-haiku-4-5-20251001",
+    "zai/glm-4.7",
+    "alibaba/qwen3.6-flash",
+    "alibaba/qwen3.6-35b-a3b"
+   ]
   },
   {
    "id": "google/gemma-4-31b-it",
    "name": "Gemma 4 31B IT",
+   "url": "/models/google/gemma-4-31b-it/",
+   "description": "Largest Gemma 4 instruction model for open, self-hosted chat and reasoning",
    "lab": "Google",
    "labId": "google",
    "doc": "https://ai.google.dev/gemini-api/docs/models",
@@ -3614,28 +4825,44 @@
     "gpqa": {
      "v": 0.758,
      "setting": "minimal",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FP5L8qbXo42vTvbU3UvTNjk.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FP5L8qbXo42vTvbU3UvTNjk.eval",
+     "rank": 62,
+     "of": 65
     },
     "sqa": {
      "v": 0.104,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FD5cbXacPnJ8akq2jAtifEQ.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FD5cbXacPnJ8akq2jAtifEQ.eval",
+     "rank": 58,
+     "of": 58
     },
     "aime": {
      "v": 0.733,
      "setting": "minimal",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FjFJucVunfLgoQqoFvPVQWP.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FjFJucVunfLgoQqoFvPVQWP.eval",
+     "rank": 64,
+     "of": 68
     }
    },
    "eci": {
-    "v": 145.5,
-    "lo": 143.52,
-    "hi": 147.45
-   }
+    "v": 145.48,
+    "lo": 143.54,
+    "hi": 147.41,
+    "rank": 68,
+    "of": 73
+   },
+   "similar": [
+    "google/gemini-3.5-flash-lite",
+    "zai/glm-5",
+    "alibaba/qwen3.6-35b-a3b",
+    "alibaba/qwen3.6-27b"
+   ]
   },
   {
    "id": "zai/glm-5v-turbo",
    "name": "GLM-5V-Turbo",
+   "url": "/models/zai/glm-5v-turbo/",
+   "description": "Fast GLM vision model for screenshots, documents, and multimodal agent tasks",
    "lab": "Z.AI",
    "labId": "zai",
    "doc": "https://docs.z.ai/guides/overview/pricing",
@@ -3657,11 +4884,19 @@
     "video",
     "pdf"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "zai/glm-5.4",
+    "zai/glm-5.3-flashx-legal",
+    "zai/glm-5.3-flashx",
+    "zai/glm-5.3-flash"
+   ]
   },
   {
    "id": "alibaba/qwen3.6-plus",
    "name": "Qwen3.6 Plus",
+   "url": "/models/alibaba/qwen3.6-plus/",
+   "description": "Earlier Qwen multimodal workhorse for million-token agent and document tasks",
    "lab": "Alibaba",
    "labId": "alibaba",
    "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
@@ -3686,38 +4921,58 @@
     "swe": {
      "v": 0.579,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F8HV4HP9EM5KuLSwzifuLye.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F8HV4HP9EM5KuLSwzifuLye.eval",
+     "rank": 13,
+     "of": 13
     },
     "gpqa": {
      "v": 0.884,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Ff6ZdMtRpdfskGbrBCzrKSn.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Ff6ZdMtRpdfskGbrBCzrKSn.eval",
+     "rank": 50,
+     "of": 65
     },
     "fm": {
      "v": 0.382,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FjbyVWnEvvFVNNc8AEF6WcQ.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FjbyVWnEvvFVNNc8AEF6WcQ.eval",
+     "rank": 56,
+     "of": 63
     },
     "sqa": {
      "v": 0.441,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F4LWNorP8Fy8V8doxirNFcH.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F4LWNorP8Fy8V8doxirNFcH.eval",
+     "rank": 38,
+     "of": 58
     },
     "aime": {
      "v": 0.933,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FjYiGAFfUQKJuRStPzU3PX3.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FjYiGAFfUQKJuRStPzU3PX3.eval",
+     "rank": 47,
+     "of": 68
     }
    },
    "eci": {
-    "v": 148.93,
-    "lo": 146.95,
-    "hi": 150.98
-   }
+    "v": 148.91,
+    "lo": 146.98,
+    "hi": 150.84,
+    "rank": 62,
+    "of": 73
+   },
+   "similar": [
+    "minimax/MiniMax-M3",
+    "openai/gpt-5.4-mini",
+    "alibaba/qwen3.7-plus",
+    "xai/grok-4.3"
+   ]
   },
   {
    "id": "alibaba/qwen3.5-omni-flash",
    "name": "Qwen3.5 Omni Flash",
+   "url": "/models/alibaba/qwen3.5-omni-flash/",
+   "description": "Faster, lower-cost Qwen3.5 omni model for text, image, audio and video understanding with text and speech output",
    "lab": "Alibaba",
    "labId": "alibaba",
    "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
@@ -3739,11 +4994,19 @@
     "audio",
     "video"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "alibaba/qwen4-35b-a3b",
+    "alibaba/qwen4-max",
+    "alibaba/qwen3.8-omni-flash",
+    "alibaba/qwen3.8-flash"
+   ]
   },
   {
    "id": "alibaba/qwen3.5-omni-plus",
    "name": "Qwen3.5 Omni Plus",
+   "url": "/models/alibaba/qwen3.5-omni-plus/",
+   "description": "Qwen3.5 omni model for text, image, audio and video understanding with text and speech output",
    "lab": "Alibaba",
    "labId": "alibaba",
    "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
@@ -3765,11 +5028,19 @@
     "audio",
     "video"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "alibaba/qwen4-35b-a3b",
+    "alibaba/qwen4-max",
+    "alibaba/qwen3.8-omni-flash",
+    "alibaba/qwen3.8-flash"
+   ]
   },
   {
    "id": "openai/gpt-5.4-mini",
    "name": "GPT-5.4 mini",
+   "url": "/models/openai/gpt-5.4-mini/",
+   "description": "Strong small GPT for coding subagents, quick tool use, and high-volume work",
    "lab": "OpenAI",
    "labId": "openai",
    "doc": "https://platform.openai.com/docs/models",
@@ -3793,33 +5064,51 @@
     "gpqa": {
      "v": 0.869,
      "setting": "xhigh",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FgKB2rCD7mHzFN2MCt2YCni.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FgKB2rCD7mHzFN2MCt2YCni.eval",
+     "rank": 55,
+     "of": 65
     },
     "fm": {
      "v": 0.512,
      "setting": "xhigh",
-     "log": null
+     "log": null,
+     "rank": 50,
+     "of": 63
     },
     "sqa": {
      "v": 0.294,
      "setting": "high",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FZ3pjKgAULY9j9wmzQpdqZG.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FZ3pjKgAULY9j9wmzQpdqZG.eval",
+     "rank": 53,
+     "of": 58
     },
     "aime": {
      "v": 0.889,
      "setting": "xhigh",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FQGMk6JNCYuUkFMF4zdVCsM.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FQGMk6JNCYuUkFMF4zdVCsM.eval",
+     "rank": 54,
+     "of": 68
     }
    },
    "eci": {
-    "v": 149.47,
-    "lo": 147.82,
-    "hi": 151.12
-   }
+    "v": 149.44,
+    "lo": 147.83,
+    "hi": 151.12,
+    "rank": 61,
+    "of": 73
+   },
+   "similar": [
+    "alibaba/qwen3.6-plus",
+    "xai/grok-4.3",
+    "minimax/MiniMax-M3",
+    "deepseek/deepseek-v4-pro"
+   ]
   },
   {
    "id": "mistral/mistral-small-2603",
    "name": "Mistral Small 4",
+   "url": "/models/mistral/mistral-small-2603/",
+   "description": "Fast Mistral production model for chat, extraction, and cost-sensitive agents",
    "lab": "Mistral",
    "labId": "mistral",
    "doc": "https://docs.mistral.ai/getting-started/models/",
@@ -3840,11 +5129,19 @@
     "image",
     "pdf"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "mistral/mistral-large-4",
+    "mistral/ministral-14b-2512",
+    "mistral/ministral-3b-2512",
+    "mistral/ministral-8b-2512"
+   ]
   },
   {
    "id": "zai/glm-5-turbo",
    "name": "GLM-5-Turbo",
+   "url": "/models/zai/glm-5-turbo/",
+   "description": "Faster GLM-5 lane for coding agents that need lower latency",
    "lab": "Z.AI",
    "labId": "zai",
    "doc": "https://docs.z.ai/guides/overview/pricing",
@@ -3863,11 +5160,19 @@
    "modalities": [
     "text"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "zai/glm-5.4",
+    "zai/glm-5.3-flashx-legal",
+    "zai/glm-5.3-flashx",
+    "zai/glm-5.3-flash"
+   ]
   },
   {
    "id": "xai/grok-4.20-0309-non-reasoning",
    "name": "Grok 4.20 (Non-Reasoning)",
+   "url": "/models/xai/grok-4.20-0309-non-reasoning/",
+   "description": "Grok model for agentic tool use, reasoning, coding, and live assistance",
    "lab": "SpaceXSI",
    "labId": "xai",
    "doc": "https://docs.x.ai/docs/models",
@@ -3888,11 +5193,19 @@
     "image",
     "pdf"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "xai/grok-4.7",
+    "xai/grok-4.6",
+    "xai/grok-4.5",
+    "xai/grok-4.3"
+   ]
   },
   {
    "id": "xai/grok-4.20-0309-reasoning",
    "name": "Grok 4.20 (Reasoning)",
+   "url": "/models/xai/grok-4.20-0309-reasoning/",
+   "description": "Reasoning Grok for document-heavy analysis and long-horizon tool use",
    "lab": "SpaceXSI",
    "labId": "xai",
    "doc": "https://docs.x.ai/docs/models",
@@ -3917,33 +5230,51 @@
     "gpqa": {
      "v": 0.893,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FSTxFZiSPAPScUuENvXBWLc.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FSTxFZiSPAPScUuENvXBWLc.eval",
+     "rank": 48,
+     "of": 65
     },
     "fm": {
      "v": 0.449,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FFLDt53waLTeshC7PK9uVy2.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FFLDt53waLTeshC7PK9uVy2.eval",
+     "rank": 54,
+     "of": 63
     },
     "sqa": {
      "v": 0.302,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FGVm7khGvtdnQKGfkgAHD8q.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FGVm7khGvtdnQKGfkgAHD8q.eval",
+     "rank": 51,
+     "of": 58
     },
     "aime": {
      "v": 0.922,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FmM6vdJpgjLY9prnetXzZJS.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FmM6vdJpgjLY9prnetXzZJS.eval",
+     "rank": 51,
+     "of": 68
     }
    },
    "eci": {
-    "v": 152.21,
-    "lo": 150.53,
-    "hi": 153.96
-   }
+    "v": 152.18,
+    "lo": 150.54,
+    "hi": 153.92,
+    "rank": 56,
+    "of": 73
+   },
+   "similar": [
+    "google/gemini-3-flash-preview",
+    "anthropic/claude-sonnet-4-6",
+    "zai/glm-5.2",
+    "alibaba/qwen4-35b-a3b"
+   ]
   },
   {
    "id": "xai/grok-4.20-multi-agent-0309",
    "name": "Grok 4.20 Multi-Agent",
+   "url": "/models/xai/grok-4.20-multi-agent-0309/",
+   "description": "Grok model for agentic tool use, reasoning, coding, and live assistance",
    "lab": "SpaceXSI",
    "labId": "xai",
    "doc": "https://docs.x.ai/docs/models",
@@ -3964,11 +5295,19 @@
     "image",
     "pdf"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "xai/grok-4.7",
+    "xai/grok-4.6",
+    "xai/grok-4.5",
+    "xai/grok-4.3"
+   ]
   },
   {
    "id": "openai/gpt-5.4",
    "name": "GPT-5.4",
+   "url": "/models/openai/gpt-5.4/",
+   "description": "Agent-ready GPT for coding and computer-use workflows at a lower cost",
    "lab": "OpenAI",
    "labId": "openai",
    "doc": "https://platform.openai.com/docs/models",
@@ -3993,38 +5332,58 @@
     "swe": {
      "v": 0.769,
      "setting": "high",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fi9HTMbAxcwsrTf2w2FuJ6N.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fi9HTMbAxcwsrTf2w2FuJ6N.eval",
+     "rank": 6,
+     "of": 13
     },
     "gpqa": {
      "v": 0.933,
      "setting": "xhigh",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FfFatyce8UvpN7ZivdmrhAy.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FfFatyce8UvpN7ZivdmrhAy.eval",
+     "rank": 24,
+     "of": 65
     },
     "fm": {
      "v": 0.786,
      "setting": "xhigh",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FPaYEQ37A2n6giYBwZGBnXY.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FPaYEQ37A2n6giYBwZGBnXY.eval",
+     "rank": 27,
+     "of": 63
     },
     "sqa": {
      "v": 0.451,
      "setting": "xhigh",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FAzCkm282PLhDdLJ8DnAQQc.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FAzCkm282PLhDdLJ8DnAQQc.eval",
+     "rank": 37,
+     "of": 58
     },
     "aime": {
      "v": 0.978,
      "setting": "high",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FDpPahiEawokzgidE3cNZbS.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FDpPahiEawokzgidE3cNZbS.eval",
+     "rank": 32,
+     "of": 68
     }
    },
    "eci": {
-    "v": 157.75,
-    "lo": 156.04,
-    "hi": 159.68
-   }
+    "v": 157.67,
+    "lo": 155.94,
+    "hi": 159.6,
+    "rank": 33,
+    "of": 73
+   },
+   "similar": [
+    "xai/grok-4.6",
+    "alibaba/qwen3.8-max",
+    "anthropic/claude-opus-4-7",
+    "openai/gpt-5.2-pro"
+   ]
   },
   {
    "id": "openai/gpt-5.4-pro",
    "name": "GPT-5.4 Pro",
+   "url": "/models/openai/gpt-5.4-pro/",
+   "description": "More exact GPT-5.4 tier for demanding professional reasoning and agent tasks",
    "lab": "OpenAI",
    "labId": "openai",
    "doc": "https://platform.openai.com/docs/models",
@@ -4048,28 +5407,44 @@
     "gpqa": {
      "v": 0.946,
      "setting": "xhigh",
-     "log": null
+     "log": null,
+     "rank": 12,
+     "of": 65
     },
     "fm": {
      "v": 0.825,
      "setting": "xhigh",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FZFVa8dw7oiir6PhcF8XZMo.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FZFVa8dw7oiir6PhcF8XZMo.eval",
+     "rank": 21,
+     "of": 63
     },
     "sqa": {
      "v": 0.463,
      "setting": "xhigh",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FRfSJbuuuMkeVHQj7xrth4u.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FRfSJbuuuMkeVHQj7xrth4u.eval",
+     "rank": 35,
+     "of": 58
     }
    },
    "eci": {
-    "v": 160.17,
-    "lo": 157.84,
-    "hi": 162.75
-   }
+    "v": 160.15,
+    "lo": 157.79,
+    "hi": 162.81,
+    "rank": 23,
+    "of": 73
+   },
+   "similar": [
+    "meta/muse-ember-1.1",
+    "anthropic/claude-haiku-5-5",
+    "openai/gpt-5.5",
+    "alibaba/qwen4-max"
+   ]
   },
   {
    "id": "google/gemini-3.1-pro-preview",
    "name": "Gemini 3.1 Pro Preview",
+   "url": "/models/google/gemini-3.1-pro-preview/",
+   "description": "Reasoning-first Gemini preview for agentic coding and complex problem solving",
    "lab": "Google",
    "labId": "google",
    "doc": "https://ai.google.dev/gemini-api/docs/models",
@@ -4096,33 +5471,51 @@
     "gpqa": {
      "v": 0.944,
      "setting": "high",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FBgmrBFsbsaD8rNpebv49Da.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FBgmrBFsbsaD8rNpebv49Da.eval",
+     "rank": 13,
+     "of": 65
     },
     "fm": {
      "v": 0.596,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FhVifTUdQZrFEYabgCRu8Qq.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FhVifTUdQZrFEYabgCRu8Qq.eval",
+     "rank": 44,
+     "of": 63
     },
     "sqa": {
      "v": 0.735,
      "setting": "high",
-     "log": null
+     "log": null,
+     "rank": 8,
+     "of": 58
     },
     "aime": {
      "v": 0.956,
      "setting": "high",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fnhim2QCRgpir5cZdqrmUz3.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fnhim2QCRgpir5cZdqrmUz3.eval",
+     "rank": 40,
+     "of": 68
     }
    },
    "eci": {
-    "v": 156.07,
-    "lo": 154.38,
-    "hi": 157.89
-   }
+    "v": 156,
+    "lo": 154.36,
+    "hi": 157.8,
+    "rank": 44,
+    "of": 73
+   },
+   "similar": [
+    "anthropic/claude-opus-4-6",
+    "xai/grok-4.7",
+    "openai/gpt-6-luna",
+    "zai/glm-5.4"
+   ]
   },
   {
    "id": "google/gemini-3.1-pro-preview-customtools",
    "name": "Gemini 3.1 Pro Preview Custom Tools",
+   "url": "/models/google/gemini-3.1-pro-preview-customtools/",
+   "description": "Advanced Gemini model for complex reasoning, coding, and multimodal analysis",
    "lab": "Google",
    "labId": "google",
    "doc": "https://ai.google.dev/gemini-api/docs/models",
@@ -4149,13 +5542,23 @@
     "swe": {
      "v": 0.756,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F8QQQWDgmmEsmQVUJWcxx4P.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F8QQQWDgmmEsmQVUJWcxx4P.eval",
+     "rank": 7,
+     "of": 13
     }
-   }
+   },
+   "similar": [
+    "google/gemini-4-neon",
+    "google/gemini-4-hydrogen",
+    "google/gemini-4-carbon",
+    "google/gemini-3.8-flash"
+   ]
   },
   {
    "id": "anthropic/claude-sonnet-4-6",
    "name": "Claude Sonnet 4.6",
+   "url": "/models/anthropic/claude-sonnet-4-6/",
+   "description": "Claude workhorse for coding agents, careful analysis, and production cost control",
    "lab": "Anthropic",
    "labId": "anthropic",
    "doc": "https://docs.anthropic.com/en/docs/about-claude/models",
@@ -4180,33 +5583,51 @@
     "swe": {
      "v": 0.752,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FKEdgiMmtJKHxgGiS82agYj.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FKEdgiMmtJKHxgGiS82agYj.eval",
+     "rank": 9,
+     "of": 13
     },
     "gpqa": {
      "v": 0.874,
      "setting": "32K",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F58eQmyCfPa3FufhXJFvAL2.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F58eQmyCfPa3FufhXJFvAL2.eval",
+     "rank": 54,
+     "of": 65
     },
     "sqa": {
      "v": 0.355,
      "setting": "high",
-     "log": null
+     "log": null,
+     "rank": 45,
+     "of": 58
     },
     "aime": {
      "v": 0.858,
      "setting": "32K",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F9LWdzVN5w4ihNvncsaCWMu.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F9LWdzVN5w4ihNvncsaCWMu.eval",
+     "rank": 58,
+     "of": 68
     }
    },
    "eci": {
-    "v": 152.77,
-    "lo": 151.13,
-    "hi": 154.46
-   }
+    "v": 152.75,
+    "lo": 151.11,
+    "hi": 154.46,
+    "rank": 54,
+    "of": 73
+   },
+   "similar": [
+    "zai/glm-5.2",
+    "google/gemini-3-flash-preview",
+    "xai/grok-4.20-0309-reasoning",
+    "zai/glm-5.3-flash"
+   ]
   },
   {
    "id": "zai/glm-5",
    "name": "GLM-5",
+   "url": "/models/zai/glm-5/",
+   "description": "General GLM flagship for coding, analysis, and tool-heavy engineering workflows",
    "lab": "Z.AI",
    "labId": "zai",
    "doc": "https://docs.z.ai/guides/overview/pricing",
@@ -4229,28 +5650,44 @@
     "swe": {
      "v": 0.721,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FhKkJEu4ueLiNWsTtrJ78PS.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FhKkJEu4ueLiNWsTtrJ78PS.eval",
+     "rank": 12,
+     "of": 13
     },
     "gpqa": {
      "v": 0.878,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fn4hyz75SVpwPEisKVVjvNg.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fn4hyz75SVpwPEisKVVjvNg.eval",
+     "rank": 53,
+     "of": 65
     },
     "aime": {
      "v": 0.8,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fccbx7KQY9bTD563vzBXwSg.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fccbx7KQY9bTD563vzBXwSg.eval",
+     "rank": 63,
+     "of": 68
     }
    },
    "eci": {
-    "v": 146.49,
-    "lo": 144.9,
-    "hi": 148.06
-   }
+    "v": 146.47,
+    "lo": 144.97,
+    "hi": 147.99,
+    "rank": 66,
+    "of": 73
+   },
+   "similar": [
+    "alibaba/qwen3.6-27b",
+    "google/gemini-3.5-flash-lite",
+    "google/gemma-4-31b-it",
+    "alibaba/qwen3.7-plus"
+   ]
   },
   {
    "id": "anthropic/claude-opus-4-6",
    "name": "Claude Opus 4.6",
+   "url": "/models/anthropic/claude-opus-4-6/",
+   "description": "High-end Claude for difficult coding, planning, and slower expert reasoning",
    "lab": "Anthropic",
    "labId": "anthropic",
    "doc": "https://docs.anthropic.com/en/docs/about-claude/models",
@@ -4275,38 +5712,58 @@
     "swe": {
      "v": 0.787,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F2hH2GAPUFaJR7pfVKhhicg.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F2hH2GAPUFaJR7pfVKhhicg.eval",
+     "rank": 2,
+     "of": 13
     },
     "gpqa": {
      "v": 0.905,
      "setting": "32K",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FDiXCMhdfhcjaCUSzYWgACy.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FDiXCMhdfhcjaCUSzYWgACy.eval",
+     "rank": 39,
+     "of": 65
     },
     "fm": {
      "v": 0.66,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FkgJ2d6XbKj3dZutDcBYSKU.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FkgJ2d6XbKj3dZutDcBYSKU.eval",
+     "rank": 40,
+     "of": 63
     },
     "sqa": {
      "v": 0.47,
      "setting": "max",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F85fhMxLaebWtLoi6oLpTbi.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F85fhMxLaebWtLoi6oLpTbi.eval",
+     "rank": 32,
+     "of": 58
     },
     "aime": {
      "v": 0.944,
      "setting": "64K",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTUPC8VdX4jApFa4MGfNP4t.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTUPC8VdX4jApFa4MGfNP4t.eval",
+     "rank": 44,
+     "of": 68
     }
    },
    "eci": {
-    "v": 156.16,
-    "lo": 154.5,
-    "hi": 158.02
-   }
+    "v": 156.13,
+    "lo": 154.44,
+    "hi": 157.92,
+    "rank": 43,
+    "of": 73
+   },
+   "similar": [
+    "google/gemini-3.1-pro-preview",
+    "xai/grok-4.7",
+    "openai/gpt-6-luna",
+    "zai/glm-5.4"
+   ]
   },
   {
    "id": "alibaba/qwen-plus-character",
    "name": "Qwen Plus Character",
+   "url": "/models/alibaba/qwen-plus-character/",
+   "description": "Qwen role-playing model for character chat with consistent personas and empathetic dialogue",
    "lab": "Alibaba",
    "labId": "alibaba",
    "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
@@ -4325,11 +5782,19 @@
    "modalities": [
     "text"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "alibaba/qwen4-35b-a3b",
+    "alibaba/qwen4-max",
+    "alibaba/qwen3.8-omni-flash",
+    "alibaba/qwen3.8-flash"
+   ]
   },
   {
    "id": "zai/glm-4.7-flash",
    "name": "GLM-4.7-Flash",
+   "url": "/models/zai/glm-4.7-flash/",
+   "description": "Budget GLM lane for fast coding help, routing, and everyday automation",
    "lab": "Z.AI",
    "labId": "zai",
    "doc": "https://docs.z.ai/guides/overview/pricing",
@@ -4352,18 +5817,30 @@
     "gpqa": {
      "v": 0.605,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FGL7htq7XRnbzqpAVK5f862.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FGL7htq7XRnbzqpAVK5f862.eval",
+     "rank": 65,
+     "of": 65
     },
     "aime": {
      "v": 0.583,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F9ekki5tJhyjmA7ZMLoUxzo.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F9ekki5tJhyjmA7ZMLoUxzo.eval",
+     "rank": 68,
+     "of": 68
     }
-   }
+   },
+   "similar": [
+    "zai/glm-5.4",
+    "zai/glm-5.3-flashx-legal",
+    "zai/glm-5.3-flashx",
+    "zai/glm-5.3-flash"
+   ]
   },
   {
    "id": "zai/glm-4.7-flashx",
    "name": "GLM-4.7-FlashX",
+   "url": "/models/zai/glm-4.7-flashx/",
+   "description": "Efficient GLM model for fast reasoning, coding, and agent workflows",
    "lab": "Z.AI",
    "labId": "zai",
    "doc": "https://docs.z.ai/guides/overview/pricing",
@@ -4382,11 +5859,19 @@
    "modalities": [
     "text"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "zai/glm-5.4",
+    "zai/glm-5.3-flashx-legal",
+    "zai/glm-5.3-flashx",
+    "zai/glm-5.3-flash"
+   ]
   },
   {
    "id": "alibaba/qwen-flash-character",
    "name": "Qwen Flash Character",
+   "url": "/models/alibaba/qwen-flash-character/",
+   "description": "Fast, low-cost Qwen role-playing model for multilingual character chat",
    "lab": "Alibaba",
    "labId": "alibaba",
    "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
@@ -4405,11 +5890,19 @@
    "modalities": [
     "text"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "alibaba/qwen4-35b-a3b",
+    "alibaba/qwen4-max",
+    "alibaba/qwen3.8-omni-flash",
+    "alibaba/qwen3.8-flash"
+   ]
   },
   {
    "id": "zai/glm-4.7",
    "name": "GLM-4.7",
+   "url": "/models/zai/glm-4.7/",
+   "description": "Mature GLM model for dependable coding, reasoning, and structured agent tasks",
    "lab": "Z.AI",
    "labId": "zai",
    "doc": "https://docs.z.ai/guides/overview/pricing",
@@ -4432,28 +5925,44 @@
     "gpqa": {
      "v": 0.833,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F6phXzd4aCbnBUSQmBsaywa.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F6phXzd4aCbnBUSQmBsaywa.eval",
+     "rank": 58,
+     "of": 65
     },
     "sqa": {
      "v": 0.322,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FaYau6EG7CCaWVSyVq3vvQc.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FaYau6EG7CCaWVSyVq3vvQc.eval",
+     "rank": 50,
+     "of": 58
     },
     "aime": {
      "v": 0.833,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FGYzmrzMfeSjNjm2J6L9PeT.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FGYzmrzMfeSjNjm2J6L9PeT.eval",
+     "rank": 61,
+     "of": 68
     }
    },
    "eci": {
-    "v": 143.38,
+    "v": 143.39,
     "lo": 141.54,
-    "hi": 145.26
-   }
+    "hi": 145.26,
+    "rank": 71,
+    "of": 73
+   },
+   "similar": [
+    "alibaba/qwen3.6-flash",
+    "alibaba/qwen3.6-35b-a3b",
+    "anthropic/claude-haiku-4-5-20251001",
+    "google/gemma-4-26b-a4b-it"
+   ]
   },
   {
    "id": "google/gemini-3-flash-preview",
    "name": "Gemini 3 Flash Preview",
+   "url": "/models/google/gemini-3-flash-preview/",
+   "description": "New Gemini flash lane bringing frontier-style multimodal reasoning to cheaper runs",
    "lab": "Google",
    "labId": "google",
    "doc": "https://ai.google.dev/gemini-api/docs/models",
@@ -4480,38 +5989,58 @@
     "swe": {
      "v": 0.754,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FjxoyMNmTnYirjLJN6wRNmG.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FjxoyMNmTnYirjLJN6wRNmG.eval",
+     "rank": 8,
+     "of": 13
     },
     "gpqa": {
      "v": 0.894,
      "setting": "high",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FgVdraDT3pXmaExP9VbqME4.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FgVdraDT3pXmaExP9VbqME4.eval",
+     "rank": 47,
+     "of": 65
     },
     "fm": {
      "v": 0.512,
      "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FEtgrDq6ei6kZe8K7QbXUe3.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FEtgrDq6ei6kZe8K7QbXUe3.eval",
+     "rank": 50,
+     "of": 63
     },
     "sqa": {
      "v": 0.668,
      "setting": "high",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F7cc6cDCXjsPjtKt36bbeMR.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F7cc6cDCXjsPjtKt36bbeMR.eval",
+     "rank": 16,
+     "of": 58
     },
     "aime": {
      "v": 0.956,
      "setting": "high",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fa4uE6KgMhGSUjcnemRnbkA.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fa4uE6KgMhGSUjcnemRnbkA.eval",
+     "rank": 40,
+     "of": 68
     }
    },
    "eci": {
-    "v": 152.3,
-    "lo": 150.74,
-    "hi": 153.99
-   }
+    "v": 152.27,
+    "lo": 150.77,
+    "hi": 153.85,
+    "rank": 55,
+    "of": 73
+   },
+   "similar": [
+    "xai/grok-4.20-0309-reasoning",
+    "anthropic/claude-sonnet-4-6",
+    "zai/glm-5.2",
+    "alibaba/qwen4-35b-a3b"
+   ]
   },
   {
    "id": "openai/gpt-5.2",
    "name": "GPT-5.2",
+   "url": "/models/openai/gpt-5.2/",
+   "description": "Reliable GPT generation for broad coding, writing, and tool-assisted product work",
    "lab": "OpenAI",
    "labId": "openai",
    "doc": "https://platform.openai.com/docs/models",
@@ -4535,38 +6064,58 @@
     "swe": {
      "v": 0.738,
      "setting": "high",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F9owdbpnWJ5pkQQC3GWKP5L.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F9owdbpnWJ5pkQQC3GWKP5L.eval",
+     "rank": 11,
+     "of": 13
     },
     "gpqa": {
      "v": 0.914,
      "setting": "xhigh",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FEjo6Fy7XYxUDcCwbejfcYX.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FEjo6Fy7XYxUDcCwbejfcYX.eval",
+     "rank": 32,
+     "of": 65
     },
     "fm": {
      "v": 0.674,
      "setting": "xhigh",
-     "log": null
+     "log": null,
+     "rank": 38,
+     "of": 63
     },
     "sqa": {
      "v": 0.371,
      "setting": "xhigh",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FE3325ytkSNYP8ez53VA4fE.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FE3325ytkSNYP8ez53VA4fE.eval",
+     "rank": 43,
+     "of": 58
     },
     "aime": {
      "v": 0.961,
      "setting": "high",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FLiUMZyNSM8q93KDubWgYCh.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FLiUMZyNSM8q93KDubWgYCh.eval",
+     "rank": 39,
+     "of": 68
     }
    },
    "eci": {
-    "v": 154.49,
-    "lo": 152.93,
-    "hi": 156.21
-   }
+    "v": 154.48,
+    "lo": 152.94,
+    "hi": 156.17,
+    "rank": 50,
+    "of": 73
+   },
+   "similar": [
+    "alibaba/qwen3.7-max",
+    "meta/muse-spark-1.1",
+    "meta/muse-spark-1.2",
+    "xai/grok-4.5"
+   ]
   },
   {
    "id": "openai/gpt-5.2-pro",
    "name": "GPT-5.2 Pro",
+   "url": "/models/openai/gpt-5.2-pro/",
+   "description": "Higher-accuracy GPT-5.2 variant for tougher reasoning and review workflows",
    "lab": "OpenAI",
    "labId": "openai",
    "doc": "https://platform.openai.com/docs/models",
@@ -4590,18 +6139,30 @@
     "fm": {
      "v": 0.74,
      "setting": "xhigh",
-     "log": null
+     "log": null,
+     "rank": 32,
+     "of": 63
     }
    },
    "eci": {
-    "v": 157.34,
-    "lo": 155.13,
-    "hi": 159.72
-   }
+    "v": 157.28,
+    "lo": 155.07,
+    "hi": 159.7,
+    "rank": 35,
+    "of": 73
+   },
+   "similar": [
+    "anthropic/claude-opus-4-7",
+    "alibaba/qwen3.8-max",
+    "zai/glm-5.3",
+    "openai/gpt-5.4"
+   ]
   },
   {
    "id": "zai/glm-4.6v",
    "name": "GLM-4.6V",
+   "url": "/models/zai/glm-4.6v/",
+   "description": "GLM vision model for visual reasoning, documents, and multimodal agents",
    "lab": "Z.AI",
    "labId": "zai",
    "doc": "https://docs.z.ai/guides/overview/pricing",
@@ -4622,11 +6183,19 @@
     "image",
     "video"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "zai/glm-5.4",
+    "zai/glm-5.3-flashx-legal",
+    "zai/glm-5.3-flashx",
+    "zai/glm-5.3-flash"
+   ]
   },
   {
    "id": "zai/glm-4.6v-flash",
    "name": "GLM-4.6V-Flash",
+   "url": "/models/zai/glm-4.6v-flash/",
+   "description": "Lightweight GLM vision model for visual reasoning, documents, and multimodal agents",
    "lab": "Z.AI",
    "labId": "zai",
    "doc": "https://docs.z.ai/guides/overview/pricing",
@@ -4647,11 +6216,19 @@
     "image",
     "video"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "zai/glm-5.4",
+    "zai/glm-5.3-flashx-legal",
+    "zai/glm-5.3-flashx",
+    "zai/glm-5.3-flash"
+   ]
   },
   {
    "id": "mistral/ministral-14b-2512",
    "name": "Ministral 3 14B",
+   "url": "/models/mistral/ministral-14b-2512/",
+   "description": "Open vision-language model for efficient local deployment, instruction following, and tool use",
    "lab": "Mistral",
    "labId": "mistral",
    "doc": "https://docs.mistral.ai/getting-started/models/",
@@ -4672,11 +6249,19 @@
     "image",
     "pdf"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "mistral/mistral-large-4",
+    "mistral/mistral-small-2603",
+    "mistral/ministral-3b-2512",
+    "mistral/ministral-8b-2512"
+   ]
   },
   {
    "id": "mistral/ministral-3b-2512",
    "name": "Ministral 3 3B",
+   "url": "/models/mistral/ministral-3b-2512/",
+   "description": "Compact open vision-language model for edge deployment, instruction following, and tool use",
    "lab": "Mistral",
    "labId": "mistral",
    "doc": "https://docs.mistral.ai/getting-started/models/",
@@ -4697,11 +6282,19 @@
     "image",
     "pdf"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "mistral/mistral-large-4",
+    "mistral/mistral-small-2603",
+    "mistral/ministral-14b-2512",
+    "mistral/ministral-8b-2512"
+   ]
   },
   {
    "id": "mistral/ministral-8b-2512",
    "name": "Ministral 3 8B",
+   "url": "/models/mistral/ministral-8b-2512/",
+   "description": "Compact open vision-language model for edge deployment, instruction following, and tool use",
    "lab": "Mistral",
    "labId": "mistral",
    "doc": "https://docs.mistral.ai/getting-started/models/",
@@ -4722,11 +6315,19 @@
     "image",
     "pdf"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "mistral/mistral-large-4",
+    "mistral/mistral-small-2603",
+    "mistral/ministral-14b-2512",
+    "mistral/ministral-3b-2512"
+   ]
   },
   {
    "id": "alibaba/qwen-mt-lite",
    "name": "Qwen-MT Lite",
+   "url": "/models/alibaba/qwen-mt-lite/",
+   "description": "Lightweight translation model across 32 languages for real-time, low-cost use",
    "lab": "Alibaba",
    "labId": "alibaba",
    "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
@@ -4745,11 +6346,19 @@
    "modalities": [
     "text"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "alibaba/qwen4-35b-a3b",
+    "alibaba/qwen4-max",
+    "alibaba/qwen3.8-omni-flash",
+    "alibaba/qwen3.8-flash"
+   ]
   },
   {
    "id": "alibaba/qwen-mt-flash",
    "name": "Qwen-MT Flash",
+   "url": "/models/alibaba/qwen-mt-flash/",
+   "description": "Fast, low-cost translation model across 92 languages with terminology and format control",
    "lab": "Alibaba",
    "labId": "alibaba",
    "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
@@ -4768,11 +6377,19 @@
    "modalities": [
     "text"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "alibaba/qwen4-35b-a3b",
+    "alibaba/qwen4-max",
+    "alibaba/qwen3.8-omni-flash",
+    "alibaba/qwen3.8-flash"
+   ]
   },
   {
    "id": "anthropic/claude-haiku-4-5-20251001",
    "name": "Claude Haiku 4.5",
+   "url": "/models/anthropic/claude-haiku-4-5-20251001/",
+   "description": "Fast Claude model for responsive assistance, classification, and lightweight agents",
    "lab": "Anthropic",
    "labId": "anthropic",
    "doc": "https://docs.anthropic.com/en/docs/about-claude/models",
@@ -4797,28 +6414,44 @@
     "gpqa": {
      "v": 0.712,
      "setting": "32K",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FGEaAdb9UmoUFbEtBx7WzAR.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FGEaAdb9UmoUFbEtBx7WzAR.eval",
+     "rank": 64,
+     "of": 65
     },
     "sqa": {
      "v": 0.126,
      "setting": "32K",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FVhBM9HgJ2RuSVwXriRXMVJ.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FVhBM9HgJ2RuSVwXriRXMVJ.eval",
+     "rank": 57,
+     "of": 58
     },
     "aime": {
      "v": 0.667,
      "setting": "32K",
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FneZvEzLi6yeL9z5KjGef7H.eval"
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FneZvEzLi6yeL9z5KjGef7H.eval",
+     "rank": 67,
+     "of": 68
     }
    },
    "eci": {
-    "v": 142.02,
-    "lo": 140.29,
-    "hi": 143.59
-   }
+    "v": 142.04,
+    "lo": 140.38,
+    "hi": 143.62,
+    "rank": 72,
+    "of": 73
+   },
+   "similar": [
+    "google/gemma-4-26b-a4b-it",
+    "zai/glm-4.7",
+    "alibaba/qwen3.6-flash",
+    "alibaba/qwen3.6-35b-a3b"
+   ]
   },
   {
    "id": "anthropic/claude-haiku-4-5",
    "name": "Claude Haiku 4.5 (latest)",
+   "url": "/models/anthropic/claude-haiku-4-5/",
+   "description": "Fast Claude lane for lightweight agents, office tasks, and responsive chat",
    "lab": "Anthropic",
    "labId": "anthropic",
    "doc": "https://docs.anthropic.com/en/docs/about-claude/models",
@@ -4839,11 +6472,19 @@
     "image",
     "pdf"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "anthropic/claude-fable-5-2",
+    "anthropic/claude-haiku-5-5",
+    "anthropic/claude-sonnet-5-5",
+    "anthropic/claude-opus-5-5"
+   ]
   },
   {
    "id": "zai/glm-4.6",
    "name": "GLM-4.6",
+   "url": "/models/zai/glm-4.6/",
+   "description": "Late GLM-4 workhorse for coding agents, reasoning, and structured tasks",
    "lab": "Z.AI",
    "labId": "zai",
    "doc": "https://docs.z.ai/guides/overview/pricing",
@@ -4862,11 +6503,19 @@
    "modalities": [
     "text"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "zai/glm-5.4",
+    "zai/glm-5.3-flashx-legal",
+    "zai/glm-5.3-flashx",
+    "zai/glm-5.3-flash"
+   ]
   },
   {
    "id": "cohere/command-a-translate-08-2025",
    "name": "Command A Translate",
+   "url": "/models/cohere/command-a-translate-08-2025/",
+   "description": "Translation model for multilingual conversion, localization, and cross-language workflows",
    "lab": "Cohere",
    "labId": "cohere",
    "doc": "https://docs.cohere.com/docs/models",
@@ -4885,11 +6534,19 @@
    "modalities": [
     "text"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "cohere/north-small-translate-1.0",
+    "cohere/north-small-translate-09-2026",
+    "cohere/north-mini-code-1.0",
+    "cohere/north-mini-code-1-0"
+   ]
   },
   {
    "id": "cohere/command-a-reasoning-08-2025",
    "name": "Command A Reasoning",
+   "url": "/models/cohere/command-a-reasoning-08-2025/",
+   "description": "Cohere reasoning model for multilingual enterprise agents, tools, and complex workflows",
    "lab": "Cohere",
    "labId": "cohere",
    "doc": "https://docs.cohere.com/docs/models",
@@ -4908,11 +6565,19 @@
    "modalities": [
     "text"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "cohere/north-small-translate-1.0",
+    "cohere/north-small-translate-09-2026",
+    "cohere/north-mini-code-1.0",
+    "cohere/north-mini-code-1-0"
+   ]
   },
   {
    "id": "zai/glm-4.5v",
    "name": "GLM-4.5V",
+   "url": "/models/zai/glm-4.5v/",
+   "description": "GLM vision model for visual reasoning, documents, and multimodal agents",
    "lab": "Z.AI",
    "labId": "zai",
    "doc": "https://docs.z.ai/guides/overview/pricing",
@@ -4933,11 +6598,19 @@
     "image",
     "video"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "zai/glm-5.4",
+    "zai/glm-5.3-flashx-legal",
+    "zai/glm-5.3-flashx",
+    "zai/glm-5.3-flash"
+   ]
   },
   {
    "id": "cohere/command-a-vision-07-2025",
    "name": "Command A Vision",
+   "url": "/models/cohere/command-a-vision-07-2025/",
+   "description": "Cohere vision model for multilingual document analysis, OCR, and image understanding",
    "lab": "Cohere",
    "labId": "cohere",
    "doc": "https://docs.cohere.com/docs/models",
@@ -4957,11 +6630,19 @@
     "text",
     "image"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "cohere/north-small-translate-1.0",
+    "cohere/north-small-translate-09-2026",
+    "cohere/north-mini-code-1.0",
+    "cohere/north-mini-code-1-0"
+   ]
   },
   {
    "id": "zai/glm-4.5",
    "name": "GLM-4.5",
+   "url": "/models/zai/glm-4.5/",
+   "description": "Hybrid-reasoning GLM release that made the 4.5 line broadly useful",
    "lab": "Z.AI",
    "labId": "zai",
    "doc": "https://docs.z.ai/guides/overview/pricing",
@@ -4980,11 +6661,19 @@
    "modalities": [
     "text"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "zai/glm-5.4",
+    "zai/glm-5.3-flashx-legal",
+    "zai/glm-5.3-flashx",
+    "zai/glm-5.3-flash"
+   ]
   },
   {
    "id": "zai/glm-4.5-air",
    "name": "GLM-4.5-Air",
+   "url": "/models/zai/glm-4.5-air/",
+   "description": "Lighter GLM-4.5 variant for fast coding assistance and cheaper agents",
    "lab": "Z.AI",
    "labId": "zai",
    "doc": "https://docs.z.ai/guides/overview/pricing",
@@ -5003,11 +6692,19 @@
    "modalities": [
     "text"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "zai/glm-5.4",
+    "zai/glm-5.3-flashx-legal",
+    "zai/glm-5.3-flashx",
+    "zai/glm-5.3-flash"
+   ]
   },
   {
    "id": "zai/glm-4.5-flash",
    "name": "GLM-4.5-Flash",
+   "url": "/models/zai/glm-4.5-flash/",
+   "description": "Efficient GLM model for fast reasoning, coding, and agent workflows",
    "lab": "Z.AI",
    "labId": "zai",
    "doc": "https://docs.z.ai/guides/overview/pricing",
@@ -5026,11 +6723,19 @@
    "modalities": [
     "text"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "zai/glm-5.4",
+    "zai/glm-5.3-flashx-legal",
+    "zai/glm-5.3-flashx",
+    "zai/glm-5.3-flash"
+   ]
   },
   {
    "id": "google/gemini-2.5-flash-lite",
    "name": "Gemini 2.5 Flash-Lite",
+   "url": "/models/google/gemini-2.5-flash-lite/",
+   "description": "Lean Gemini 2.5 lane for cheap multimodal traffic and quick agents",
    "lab": "Google",
    "labId": "google",
    "doc": "https://ai.google.dev/gemini-api/docs/models",
@@ -5053,11 +6758,19 @@
     "video",
     "pdf"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "google/gemini-4-neon",
+    "google/gemini-4-hydrogen",
+    "google/gemini-4-carbon",
+    "google/gemini-3.8-flash"
+   ]
   },
   {
    "id": "mistral/voxtral-small-2507",
    "name": "Voxtral Small",
+   "url": "/models/mistral/voxtral-small-2507/",
+   "description": "Instruct model with native audio input for speech understanding and tool use",
    "lab": "Mistral",
    "labId": "mistral",
    "doc": "https://docs.mistral.ai/getting-started/models/",
@@ -5078,11 +6791,19 @@
     "audio",
     "pdf"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "mistral/mistral-large-4",
+    "mistral/mistral-small-2603",
+    "mistral/ministral-14b-2512",
+    "mistral/ministral-3b-2512"
+   ]
   },
   {
    "id": "zai/glm-4-32b-0414-128k",
    "name": "GLM-4-32B-0414-128K",
+   "url": "/models/zai/glm-4-32b-0414-128k/",
+   "description": "32B GLM-4 foundation model tuned for instruction following, code generation, function calling and search-based Q&A",
    "lab": "Z.AI",
    "labId": "zai",
    "doc": "https://docs.z.ai/guides/overview/pricing",
@@ -5101,11 +6822,19 @@
    "modalities": [
     "text"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "zai/glm-5.4",
+    "zai/glm-5.3-flashx-legal",
+    "zai/glm-5.3-flashx",
+    "zai/glm-5.3-flash"
+   ]
   },
   {
    "id": "cohere/command-a-03-2025",
    "name": "Command A",
+   "url": "/models/cohere/command-a-03-2025/",
+   "description": "Cohere command model for multilingual enterprise agents, tools, and chat",
    "lab": "Cohere",
    "labId": "cohere",
    "doc": "https://docs.cohere.com/docs/models",
@@ -5124,11 +6853,19 @@
    "modalities": [
     "text"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "cohere/north-small-translate-1.0",
+    "cohere/north-small-translate-09-2026",
+    "cohere/north-mini-code-1.0",
+    "cohere/north-mini-code-1-0"
+   ]
   },
   {
    "id": "cohere/command-r7b-arabic-02-2025",
    "name": "Command R7B Arabic",
+   "url": "/models/cohere/command-r7b-arabic-02-2025/",
+   "description": "Open Command R model optimized for Arabic enterprise chat, RAG, and cultural knowledge",
    "lab": "Cohere",
    "labId": "cohere",
    "doc": "https://docs.cohere.com/docs/models",
@@ -5147,11 +6884,19 @@
    "modalities": [
     "text"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "cohere/north-small-translate-1.0",
+    "cohere/north-small-translate-09-2026",
+    "cohere/north-mini-code-1.0",
+    "cohere/north-mini-code-1-0"
+   ]
   },
   {
    "id": "alibaba/qwen-mt-plus",
    "name": "Qwen-MT Plus",
+   "url": "/models/alibaba/qwen-mt-plus/",
+   "description": "Translation model for multilingual conversion, localization, and cross-language workflows",
    "lab": "Alibaba",
    "labId": "alibaba",
    "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
@@ -5170,11 +6915,19 @@
    "modalities": [
     "text"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "alibaba/qwen4-35b-a3b",
+    "alibaba/qwen4-max",
+    "alibaba/qwen3.8-omni-flash",
+    "alibaba/qwen3.8-flash"
+   ]
   },
   {
    "id": "cohere/command-r7b-12-2024",
    "name": "Command R7B",
+   "url": "/models/cohere/command-r7b-12-2024/",
+   "description": "Cohere retrieval model for long-context chat and enterprise RAG workflows",
    "lab": "Cohere",
    "labId": "cohere",
    "doc": "https://docs.cohere.com/docs/models",
@@ -5193,11 +6946,19 @@
    "modalities": [
     "text"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "cohere/north-small-translate-1.0",
+    "cohere/north-small-translate-09-2026",
+    "cohere/north-mini-code-1.0",
+    "cohere/north-mini-code-1-0"
+   ]
   },
   {
    "id": "alibaba/qwen-vl-ocr",
    "name": "Qwen-VL OCR",
+   "url": "/models/alibaba/qwen-vl-ocr/",
+   "description": "OCR model for extracting structured text from documents and screenshots",
    "lab": "Alibaba",
    "labId": "alibaba",
    "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
@@ -5217,11 +6978,19 @@
     "text",
     "image"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "alibaba/qwen4-35b-a3b",
+    "alibaba/qwen4-max",
+    "alibaba/qwen3.8-omni-flash",
+    "alibaba/qwen3.8-flash"
+   ]
   },
   {
    "id": "cohere/c4ai-aya-expanse-32b",
    "name": "Aya Expanse 32B",
+   "url": "/models/cohere/c4ai-aya-expanse-32b/",
+   "description": "Open multilingual model optimized for generation across 23 languages",
    "lab": "Cohere",
    "labId": "cohere",
    "doc": "https://docs.cohere.com/docs/models",
@@ -5240,11 +7009,19 @@
    "modalities": [
     "text"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "cohere/north-small-translate-1.0",
+    "cohere/north-small-translate-09-2026",
+    "cohere/north-mini-code-1.0",
+    "cohere/north-mini-code-1-0"
+   ]
   },
   {
    "id": "cohere/command-r-08-2024",
    "name": "Command R",
+   "url": "/models/cohere/command-r-08-2024/",
+   "description": "Cohere retrieval model for long-context chat and enterprise RAG workflows",
    "lab": "Cohere",
    "labId": "cohere",
    "doc": "https://docs.cohere.com/docs/models",
@@ -5263,11 +7040,19 @@
    "modalities": [
     "text"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "cohere/north-small-translate-1.0",
+    "cohere/north-small-translate-09-2026",
+    "cohere/north-mini-code-1.0",
+    "cohere/north-mini-code-1-0"
+   ]
   },
   {
    "id": "cohere/command-r-plus-08-2024",
    "name": "Command R+",
+   "url": "/models/cohere/command-r-plus-08-2024/",
+   "description": "Cohere's RAG workhorse for long-context enterprise search and tool use",
    "lab": "Cohere",
    "labId": "cohere",
    "doc": "https://docs.cohere.com/docs/models",
@@ -5286,11 +7071,19 @@
    "modalities": [
     "text"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "cohere/north-small-translate-1.0",
+    "cohere/north-small-translate-09-2026",
+    "cohere/north-mini-code-1.0",
+    "cohere/north-mini-code-1-0"
+   ]
   },
   {
    "id": "alibaba/qwen-plus-character-ja",
    "name": "Qwen Plus Character (Japanese)",
+   "url": "/models/alibaba/qwen-plus-character-ja/",
+   "description": "Qwen role-playing model for Japanese character chat with persona instruction following, topic advancement, and empathetic listening",
    "lab": "Alibaba",
    "labId": "alibaba",
    "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
@@ -5309,7 +7102,13 @@
    "modalities": [
     "text"
    ],
-   "scores": {}
+   "scores": {},
+   "similar": [
+    "alibaba/qwen4-35b-a3b",
+    "alibaba/qwen4-max",
+    "alibaba/qwen3.8-omni-flash",
+    "alibaba/qwen3.8-flash"
+   ]
   }
  ]
 }

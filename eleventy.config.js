@@ -323,6 +323,43 @@ module.exports = function (eleventyConfig) {
 
   eleventyConfig.addFilter("limit", (arr, n) => (arr || []).slice(0, n));
 
+  // Models pages (/models/). Formatting for site/_data/models.json.
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  eleventyConfig.addFilter("monthYear", (d) => {
+    if (!d) return "";
+    const [y, m] = String(d).split("-");
+    return m ? `${MONTHS[+m - 1]} ${y}` : y;
+  });
+  eleventyConfig.addFilter("usd", (v) => {
+    if (v == null) return "–";
+    if (v === 0) return "$0";
+    if (v < 0.1) return "$" + +v.toPrecision(2);
+    return "$" + (v < 1 || v % 1 ? v.toFixed(2) : String(v));
+  });
+  eleventyConfig.addFilter("tokensShort", (n) => {
+    if (!n) return "–";
+    return n >= 1e6 ? `${Math.round(n / 1e5) / 10}M` : `${Math.round(n / 1e3)}K`;
+  });
+  eleventyConfig.addFilter("ordinal", (n) => {
+    const s = n % 100 >= 11 && n % 100 <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" })[n % 10] || "th";
+    return `${n}${s}`;
+  });
+  eleventyConfig.addFilter("labInitials", (lab) => {
+    const w = String(lab).replace(/\(.*\)/, "").trim().split(/[\s.]+/).filter(Boolean);
+    return (w.length > 1 ? w[0][0] + w[1][0] : w[0].slice(0, 2)).toUpperCase();
+  });
+  // [{ month: "2026-12", items }] newest first, for the model news page.
+  eleventyConfig.addFilter("byMonth", (items, key) => {
+    const groups = new Map();
+    for (const it of [...items].filter((x) => x[key]).sort((a, b) => b[key].localeCompare(a[key]))) {
+      const k = it[key].slice(0, 7);
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(it);
+    }
+    return [...groups].map(([month, items]) => ({ month, items }));
+  });
+  eleventyConfig.addFilter("modelById", (models, id) => models.find((m) => m.id === id));
+
   eleventyConfig.addFilter("skipFirst", (arr) => (arr || []).slice(1));
 
   eleventyConfig.addFilter("skip", (arr, n) => (arr || []).slice(n));

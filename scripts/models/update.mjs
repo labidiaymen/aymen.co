@@ -18,6 +18,9 @@ import os from "node:os";
 import path from "node:path";
 
 const OUT = path.join(import.meta.dirname, "..", "..", "site", "_data", "models.json");
+// What changed between two refreshes: models added or removed, list prices
+// moved. Only ever appended to, so the news page keeps its history.
+const NEWS = path.join(import.meta.dirname, "..", "..", "site", "_data", "modelNews.json");
 
 // Labs also resell each other's models (Alibaba lists Kimi, Mistral lists
 // GLM). A model is kept only under the lab that made it: canonical_model_id
@@ -90,6 +93,8 @@ for (const lab of LABS) {
       id: `${lab}/${m.id}`,
       key: base(m.id),
       name: m.name,
+      url: `/models/${lab}/${m.id.toLowerCase()}/`,
+      description: m.description || null,
       lab: p.name,
       labId: lab,
       doc: p.doc,
@@ -151,8 +156,46 @@ for (const r of epoch("epoch_capabilities_index/eci_scores.csv")) {
 models.sort((a, b) => (b.released || "").localeCompare(a.released || "") || a.name.localeCompare(b.name));
 for (const m of models) delete m.key;
 
+// Rank on each score, 1 = best, out of the models that have it.
+for (const k of ["eci", ...BENCH.map((b) => b.key)]) {
+  const get = (m) => (k === "eci" ? m.eci?.v : m.scores[k]?.v);
+  const have = models.filter((m) => get(m) != null).sort((a, b) => get(b) - get(a));
+  have.forEach((m) => {
+    const rank = { rank: have.findIndex((x) => get(x) === get(m)) + 1, of: have.length };
+    if (k === "eci") Object.assign(m.eci, rank); else Object.assign(m.scores[k], rank);
+  });
+}
+
+// Similar: the closest on the Epoch index, or the lab's newest without one.
+for (const m of models) {
+  const pool = models.filter((x) => x !== m);
+  const near = m.eci
+    ? pool.filter((x) => x.eci).sort((a, b) => Math.abs(a.eci.v - m.eci.v) - Math.abs(b.eci.v - m.eci.v))
+    : pool.filter((x) => x.labId === m.labId);
+  m.similar = near.slice(0, 4).map((x) => x.id);
+}
+
+const urls = new Set(models.map((m) => m.url));
+if (urls.size !== models.length) throw new Error("two models share a page address");
+
+// Diff against the last snapshot.
+const pulled = new Date().toISOString().slice(0, 10);
+const news = fs.existsSync(NEWS) ? JSON.parse(fs.readFileSync(NEWS, "utf8")) : [];
+if (fs.existsSync(OUT)) {
+  const old = new Map(JSON.parse(fs.readFileSync(OUT, "utf8")).models.map((m) => [m.id, m]));
+  const now = new Map(models.map((m) => [m.id, m]));
+  const entry = (type, m, extra) => news.push({ date: pulled, type, id: m.id, name: m.name, lab: m.lab, ...extra });
+  for (const m of models) {
+    const o = old.get(m.id);
+    if (!o) { entry("added", m, {}); continue; }
+    for (const k of ["input", "out"]) if (o[k] !== m[k]) entry("price", m, { which: k === "input" ? "input" : "output", from: o[k], to: m[k] });
+  }
+  for (const [id, o] of old) if (!now.has(id)) entry("removed", o, {});
+}
+fs.writeFileSync(NEWS, JSON.stringify(news, null, 1) + "\n");
+
 const out = {
-  pulled: new Date().toISOString().slice(0, 10),
+  pulled,
   sources: {
     modelsdev: { name: "models.dev", url: "https://models.dev", licence: "MIT", licenceUrl: "https://github.com/sst/models.dev/blob/dev/LICENSE" },
     epoch: { name: "Epoch AI, Capabilities & benchmarking", url: "https://epoch.ai/benchmarks", licence: "CC BY 4.0", licenceUrl: "https://creativecommons.org/licenses/by/4.0/" },
