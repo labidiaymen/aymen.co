@@ -40,7 +40,7 @@ export async function probe() {
   if (navigator.gpu) {
     try {
       const a = await navigator.gpu.requestAdapter();
-      if (a) { out.webgpu = true; out.f16 = a.features.has("shader-f16"); out.adapter = (a.info && (a.info.vendor + " " + a.info.architecture).trim()) || "yes"; }
+      if (a) { out.webgpu = true; out.f16 = a.features.has("shader-f16"); out.adapter = (a.info && [...new Set([a.info.vendor, a.info.architecture].filter(Boolean))].join(" ")) || "yes"; }
     } catch (e) { out.error = String(e); }
   }
   return out;
