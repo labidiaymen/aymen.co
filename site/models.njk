@@ -13,8 +13,19 @@ unlisted: true
   <header class="mx-head">
     <h1>Models</h1>
     <p class="mx-lead">Set your workload and see what each model would cost you, what it can do and how it scored. Pick up to three models to see them side by side.</p>
-    <p class="mx-stamp" data-mx-stamp>Data pulled {{ models.pulled }}. <a href="/models/news/">Model news →</a></p>
+    <p class="mx-stamp" data-mx-stamp>Data pulled {{ models.pulled }}.</p>
   </header>
+  {%- set fresh = models.models | recentModels(models.pulled, 30) %}
+  {%- if fresh.length %}
+  <section class="mx-new" aria-labelledby="mx-new-h">
+    <h2 id="mx-new-h" class="mx-h">New in the last 30 days</h2>
+    <ul class="mx-new-row">
+      {%- for x in fresh %}
+      <li><a href="{{ x.url }}"><time datetime="{{ x.released }}">{{ x.released | fullDate }}</time><b>{{ x.name }}</b><span>{{ x.lab }}</span><span class="mx-new-p">{{ x.input | usd }} in, {{ x.out | usd }} out</span></a></li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
 
   <div class="mx-work" role="group" aria-labelledby="mx-work-title">
     <h2 id="mx-work-title" class="mx-h">Your workload</h2>
@@ -116,7 +127,14 @@ unlisted: true
 .mx-head h1 { font-family: var(--serif); font-size: 2.4rem; font-weight: 500; margin: 0 0 .75rem; }
 .mx-lead { max-width: 44rem; color: var(--text); font-size: 1.05rem; line-height: 1.55; margin: 0 0 .5rem; }
 .mx-stamp { color: var(--text-muted); font-size: .85rem; margin: 0 0 2rem; }
-.mx-stamp a { color: var(--accent-strong); margin-left: .5rem; }
+.mx-new { margin: 0 0 1.5rem; }
+.mx-new-row { list-style: none; margin: 0; padding: 0 0 .5rem; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(12rem, 1fr); gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; }
+.mx-new-row li { scroll-snap-align: start; }
+.mx-new-row a { display: block; height: 100%; box-sizing: border-box; border: 1px solid var(--hairline); border-radius: 12px; background: var(--bg-elevated); padding: .75rem .9rem; text-decoration: none; color: var(--text); }
+.mx-new-row a:hover { border-color: var(--dots); }
+.mx-new-row time { display: block; font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-strong); margin-bottom: .3rem; }
+.mx-new-row b { display: block; font-size: .95rem; }
+.mx-new-row span { display: block; color: var(--text-muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
 .mx-card .mx-title a { color: inherit; text-decoration: none; }
 .mx-card .mx-title a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .mx-table .mx-name a, .mx-cmp-name a { color: inherit; text-decoration: none; }

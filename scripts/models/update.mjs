@@ -19,7 +19,8 @@ import path from "node:path";
 
 const OUT = path.join(import.meta.dirname, "..", "..", "site", "_data", "models.json");
 // What changed between two refreshes: models added or removed, list prices
-// moved. Only ever appended to, so the news page keeps its history.
+// moved, scores first published. Only ever appended to: each model page shows
+// its own entries as its history.
 const NEWS = path.join(import.meta.dirname, "..", "..", "site", "_data", "modelNews.json");
 
 // Labs also resell each other's models (Alibaba lists Kimi, Mistral lists
@@ -189,6 +190,8 @@ if (fs.existsSync(OUT)) {
     const o = old.get(m.id);
     if (!o) { entry("added", m, {}); continue; }
     for (const k of ["input", "out"]) if (o[k] !== m[k]) entry("price", m, { which: k === "input" ? "input" : "output", from: o[k], to: m[k] });
+    if (m.eci && !o.eci) entry("score", m, { bench: "Epoch Capabilities Index", value: m.eci.v });
+    for (const b of BENCH) if (m.scores[b.key] && !o.scores?.[b.key]) entry("score", m, { bench: b.name, value: m.scores[b.key].v });
   }
   for (const [id, o] of old) if (!now.has(id)) entry("removed", o, {});
 }

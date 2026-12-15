@@ -35,3 +35,7 @@
 /learn/rtk/ /explain/output-filters/ 301
 /learn/* /explain/:splat 301
 /ar/learn/* /ar/explain/:splat 301
+
+# Model news moved onto each model page
+/models/news/ /models/ 301
+/models/news /models/ 301

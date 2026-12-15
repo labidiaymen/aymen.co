@@ -358,6 +358,20 @@ module.exports = function (eleventyConfig) {
     }
     return [...groups].map(([month, items]) => ({ month, items }));
   });
+  // A model's history, newest first: its entries in modelNews.json, then its release.
+  eleventyConfig.addFilter("modelHistory", (news, m) => [
+    ...(news || []).filter((n) => n.id === m.id).reverse(),
+    ...(m.released ? [{ date: m.released, type: "released" }] : []),
+  ]);
+  // Models released in the `days` before the data was pulled, newest first.
+  eleventyConfig.addFilter("recentModels", (models, pulled, days) => {
+    const from = new Date(new Date(pulled).getTime() - days * 864e5).toISOString().slice(0, 10);
+    return models.filter((m) => m.released && m.released >= from).sort((a, b) => b.released.localeCompare(a.released));
+  });
+  eleventyConfig.addFilter("fullDate", (d) => {
+    const [y, m, day] = String(d).split("-");
+    return day ? `${+day} ${MONTHS[+m - 1]} ${y}` : `${MONTHS[+m - 1]} ${y}`;
+  });
   eleventyConfig.addFilter("modelById", (models, id) => models.find((m) => m.id === id));
 
   eleventyConfig.addFilter("skipFirst", (arr) => (arr || []).slice(1));

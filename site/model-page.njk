@@ -13,7 +13,7 @@ eleventyComputed:
 {#- One page per model in site/_data/models.json. Same sources and rules as
     /models/: models.dev for prices and specs, Epoch AI for scores. #}
 <article class="mp" data-mp data-input="{{ m.input }}" data-out="{{ m.out }}" data-cache="{{ m.cache if m.cache != null else m.input }}">
-  <p class="mp-back"><a href="/models/">← All models</a> <span aria-hidden="true">·</span> <a href="/models/news/">Model news</a></p>
+  <p class="mp-back"><a href="/models/">← All models</a></p>
 
   <header class="mp-head">
     <span class="mp-badge" aria-hidden="true">{{ m.lab | labInitials }}</span>
@@ -93,6 +93,21 @@ eleventyComputed:
     {%- endif %}
   </section>
 
+  <section aria-labelledby="mp-hist-h">
+    <h2 class="mp-h2" id="mp-hist-h">History</h2>
+    <ol class="mp-hist">
+      {%- for n in modelNews | modelHistory(m) %}
+      <li><time datetime="{{ n.date }}">{{ n.date | fullDate }}</time><span>
+        {%- if n.type == "released" %}Released by {{ m.lab }}.
+        {%- elif n.type == "price" %}{{ n.which | capitalize }} price changed from {{ n.from | usd }} to {{ n.to | usd }} per million tokens.
+        {%- elif n.type == "score" %}Epoch AI published its {{ n.bench }} score.
+        {%- elif n.type == "added" %}Added to {{ m.lab }}'s listing.
+        {%- endif %}</span></li>
+      {%- endfor %}
+    </ol>
+    <p class="mp-muted">Price changes and new scores are recorded from 15 December 2026.</p>
+  </section>
+
   <p class="mp-actions">
     <a class="mp-btn" href="/models/#compare={{ m.id }}">Compare with other models</a>
     {%- if m.doc %}<a class="mp-link" href="{{ m.doc }}">{{ m.lab }}'s model page ↗</a>{% endif %}
@@ -152,6 +167,11 @@ eleventyComputed:
 .mp-sc-bar i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
 .mp-sc-meta { grid-column: 1 / -1; margin: 0; }
 .mp-muted { margin: .75rem 0 0; }
+.mp-hist { list-style: none; margin: 0; padding: 0 0 0 1rem; border-left: 2px solid var(--hairline); }
+.mp-hist li { position: relative; display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding: .4rem 0; font-size: .9rem; }
+.mp-hist li::before { content: ""; position: absolute; left: calc(-1rem - 7px); top: .6rem; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); }
+.mp-hist time { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .mp-hist li { grid-template-columns: 1fr; gap: 0; } }
 .mp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin: 2rem 0 0; }
 .mp-btn { background: var(--text); color: var(--bg) !important; text-decoration: none; border-radius: 999px; padding: .65rem 1.2rem; font-weight: 600; font-size: .9rem; }
 .mp-sim { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
