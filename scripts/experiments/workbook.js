@@ -78,6 +78,10 @@ export function start(host, { onSelect, onInput } = {}) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene();
+  // Everything in the piece hangs from one group, so the stack can open up
+  // on arrival and float as a whole.
+  const world = new THREE.Group();
+  scene.add(world);
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 200);
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true;
@@ -120,7 +124,7 @@ export function start(host, { onSelect, onInput } = {}) {
     mesh.position.set(0, def.y, 0);
     mesh.renderOrder = 1;
     mesh.userData.sheet = def.id;
-    scene.add(mesh);
+    world.add(mesh);
     return { ...def, cols, nr, w, h, cv, tex, mesh, dirty: true };
   });
   const sheetOf = Object.fromEntries(sheets.map((s) => [s.id, s]));
@@ -213,10 +217,10 @@ export function start(host, { onSelect, onInput } = {}) {
     for (const l of links) for (let i = 0; i < l.pts.length - 1; i++) v.push(l.pts[i].x, l.pts[i].y, l.pts[i].z, l.pts[i + 1].x, l.pts[i + 1].y, l.pts[i + 1].z);
     linkGeo.setAttribute("position", new THREE.Float32BufferAttribute(v, 3));
   }
-  scene.add(new THREE.LineSegments(linkGeo, linkMat));
+  world.add(new THREE.LineSegments(linkGeo, linkMat));
   const hotMat = new THREE.LineBasicMaterial({ transparent: true, opacity: 0.95, depthWrite: false });
   const hot = new THREE.LineSegments(new THREE.BufferGeometry(), hotMat);
-  scene.add(hot);
+  world.add(hot);
   function setHot(c) {
     const v = [];
     if (c) for (const l of links) if (l.to === c.id || l.from === c.id) for (let i = 0; i < l.pts.length - 1; i++) v.push(l.pts[i].x, l.pts[i].y, l.pts[i].z, l.pts[i + 1].x, l.pts[i + 1].y, l.pts[i + 1].z);
@@ -237,7 +241,7 @@ export function start(host, { onSelect, onInput } = {}) {
   const pulseMat = new THREE.PointsMaterial({ size: 0.32, map: new THREE.CanvasTexture(dot), transparent: true, depthWrite: false, sizeAttenuation: true });
   const pulses = new THREE.Points(pulseGeo, pulseMat);
   pulses.renderOrder = 3;
-  scene.add(pulses);
+  world.add(pulses);
 
   // Trails: each pulse inks its link in the accent as it runs, and the ink
   // fades back into the stage once the pulse has arrived.
@@ -251,7 +255,7 @@ export function start(host, { onSelect, onInput } = {}) {
   const trail = new THREE.LineSegments(trailGeo, new THREE.LineBasicMaterial({ vertexColors: true, depthWrite: false }));
   trail.renderOrder = 2;
   trail.frustumCulled = false;
-  scene.add(trail);
+  world.add(trail);
   let live = [];
   const STEP = reduce ? 0 : 0.2, RUN = reduce ? 0 : 0.36;
 
@@ -330,8 +334,13 @@ export function start(host, { onSelect, onInput } = {}) {
     camera.aspect = w / h;
     camera.fov = camera.aspect < 0.9 ? 50 : 38;
     camera.updateProjectionMatrix();
+    // Measure the stack at rest, not mid-way through opening.
+    const keep = [world.scale.clone(), world.position.clone(), world.rotation.clone()];
+    world.scale.set(1, 1, 1); world.position.set(0, 0, 0); world.rotation.set(0, 0, 0);
+    world.updateMatrixWorld(true);
     const box = new THREE.Box3();
     scene.traverse((o) => { if (o.isMesh && o.userData.sheet) box.expandByObject(o); });
+    world.scale.copy(keep[0]); world.position.copy(keep[1]); world.rotation.copy(keep[2]);
     if (box.isEmpty()) box.setFromCenterAndSize(center, new THREE.Vector3(16, 7, 6));
     const pts = [];
     for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) pts.push(new THREE.Vector3(x, y, z));
@@ -373,7 +382,7 @@ export function start(host, { onSelect, onInput } = {}) {
   // When nobody has touched it for a while, the piece changes an input on
   // its own, so it is never still.
   const inputs = [...book.values()].filter((c) => c.input);
-  let nextAuto = performance.now() + 2500;
+  let nextAuto = performance.now() + 3200;
   function auto(now) {
     if (reduce || now < nextAuto) return;
     nextAuto = now + 4200;
@@ -389,13 +398,25 @@ export function start(host, { onSelect, onInput } = {}) {
 
   const Y = new THREE.Vector3(0, 1, 0), off = new THREE.Vector3();
   let last = performance.now(), raf = 0;
+  const born = performance.now();
   function frame(nowMs) {
     const dt = Math.min(0.1, (nowMs - last) / 1000);
     last = nowMs;
     auto(nowMs);
-    if (!reduce && nowMs - userAt > 4000) {
-      off.copy(camera.position).sub(controls.target).applyAxisAngle(Y, dt * 0.05 * Math.sin(nowMs / 9000));
-      camera.position.copy(controls.target).add(off);
+    const t = (nowMs - born) / 1000;
+    if (!reduce) {
+      // On arrival the sheets rise apart from one flat stack and turn into place.
+      const e = 1 - Math.pow(1 - Math.min(1, t / 2.4), 3);
+      world.scale.y = 0.03 + 0.97 * e;
+      world.rotation.y = (1 - e) * -0.5;
+      // Then the whole stack floats, and the camera swings slowly from side
+      // to side while nobody touches it. It never goes round to the back,
+      // where the text would read mirrored.
+      world.position.y = Math.sin(t * 0.7) * 0.09 * e;
+      if (nowMs - userAt > 4000) {
+        off.copy(camera.position).sub(controls.target).applyAxisAngle(Y, dt * 0.09 * Math.sin((nowMs - born) / 3800));
+        camera.position.copy(controls.target).add(off);
+      }
     }
     controls.update();
     for (const s of sheets) if (s.dirty) draw(s, nowMs);
