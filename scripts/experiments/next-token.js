@@ -12,6 +12,9 @@ import {
 
 const MODEL = "HuggingFaceTB/SmolLM2-135M-Instruct";
 env.allowLocalModels = false;
+// Without WebGPU the model runs in WebAssembly. Running it in a worker keeps
+// the page free to draw each token as it arrives, instead of all at the end.
+env.backends.onnx.wasm.proxy = true;
 
 // Runs after every built-in processor, temperature included, so it sees the
 // exact distribution the sampler draws from. It keeps the top k, and the
