@@ -85,7 +85,7 @@ export function start(host, { onSelect, onInput } = {}) {
   // on arrival and float as a whole.
   const world = new THREE.Group();
   scene.add(world);
-  // A soft studio room, reflected in the glass and the spheres.
+  // A soft studio room, reflected in the glass.
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 200);
@@ -105,10 +105,10 @@ export function start(host, { onSelect, onInput } = {}) {
     colors.line = v("--hairline", "#ddd");
     colors.accent = v("--accent", "#0d7377");
     colors.dark = document.documentElement.dataset.theme === "dark";
-    scene.background = new THREE.Color().setStyle(colors.bg, THREE.SRGBColorSpace);
+    paintWash();
+    scene.background = washTex;
     renderer.toneMappingExposure = colors.dark ? 0.9 : 1.05;
     for (const g of glassMats) { g.color.setStyle(colors.dark ? "#c8dcdc" : "#ffffff", THREE.SRGBColorSpace); g.attenuationColor.setStyle(colors.accent, THREE.SRGBColorSpace); }
-    orbs[0].material.color.setStyle(colors.accent, THREE.SRGBColorSpace);
     linkMat.color.setStyle(colors.muted, THREE.SRGBColorSpace);
     linkMat.opacity = colors.dark ? 0.2 : 0.22;
     bgC.setStyle(colors.bg, THREE.SRGBColorSpace);
@@ -121,21 +121,28 @@ export function start(host, { onSelect, onInput } = {}) {
   // Each sheet is a plane with its grid drawn into a canvas texture. The
   // texture is drawn again only when a value or a highlight changes.
   const glassMats = [];
-  // Glossy spheres float between the layers, so the glass has colour
-  // behind it to bend.
-  const orbs = [
-    [1.05, [4.2, 1.6, 0.4], null],
-    [0.7, [-4.8, 4.75, -0.4], "#f2a541"],
-    [0.55, [1.2, 4.9, 1.3], "#8b7cf6"],
-    [0.4, [-1.6, 1.5, -1.2], "#f2a541"],
-  ].map(([r, p, c], i) => {
-    const m = new THREE.Mesh(new THREE.SphereGeometry(r, 48, 32), new THREE.MeshPhysicalMaterial({ color: c || "#0d7377", roughness: 0.18, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.05 }));
-    m.position.set(...p);
-    m.userData.base = p[1];
-    m.userData.phase = i * 1.7;
-    world.add(m);
-    return m;
-  });
+  // Behind the glass, a soft wash of colour for it to bend. It is drawn
+  // into the background, so it never sits in front of a cell.
+  const wash = document.createElement("canvas");
+  wash.width = 512; wash.height = 320;
+  const washTex = new THREE.CanvasTexture(wash);
+  washTex.colorSpace = THREE.SRGBColorSpace;
+  function paintWash() {
+    const x = wash.getContext("2d"), W = wash.width, H = wash.height;
+    x.globalAlpha = 1;
+    x.fillStyle = colors.bg; x.fillRect(0, 0, W, H);
+    const blob = (cx, cy, r, c, a) => {
+      const g = x.createRadialGradient(cx * W, cy * H, 0, cx * W, cy * H, r * W);
+      g.addColorStop(0, c); g.addColorStop(1, "rgba(0,0,0,0)");
+      x.globalAlpha = a; x.fillStyle = g; x.fillRect(0, 0, W, H);
+    };
+    const k = colors.dark ? 0.5 : 0.32;
+    blob(0.72, 0.62, 0.42, colors.accent, k);
+    blob(0.25, 0.38, 0.36, "#f2a541", k * 0.8);
+    blob(0.58, 0.22, 0.3, "#8b7cf6", k * 0.75);
+    x.globalAlpha = 1;
+    washTex.needsUpdate = true;
+  }
   const sheets = SHEETS.map((def) => {
     const cols = def.head.length - 1, nr = def.rows.length;
     const w = LW + cols * CW, h = (nr + 1) * CH;
@@ -447,7 +454,6 @@ export function start(host, { onSelect, onInput } = {}) {
       // to side. It never goes round to the back,
       // where the text would read mirrored.
       world.position.y = Math.sin(t * 0.7) * 0.09 * e;
-      for (const o of orbs) o.position.y = o.userData.base + Math.sin(t * 0.9 + o.userData.phase) * 0.18;
       if (!dragging) {
         swing += dt;
         off.copy(camera.position).sub(controls.target).applyAxisAngle(Y, dt * 0.13 * Math.sin(swing / 4.4));
