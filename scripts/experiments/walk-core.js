@@ -1,0 +1,187 @@
+// Learning to walk: the physics, the network and the evolution.
+//
+// Shared by the page and by a test in Node, so the page shows exactly what
+// was tested. Pass in the Rapier module once it is initialised.
+//
+// A creature is a box body on four legs. Each leg has a hip and a knee, so
+// eight joints in all. A small network reads the body 30 times a second and
+// sets a target angle for every joint. Motors pull each joint toward its
+// target. Nothing tells it how to walk: the network starts random, and the
+// creatures that get furthest are kept and copied with small changes.
+
+export const POP = 24;          // creatures per generation
+export const ELITE = 4;         // kept unchanged
+export const PARENTS = 8;       // the best this many have children
+export const SECONDS = 8;       // time each generation gets
+export const HZ = 60;           // physics steps per second
+export const THINK = 2;         // the network decides every 2 steps
+export const HIDDEN = 16;
+
+const TORSO = { x: 0.5, y: 0.1, z: 0.3 };
+const UPPER = { x: 0.06, y: 0.2, z: 0.06 };
+const LOWER = { x: 0.05, y: 0.2, z: 0.05 };
+const START_Y = TORSO.y + 2 * (UPPER.y + LOWER.y) + 0.02;
+const HIP = { min: -1.0, max: 1.0 };
+const KNEE = { min: -1.6, max: 0.2 };
+const STIFF = 90, DAMP = 6;
+const CORNERS = [[0.42, 0.3], [0.42, -0.3], [-0.42, 0.3], [-0.42, -0.3]];
+export const LEGS = CORNERS.length;
+export const JOINTS = LEGS * 2;
+export const INPUTS = 3 + 3 + 3 + 1 + JOINTS + 2;
+export const OUTPUTS = JOINTS;
+export const WEIGHTS = (INPUTS + 1) * HIDDEN + (HIDDEN + 1) * OUTPUTS;
+
+// Ground in group 1. Creatures in group 2 touch only the ground, so they
+// pass through each other and their own parts.
+const GROUND_GROUPS = (0x0001 << 16) | 0xfffe;
+const BODY_GROUPS = (0x0002 << 16) | 0x0001;
+
+export function seededRandom(seed) {
+  let s = seed >>> 0 || 1;
+  return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+}
+function gauss(rand) {
+  const u = Math.max(rand(), 1e-9), v = rand();
+  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+}
+
+export function randomGenome(rand) {
+  const g = new Float32Array(WEIGHTS);
+  for (let i = 0; i < WEIGHTS; i++) g[i] = gauss(rand) * 0.5;
+  return g;
+}
+
+/** The network: inputs to 16 hidden units to 8 outputs, tanh throughout. */
+export function think(g, input, out) {
+  const h = new Float32Array(HIDDEN);
+  let k = 0;
+  for (let j = 0; j < HIDDEN; j++) {
+    let s = g[k++];
+    for (let i = 0; i < INPUTS; i++) s += g[k++] * input[i];
+    h[j] = Math.tanh(s);
+  }
+  for (let o = 0; o < OUTPUTS; o++) {
+    let s = g[k++];
+    for (let j = 0; j < HIDDEN; j++) s += g[k++] * h[j];
+    out[o] = Math.tanh(s);
+  }
+  return out;
+}
+
+// Quaternion helpers.
+const qmul = (a, b) => ({
+  w: a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z,
+  x: a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y,
+  y: a.w * b.y - a.x * b.z + a.y * b.w + a.z * b.x,
+  z: a.w * b.z + a.x * b.y - a.y * b.x + a.z * b.w,
+});
+const qinv = (q) => ({ w: q.w, x: -q.x, y: -q.y, z: -q.z });
+function rotate(q, v) {
+  const p = qmul(qmul(q, { w: 0, ...v }), qinv(q));
+  return { x: p.x, y: p.y, z: p.z };
+}
+// Angle of b relative to a around the z axis they share.
+function hingeAngle(a, b) {
+  const r = qmul(qinv(a.rotation()), b.rotation());
+  return 2 * Math.atan2(r.z, r.w);
+}
+
+function box(R, world, size, pos, density) {
+  const body = world.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation(pos.x, pos.y, pos.z).setLinearDamping(0.05).setAngularDamping(0.1));
+  world.createCollider(R.ColliderDesc.cuboid(size.x, size.y, size.z).setDensity(density).setFriction(1.2).setCollisionGroups(BODY_GROUPS), body);
+  return body;
+}
+
+function hinge(R, world, a, b, anchorA, anchorB, limits) {
+  const data = R.JointData.revolute(anchorA, anchorB, { x: 0, y: 0, z: 1 });
+  data.limitsEnabled = true;
+  data.limits = [limits.min, limits.max];
+  const j = world.createImpulseJoint(data, a, b, true);
+  j.configureMotorPosition(0, STIFF, DAMP);
+  return j;
+}
+
+function makeCreature(R, world) {
+  const torso = box(R, world, TORSO, { x: 0, y: START_Y, z: 0 }, 40);
+  const parts = [torso], joints = [], links = [];
+  for (const [cx, cz] of CORNERS) {
+    const upper = box(R, world, UPPER, { x: cx, y: START_Y - TORSO.y - UPPER.y, z: cz }, 30);
+    const lower = box(R, world, LOWER, { x: cx, y: START_Y - TORSO.y - 2 * UPPER.y - LOWER.y, z: cz }, 30);
+    joints.push(hinge(R, world, torso, upper, { x: cx, y: -TORSO.y, z: cz }, { x: 0, y: UPPER.y, z: 0 }, HIP));
+    joints.push(hinge(R, world, upper, lower, { x: 0, y: -UPPER.y, z: 0 }, { x: 0, y: LOWER.y, z: 0 }, KNEE));
+    links.push([torso, upper], [upper, lower]);
+    parts.push(upper, lower);
+  }
+  return { torso, parts, joints, links, alive: true, x: 0, best: 0 };
+}
+
+export const SIZES = { TORSO, UPPER, LOWER };
+
+/**
+ * One generation in one physics world. step() advances it by one physics
+ * step, done is true once the time is up. Each creature's score is how far
+ * forward its body got, stopping when it flips over.
+ */
+export function makeGeneration(R, genomes) {
+  const world = new R.World({ x: 0, y: -9.81, z: 0 });
+  world.timestep = 1 / HZ;
+  world.createCollider(R.ColliderDesc.cuboid(400, 0.1, 40).setTranslation(150, -0.1, 0).setFriction(1.2).setCollisionGroups(GROUND_GROUPS));
+  const creatures = genomes.map(() => makeCreature(R, world));
+  const input = new Float32Array(INPUTS), out = new Float32Array(OUTPUTS);
+  let steps = 0;
+  const total = SECONDS * HZ;
+
+  function step() {
+    if (steps % THINK === 0) {
+      const t = steps / HZ;
+      creatures.forEach((c, n) => {
+        if (!c.alive) return;
+        const q = c.torso.rotation(), v = c.torso.linvel(), w = c.torso.angvel(), p = c.torso.translation();
+        const up = rotate(qinv(q), { x: 0, y: 1, z: 0 });
+        let i = 0;
+        input[i++] = up.x; input[i++] = up.y; input[i++] = up.z;
+        input[i++] = v.x / 2; input[i++] = v.y / 2; input[i++] = v.z / 2;
+        input[i++] = w.x / 4; input[i++] = w.y / 4; input[i++] = w.z / 4;
+        input[i++] = p.y - START_Y;
+        for (const [a, b] of c.links) input[i++] = hingeAngle(a, b);
+        input[i++] = Math.sin(t * Math.PI * 3); input[i++] = Math.cos(t * Math.PI * 3);
+        think(genomes[n], input, out);
+        c.joints.forEach((j, k) => {
+          const lim = k % 2 === 0 ? HIP : KNEE;
+          j.configureMotorPosition(lim.min + (out[k] + 1) / 2 * (lim.max - lim.min), STIFF, DAMP);
+        });
+      });
+    }
+    world.step();
+    steps++;
+    for (const c of creatures) {
+      if (!c.alive) continue;
+      const p = c.torso.translation();
+      c.x = p.x;
+      c.best = Math.max(c.best, p.x);
+      const up = rotate(c.torso.rotation(), { x: 0, y: 1, z: 0 });
+      if (up.y < 0.1 || p.y < 0.12) c.alive = false;
+    }
+  }
+
+  return {
+    world, creatures, step,
+    get done() { return steps >= total; },
+    get time() { return steps / HZ; },
+    scores: () => creatures.map((c) => c.x),
+    free: () => world.free(),
+  };
+}
+
+/** The next generation: the best kept, the rest copies of the best with small changes. */
+export function evolve(genomes, scores, rand, sigma = 0.1) {
+  const order = scores.map((s, i) => [s, i]).sort((a, b) => b[0] - a[0]).map(([, i]) => i);
+  const next = order.slice(0, ELITE).map((i) => genomes[i]);
+  while (next.length < genomes.length) {
+    const parent = genomes[order[Math.floor(rand() * PARENTS)]];
+    const child = new Float32Array(WEIGHTS);
+    for (let i = 0; i < WEIGHTS; i++) child[i] = parent[i] + gauss(rand) * sigma;
+    next.push(child);
+  }
+  return { next, best: order[0] };
+}
