@@ -5,7 +5,7 @@ lede: "A small model drives the orange dot out of a maze, one move at a time, on
 explain: "<p>Each turn the page writes what the agent can see as text, and the model reads it. The page then reads the chance the model gives to each move and draws one. The model never sees the whole maze. It reads the squares near it as a small table, the direction of the exit, and the open ways from where it stands, so it cannot walk into a wall. With memory on, the table also marks the squares it has already visited, and the model gets the path it took, as a list of its last moves. A run that gets out is saved with its moves and chances, and nothing else, so anyone can replay it. The models come from Hugging Face and run in your browser with <a href=\"https://huggingface.co/docs/transformers.js\">transformers.js</a>. <a href=\"https://github.com/labidiaymen/aymen.co/blob/master/scripts/experiments/maze.js\">Read the script</a>.</p><p>The learner below uses Q-learning. Every step costs it a point, and after each step it updates the score of the move it made from the score of the square it reached. Over many tries, the moves on short routes get the best scores. It learns this one maze by trying it again and again, so a new maze starts it from nothing. <a href=\"https://github.com/labidiaymen/aymen.co/blob/master/scripts/experiments/maze-learner.js\">Read the learner</a>.</p>"
 description: "A small language model in your browser drives an agent out of a maze, next to a random walker."
 permalink: /experiments/maze/
-unlisted: true
+og: /images/experiments/maze.png
 back: { url: "/experiments/", label: "Experiments" }
 ---
 <div class="mz" data-mz>
