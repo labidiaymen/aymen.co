@@ -1,13 +1,17 @@
 // Bonsai: a small tree that grows from a fixed set of rules and a seed.
 // Every tap draws a new seed, so the same rules grow a different tree.
-// The randomness setting scales every random choice: at zero the seed
-// stops mattering and every tree comes out the same.
+// The randomness setting scales every random choice in the rules: at zero
+// the seed stops mattering and every tree comes out the same.
+//
+// The whole tree is two draw calls. The wood is one mesh: every branch is a
+// tapered tube, and each vertex knows the moment the growing tip reaches it.
+// The leaves are one instanced mesh, and each leaf knows when it opens.
+// The shaders read the clock, so growing costs nothing on the CPU.
 
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 // A small seeded random number generator, so a seed always grows the same tree.
 function seededRandom(seed) {
@@ -22,14 +26,60 @@ function seededRandom(seed) {
 }
 
 const SEASONS = {
-  summer: { leaves: ["#3f6b2f", "#5a8a3c", "#76a548"], fall: null },
-  autumn: { leaves: ["#a63d22", "#d0752a", "#e0a13a"], fall: ["#c4562a", "#e09a3a", "#a63d22"] },
-  blossom: { leaves: ["#efb3c4", "#e68aa5", "#f8d6df"], fall: ["#f4c2cf", "#fbe3e9", "#e68aa5"] },
+  summer: { leaves: ["#355f24", "#4f8530", "#72a53f"], key: "#fff0d8", rim: "#a9c8ff", sky: ["#2b3134", "#0c0e0f"], fall: null },
+  autumn: { leaves: ["#9a3118", "#cc6420", "#e39f34"], key: "#ffd2a0", rim: "#ff9b5e", sky: ["#33251c", "#0f0b08"], fall: ["#c4562a", "#e09a3a", "#9a3118"] },
+  blossom: { leaves: ["#f1b2c3", "#e483a1", "#fbe0e8"], key: "#fff1f4", rim: "#ffc2d4", sky: ["#32282d", "#0f0c0e"], fall: ["#f4c2cf", "#fbe3e9", "#e68aa5"] },
+  winter: { leaves: ["#e8eef3", "#ffffff", "#c9d5de"], key: "#dde8ff", rim: "#8db3ff", sky: ["#222b33", "#090c0f"], fall: ["#ffffff"] },
 };
 
-const GROW_SECONDS = 3.6;
 const SOIL_Y = 0.47;
 const TABLE_Y = 0.12;
+const ROOT = new THREE.Vector3(-0.16, SOIL_Y - 0.02, 0);
+
+// Shared by the wood, the leaves and their shadows, so all of them sway together.
+const WIND_GLSL = /* glsl */ `
+uniform float uGrow;
+uniform float uWind;
+vec3 windAt(vec3 p) {
+  float h = max(p.y - 0.55, 0.0);
+  float k = h * h * 0.02;
+  return vec3(sin(uWind * 1.1 + p.y * 1.7 + p.x * 0.8), 0.0, cos(uWind * 0.8 + p.y * 1.3 + p.z * 0.9)) * k;
+}`;
+const PROJECT_WITH_WIND = /* glsl */ `
+vec4 mvPosition = vec4(transformed, 1.0);
+#ifdef USE_INSTANCING
+mvPosition = instanceMatrix * mvPosition;
+#endif
+mvPosition.xyz += windAt(mvPosition.xyz);
+mvPosition = modelViewMatrix * mvPosition;
+gl_Position = projectionMatrix * mvPosition;`;
+
+// A ring opens when the tip reaches it, then the branch keeps thickening.
+const WOOD_GROWTH = /* glsl */ `
+float age = uGrow - aArrival;
+float open = clamp(age / 0.45, 0.0, 1.0);
+float thick = mix(0.45, 1.0, clamp(age / 3.0, 0.0, 1.0));
+vec3 transformed = aCenter + (position - aCenter) * open * thick;`;
+
+// A leaf pops open with a small overshoot.
+const LEAF_GROWTH = /* glsl */ `
+float s = clamp((uGrow - aArrival) / 0.5, 0.0, 1.0);
+float x = s - 1.0;
+float pop = 1.0 + 2.70158 * x * x * x + 1.70158 * x * x;
+vec3 transformed = position * pop;`;
+
+// Light a leaf as part of its clump, not as a flat card.
+const LEAF_NORMAL = /* glsl */ `
+vec3 transformedNormal = normalMatrix * normalize(aOutward + vec3(0.0, 0.5, 0.0));`;
+
+function patch(material, uniforms, header, chunks) {
+  material.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, uniforms);
+    shader.vertexShader = header + WIND_GLSL + "\n" + shader.vertexShader;
+    for (const [include, code] of Object.entries(chunks)) shader.vertexShader = shader.vertexShader.replace(include, code);
+  };
+  return material;
+}
 
 export function start(host, { onTree } = {}) {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -38,364 +88,462 @@ export function start(host, { onTree } = {}) {
   canvas.className = "bz-canvas";
   host.appendChild(canvas);
 
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: debug });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: debug });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
-  const backdrop = new THREE.Color("#d8d1c3");
-  scene.background = backdrop;
-  scene.fog = new THREE.Fog(backdrop, 9, 22);
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.55;
+  scene.environmentIntensity = 0.22;
 
   const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
-  camera.position.set(4.0, 2.0, 4.6);
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true;
-  controls.target.set(0, 1.0, 0);
-  controls.minDistance = 2.2;
+  controls.minDistance = 2;
   controls.maxDistance = 9;
-  controls.maxPolarAngle = Math.PI * 0.52;
-  controls.autoRotate = !reduce;
-  controls.autoRotateSpeed = 0.6;
+  controls.maxPolarAngle = Math.PI * 0.53;
+  controls.autoRotateSpeed = 0.5;
+  const viewFar = { position: new THREE.Vector3(3.7, 1.95, 4.3), target: new THREE.Vector3(0, 1.02, 0) };
+  const viewNear = { position: new THREE.Vector3(1.5, 0.85, 2.0), target: new THREE.Vector3(-0.1, 0.72, 0) };
+  camera.position.copy(viewFar.position);
+  controls.target.copy(viewFar.target);
 
-  scene.add(new THREE.HemisphereLight(0xfff6e8, 0x6b6257, 0.9));
-  const sun = new THREE.DirectionalLight(0xfff1dc, 2.2);
-  sun.position.set(3, 7, 4);
-  sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
-  Object.assign(sun.shadow.camera, { left: -3, right: 3, top: 4, bottom: -2, near: 1, far: 20 });
-  sun.shadow.bias = -0.0004;
-  sun.shadow.normalBias = 0.02;
-  scene.add(sun);
+  // A dark room: one warm spotlight, a cool rim light behind, a little fill.
+  const fill = new THREE.HemisphereLight(0xdfe6ff, 0x2a2420, 0.35);
+  scene.add(fill);
+  const key = new THREE.SpotLight(0xfff0d8, 150, 0, 0.42, 0.75, 2);
+  key.position.set(2.4, 6.2, 3.0);
+  key.target.position.set(0, 0.8, 0);
+  key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.camera.near = 3;
+  key.shadow.camera.far = 14;
+  key.shadow.bias = -0.0003;
+  key.shadow.normalBias = 0.02;
+  scene.add(key, key.target);
+  const rim = new THREE.DirectionalLight(0xa9c8ff, 1.8);
+  rim.position.set(-3, 3.2, -4.5);
+  scene.add(rim);
 
+  const uniforms = { uGrow: { value: 0 }, uWind: { value: 0 } };
   const standard = (color, roughness = 0.7, metalness = 0) => new THREE.MeshStandardMaterial({ color, roughness, metalness });
-  const materials = {
-    floor: standard("#d2cabb", 1),
-    wood: standard("#4a3326", 0.55),
-    glaze: new THREE.MeshPhysicalMaterial({ color: "#2f3d4f", roughness: 0.28, clearcoat: 0.6, clearcoatRoughness: 0.2 }),
-    soil: standard("#3a2d22", 1),
-    moss: new THREE.MeshStandardMaterial({ color: "#4d6a2e", roughness: 1 }),
-    stone: new THREE.MeshStandardMaterial({ color: "#8a877f", roughness: 0.9, flatShading: true }),
-    bark: new THREE.MeshStandardMaterial({ color: "#5d4a3b", roughness: 0.95 }),
-    leaves: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, flatShading: true }),
-    petal: new THREE.MeshStandardMaterial({ roughness: 0.8, side: THREE.DoubleSide }),
-  };
 
   // ------------------------------------------------------------ the set
 
-  const floor = new THREE.Mesh(new THREE.CircleGeometry(30, 64), materials.floor);
+  // The floor fades out at the edges, into the page's own background.
+  const fade = document.createElement("canvas");
+  fade.width = fade.height = 256;
+  const fctx = fade.getContext("2d");
+  const fgrad = fctx.createRadialGradient(128, 128, 10, 128, 128, 128);
+  fgrad.addColorStop(0, "#fff");
+  fgrad.addColorStop(0.55, "#888");
+  fgrad.addColorStop(1, "#000");
+  fctx.fillStyle = fgrad;
+  fctx.fillRect(0, 0, 256, 256);
+  const floor = new THREE.Mesh(
+    new THREE.PlaneGeometry(14, 14),
+    new THREE.MeshStandardMaterial({ color: "#3b3936", roughness: 0.95, alphaMap: new THREE.CanvasTexture(fade), transparent: true, depthWrite: false }),
+  );
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
   scene.add(floor);
 
-  const stand = new THREE.Mesh(new RoundedBoxGeometry(2.5, TABLE_Y, 1.5, 3, 0.03), materials.wood);
-  stand.position.y = TABLE_Y / 2;
-  stand.castShadow = stand.receiveShadow = true;
-  scene.add(stand);
+  const slab = new THREE.Mesh(new RoundedBoxGeometry(2.4, TABLE_Y, 1.45, 3, 0.03), standard("#3a2a20", 0.85));
+  slab.position.y = TABLE_Y / 2;
+  slab.castShadow = slab.receiveShadow = true;
+  scene.add(slab);
 
-  const pot = new THREE.Group();
+  const glaze = new THREE.MeshPhysicalMaterial({ color: "#3a4c5f", roughness: 0.3, clearcoat: 0.7, clearcoatRoughness: 0.18 });
+  const pot = new THREE.Mesh(new RoundedBoxGeometry(1.58, 0.3, 1.04, 4, 0.06), glaze);
+  pot.position.y = TABLE_Y + 0.04 + 0.15;
+  pot.castShadow = pot.receiveShadow = true;
   scene.add(pot);
-  const potBody = new THREE.Mesh(new RoundedBoxGeometry(1.6, 0.3, 1.05, 4, 0.06), materials.glaze);
-  potBody.position.y = TABLE_Y + 0.04 + 0.15;
-  potBody.castShadow = potBody.receiveShadow = true;
-  pot.add(potBody);
-  for (const [x, z] of [[-0.62, -0.38], [0.62, -0.38], [-0.62, 0.38], [0.62, 0.38]]) {
-    const foot = new THREE.Mesh(new RoundedBoxGeometry(0.16, 0.06, 0.12, 2, 0.02), materials.glaze);
+  for (const [x, z] of [[-0.6, -0.37], [0.6, -0.37], [-0.6, 0.37], [0.6, 0.37]]) {
+    const foot = new THREE.Mesh(new RoundedBoxGeometry(0.16, 0.06, 0.12, 2, 0.02), glaze);
     foot.position.set(x, TABLE_Y + 0.03, z);
-    foot.castShadow = true;
-    pot.add(foot);
+    scene.add(foot);
   }
-  const soil = new THREE.Mesh(new THREE.PlaneGeometry(1.48, 0.93), materials.soil);
+  const soil = new THREE.Mesh(new THREE.PlaneGeometry(1.46, 0.92), standard("#2e241c", 1));
   soil.rotation.x = -Math.PI / 2;
   soil.position.y = SOIL_Y;
   soil.receiveShadow = true;
-  pot.add(soil);
+  scene.add(soil);
 
   // Moss and a stone never change, so they use a fixed seed.
   const setRandom = seededRandom(7);
-  for (let i = 0; i < 40; i++) {
-    const moss = new THREE.Mesh(new THREE.IcosahedronGeometry(0.03 + setRandom() * 0.04, 1), materials.moss);
-    moss.position.set(-0.68 + setRandom() * 1.36, SOIL_Y, -0.4 + setRandom() * 0.8);
-    moss.scale.y = 0.6;
-    moss.receiveShadow = true;
-    pot.add(moss);
+  const mossMaterial = standard("#4a6a2b", 1);
+  const mossGeometry = new THREE.IcosahedronGeometry(1, 1);
+  const moss = new THREE.InstancedMesh(mossGeometry, mossMaterial, 70);
+  const m4 = new THREE.Matrix4();
+  for (let i = 0; i < 70; i++) {
+    const r = 0.025 + setRandom() * 0.04;
+    m4.compose(
+      new THREE.Vector3(-0.68 + setRandom() * 1.36, SOIL_Y, -0.41 + setRandom() * 0.82),
+      new THREE.Quaternion(),
+      new THREE.Vector3(r, r * 0.55, r),
+    );
+    moss.setMatrixAt(i, m4);
+    moss.setColorAt(i, new THREE.Color("#4a6a2b").multiplyScalar(0.75 + setRandom() * 0.5));
   }
-  const stone = new THREE.Mesh(new THREE.DodecahedronGeometry(0.13, 0), materials.stone);
-  stone.position.set(0.48, SOIL_Y + 0.04, 0.18);
+  moss.receiveShadow = true;
+  scene.add(moss);
+  const stone = new THREE.Mesh(new THREE.DodecahedronGeometry(0.13, 0), new THREE.MeshStandardMaterial({ color: "#7d7a73", roughness: 0.9, flatShading: true }));
+  stone.position.set(0.47, SOIL_Y + 0.04, 0.2);
   stone.scale.set(1.3, 0.75, 1);
   stone.rotation.set(0.3, 0.8, 0.1);
   stone.castShadow = stone.receiveShadow = true;
-  pot.add(stone);
+  scene.add(stone);
 
-  // ------------------------------------------------------------ the tree
+  // ------------------------------------------------------------ materials for the tree
 
-  // A branch is a group whose local +y axis points along the branch. Its
-  // children hang off points along it, so they move when it sways.
-  const treeRoot = new THREE.Group();
-  treeRoot.position.set(-0.18, SOIL_Y, 0);
-  scene.add(treeRoot);
+  const woodMaterial = patch(
+    new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92 }),
+    uniforms,
+    "attribute vec3 aCenter;\nattribute float aArrival;\n",
+    { "#include <begin_vertex>": WOOD_GROWTH, "#include <project_vertex>": PROJECT_WITH_WIND },
+  );
+  const woodDepth = patch(
+    new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }),
+    uniforms,
+    "attribute vec3 aCenter;\nattribute float aArrival;\n",
+    { "#include <begin_vertex>": WOOD_GROWTH, "#include <project_vertex>": PROJECT_WITH_WIND },
+  );
+  const leafMaterial = patch(
+    new THREE.MeshStandardMaterial({ roughness: 0.72 }),
+    uniforms,
+    "attribute float aArrival;\nattribute vec3 aOutward;\n",
+    { "#include <begin_vertex>": LEAF_GROWTH, "#include <project_vertex>": PROJECT_WITH_WIND, "#include <defaultnormal_vertex>": LEAF_NORMAL },
+  );
+  const leafDepth = patch(
+    new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }),
+    uniforms,
+    "attribute float aArrival;\nattribute vec3 aOutward;\n",
+    { "#include <begin_vertex>": LEAF_GROWTH, "#include <project_vertex>": PROJECT_WITH_WIND },
+  );
 
-  const leafBlob = new THREE.IcosahedronGeometry(1, 1);
-  const branches = [];
-  const pads = [];
+  // One small leaf, with a face on each side so both sides light the same.
+  const leafGeometry = (() => {
+    const p = [0, 0, 0, 0.016, 0.016, 0.004, 0, 0.042, 0, -0.016, 0.016, -0.004];
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(p, 3));
+    g.setIndex([0, 1, 2, 0, 2, 3, 0, 2, 1, 0, 3, 2]);
+    g.computeVertexNormals();
+    return g;
+  })();
+
+  // ------------------------------------------------------------ the rules
+
   let season = "summer";
   let seed = 1 + Math.floor(Math.random() * 9999);
   let randomness = 0.5;
-  let growStart = 0;
+  let wood = null;
+  let leaves = null;
+  let pads = [];
+  let leafTone = null;
+  let leafShade = null;
+  let growEnd = 0;
 
-  function addBranch(parent, spec) {
-    const group = new THREE.Group();
-    group.rotation.order = "YXZ";
-    const geometry = new THREE.CylinderGeometry(spec.radiusTop, spec.radiusBottom, 1, 12, 1);
-    geometry.translate(0, 0.5, 0);
-    const mesh = new THREE.Mesh(geometry, materials.bark);
-    mesh.castShadow = mesh.receiveShadow = true;
-    group.add(mesh);
-    const joint = new THREE.Mesh(new THREE.SphereGeometry(spec.radiusBottom, 12, 8), materials.bark);
-    joint.castShadow = true;
-    group.add(joint);
-    (parent ? parent.group : treeRoot).add(group);
-    const branch = { ...spec, parent, group, mesh, joint, grown: 0, phase: Math.random() * Math.PI * 2 };
-    branches.push(branch);
-    return branch;
-  }
-
-  function addPad(branch, size, random, jitter) {
-    const blobs = [];
-    const shades = [];
-    const count = 7;
-    for (let i = 0; i < count; i++) {
-      const blob = leafBlob.clone();
-      const r = size * (0.42 + 0.18 * i / count + jitter(0.08));
-      const angle = (i / count) * Math.PI * 2 + jitter(0.6);
-      const spread = i === 0 ? 0 : size * 0.62;
-      blob.scale(r, r * 0.55, r);
-      blob.translate(Math.cos(angle) * spread, (i === 0 ? 0.08 : 0) * size + jitter(0.04), Math.sin(angle) * spread);
-      const colors = new Float32Array(blob.attributes.position.count * 3);
-      blob.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-      blobs.push(blob);
-      shades.push({ from: 0, to: blob.attributes.position.count, tone: Math.floor(random() * 3), light: 0.88 + random() * 0.22 });
-    }
-    const geometry = mergeGeometries(blobs);
-    blobs.forEach((b) => b.dispose());
-    let offset = 0;
-    shades.forEach((s) => { s.from = offset; offset += s.to; s.to = offset; });
-    const mesh = new THREE.Mesh(geometry, materials.leaves);
-    mesh.castShadow = true;
-    mesh.position.y = branch.length;
-    branch.group.add(mesh);
-    const pad = { branch, mesh, shades, size };
-    pads.push(pad);
-    return pad;
-  }
-
-  // The rules. Every random draw is scaled by the randomness setting.
   function buildTree() {
-    clearTree();
     const random = seededRandom(seed);
     const jitter = (amount) => (random() * 2 - 1) * randomness * amount;
     const chance = (p) => random() < p * randomness;
+    const tubes = [];
+    pads = [];
 
-    const trunkSegments = 5 + (chance(0.7) ? 1 : 0);
-    let parent = null;
-    let radius = 0.2;
-    let side = 1;
-    let height = 0;
-    for (let i = 0; i < trunkSegments; i++) {
-      const length = 0.27 + jitter(0.07);
-      const radiusTop = radius * 0.8;
-      const trunk = addBranch(parent, {
-        length, radiusBottom: radius, radiusTop, at: 1, depth: 0,
-        azimuth: i === 0 ? jitter(Math.PI) : jitter(0.5),
-        pitch: (i === 0 ? 0.1 : 0.3 * side) + jitter(0.3),
-      });
-      height += length;
-      if (i >= 1) {
-        // One side branch per trunk segment, turning around the trunk.
-        const main = addBranch(trunk, {
-          length: 0.78 * (1 - (i / trunkSegments) * 0.5) + jitter(0.2),
-          radiusBottom: radiusTop * 0.62, radiusTop: radiusTop * 0.4, at: 0.65, depth: 1,
-          azimuth: i * 2.4 + jitter(0.8),
-          pitch: 1.3 + jitter(0.25),
-        });
-        growTwigs(main, 2, random, jitter, chance);
-      }
-      parent = trunk;
-      radius = radiusTop;
-      side = -side;
+    const tube = (points, r0, r1, start, speed, options = {}) => {
+      const curve = new THREE.CatmullRomCurve3(points, false, "centripetal");
+      const length = curve.getLength();
+      const t = { curve, length, r0, r1, start, duration: length / speed, ...options };
+      tubes.push(t);
+      return t;
+    };
+    const at = (t, u) => t.start + t.duration * u;
+    const radiusAt = (t, u) => THREE.MathUtils.lerp(t.r0, t.r1, u);
+
+    // Roots spread over the soil before anything else.
+    for (let k = 0; k < 5; k++) {
+      const a = (k / 5) * Math.PI * 2 + 0.4 + jitter(0.4);
+      const d = new THREE.Vector3(Math.cos(a), 0, Math.sin(a));
+      tube([
+        ROOT.clone().add(new THREE.Vector3(0, 0.08, 0)),
+        ROOT.clone().addScaledVector(d, 0.16).add(new THREE.Vector3(0, 0.02, 0)),
+        ROOT.clone().addScaledVector(d, 0.34 + jitter(0.08)).add(new THREE.Vector3(0, -0.04, 0)),
+      ], 0.075, 0.012, 0, 0.55);
     }
-    addPad(parent, 0.4 + jitter(0.06), random, jitter);
-    schedule();
-    applySeason(true);
+
+    // The trunk climbs in an S, the classic informal upright shape.
+    const height = 1.3 + jitter(0.25);
+    const phase = jitter(Math.PI);
+    const sway = 0.2 + jitter(0.08);
+    const trunkPoints = [];
+    for (let k = 0; k <= 6; k++) {
+      const f = k / 6;
+      trunkPoints.push(new THREE.Vector3(
+        ROOT.x + Math.sin(f * 4.2 + phase) * sway * (1 - f * 0.35),
+        ROOT.y + height * f,
+        ROOT.z + Math.sin(f * 3.1 + phase * 0.7) * 0.12,
+      ));
+    }
+    const trunk = tube(trunkPoints, 0.2, 0.05, 0.25, 0.42, { trunk: true });
+
+    // Branches leave the trunk on alternating sides, turning by the golden angle.
+    const count = 5 + (chance(0.6) ? 1 : 0) + (chance(0.3) ? 1 : 0);
+    const up = new THREE.Vector3(0, 1, 0);
+    for (let i = 0; i < count; i++) {
+      const u = 0.3 + (0.58 * i) / (count - 1) + jitter(0.03);
+      const base = trunk.curve.getPointAt(u);
+      const a = i * 2.4 + jitter(0.7);
+      const out = new THREE.Vector3(Math.cos(a), 0, Math.sin(a));
+      const side = new THREE.Vector3().crossVectors(out, up);
+      const L = (0.95 - (0.5 * i) / (count - 1)) * (1 + jitter(0.25));
+      const wiggle = jitter(0.1);
+      const branch = tube([
+        base,
+        base.clone().addScaledVector(out, L * 0.3).addScaledVector(side, wiggle).add(new THREE.Vector3(0, -0.03, 0)),
+        base.clone().addScaledVector(out, L * 0.68).addScaledVector(side, -wiggle).add(new THREE.Vector3(0, -0.02 + jitter(0.06), 0)),
+        base.clone().addScaledVector(out, L).add(new THREE.Vector3(0, 0.07, 0)),
+      ], radiusAt(trunk, u) * 0.62, 0.02, at(trunk, u), 0.5);
+      addPad(branch.curve.getPointAt(1), 0.25 + jitter(0.05), at(branch, 1));
+
+      // Twigs off the branch, each ending in a clump of leaves.
+      const twigs = 2 + (chance(0.6) ? 1 : 0);
+      for (let k = 0; k < twigs; k++) {
+        const f = 0.42 + (0.4 * k) / Math.max(1, twigs - 1) + jitter(0.05);
+        const p = branch.curve.getPointAt(f);
+        const turn = (k % 2 ? 1 : -1) * (0.75 + jitter(0.3));
+        const dir = out.clone().applyAxisAngle(up, turn);
+        const len = (0.2 + jitter(0.06)) * (0.7 + L * 0.4);
+        const twig = tube([
+          p,
+          p.clone().addScaledVector(dir, len * 0.55).add(new THREE.Vector3(0, 0.02, 0)),
+          p.clone().addScaledVector(dir, len).add(new THREE.Vector3(0, 0.08, 0)),
+        ], radiusAt(branch, f) * 0.7, 0.012, at(branch, f), 0.45);
+        addPad(twig.curve.getPointAt(1), 0.18 + jitter(0.05), at(twig, 1));
+      }
+    }
+    // The crown at the top.
+    const top = trunk.curve.getPointAt(1);
+    addPad(top.clone().add(new THREE.Vector3(0, 0.04, 0)), 0.33 + jitter(0.05), at(trunk, 1));
+    for (let k = 0; k < 2; k++) {
+      const a = k * Math.PI + phase;
+      const d = new THREE.Vector3(Math.cos(a), 0, Math.sin(a));
+      const p = trunk.curve.getPointAt(0.93);
+      const t = tube([p, p.clone().addScaledVector(d, 0.14).add(new THREE.Vector3(0, 0.05, 0)), p.clone().addScaledVector(d, 0.26).add(new THREE.Vector3(0, 0.1, 0))], 0.04, 0.012, at(trunk, 0.93), 0.4);
+      addPad(t.curve.getPointAt(1), 0.2 + jitter(0.04), at(t, 1));
+    }
+
+    replaceWood(tubes);
+    replaceLeaves();
     onTree?.({ seed, randomness });
   }
 
-  function growTwigs(branch, depth, random, jitter, chance) {
-    if (depth === 0) {
-      addPad(branch, 0.24 + jitter(0.07), random, jitter);
-      return;
-    }
-    const count = 2 + (chance(0.6) ? 1 : 0);
-    const turn = jitter(Math.PI);
-    for (let k = 0; k < count; k++) {
-      const twig = addBranch(branch, {
-        length: branch.length * 0.6 + jitter(0.08),
-        radiusBottom: branch.radiusTop, radiusTop: branch.radiusTop * 0.6,
-        at: 0.55 + (k / count) * 0.45, depth: branch.depth + 1,
-        azimuth: turn + (k / count) * Math.PI * 2 + jitter(0.6),
-        pitch: 0.6 + jitter(0.3),
-      });
-      growTwigs(twig, depth - 1, random, jitter, chance);
-    }
+  function addPad(center, radius, start) {
+    pads.push({ center: center.clone().add(new THREE.Vector3(0, 0.035, 0)), radius, start });
   }
 
-  // Each branch starts when its parent reaches it. The whole tree is then
-  // squeezed into the same few seconds.
-  function schedule() {
-    // A parent always comes before its children in the list. Trunk
-    // segments hang off the end of the one below, so they follow each other.
-    let end = 0;
-    for (const b of branches) {
-      b.duration = 0.25 + b.length * 0.9;
-      b.start = b.parent ? b.parent.start + b.parent.duration * b.at : 0;
-      end = Math.max(end, b.start + b.duration);
+  // Every branch becomes a tube. Each ring of vertices stores its centre and
+  // the time the tip reaches it. The shader keeps a ring folded onto its
+  // centre until then, which draws nothing.
+  function replaceWood(tubes) {
+    const positions = [], centers = [], arrivals = [], normals = [], colors = [], index = [];
+    const bark = new THREE.Color("#7d604a");
+    const dark = new THREE.Color("#3a2b20");
+    const c = new THREE.Color();
+    let base = 0;
+    for (const t of tubes) {
+      const rings = Math.max(6, Math.ceil(t.length * 30));
+      const sides = t.trunk ? 16 : t.r0 > 0.06 ? 10 : 6;
+      const frames = t.curve.computeFrenetFrames(rings, false);
+      for (let i = 0; i <= rings; i++) {
+        const u = i / rings;
+        const p = t.curve.getPointAt(u);
+        let r = THREE.MathUtils.lerp(t.r0, t.r1, Math.pow(u, 0.8));
+        if (t.trunk && u < 0.12) r *= 1 + Math.pow(1 - u / 0.12, 2) * 0.7;
+        const arrival = t.start + t.duration * u;
+        for (let j = 0; j <= sides; j++) {
+          const a = (j / sides) * Math.PI * 2;
+          const ridge = t.trunk ? Math.sin(a * 6 + u * 9) : Math.sin(a * 3 + u * 14);
+          const rr = r * (1 + ridge * (t.trunk ? 0.06 : 0.03));
+          const nx = Math.cos(a), ny = Math.sin(a);
+          const n = frames.normals[i].clone().multiplyScalar(nx).addScaledVector(frames.binormals[i], ny);
+          positions.push(p.x + n.x * rr, p.y + n.y * rr, p.z + n.z * rr);
+          centers.push(p.x, p.y, p.z);
+          normals.push(n.x, n.y, n.z);
+          arrivals.push(arrival);
+          c.copy(dark).lerp(bark, 0.55 + 0.45 * (ridge * 0.5 + 0.5));
+          colors.push(c.r, c.g, c.b);
+        }
+      }
+      for (let i = 0; i < rings; i++) {
+        for (let j = 0; j < sides; j++) {
+          const a = base + i * (sides + 1) + j;
+          const b = a + sides + 1;
+          index.push(a, b, a + 1, b, b + 1, a + 1);
+        }
+      }
+      base += (rings + 1) * (sides + 1);
     }
-    const scale = GROW_SECONDS / (end + 0.6);
-    for (const b of branches) { b.start *= scale; b.duration *= scale; }
-    for (const p of pads) { p.start = p.branch.start + p.branch.duration; p.duration = 0.6; }
-    // Pads face up in the world, whatever angle their branch has.
-    treeRoot.updateMatrixWorld(true);
-    for (const b of branches) b.group.rotation.set(0, b.azimuth, b.pitch);
-    treeRoot.updateMatrixWorld(true);
-    const q = new THREE.Quaternion();
-    for (const p of pads) p.mesh.quaternion.copy(p.branch.group.getWorldQuaternion(q).invert());
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+    g.setAttribute("normal", new THREE.Float32BufferAttribute(normals, 3));
+    g.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+    g.setAttribute("aCenter", new THREE.Float32BufferAttribute(centers, 3));
+    g.setAttribute("aArrival", new THREE.Float32BufferAttribute(arrivals, 1));
+    g.setIndex(index);
+    g.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 1.2, 0), 2.5);
+    if (wood) { scene.remove(wood); wood.geometry.dispose(); }
+    wood = new THREE.Mesh(g, woodMaterial);
+    wood.customDepthMaterial = woodDepth;
+    wood.castShadow = wood.receiveShadow = true;
+    wood.frustumCulled = false;
+    scene.add(wood);
   }
 
-  function clearTree() {
-    for (const b of branches) { b.mesh.geometry.dispose(); b.joint.geometry.dispose(); }
-    for (const p of pads) p.mesh.geometry.dispose();
-    treeRoot.clear();
-    branches.length = 0;
-    pads.length = 0;
+  // Leaves fill each clump as a flattened dome. They open from the centre out.
+  // The scatter uses a fixed seed: it is texture, not shape, so at randomness
+  // zero the trees still match leaf for leaf.
+  function replaceLeaves() {
+    const scatter = seededRandom(99);
+    const total = pads.reduce((n, p) => n + Math.round(620 * (p.radius / 0.25) ** 2), 0);
+    const arrivals = new Float32Array(total);
+    const outward = new Float32Array(total * 3);
+    leafTone = new Uint8Array(total);
+    leafShade = new Float32Array(total);
+    if (leaves) { scene.remove(leaves); leaves.geometry.dispose(); leaves.dispose(); }
+    leaves = new THREE.InstancedMesh(leafGeometry, leafMaterial, total);
+    const q = new THREE.Quaternion(), e = new THREE.Euler(), s = new THREE.Vector3(), p = new THREE.Vector3(), d = new THREE.Vector3();
+    let n = 0;
+    growEnd = 0;
+    for (const pad of pads) {
+      const count = Math.round(620 * (pad.radius / 0.25) ** 2);
+      for (let i = 0; i < count; i++, n++) {
+        d.set(scatter() * 2 - 1, scatter() * 2 - 1, scatter() * 2 - 1);
+        if (d.lengthSq() < 1e-4) d.set(0, 1, 0);
+        d.normalize();
+        if (d.y < 0) d.y *= 0.45;
+        const depth = 0.55 + 0.45 * Math.sqrt(scatter());
+        p.set(d.x * pad.radius * depth, d.y * pad.radius * 0.45 * depth, d.z * pad.radius * depth).add(pad.center);
+        e.set(scatter() * Math.PI * 2, scatter() * Math.PI * 2, scatter() * Math.PI * 2);
+        s.setScalar(0.75 + scatter() * 0.6);
+        m4.compose(p, q.setFromEuler(e), s);
+        leaves.setMatrixAt(n, m4);
+        arrivals[n] = pad.start + 0.15 + depth * 0.55 + scatter() * 0.35;
+        growEnd = Math.max(growEnd, arrivals[n] + 0.5);
+        outward[n * 3] = d.x; outward[n * 3 + 1] = d.y * 2.2; outward[n * 3 + 2] = d.z;
+        leafTone[n] = Math.floor(scatter() * 3);
+        // Leaves inside and underneath the clump sit in shade.
+        leafShade[n] = (0.55 + 0.45 * depth) * (0.62 + 0.38 * (d.y * 0.5 + 0.5)) * (0.9 + scatter() * 0.2);
+      }
+    }
+    leaves.geometry = leafGeometry.clone();
+    leaves.geometry.setAttribute("aArrival", new THREE.InstancedBufferAttribute(arrivals, 1));
+    leaves.geometry.setAttribute("aOutward", new THREE.InstancedBufferAttribute(outward, 3));
+    leaves.customDepthMaterial = leafDepth;
+    leaves.castShadow = true;
+    leaves.receiveShadow = true;
+    leaves.frustumCulled = false;
+    scene.add(leaves);
+    paintLeaves(1);
   }
 
   // ------------------------------------------------------------ seasons
 
-  const colorFrom = new THREE.Color();
-  const colorTo = new THREE.Color();
-  let seasonBlend = 1;
   let previousSeason = season;
+  let seasonBlend = 1;
+  const from = new THREE.Color(), to = new THREE.Color();
 
-  function applySeason(instant) {
-    if (instant) seasonBlend = 1;
+  function paintLeaves(k) {
+    if (!leaves) return;
     const now = SEASONS[season].leaves.map((c) => new THREE.Color(c));
     const before = SEASONS[previousSeason].leaves.map((c) => new THREE.Color(c));
-    const k = seasonBlend * seasonBlend * (3 - 2 * seasonBlend);
-    for (const p of pads) {
-      const colors = p.mesh.geometry.attributes.color;
-      for (const s of p.shades) {
-        colorFrom.copy(before[s.tone]).multiplyScalar(s.light);
-        colorTo.copy(now[s.tone]).multiplyScalar(s.light);
-        colorFrom.lerp(colorTo, k);
-        for (let v = s.from; v < s.to; v++) colors.setXYZ(v, colorFrom.r, colorFrom.g, colorFrom.b);
-      }
-      colors.needsUpdate = true;
+    const e = k * k * (3 - 2 * k);
+    for (let i = 0; i < leaves.count; i++) {
+      from.copy(before[leafTone[i]]).lerp(to.copy(now[leafTone[i]]), e).multiplyScalar(leafShade[i]);
+      leaves.setColorAt(i, from);
     }
+    leaves.instanceColor.needsUpdate = true;
+    const a = SEASONS[previousSeason], b = SEASONS[season];
+    key.color.set(a.key).lerp(to.set(b.key), e);
+    rim.color.set(a.rim).lerp(to.set(b.rim), e);
+    const top = from.set(a.sky[0]).lerp(to.set(b.sky[0]), e).getStyle();
+    const bottom = from.set(a.sky[1]).lerp(to.set(b.sky[1]), e).getStyle();
+    host.style.background = `radial-gradient(ellipse 70% 80% at 50% 38%, ${top}, ${bottom})`;
   }
 
-  // Falling leaves or petals, for autumn and blossom.
-  const FALLING = 70;
-  const fallGeometry = new THREE.PlaneGeometry(0.045, 0.03);
-  const falling = new THREE.InstancedMesh(fallGeometry, materials.petal, FALLING);
+  // Falling leaves, petals or snow.
+  const FALLING = 140;
+  const fallMaterial = new THREE.MeshStandardMaterial({ roughness: 0.8, side: THREE.DoubleSide });
+  const falling = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.04, 0.028), fallMaterial, FALLING);
   falling.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-  falling.castShadow = true;
+  falling.frustumCulled = false;
   scene.add(falling);
   const fallers = Array.from({ length: FALLING }, () => ({ alive: false, wait: Math.random() * 6, p: new THREE.Vector3(), v: new THREE.Vector3(), spin: new THREE.Euler(), rate: new THREE.Vector3() }));
-  const fallMatrix = new THREE.Matrix4();
-  const fallQuat = new THREE.Quaternion();
-  const fallScale = new THREE.Vector3();
   const hidden = new THREE.Matrix4().makeScale(0, 0, 0);
+  const fq = new THREE.Quaternion(), fs = new THREE.Vector3(1, 1, 1);
   for (let i = 0; i < FALLING; i++) falling.setMatrixAt(i, hidden);
   function paintFallers() {
     const palette = SEASONS[season].fall;
     if (!palette) return;
-    const c = new THREE.Color();
-    for (let i = 0; i < FALLING; i++) falling.setColorAt(i, c.set(palette[i % palette.length]));
+    for (let i = 0; i < FALLING; i++) falling.setColorAt(i, from.set(palette[i % palette.length]));
     falling.instanceColor.needsUpdate = true;
   }
 
-  function stepFallers(dt) {
-    const active = SEASONS[season].fall && !reduce && pads.length;
+  function stepFallers(dt, time) {
+    const snow = season === "winter";
+    const active = SEASONS[season].fall && !reduce && pads.length && uniforms.uGrow.value > growEnd;
     for (let i = 0; i < FALLING; i++) {
       const f = fallers[i];
       if (!f.alive) {
         f.wait -= dt;
-        if (f.wait > 0 || !active || elapsed() < GROW_SECONDS) { falling.setMatrixAt(i, hidden); continue; }
-        const pad = pads[Math.floor(Math.random() * pads.length)];
-        pad.mesh.getWorldPosition(f.p);
-        f.p.x += (Math.random() - 0.5) * pad.size * 1.4;
-        f.p.z += (Math.random() - 0.5) * pad.size * 1.4;
-        f.v.set((Math.random() - 0.5) * 0.08, -0.12 - Math.random() * 0.1, (Math.random() - 0.5) * 0.08);
+        if (f.wait > 0 || !active || (!snow && i % 2)) { falling.setMatrixAt(i, hidden); continue; }
+        if (snow) {
+          f.p.set((Math.random() - 0.5) * 3.2, 2.8 + Math.random() * 0.6, (Math.random() - 0.5) * 2.4);
+          f.v.set(0, -0.18 - Math.random() * 0.1, 0);
+        } else {
+          const pad = pads[Math.floor(Math.random() * pads.length)];
+          f.p.copy(pad.center);
+          f.p.x += (Math.random() - 0.5) * pad.radius * 1.6;
+          f.p.z += (Math.random() - 0.5) * pad.radius * 1.6;
+          f.v.set((Math.random() - 0.5) * 0.08, -0.12 - Math.random() * 0.1, (Math.random() - 0.5) * 0.08);
+        }
         f.rate.set(Math.random() * 4, Math.random() * 4, Math.random() * 4);
         f.alive = true;
       }
       f.p.addScaledVector(f.v, dt);
-      f.p.x += Math.sin(clock.elapsedTime * 1.3 + i) * 0.12 * dt;
+      f.p.x += Math.sin(time * 1.3 + i) * 0.12 * dt;
       f.spin.x += f.rate.x * dt; f.spin.y += f.rate.y * dt; f.spin.z += f.rate.z * dt;
-      const ground = Math.abs(f.p.x + 0.18) < 0.74 && Math.abs(f.p.z) < 0.46 ? SOIL_Y + 0.01 : 0.01;
-      if (f.p.y <= ground) { f.alive = false; f.wait = 1 + Math.random() * 5; }
-      fallMatrix.compose(f.p, fallQuat.setFromEuler(f.spin), fallScale.set(1, 1, 1));
-      falling.setMatrixAt(i, fallMatrix);
+      const onSoil = Math.abs(f.p.x) < 0.76 && Math.abs(f.p.z) < 0.48;
+      if (f.p.y <= (onSoil ? SOIL_Y + 0.01 : TABLE_Y + 0.01)) { f.alive = false; f.wait = snow ? Math.random() * 2 : 1 + Math.random() * 5; }
+      fs.setScalar(snow ? 0.45 : 1);
+      m4.compose(f.p, fq.setFromEuler(f.spin), fs);
+      falling.setMatrixAt(i, m4);
     }
     falling.instanceMatrix.needsUpdate = true;
   }
 
-  // ------------------------------------------------------------ growth and wind
+  // ------------------------------------------------------------ growth, camera and input
 
   const clock = new THREE.Clock();
-  const elapsed = () => clock.elapsedTime - growStart;
-  const ease = (x) => 1 - Math.pow(1 - x, 3);
-  const easeBack = (x) => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
-
-  function stepTree() {
-    const t = reduce ? Infinity : elapsed();
-    const time = clock.elapsedTime;
-    for (const b of branches) {
-      const g = b.duration ? ease(Math.min(1, Math.max(0, (t - b.start) / b.duration))) : 1;
-      b.grown = g;
-      b.group.visible = g > 0;
-      const thick = 0.25 + 0.75 * g;
-      b.mesh.scale.set(thick, Math.max(1e-4, b.length * g), thick);
-      b.joint.scale.setScalar(thick);
-      if (b.parent) b.group.position.y = b.parent.length * b.at * b.parent.grown;
-      // A light wind. Thin branches move more than the trunk.
-      const sway = reduce ? 0 : (0.006 + b.depth * 0.012) * (0.7 + 0.3 * Math.sin(time * 0.37));
-      b.group.rotation.set(Math.sin(time * 0.9 + b.phase) * sway * 0.6, b.azimuth, b.pitch + Math.sin(time * 1.3 + b.phase) * sway);
-    }
-    for (const p of pads) {
-      const g = Math.min(1, Math.max(0, (t - p.start) / p.duration));
-      p.mesh.visible = g > 0;
-      p.mesh.scale.setScalar(Math.max(1e-4, g < 1 ? easeBack(g) : 1));
-      p.mesh.position.y = p.branch.length * p.branch.grown;
-    }
-  }
-
-  // ------------------------------------------------------------ controls
-
-  // Until someone touches it, it grows a new tree every few seconds.
+  let growStart = 0;
+  let intro = !reduce;
   let demo = !reduce;
-  const DEMO_EVERY = 9;
-  function endDemo() { demo = false; }
+  // Once grown, a tree stays this many seconds before the next one starts.
+  const DEMO_HOLD = 7;
 
-  function grow() {
+  function endDemo() {
+    demo = false;
+    if (intro) { intro = false; controls.autoRotate = !reduce; }
+  }
+  function grow(fromScratch = true) {
     seed = 1 + Math.floor(Math.random() * 9999);
-    growStart = clock.elapsedTime;
+    growStart = fromScratch && !reduce ? clock.elapsedTime : -1e3;
+    for (const f of fallers) { f.alive = false; f.wait = Math.random() * 3; }
     buildTree();
   }
 
@@ -408,14 +556,22 @@ export function start(host, { onTree } = {}) {
   canvas.addEventListener("wheel", endDemo, { passive: true });
   for (const type of ["selectstart", "dblclick", "contextmenu"]) host.addEventListener(type, (e) => e.preventDefault());
 
-  // ------------------------------------------------------------ loop
-
+  const ease = (x) => x * x * (3 - 2 * x);
   function frame() {
     const dt = Math.min(clock.getDelta(), 0.05);
-    if (demo && elapsed() > DEMO_EVERY) grow();
-    if (seasonBlend < 1) { seasonBlend = Math.min(1, seasonBlend + dt * 1.2); applySeason(false); }
-    stepTree();
-    stepFallers(dt);
+    const time = clock.elapsedTime;
+    uniforms.uGrow.value = time - growStart;
+    uniforms.uWind.value = reduce ? 0 : time;
+    if (demo && uniforms.uGrow.value > growEnd + DEMO_HOLD) grow();
+    // On first load the camera starts low by the pot and pulls back as the tree grows.
+    if (intro) {
+      const k = ease(Math.min(1, uniforms.uGrow.value / Math.max(4, growEnd)));
+      camera.position.lerpVectors(viewNear.position, viewFar.position, k);
+      controls.target.lerpVectors(viewNear.target, viewFar.target, k);
+      if (k >= 1) { intro = false; controls.autoRotate = true; }
+    }
+    if (seasonBlend < 1) { seasonBlend = Math.min(1, seasonBlend + dt * 0.9); paintLeaves(seasonBlend); }
+    stepFallers(dt, time);
     controls.update();
     renderer.render(scene, camera);
   }
@@ -425,14 +581,15 @@ export function start(host, { onTree } = {}) {
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    // Step back on narrow screens so the whole tree fits.
-    camera.fov = w / h < 0.9 ? 46 : 34;
+    camera.fov = w / h < 0.9 ? 47 : 34;
     camera.updateProjectionMatrix();
   }
   new ResizeObserver(resize).observe(host);
   resize();
 
-  growStart = clock.getElapsedTime();
+  if (intro) { camera.position.copy(viewNear.position); controls.target.copy(viewNear.target); }
+  controls.autoRotate = false;
+  growStart = reduce ? -1e3 : 0;
   buildTree();
   paintFallers();
   renderer.setAnimationLoop(frame);
@@ -442,7 +599,7 @@ export function start(host, { onTree } = {}) {
     setRandomness(value) {
       endDemo();
       randomness = value;
-      growStart = clock.elapsedTime - GROW_SECONDS - 1;
+      growStart = -1e3;
       buildTree();
     },
     setSeason(name) {
@@ -450,11 +607,11 @@ export function start(host, { onTree } = {}) {
       previousSeason = season;
       season = name;
       seasonBlend = reduce ? 1 : 0;
-      applySeason(reduce);
+      paintLeaves(seasonBlend);
       paintFallers();
-      for (const f of fallers) if (!f.alive) f.wait = Math.random() * 3;
+      for (const f of fallers) if (!f.alive) f.wait = Math.random() * 2;
     },
   };
-  if (debug) window.__bz = { api, branches, pads, camera, renderer, controls, step: frame };
+  if (debug) window.__bz = { api, camera, renderer, controls, uniforms, step: frame, get pads() { return pads; } };
   return api;
 }
