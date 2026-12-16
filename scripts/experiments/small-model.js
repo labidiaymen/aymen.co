@@ -75,9 +75,19 @@ export async function scoreWords(loaded, prompt, words, answerStart) {
   const { tokenizer, model } = loaded;
   const text = tokenizer.apply_chat_template([{ role: "user", content: prompt }], { add_generation_prompt: true, tokenize: false }) + answerStart;
   const inputs = tokenizer(text, { add_special_tokens: false });
-  const { logits } = await model(inputs);
+  const out = await model(inputs);
+  const { logits } = out;
   const [, len, vocab] = logits.dims;
-  const last = logits.data.subarray((len - 1) * vocab, len * vocab);
+  // Copy the one row needed, then free everything the model returned. On a
+  // phone, results left for the garbage collector pile up over a few turns
+  // until the browser closes the tab.
+  const last = logits.data.slice((len - 1) * vocab, len * vocab);
+  for (const k in out) {
+    const v = out[k];
+    if (v && typeof v.dispose === "function") v.dispose();
+    else if (v && typeof v === "object") for (const t of Object.values(v)) t?.dispose?.();
+  }
+  for (const t of Object.values(inputs)) t?.dispose?.();
   let max = -Infinity;
   for (let i = 0; i < vocab; i++) if (last[i] > max) max = last[i];
   let sum = 0;
