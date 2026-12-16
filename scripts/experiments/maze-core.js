@@ -6,6 +6,8 @@ export const MOVES = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }
 export const NAMES = Object.keys(MOVES);
 export const SIZE = 5;
 export const MAX_MOVES = 150;
+// Version 1 had one path only. Version 2 has loops. A saved run keeps its version.
+export const MAZE_VERSION = 2;
 export const MODEL_KEYS = ["smollm2-135m", "smollm2-360m", "qwen2.5-0.5b"];
 
 export function seededRandom(seed) {
@@ -19,8 +21,11 @@ export function seededRandom(seed) {
   };
 }
 
-/** A perfect maze of n by n rooms, carved by a random depth-first walk. */
-export function makeMaze(n, seed) {
+// The share of the walls left between rooms that are knocked out.
+const LOOPS = 0.2;
+
+/** A maze of n by n rooms, carved by a random depth-first walk, with loops. */
+export function makeMaze(n, seed, version = MAZE_VERSION) {
   const r = seededRandom(seed), W = n * 2 + 1;
   const g = Array.from({ length: W }, () => Array(W).fill("#"));
   const stack = [[0, 0]], seen = new Set(["0,0"]);
@@ -34,6 +39,12 @@ export function makeMaze(n, seed) {
     g[y * 2 + 1 + dy][x * 2 + 1 + dx] = ".";
     g[b * 2 + 1][a * 2 + 1] = ".";
     stack.push([a, b]);
+  }
+  // Knock out some of the walls left between rooms, so there is more than one
+  // way to the exit and the maze has loops.
+  for (let y = 1; y < W - 1; y++) for (let x = 1; x < W - 1; x++) {
+    const between = (x % 2 === 0 && y % 2 === 1) || (x % 2 === 1 && y % 2 === 0);
+    if (version >= 2 && between && g[y][x] === "#" && r() < LOOPS) g[y][x] = ".";
   }
   return { g, W, start: [1, 1], exit: [W - 2, W - 2] };
 }
@@ -83,9 +94,9 @@ export function pick(chances, ways, temperature, rand) {
  * Checks a saved run: every move takes an open way, and the run reaches the
  * exit on its last move and not before. Returns true when it holds.
  */
-export function verifyRun(seed, moves) {
+export function verifyRun(seed, moves, version = MAZE_VERSION) {
   if (!Array.isArray(moves) || moves.length < 1 || moves.length > MAX_MOVES) return false;
-  const maze = makeMaze(SIZE, seed);
+  const maze = makeMaze(SIZE, seed, version);
   const w = walker(maze);
   for (let i = 0; i < moves.length; i++) {
     const m = moves[i];

@@ -66,7 +66,7 @@ back: { url: "/experiments/", label: "Experiments" }
 @media (max-width: 760px) { .mz-main { grid-template-columns: minmax(0, 1fr); } .mz-board { max-width: none; } }
 </style>
 <script type="module">
-  import { MODELS, probe, dtypeFor, loadModel, scoreMoves, makeMaze, openWays, walker, step, describe, pick, draw, seededRandom, SIZE, MAX_MOVES } from "/js/experiments/maze.js";
+  import { MODELS, probe, dtypeFor, loadModel, scoreMoves, makeMaze, openWays, walker, step, describe, pick, draw, seededRandom, SIZE, MAX_MOVES, MAZE_VERSION } from "/js/experiments/maze.js";
   const $ = (s) => document.querySelector(s);
   const board = $("[data-board]"), go = $("[data-go]"), status = $("[data-status]"), modelSel = $("[data-model]");
   const TEMPERATURE = 0.7, PAUSE = 220;
@@ -74,9 +74,9 @@ back: { url: "/experiments/", label: "Experiments" }
   let gpu = { webgpu: false }, loaded = null, running = false, seed = 1 + Math.floor(Math.random() * 9999);
   let maze, agent, ghost, rand, ghostRand, record, replay = null, memoryUsed = true;
 
-  function reset() {
+  function reset(version = MAZE_VERSION) {
     replay = null;
-    maze = makeMaze(SIZE, seed);
+    maze = makeMaze(SIZE, seed, version);
     agent = walker(maze); ghost = walker(maze);
     // The random walker has its own dice, so a replay moves it the same way.
     rand = seededRandom(seed * 7); ghostRand = seededRandom(seed * 13);
@@ -143,7 +143,7 @@ back: { url: "/experiments/", label: "Experiments" }
 
   // A run that got out goes to the site's Worker, which checks it and keeps it.
   function save() {
-    const body = { size: SIZE, seed, model: loaded.key, memory: memoryUsed, device: loaded.device, ms: Math.round(record.ms / record.moves.length), moves: record.moves, odds: record.odds };
+    const body = { version: MAZE_VERSION, size: SIZE, seed, model: loaded.key, memory: memoryUsed, device: loaded.device, ms: Math.round(record.ms / record.moves.length), moves: record.moves, odds: record.odds };
     fetch("/api/maze/runs", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
       .then((r) => (r.ok ? r.json() : null)).then((r) => { if (r) { status.textContent += ". Saved as run " + r.id; listRuns(); } }).catch(() => {});
   }
@@ -170,7 +170,7 @@ back: { url: "/experiments/", label: "Experiments" }
     running = false; label();
     const r = await fetch("/api/maze/runs/" + id).then((x) => (x.ok ? x.json() : null)).catch(() => null);
     if (!r) return;
-    seed = r.seed; reset();
+    seed = r.seed; reset(r.version || 1);
     for (const b of document.querySelectorAll("[data-runs] button")) b.setAttribute("aria-pressed", String(b === button));
     const token = (replay = {});
     status.textContent = "Replay of run " + r.id + ": " + runName(r) + ", on " + (r.device === "webgpu" ? "a graphics card" : "a processor") + ", " + r.ms + " ms a move";

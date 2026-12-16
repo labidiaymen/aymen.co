@@ -12,7 +12,7 @@
 // here from its seed, so a saved run always takes open ways and gets out.
 
 import { DurableObject } from "cloudflare:workers";
-import { verifyRun, SIZE, MODEL_KEYS } from "../scripts/experiments/maze-core.js";
+import { verifyRun, SIZE, MODEL_KEYS, MAZE_VERSION } from "../scripts/experiments/maze-core.js";
 
 // A drift scores at most about 650 points a second (90 degrees at full speed),
 // so a run that claims more than this rate did not come from the game.
@@ -52,11 +52,12 @@ export class MazeRuns extends DurableObject {
     const row = this.ctx.storage.sql.exec("SELECT id, at, model, memory, seed, moves, device, ms, data FROM runs WHERE id = ?", id).toArray()[0];
     if (!row) return null;
     const { data, ...rest } = row;
-    return { ...rest, ...JSON.parse(data) };
+    // Runs saved before versions were on the first maze, the one with no loops.
+    return { version: 1, ...rest, ...JSON.parse(data) };
   }
   add(run) {
     const at = new Date().toISOString();
-    this.ctx.storage.sql.exec("INSERT INTO runs (at, model, memory, seed, moves, device, ms, data) VALUES (?, ?, ?, ?, ?, ?, ?, ?)", at, run.model, run.memory ? 1 : 0, run.seed, run.moves.length, run.device, run.ms, JSON.stringify({ moves: run.moves, odds: run.odds }));
+    this.ctx.storage.sql.exec("INSERT INTO runs (at, model, memory, seed, moves, device, ms, data) VALUES (?, ?, ?, ?, ?, ?, ?, ?)", at, run.model, run.memory ? 1 : 0, run.seed, run.moves.length, run.device, run.ms, JSON.stringify({ version: run.version, moves: run.moves, odds: run.odds }));
     const id = this.ctx.storage.sql.exec("SELECT last_insert_rowid() AS id").one().id;
     this.ctx.storage.sql.exec("DELETE FROM runs WHERE id <= ?", id - KEEP_RUNS);
     return { id, at };
@@ -75,10 +76,10 @@ function cleanRun(body) {
   if (body?.size !== SIZE || !Number.isInteger(seed) || seed < 1 || seed > 1e6) return null;
   if (!MODEL_KEYS.includes(model) || typeof memory !== "boolean" || !["webgpu", "wasm"].includes(device)) return null;
   if (!Number.isFinite(ms) || ms < 0 || ms > 120000) return null;
-  if (!verifyRun(seed, moves)) return null;
+  if (body?.version !== MAZE_VERSION || !verifyRun(seed, moves, MAZE_VERSION)) return null;
   if (!Array.isArray(odds) || odds.length !== moves.length) return null;
   for (const o of odds) if (!Array.isArray(o) || o.length !== 4 || o.some((p) => typeof p !== "number" || !(p >= 0 && p <= 1))) return null;
-  return { model, memory, seed, moves, odds: odds.map((o) => o.map((p) => Math.round(p * 1e4) / 1e4)), device, ms };
+  return { version: MAZE_VERSION, model, memory, seed, moves, odds: odds.map((o) => o.map((p) => Math.round(p * 1e4) / 1e4)), device, ms };
 }
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
