@@ -42,7 +42,7 @@ back: { url: "/experiments/", label: "Experiments" }
 .mz-go { font-weight: 500; }
 .mz-status { color: var(--text-muted); font-size: .85rem; }
 .mz-main { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 1.5rem; margin-top: 1rem; align-items: start; }
-.mz-board { width: 100%; aspect-ratio: 1; border-radius: 16px; border: 1px solid var(--hairline); background: #e6e3dd radial-gradient(#cdc7bd 1px, transparent 1.2px) 0 0 / 18px 18px; display: block; max-width: 36rem; }
+.mz-board { width: 100%; min-width: 0; aspect-ratio: 1; border-radius: 16px; border: 1px solid var(--hairline); background: #e6e3dd radial-gradient(#cdc7bd 1px, transparent 1.2px) 0 0 / 18px 18px; display: block; max-width: 36rem; }
 .mz-score { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: 0 0 1rem; }
 .mz-score div { border: 1px solid var(--hairline); border-radius: 12px; padding: .5rem .7rem; }
 .mz-score dt { font-size: .75rem; color: var(--text-muted); }
@@ -63,7 +63,7 @@ back: { url: "/experiments/", label: "Experiments" }
 .mz-runs button:hover, .mz-runs button[aria-pressed=true] { border-color: #ff5a1f; }
 .mz-runs span { color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .mz-none { color: var(--text-muted); font-size: .8rem; }
-@media (max-width: 760px) { .mz-main { grid-template-columns: 1fr; } .mz-board { max-width: none; } }
+@media (max-width: 760px) { .mz-main { grid-template-columns: minmax(0, 1fr); } .mz-board { max-width: none; } }
 </style>
 <script type="module">
   import { MODELS, probe, dtypeFor, loadModel, scoreMoves, makeMaze, openWays, walker, step, describe, pick, draw, seededRandom, SIZE, MAX_MOVES } from "/js/experiments/maze.js";

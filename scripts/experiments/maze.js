@@ -98,7 +98,9 @@ export async function scoreMoves(loaded, prompt) {
 
 export function draw(canvas, maze, agent, ghost) {
   const dpr = Math.min(devicePixelRatio, 2);
-  const size = canvas.clientWidth;
+  // Capped, so the drawing can never push its own box wider.
+  const size = Math.min(canvas.clientWidth, 1200);
+  if (!size) return;
   if (canvas.width !== Math.round(size * dpr)) { canvas.width = Math.round(size * dpr); canvas.height = Math.round(size * dpr); }
   const ctx = canvas.getContext("2d");
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
