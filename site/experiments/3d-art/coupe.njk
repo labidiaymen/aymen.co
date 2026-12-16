@@ -15,7 +15,7 @@ og: /images/3d-art/coupe.png
     <button class="xp-btn" role="tab" data-to="apart" aria-selected="true">Take apart</button>
     <button class="xp-btn" role="tab" data-to="drift" aria-selected="false">Drift</button>
   </div>
-  <div class="cp-stage" data-stage>
+  <div class="cp-stage xp-bleed" data-stage>
     <p class="cp-hud" data-hud hidden><b data-kmh>0</b> km/h <span data-angle></span><span class="cp-score" data-score></span></p>
     <div class="cp-pad" data-pad hidden>
       <div class="cp-pad-l">
@@ -41,7 +41,7 @@ og: /images/3d-art/coupe.png
 [data-cp] [hidden] { display: none !important; }
 .cp-tabs { display: flex; gap: .5rem; margin: 0 0 .8rem; }
 .cp-tabs [aria-selected="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
-.cp-stage { position: relative; height: min(70vh, 640px); min-height: 380px; border: 1px solid var(--hairline); border-radius: 18px; overflow: hidden; background: var(--bg-elevated); }
+.cp-stage { position: relative; height: clamp(340px, calc(100svh - 390px), 820px); border: 1px solid var(--hairline); border-radius: 18px; overflow: hidden; background: var(--bg-elevated); }
 .cp-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
 [data-mode="drift"] .cp-canvas { cursor: default; }
 .cp-hud { position: absolute; z-index: 1; top: .8rem; left: .9rem; margin: 0; padding: .3rem .7rem; border-radius: 999px; background: rgb(0 0 0 / .45); color: #fff; font-size: .85rem; font-variant-numeric: tabular-nums; }

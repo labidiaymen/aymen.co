@@ -10,7 +10,7 @@ artOrder: 1
 back: { url: "/experiments/3d-art/", label: "3D Art" }
 og: /images/3d-art/murmuration.png
 ---
-<div class="mm" data-mm>
+<div class="mm xp-bleed" data-mm>
   <div class="mm-ui">
     <div class="mm-shapes" role="group" aria-label="Shape">
       <button type="button" data-shape="0">Sphere</button>
@@ -24,7 +24,7 @@ og: /images/3d-art/murmuration.png
   <p class="mm-stat" data-stat aria-live="polite">Starting the GPU…</p>
 </div>
 <style>
-.mm { position: relative; height: min(78vh, 720px); min-height: 420px; border-radius: 18px; overflow: hidden; background: #06080a; border: 1px solid var(--hairline); }
+.mm { position: relative; height: clamp(380px, calc(100svh - 300px), 860px); border-radius: 18px; overflow: hidden; background: #06080a; border: 1px solid var(--hairline); }
 .mm canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
 .mm canvas:active { cursor: grabbing; }
 .mm-ui { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; pointer-events: none; }

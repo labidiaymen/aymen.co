@@ -11,12 +11,12 @@ back: { url: "/experiments/3d-art/", label: "3D Art" }
 og: /images/3d-art/workbook.png
 ---
 <div class="wb" data-wb>
-  <div class="wb-stage" data-stage><p class="wb-hint" data-hint>Drag to turn. Pinch or scroll to zoom.</p></div>
+  <div class="wb-stage xp-bleed" data-stage><p class="wb-hint" data-hint>Drag to turn. Pinch or scroll to zoom.</p></div>
   <p class="wb-info" data-info aria-live="polite">Tap a cell to see its formula.</p>
   <div class="wb-inputs" data-inputs role="group" aria-label="Inputs"></div>
 </div>
 <style>
-.wb-stage { position: relative; height: min(70vh, 640px); min-height: 380px; border: 1px solid var(--hairline); border-radius: 18px; overflow: hidden; background: var(--bg-elevated); }
+.wb-stage { position: relative; height: clamp(340px, calc(100svh - 360px), 820px); border: 1px solid var(--hairline); border-radius: 18px; overflow: hidden; background: var(--bg-elevated); }
 .wb-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
 .wb-canvas:active { cursor: grabbing; }
 .wb-hint { position: absolute; z-index: 1; left: 50%; bottom: .9rem; margin: 0; transform: translateX(-50%); padding: .35rem .8rem; border-radius: 999px; background: var(--bg); border: 1px solid var(--hairline); color: var(--text-muted); font-size: .8rem; white-space: nowrap; pointer-events: none; transition: opacity .6s; animation: wb-hint-in .6s 2.4s both; }
