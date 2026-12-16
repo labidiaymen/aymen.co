@@ -46,7 +46,7 @@ export class MazeRuns extends DurableObject {
     ctx.storage.sql.exec("CREATE TABLE IF NOT EXISTS runs (id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, model TEXT NOT NULL, memory INTEGER NOT NULL, seed INTEGER NOT NULL, moves INTEGER NOT NULL, device TEXT NOT NULL, ms INTEGER NOT NULL, data TEXT NOT NULL)");
   }
   list() {
-    return this.ctx.storage.sql.exec("SELECT id, at, model, memory, seed, moves, device, ms FROM runs ORDER BY id DESC LIMIT 30").toArray();
+    return this.ctx.storage.sql.exec("SELECT id, at, model, memory, seed, moves, device, ms, COALESCE(json_extract(data, '$.version'), 1) AS version FROM runs ORDER BY id DESC LIMIT 30").toArray();
   }
   get(id) {
     const row = this.ctx.storage.sql.exec("SELECT id, at, model, memory, seed, moves, device, ms, data FROM runs WHERE id = ?", id).toArray()[0];

@@ -157,11 +157,13 @@ back: { url: "/experiments/", label: "Experiments" }
         const li = document.createElement("li"), b = document.createElement("button");
         b.type = "button"; b.dataset.id = r.id; b.setAttribute("aria-pressed", "false");
         const a = document.createElement("b"); a.textContent = runName(r); a.style.fontWeight = "500";
-        const t = document.createElement("span"); t.textContent = r.moves + " moves";
+        const t = document.createElement("span"); t.textContent = r.moves + " moves" + ((r.version || 1) < MAZE_VERSION ? ", old maze" : "");
         b.append(a, t); b.addEventListener("click", () => playRun(r.id, b));
         li.appendChild(b); ol.appendChild(li);
       }
-      if (!loaded && !running && !replay && !agent.moves) playRun(d.runs[0].id, ol.querySelector("button"));
+      // On opening, the page replays the newest run on today's maze, if there is one.
+      const first = d.runs.findIndex((r) => (r.version || 1) === MAZE_VERSION);
+      if (first >= 0 && !loaded && !running && !replay && !agent.moves) playRun(d.runs[first].id, ol.querySelectorAll("button")[first]);
     }).catch(() => {});
   }
 
