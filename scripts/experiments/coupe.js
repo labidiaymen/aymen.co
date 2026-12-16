@@ -10,7 +10,7 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 
 const Y = new THREE.Vector3(0, 1, 0);
 
-export function start(host, { onPart, onTelemetry, onMode } = {}) {
+export function start(host, { onPart, onTelemetry, onMode, onDemo } = {}) {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const canvas = document.createElement("canvas");
   canvas.className = "cp-canvas";
@@ -944,6 +944,10 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
 
   // ------------------------------------------------------------ taking it apart
 
+  // Until someone touches it, the car takes itself apart and puts itself back
+  // together every few seconds, to show that it can. Any touch ends this.
+  let demo = !reduce, demoT = 0;
+  const endDemo = () => { if (!demo) return; demo = false; explode = 0; onDemo?.(0); };
   let mode = "apart", explode = 0, spread = 0, picked = null, engineOut = 0, eK = 0, crankAngle = 0;
   function pick(p) {
     // Lamps keep their own glow, so only the rest of a part is lit.
@@ -954,7 +958,8 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
   }
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   let down = null;
-  canvas.addEventListener("pointerdown", (e) => { down = [e.clientX, e.clientY]; });
+  canvas.addEventListener("pointerdown", (e) => { down = [e.clientX, e.clientY]; endDemo(); });
+  canvas.addEventListener("wheel", endDemo, { passive: true });
   canvas.addEventListener("pointerup", (e) => {
     if (!down || mode !== "apart") return;
     const moved = Math.hypot(e.clientX - down[0], e.clientY - down[1]);
@@ -1055,6 +1060,13 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
         if (mode !== "apart") w.p.group.position.x = w.x;
       }
     }
+    if (mode === "apart" && demo) {
+      // A cycle of nine seconds: rest, come apart, hold, go back together.
+      demoT = (demoT + dt) % 9;
+      const t = demoT, sm = (v) => v * v * (3 - 2 * v);
+      explode = 0.7 * (t < 2.5 ? 0 : t < 4.3 ? sm((t - 2.5) / 1.8) : t < 6 ? 1 : t < 7.8 ? 1 - sm((t - 6) / 1.8) : 0);
+      onDemo?.(explode);
+    }
     if (mode === "apart") {
       for (const p of parts) {
         const e = THREE.MathUtils.clamp(explode * 1.35 - (p.order / parts.length) * 0.35, 0, 1);
@@ -1140,6 +1152,7 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
   }
 
   function setMode(m) {
+    if (m !== "apart") endDemo();
     mode = m;
     pick(null);
     const drive = m === "drift";
@@ -1188,9 +1201,9 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
   return {
     parts: parts.map((p) => p.name),
     setMode,
-    setExplode: (v) => { explode = v; },
-    setEngineOut: (v) => { engineOut = v; },
-    setWide: (v) => { wide = v ? 1 : 0; },
+    setExplode: (v) => { endDemo(); explode = v; },
+    setEngineOut: (v) => { endDemo(); engineOut = v; },
+    setWide: (v) => { endDemo(); wide = v ? 1 : 0; },
     press: (k, v) => { input[k] = v ? 1 : 0; },
   };
 }

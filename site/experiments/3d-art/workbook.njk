@@ -1,7 +1,7 @@
 ---
 layout: layouts/experiment.njk
 title: "Workbook"
-lede: "A small spreadsheet, taken apart in 3D. Every formula that reads another cell is a line. Change an input and watch the change run up through the year to the summary."
+lede: "A spreadsheet in 3D. Change an input and watch it run through to the summary."
 how: "The workbook is an example shop over a year, with made-up starting numbers. The inputs sheet sits at the bottom, the months in the middle and the summary on top. A cell keeps its old value until the pulse reaches it, so you can follow the order the sheet recomputes in: each month's cups depend on the month before, which is why the change sweeps from January to December. Tap a cell to see its formula and light up the cells it reads. Drag to turn, pinch or scroll to zoom. When nobody touches it, it changes an input on its own. Built with <a href=\"https://threejs.org\">three.js</a>."
 description: "A spreadsheet in 3D: three sheets, every formula a line, and a pulse that runs up the chain when an input changes."
 permalink: /experiments/3d-art/workbook/
@@ -16,7 +16,7 @@ og: /images/3d-art/workbook.png
   <div class="wb-inputs" data-inputs role="group" aria-label="Inputs"></div>
 </div>
 <style>
-.wb-stage { position: relative; height: clamp(340px, calc(100svh - 360px), 820px); border: 1px solid var(--hairline); border-radius: 18px; overflow: hidden; background: var(--bg-elevated); }
+.wb-stage { position: relative; height: clamp(340px, calc(100svh - 280px), 820px); border: 1px solid var(--hairline); border-radius: 18px; overflow: hidden; background: var(--bg-elevated); }
 .wb-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
 .wb-canvas:active { cursor: grabbing; }
 .wb-hint { position: absolute; z-index: 1; left: 50%; bottom: .9rem; margin: 0; transform: translateX(-50%); padding: .35rem .8rem; border-radius: 999px; background: var(--bg); border: 1px solid var(--hairline); color: var(--text-muted); font-size: .8rem; white-space: nowrap; pointer-events: none; transition: opacity .6s; animation: wb-hint-in .6s 2.4s both; }

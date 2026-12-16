@@ -1,7 +1,7 @@
 ---
 layout: layouts/experiment.njk
 title: "Coupe"
-lede: "An original two-door from the 1980s school of boxy rear-drive cars, built from simple shapes. Take it apart to see what is under the shell, then take it out on the lot and hold it in a slide."
+lede: "An original 1980s coupe. Take it apart, or take it drifting."
 how: "The car is an original design, not a model of a real one. In the garage, slide it apart and tap any part to name it. Lift the engine out and it opens up too: block, crank, pistons, head, camshaft, intake, manifold and the rest, with the crank turning and the pistons running. On the lot, the car runs on a small two-tyre model. Power on the back wheels uses up their grip, and the handbrake takes most of it away, which is what lets the tail step out. Arrow keys or WASD to drive, space for the handbrake, or the buttons on a phone. Built with <a href=\"https://threejs.org\">three.js</a>."
 description: "An original 1980s-style coupe in 3D that comes apart into its parts, then drives and drifts on a lot."
 permalink: /experiments/3d-art/coupe/
@@ -41,7 +41,7 @@ og: /images/3d-art/coupe.png
 [data-cp] [hidden] { display: none !important; }
 .cp-tabs { display: flex; gap: .5rem; margin: 0 0 .8rem; }
 .cp-tabs [aria-selected="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
-.cp-stage { position: relative; height: clamp(340px, calc(100svh - 390px), 820px); border: 1px solid var(--hairline); border-radius: 18px; overflow: hidden; background: var(--bg-elevated); }
+.cp-stage { position: relative; height: clamp(340px, calc(100svh - 300px), 820px); border: 1px solid var(--hairline); border-radius: 18px; overflow: hidden; background: var(--bg-elevated); }
 .cp-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
 [data-mode="drift"] .cp-canvas { cursor: default; }
 .cp-hud { position: absolute; z-index: 1; top: .8rem; left: .9rem; margin: 0; padding: .3rem .7rem; border-radius: 999px; background: rgb(0 0 0 / .45); color: #fff; font-size: .85rem; font-variant-numeric: tabular-nums; }
@@ -69,6 +69,7 @@ og: /images/3d-art/coupe.png
   const root = $("[data-cp]"), info = $("[data-info]"), slider = $("[data-explode]"), toggle = $("[data-toggle]");
   const hud = $("[data-hud]");
   const cp = start($("[data-stage]"), {
+    onDemo: (v) => { slider.value = v; },
     onPart: (p) => {
       info.textContent = "";
       if (!p) { info.textContent = root.dataset.mode === "drift" ? "Arrow keys or WASD to drive, space for the handbrake." : "Tap a part to name it."; return; }
