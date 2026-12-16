@@ -1,0 +1,215 @@
+---
+layout: layouts/experiment.njk
+title: "Maze"
+lede: "A small model drives the orange dot out of a maze, one move at a time, on your device. The grey dot moves at random in the same maze."
+explain: "<p>Each turn the page writes what the agent can see as text, and the model reads it. The page then reads the chance the model gives to each move and draws one. The model never sees the map. It only gets the open ways, so it cannot walk into a wall. With memory on, it also gets how often it has been down each way. A run that gets out is saved with its moves and chances, and nothing else, so anyone can replay it. The models come from Hugging Face and run in your browser with <a href=\"https://huggingface.co/docs/transformers.js\">transformers.js</a>. <a href=\"https://github.com/labidiaymen/aymen.co/blob/master/scripts/experiments/maze.js\">Read the script</a>.</p>"
+description: "A small language model in your browser drives an agent out of a maze, next to a random walker."
+permalink: /experiments/maze/
+unlisted: true
+back: { url: "/experiments/", label: "Experiments" }
+---
+<div class="mz" data-mz>
+  <div class="xp-row mz-row">
+    <label>Model <select data-model>
+      <option value="smollm2-135m">SmolLM2 135M</option>
+      <option value="smollm2-360m">SmolLM2 360M</option>
+      <option value="qwen2.5-0.5b">Qwen2.5 0.5B</option>
+    </select></label>
+    <label><input type="checkbox" data-memory checked> Memory</label>
+    <button type="button" class="xp-btn mz-go" data-go disabled>Checking your browser…</button>
+    <button type="button" class="xp-btn" data-new>New maze</button>
+    <span class="mz-status" data-status role="status"></span>
+  </div>
+  <div class="mz-main">
+    <canvas class="mz-board" data-board aria-label="The maze"></canvas>
+    <div class="mz-side">
+      <dl class="mz-score">
+        <div><dt>Model</dt><dd data-agent>0 moves</dd></div>
+        <div><dt>Random</dt><dd data-ghost>0 moves</dd></div>
+      </dl>
+      <p class="mz-h">What the model reads</p>
+      <pre class="mz-prompt" data-prompt>Load a model to start.</pre>
+      <p class="mz-h">Its chances for each move</p>
+      <ul class="mz-odds" data-odds></ul>
+      <p class="mz-h mz-rh">Runs that got out</p>
+      <ol class="mz-runs" data-runs><li class="mz-none">None yet.</li></ol>
+    </div>
+  </div>
+</div>
+<style>
+.mz-row { flex-wrap: wrap; gap: .6rem 1rem; align-items: center; }
+.mz-row select { font: inherit; font-size: .85rem; padding: .25rem .4rem; border-radius: 8px; border: 1px solid var(--hairline); background: var(--bg-elevated); color: var(--text); }
+.mz-go { font-weight: 500; }
+.mz-status { color: var(--text-muted); font-size: .85rem; }
+.mz-main { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 1.5rem; margin-top: 1rem; align-items: start; }
+.mz-board { width: 100%; aspect-ratio: 1; border-radius: 16px; border: 1px solid var(--hairline); background: #e6e3dd radial-gradient(#cdc7bd 1px, transparent 1.2px) 0 0 / 18px 18px; display: block; max-width: 36rem; }
+.mz-score { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: 0 0 1rem; }
+.mz-score div { border: 1px solid var(--hairline); border-radius: 12px; padding: .5rem .7rem; }
+.mz-score dt { font-size: .75rem; color: var(--text-muted); }
+.mz-score div:first-child dt::before { content: ""; display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; background: #ff5a1f; margin-right: .35rem; }
+.mz-score div:last-child dt::before { content: ""; display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; background: #9a948b; margin-right: .35rem; }
+.mz-score dd { margin: .15rem 0 0; font-variant-numeric: tabular-nums; font-size: .95rem; }
+.mz-h { font-size: .75rem; color: var(--text-muted); margin: 0 0 .35rem; }
+.mz-prompt { font-family: var(--mono); font-size: .75rem; line-height: 1.5; white-space: pre-wrap; margin: 0 0 1rem; padding: .7rem .8rem; border-radius: 12px; border: 1px solid var(--hairline); background: var(--bg-elevated); min-height: 9rem; }
+.mz-odds { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; }
+.mz-odds li { position: relative; display: flex; justify-content: space-between; font-size: .85rem; padding: .3rem .6rem; border-radius: 8px; border: 1px solid var(--hairline); overflow: hidden; font-variant-numeric: tabular-nums; }
+.mz-odds li::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p, 0%); background: color-mix(in srgb, #ff5a1f 22%, transparent); }
+.mz-odds li > * { position: relative; }
+.mz-odds li.picked { border-color: #ff5a1f; font-weight: 600; }
+.mz-odds li.wall { color: var(--text-muted); opacity: .6; }
+.mz-rh { margin-top: 1.2rem; }
+.mz-runs { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; max-height: 14rem; overflow: auto; }
+.mz-runs button { width: 100%; text-align: left; font: inherit; font-size: .8rem; color: var(--text); background: var(--bg-elevated); border: 1px solid var(--hairline); border-radius: 8px; padding: .35rem .6rem; cursor: pointer; display: flex; justify-content: space-between; gap: .5rem; }
+.mz-runs button:hover, .mz-runs button[aria-pressed=true] { border-color: #ff5a1f; }
+.mz-runs span { color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mz-none { color: var(--text-muted); font-size: .8rem; }
+@media (max-width: 760px) { .mz-main { grid-template-columns: 1fr; } .mz-board { max-width: none; } }
+</style>
+<script type="module">
+  import { MODELS, probe, dtypeFor, loadModel, scoreMoves, makeMaze, openWays, walker, step, describe, pick, draw, seededRandom, SIZE, MAX_MOVES } from "/js/experiments/maze.js";
+  const $ = (s) => document.querySelector(s);
+  const board = $("[data-board]"), go = $("[data-go]"), status = $("[data-status]"), modelSel = $("[data-model]");
+  const TEMPERATURE = 0.7, PAUSE = 220;
+  const NAMES4 = ["up", "down", "left", "right"];
+  let gpu = { webgpu: false }, loaded = null, running = false, seed = 1 + Math.floor(Math.random() * 9999);
+  let maze, agent, ghost, rand, ghostRand, record, replay = null, memoryUsed = true;
+
+  function reset() {
+    replay = null;
+    maze = makeMaze(SIZE, seed);
+    agent = walker(maze); ghost = walker(maze);
+    // The random walker has its own dice, so a replay moves it the same way.
+    rand = seededRandom(seed * 7); ghostRand = seededRandom(seed * 13);
+    record = { moves: [], odds: [], ms: 0 };
+    for (const b of document.querySelectorAll("[data-runs] button")) b.setAttribute("aria-pressed", "false");
+    $("[data-agent]").textContent = "0 moves"; $("[data-ghost]").textContent = "0 moves";
+    $("[data-odds]").innerHTML = "";
+    $("[data-prompt]").textContent = loaded ? describe(maze, agent, $("[data-memory]").checked) : "Load a model to start.";
+    draw(board, maze, agent, ghost);
+  }
+  const mb = (key) => MODELS[key].mb[dtypeFor(gpu)];
+  function label() { go.textContent = running ? "Stop" : loaded && loaded.key === modelSel.value ? "Run" : "Load and run (" + mb(modelSel.value) + " MB)"; }
+  const tally = (w) => (w.done ? "Out in " + w.moves + " moves" : w.moves >= MAX_MOVES ? "Gave up at " + w.moves : w.moves + " moves");
+
+  function showOdds(chances, ways, picked) {
+    const total = ways.reduce((a, k) => a + chances[k], 0) || 1;
+    const ul = $("[data-odds]"); ul.innerHTML = "";
+    for (const k of ["up", "down", "left", "right"]) {
+      const li = document.createElement("li");
+      const open = ways.includes(k), p = open ? chances[k] / total : 0;
+      li.className = open ? (k === picked ? "picked" : "") : "wall";
+      li.style.setProperty("--p", (p * 100).toFixed(1) + "%");
+      const a = document.createElement("span"); a.textContent = k;
+      const b = document.createElement("span"); b.textContent = open ? Math.round(p * 100) + "%" : "wall";
+      li.append(a, b); ul.appendChild(li);
+    }
+  }
+
+  async function runLoop() {
+    running = true; label();
+    if (replay || agent.done || agent.moves >= MAX_MOVES) reset();
+    // A run keeps the memory setting it started with, so a saved run is one setting.
+    memoryUsed = $("[data-memory]").checked;
+    const memory = () => memoryUsed;
+    while (running && !agent.done && agent.moves < MAX_MOVES) {
+      const t0 = performance.now();
+      const prompt = describe(maze, agent, memory());
+      $("[data-prompt]").textContent = prompt;
+      const chances = await scoreMoves(loaded, prompt);
+      if (!running) break;
+      const ways = openWays(maze, agent.pos);
+      const move = pick(chances, ways, TEMPERATURE, rand);
+      showOdds(chances, ways, move);
+      step(maze, agent, move);
+      ghostStep();
+      record.moves.push(move); record.odds.push(NAMES4.map((k) => chances[k]));
+      $("[data-agent]").textContent = tally(agent); $("[data-ghost]").textContent = tally(ghost);
+      draw(board, maze, agent, ghost);
+      const ms = performance.now() - t0;
+      record.ms += ms;
+      status.textContent = (loaded.device === "webgpu" ? "Graphics card" : "Processor") + ", " + Math.round(ms) + " ms a move";
+      await new Promise((r) => setTimeout(r, Math.max(0, PAUSE - ms)));
+    }
+    $("[data-agent]").textContent = tally(agent);
+    running = false; label();
+    if (agent.done && agent.moves === record.moves.length) save();
+  }
+
+  function ghostStep() {
+    if (ghost.done || ghost.moves >= MAX_MOVES) return;
+    const g = openWays(maze, ghost.pos);
+    step(maze, ghost, g[Math.floor(ghostRand() * g.length)]);
+  }
+
+  // A run that got out goes to the site's Worker, which checks it and keeps it.
+  function save() {
+    const body = { size: SIZE, seed, model: loaded.key, memory: memoryUsed, device: loaded.device, ms: Math.round(record.ms / record.moves.length), moves: record.moves, odds: record.odds };
+    fetch("/api/maze/runs", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+      .then((r) => (r.ok ? r.json() : null)).then((r) => { if (r) { status.textContent += ". Saved as run " + r.id; listRuns(); } }).catch(() => {});
+  }
+
+  const runName = (r) => MODELS[r.model].name + (r.memory ? ", memory" : "");
+  function listRuns() {
+    fetch("/api/maze/runs").then((r) => (r.ok ? r.json() : null)).then((d) => {
+      if (!d || !d.runs.length) return;
+      const ol = $("[data-runs]"); ol.innerHTML = "";
+      for (const r of d.runs) {
+        const li = document.createElement("li"), b = document.createElement("button");
+        b.type = "button"; b.dataset.id = r.id; b.setAttribute("aria-pressed", "false");
+        const a = document.createElement("b"); a.textContent = runName(r); a.style.fontWeight = "500";
+        const t = document.createElement("span"); t.textContent = r.moves + " moves";
+        b.append(a, t); b.addEventListener("click", () => playRun(r.id, b));
+        li.appendChild(b); ol.appendChild(li);
+      }
+      if (!loaded && !running && !replay && !agent.moves) playRun(d.runs[0].id, ol.querySelector("button"));
+    }).catch(() => {});
+  }
+
+  // A replay needs no model: the moves and the chances were saved with the run.
+  async function playRun(id, button) {
+    running = false; label();
+    const r = await fetch("/api/maze/runs/" + id).then((x) => (x.ok ? x.json() : null)).catch(() => null);
+    if (!r) return;
+    seed = r.seed; reset();
+    for (const b of document.querySelectorAll("[data-runs] button")) b.setAttribute("aria-pressed", String(b === button));
+    const token = (replay = {});
+    status.textContent = "Replay of run " + r.id + ": " + runName(r) + ", on " + (r.device === "webgpu" ? "a graphics card" : "a processor") + ", " + r.ms + " ms a move";
+    for (let i = 0; i < r.moves.length; i++) {
+      if (replay !== token) return;
+      const chances = Object.fromEntries(NAMES4.map((k, j) => [k, r.odds[i][j]]));
+      $("[data-prompt]").textContent = describe(maze, agent, r.memory);
+      const ways = openWays(maze, agent.pos);
+      showOdds(chances, ways, r.moves[i]);
+      step(maze, agent, r.moves[i]);
+      ghostStep();
+      $("[data-agent]").textContent = tally(agent); $("[data-ghost]").textContent = tally(ghost);
+      draw(board, maze, agent, ghost);
+      await new Promise((res) => setTimeout(res, PAUSE));
+    }
+    if (replay === token) replay = null;
+  }
+
+  go.addEventListener("click", async () => {
+    if (running) { running = false; label(); return; }
+    try {
+      if (!loaded || loaded.key !== modelSel.value) {
+        go.disabled = true;
+        const progress = (a, b) => { if (b) status.textContent = "Downloading " + Math.round(a / 1e6) + " of " + Math.round(b / 1e6) + " MB"; };
+        try { loaded = await loadModel(modelSel.value, gpu, false, progress); }
+        catch (e) { if (!gpu.webgpu) throw e; console.warn("WebGPU failed, trying WebAssembly", e); loaded = await loadModel(modelSel.value, gpu, true, progress); }
+        go.disabled = false;
+      }
+      runLoop();
+    } catch (e) {
+      go.disabled = false; running = false; label();
+      status.textContent = "Something failed: " + (e && e.message ? e.message : e);
+      console.error(e);
+    }
+  });
+  modelSel.addEventListener("change", () => { if (!running) label(); });
+  $("[data-new]").addEventListener("click", () => { running = false; seed = 1 + Math.floor(Math.random() * 9999); reset(); label(); });
+  new ResizeObserver(() => draw(board, maze, agent, ghost)).observe(board);
+  reset();
+  listRuns();
+  probe().then((g) => { gpu = g; go.disabled = false; label(); });
+</script>

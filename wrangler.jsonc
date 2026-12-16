@@ -3,7 +3,7 @@
   // deploy creates a second Worker instead of updating the existing one.
   "name": "aymen-blog",
   "compatibility_date": "2026-08-01",
-  // A small Worker for /api/*: the Coupe's world best. Everything else is a file.
+  // A small Worker for /api/*: the Coupe's world best and the maze replays.
   "main": "worker/index.js",
   "assets": {
     // Eleventy's build output. `_headers` and `_redirects` inside it are
@@ -14,9 +14,15 @@
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"]
   },
-  // One small SQLite store that holds the Coupe's world best drift score.
+  // Small SQLite stores: the Coupe's world best, and the maze runs that got out.
   "durable_objects": {
-    "bindings": [{ "name": "COUPE_BEST", "class_name": "CoupeBest" }]
+    "bindings": [
+      { "name": "COUPE_BEST", "class_name": "CoupeBest" },
+      { "name": "MAZE_RUNS", "class_name": "MazeRuns" }
+    ]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["CoupeBest"] }]
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["CoupeBest"] },
+    { "tag": "v2", "new_sqlite_classes": ["MazeRuns"] }
+  ]
 }
