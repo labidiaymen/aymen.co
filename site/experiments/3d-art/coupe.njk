@@ -1,0 +1,116 @@
+---
+layout: layouts/experiment.njk
+title: "Coupe"
+lede: "An original two-door from the 1980s school of boxy rear-drive cars, built from simple shapes. Take it apart to see what is under the shell, then take it out on the lot and hold it in a slide."
+how: "The car is an original design, not a model of a real one. In the garage, slide it apart and tap any part to name it: the six pipes of the exhaust leave one side of the engine and run under the floor to the back. On the lot, the car runs on a small two-tyre model. Power on the back wheels uses up their grip, and the handbrake takes most of it away, which is what lets the tail step out. Arrow keys or WASD to drive, space for the handbrake, or the buttons on a phone. Built with <a href=\"https://threejs.org\">three.js</a>."
+description: "An original 1980s-style coupe in 3D that comes apart into its parts, then drives and drifts on a lot."
+permalink: /experiments/3d-art/coupe/
+tags: art
+artOrder: 3
+back: { url: "/experiments/3d-art/", label: "3D art" }
+og: /images/3d-art/coupe.png
+unlisted: true
+---
+<div class="cp" data-cp data-mode="apart">
+  <div class="cp-tabs" role="tablist" aria-label="Mode">
+    <button class="xp-btn" role="tab" data-to="apart" aria-selected="true">Take apart</button>
+    <button class="xp-btn" role="tab" data-to="drift" aria-selected="false">Drift</button>
+  </div>
+  <div class="cp-stage" data-stage>
+    <p class="cp-hud" data-hud hidden><b data-kmh>0</b> km/h <span data-angle></span></p>
+    <div class="cp-pad" data-pad hidden>
+      <div class="cp-pad-l">
+        <button data-k="left" aria-label="Steer left"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button data-k="right" aria-label="Steer right"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="cp-pad-r">
+        <button data-k="hand">Handbrake</button>
+        <button data-k="brake">Brake</button>
+        <button data-k="gas">Gas</button>
+      </div>
+    </div>
+  </div>
+  <div class="cp-row" data-apart-row>
+    <label class="cp-slider">Apart <input type="range" min="0" max="1" step="0.01" value="0" data-explode></label>
+    <button class="xp-btn" data-toggle>Take it apart</button>
+  </div>
+  <p class="cp-info" data-info aria-live="polite">Tap a part to name it.</p>
+</div>
+<style>
+[data-cp] [hidden] { display: none !important; }
+.cp-tabs { display: flex; gap: .5rem; margin: 0 0 .8rem; }
+.cp-tabs [aria-selected="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.cp-stage { position: relative; height: min(70vh, 640px); min-height: 380px; border: 1px solid var(--hairline); border-radius: 18px; overflow: hidden; background: var(--bg-elevated); }
+.cp-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+[data-mode="drift"] .cp-canvas { cursor: default; }
+.cp-hud { position: absolute; z-index: 1; top: .8rem; left: .9rem; margin: 0; padding: .3rem .7rem; border-radius: 999px; background: rgb(0 0 0 / .45); color: #fff; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.cp-hud span { opacity: .8; margin-left: .4rem; }
+.cp-hud.slide span { opacity: 1; color: #ffd28a; }
+.cp-pad { position: absolute; z-index: 1; inset: auto .8rem .8rem; display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none; }
+.cp-pad > div { display: flex; gap: .5rem; pointer-events: auto; }
+.cp-pad button { font: inherit; font-size: .8rem; font-weight: 600; color: #fff; background: rgb(0 0 0 / .42); border: 1px solid rgb(255 255 255 / .25); border-radius: 14px; min-width: 3.4rem; height: 3.4rem; padding: 0 .7rem; display: grid; place-items: center; touch-action: none; user-select: none; -webkit-user-select: none; }
+.cp-pad button.on { background: rgb(0 0 0 / .7); border-color: #fff; }
+.cp-pad [data-k="gas"] { height: 4.2rem; }
+.cp-row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: .9rem 0 0; }
+.cp-slider { display: flex; align-items: center; gap: .6rem; font-size: .875rem; color: var(--text-muted); flex: 1; min-width: 12rem; }
+.cp-slider input { flex: 1; accent-color: var(--accent); }
+.cp-info { min-height: 3em; margin: .7rem 0 0; font-size: .95rem; line-height: 1.5; }
+.cp-info b { font-weight: 600; }
+.cp-info span { color: var(--text-muted); }
+@media (max-width: 640px) { .cp-stage { height: min(56vh, 470px); min-height: 340px; } .cp-pad button { min-width: 3rem; height: 3rem; font-size: .72rem; padding: 0 .5rem; } .cp-pad [data-k="gas"] { height: 3.8rem; } }
+</style>
+<script type="module">
+  import { start } from "/js/experiments/coupe.js";
+  const $ = (s) => document.querySelector(s);
+  const root = $("[data-cp]"), info = $("[data-info]"), slider = $("[data-explode]"), toggle = $("[data-toggle]");
+  const hud = $("[data-hud]");
+  const cp = start($("[data-stage]"), {
+    onPart: (p) => {
+      info.textContent = "";
+      if (!p) { info.textContent = root.dataset.mode === "drift" ? "Arrow keys or WASD to drive, space for the handbrake." : "Tap a part to name it."; return; }
+      const b = document.createElement("b"); b.textContent = p.name + ". ";
+      const s = document.createElement("span"); s.textContent = p.note;
+      info.append(b, s);
+    },
+    onTelemetry: (t) => {
+      $("[data-kmh]").textContent = t.kmh;
+      $("[data-angle]").textContent = t.slide ? "Sliding at " + t.angle + "°" : "";
+      hud.classList.toggle("slide", t.slide);
+    },
+    onMode: (m) => {
+      root.dataset.mode = m;
+      const drive = m === "drift";
+      hud.hidden = !drive;
+      $("[data-pad]").hidden = !drive;
+      $("[data-apart-row]").hidden = drive;
+      for (const t of document.querySelectorAll("[data-to]")) t.setAttribute("aria-selected", t.dataset.to === m);
+      slider.value = 0; toggle.textContent = "Take it apart";
+    },
+  });
+  for (const t of document.querySelectorAll("[data-to]")) t.addEventListener("click", () => { cp.setMode(t.dataset.to); if (t.dataset.to === "drift") $("[data-stage]").scrollIntoView({ behavior: "smooth", block: "center" }); });
+  slider.addEventListener("input", () => { cp.setExplode(+slider.value); toggle.textContent = +slider.value > 0.5 ? "Put it back" : "Take it apart"; });
+  // The button runs the slider to the other end, so the parts glide apart.
+  let anim = 0;
+  toggle.addEventListener("click", () => {
+    cancelAnimationFrame(anim);
+    const from = +slider.value, to = from > 0.5 ? 0 : 1, t0 = performance.now();
+    const go = (now) => {
+      const k = Math.min(1, (now - t0) / 1400);
+      slider.value = from + (to - from) * k;
+      cp.setExplode(+slider.value);
+      if (k < 1) anim = requestAnimationFrame(go);
+    };
+    anim = requestAnimationFrame(go);
+    toggle.textContent = to ? "Put it back" : "Take it apart";
+  });
+  // Pad buttons hold while pressed, so two can be held at once.
+  for (const b of document.querySelectorAll("[data-k]")) {
+    const on = (e) => { e.preventDefault(); b.setPointerCapture?.(e.pointerId); b.classList.add("on"); cp.press(b.dataset.k, 1); };
+    const off = () => { b.classList.remove("on"); cp.press(b.dataset.k, 0); };
+    b.addEventListener("pointerdown", on);
+    b.addEventListener("pointerup", off);
+    b.addEventListener("pointercancel", off);
+    b.addEventListener("lostpointercapture", off);
+  }
+  cp.setMode("apart");
+</script>
