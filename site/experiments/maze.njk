@@ -1,8 +1,8 @@
 ---
 layout: layouts/experiment.njk
 title: "Maze"
-lede: "A small model drives the orange dot out of a maze, one move at a time, on your device. The grey dot moves at random in the same maze."
-explain: "<p>Each turn the page writes what the agent can see as text, and the model reads it. The page then reads the chance the model gives to each move and draws one. The model never sees the map. It only gets the open ways, so it cannot walk into a wall. With memory on, it also gets how often it has been down each way. A run that gets out is saved with its moves and chances, and nothing else, so anyone can replay it. The models come from Hugging Face and run in your browser with <a href=\"https://huggingface.co/docs/transformers.js\">transformers.js</a>. <a href=\"https://github.com/labidiaymen/aymen.co/blob/master/scripts/experiments/maze.js\">Read the script</a>.</p>"
+lede: "A small model reads the whole maze and drives the orange dot out, one move at a time, on your device. The grey dot moves at random in the same maze."
+explain: "<p>Each turn the page writes what the agent can see as text, and the model reads it. The page then reads the chance the model gives to each move and draws one. The model reads the whole maze as a table, with every path, and the open ways from where it stands, so it cannot walk into a wall. With memory on, the table also marks the squares it has already visited. A run that gets out is saved with its moves and chances, and nothing else, so anyone can replay it. The models come from Hugging Face and run in your browser with <a href=\"https://huggingface.co/docs/transformers.js\">transformers.js</a>. <a href=\"https://github.com/labidiaymen/aymen.co/blob/master/scripts/experiments/maze.js\">Read the script</a>.</p>"
 description: "A small language model in your browser drives an agent out of a maze, next to a random walker."
 permalink: /experiments/maze/
 unlisted: true
@@ -41,7 +41,7 @@ back: { url: "/experiments/", label: "Experiments" }
 .mz-row select { font: inherit; font-size: .85rem; padding: .25rem .4rem; border-radius: 8px; border: 1px solid var(--hairline); background: var(--bg-elevated); color: var(--text); }
 .mz-go { font-weight: 500; }
 .mz-status { color: var(--text-muted); font-size: .85rem; }
-.mz-main { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 1.5rem; margin-top: 1rem; align-items: start; }
+.mz-main { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 1.5rem; margin-top: 1rem; align-items: start; }
 .mz-board { width: 100%; min-width: 0; aspect-ratio: 1; border-radius: 16px; border: 1px solid var(--hairline); background: #e6e3dd radial-gradient(#cdc7bd 1px, transparent 1.2px) 0 0 / 18px 18px; display: block; max-width: 36rem; }
 .mz-score { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: 0 0 1rem; }
 .mz-score div { border: 1px solid var(--hairline); border-radius: 12px; padding: .5rem .7rem; }
@@ -50,7 +50,7 @@ back: { url: "/experiments/", label: "Experiments" }
 .mz-score div:last-child dt::before { content: ""; display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; background: #9a948b; margin-right: .35rem; }
 .mz-score dd { margin: .15rem 0 0; font-variant-numeric: tabular-nums; font-size: .95rem; }
 .mz-h { font-size: .75rem; color: var(--text-muted); margin: 0 0 .35rem; }
-.mz-prompt { font-family: var(--mono); font-size: .75rem; line-height: 1.5; white-space: pre-wrap; margin: 0 0 1rem; padding: .7rem .8rem; border-radius: 12px; border: 1px solid var(--hairline); background: var(--bg-elevated); min-height: 9rem; }
+.mz-prompt { font-family: var(--mono); font-size: .7rem; line-height: 1.45; white-space: pre; overflow-x: auto; margin: 0 0 1rem; padding: .7rem .8rem; border-radius: 12px; border: 1px solid var(--hairline); background: var(--bg-elevated); min-height: 9rem; }
 .mz-odds { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; }
 .mz-odds li { position: relative; display: flex; justify-content: space-between; font-size: .85rem; padding: .3rem .6rem; border-radius: 8px; border: 1px solid var(--hairline); overflow: hidden; font-variant-numeric: tabular-nums; }
 .mz-odds li::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p, 0%); background: color-mix(in srgb, #ff5a1f 22%, transparent); }
@@ -179,7 +179,7 @@ back: { url: "/experiments/", label: "Experiments" }
     for (let i = 0; i < r.moves.length; i++) {
       if (replay !== token) return;
       const chances = Object.fromEntries(NAMES4.map((k, j) => [k, r.odds[i][j]]));
-      $("[data-prompt]").textContent = describe(maze, agent, r.memory);
+      $("[data-prompt]").textContent = describe(maze, agent, r.memory, r.version || 1);
       const ways = openWays(maze, agent.pos);
       showOdds(chances, ways, r.moves[i]);
       step(maze, agent, r.moves[i]);

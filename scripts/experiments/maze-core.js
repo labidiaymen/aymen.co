@@ -6,8 +6,9 @@ export const MOVES = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }
 export const NAMES = Object.keys(MOVES);
 export const SIZE = 5;
 export const MAX_MOVES = 150;
-// Version 1 had one path only. Version 2 has loops. A saved run keeps its version.
-export const MAZE_VERSION = 2;
+// Version 1 had one path only. Version 2 has a few loops. Version 3 has many
+// loops, and the model reads the whole maze as a table. A saved run keeps its version.
+export const MAZE_VERSION = 3;
 export const MODEL_KEYS = ["smollm2-135m", "smollm2-360m", "qwen2.5-0.5b"];
 
 export function seededRandom(seed) {
@@ -21,8 +22,8 @@ export function seededRandom(seed) {
   };
 }
 
-// The share of the walls left between rooms that are knocked out.
-const LOOPS = 0.2;
+// The share of the walls left between rooms that are knocked out, by version.
+const LOOPS = { 2: 0.2, 3: 0.4 };
 
 /** A maze of n by n rooms, carved by a random depth-first walk, with loops. */
 export function makeMaze(n, seed, version = MAZE_VERSION) {
@@ -44,7 +45,7 @@ export function makeMaze(n, seed, version = MAZE_VERSION) {
   // way to the exit and the maze has loops.
   for (let y = 1; y < W - 1; y++) for (let x = 1; x < W - 1; x++) {
     const between = (x % 2 === 0 && y % 2 === 1) || (x % 2 === 1 && y % 2 === 0);
-    if (version >= 2 && between && g[y][x] === "#" && r() < LOOPS) g[y][x] = ".";
+    if (version >= 2 && between && g[y][x] === "#" && r() < LOOPS[Math.min(version, 3)]) g[y][x] = ".";
   }
   return { g, W, start: [1, 1], exit: [W - 2, W - 2] };
 }
@@ -67,7 +68,8 @@ export function step(maze, w, move) {
 }
 
 /** What the model reads each turn. */
-export function describe(maze, w, memory) {
+export function describe(maze, w, memory, version = MAZE_VERSION) {
+  if (version >= 3) return describeMap(maze, w, memory);
   const [x, y] = w.pos;
   const ex = maze.exit[0] - x, ey = maze.exit[1] - y;
   const dir = [ey < 0 ? "up" : ey > 0 ? "down" : "", ex < 0 ? "left" : ex > 0 ? "right" : ""].filter(Boolean).join(" and ");
@@ -78,6 +80,27 @@ export function describe(maze, w, memory) {
   }
   t += memory ? "Go the way you visited the fewest times. Which way do you move?" : "Which way do you move?";
   return t;
+}
+
+/**
+ * The whole maze as a markdown table, one cell per square, so the model can
+ * see every path at once. A is the agent, E the exit, # a wall, . open floor.
+ * With memory on, o marks a square the agent has already stood on.
+ */
+function describeMap(maze, w, memory) {
+  const W = maze.W;
+  let t = "This is a maze. # is a wall, . is open floor, A is you, E is the exit." + (memory ? " o is a square you have already visited." : "") + "\n\n";
+  t += "|   | " + Array.from({ length: W }, (_, i) => i + 1).join(" | ") + " |\n|" + "---|".repeat(W + 1) + "\n";
+  for (let y = 0; y < W; y++) {
+    const row = maze.g[y].map((c, x) => {
+      if (x === w.pos[0] && y === w.pos[1]) return "A";
+      if (x === maze.exit[0] && y === maze.exit[1]) return "E";
+      if (memory && c !== "#" && w.visits.has(x + "," + y)) return "o";
+      return c;
+    });
+    t += "| " + (y + 1) + " | " + row.join(" | ") + " |\n";
+  }
+  return t + "\nOpen ways from A: " + openWays(maze, w.pos).join(", ") + ".\nWhich way do you move to reach E?";
 }
 
 /** Draws one of the open ways, in proportion to the chances. */
