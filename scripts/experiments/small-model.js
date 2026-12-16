@@ -51,7 +51,11 @@ export async function loadModel(key, gpu, forceWasm, onProgress) {
     onProgress?.(a, b);
   };
   const tokenizer = await AutoTokenizer.from_pretrained(id, { progress_callback });
-  const model = await AutoModelForCausalLM.from_pretrained(id, { device, dtype, progress_callback });
+  // On the graphics card the runtime keeps every buffer it made for reuse.
+  // The prompt changes length each turn, so it keeps making new ones, and a
+  // phone runs out of memory. lazyRelease gives them back after each turn.
+  const session_options = device === "webgpu" ? { executionProviders: [{ name: "webgpu", storageBufferCacheMode: "lazyRelease" }] } : undefined;
+  const model = await AutoModelForCausalLM.from_pretrained(id, { device, dtype, progress_callback, session_options });
   return { key, tokenizer, model, device, dtype, ids: new Map() };
 }
 
