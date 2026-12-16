@@ -196,3 +196,50 @@ export function evolve(genomes, scores, rand, sigma = 0.1) {
   }
   return { next, best: order[0] };
 }
+
+// ------------------------------------------------- evolution strategies
+//
+// After Salimans et al. 2017, "Evolution Strategies as a Scalable
+// Alternative to Reinforcement Learning". One network. Each generation
+// tries it with many small random changes, in pairs (+change, -change),
+// ranks the results, and moves the network toward the changes that did
+// better. Adam sets the size of each step.
+
+export const ES = { sigma: 0.05, lr: 0.02, decay: 0.005 };
+
+/** A walker's score: how far it got, a little for time standing, less if it fell. */
+export const esScore = (c, fallPenalty = 0) => c.x + TUNE.standBonus * c.standing - (c.alive ? 0 : fallPenalty);
+
+export function esStart(rand) {
+  const theta = randomGenome(rand).map((v) => v * 0.2);
+  return { theta, m: new Float32Array(WEIGHTS), v: new Float32Array(WEIGHTS), t: 0 };
+}
+
+/** The genomes to try this generation: the network first, then the pairs. */
+export function esPropose(state, rand, pairs) {
+  const eps = Array.from({ length: pairs }, () => Float32Array.from({ length: WEIGHTS }, () => gauss(rand)));
+  const genomes = [state.theta];
+  for (const e of eps) {
+    genomes.push(state.theta.map((x, i) => x + ES.sigma * e[i]));
+    genomes.push(state.theta.map((x, i) => x - ES.sigma * e[i]));
+  }
+  return { genomes, eps };
+}
+
+/** Moves the network, given each genome's score in the same order. */
+export function esUpdate(state, eps, scores) {
+  const pairs = eps.length;
+  // Rank shaping: the order of the results counts, not their size.
+  const order = scores.slice(1).map((s, i) => [s, i]).sort((a, b) => a[0] - b[0]);
+  const rank = new Float32Array(scores.length - 1);
+  order.forEach(([, i], k) => { rank[i] = k / (order.length - 1) - 0.5; });
+  const grad = new Float32Array(WEIGHTS);
+  for (let p = 0; p < pairs; p++) { const d = rank[2 * p] - rank[2 * p + 1]; for (let i = 0; i < WEIGHTS; i++) grad[i] += d * eps[p][i]; }
+  state.t++;
+  const { m, v, theta } = state;
+  for (let i = 0; i < WEIGHTS; i++) {
+    const g = grad[i] / (pairs * ES.sigma) - ES.decay * theta[i];
+    m[i] = 0.9 * m[i] + 0.1 * g; v[i] = 0.999 * v[i] + 0.001 * g * g;
+    theta[i] += ES.lr * (m[i] / (1 - 0.9 ** state.t)) / (Math.sqrt(v[i] / (1 - 0.999 ** state.t)) + 1e-8);
+  }
+}
