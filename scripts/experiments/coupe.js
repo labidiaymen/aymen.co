@@ -124,7 +124,9 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
   }
 
   // Built as a drift car: a wider track, wider tyres, and the body set low.
-  const WB_F = 1.28, WB_R = -1.29, TRACK = 0.77, WR = 0.31, TW = 0.125;
+  const WB_F = 1.28, WB_R = -1.29, TRACK = 0.77, WR = 0.323, TW = 0.125;
+  // 19 inch rims: a 0.483 m rim, so a radius of 0.241, under a low-profile tyre.
+  const RR = 0.241;
 
   // The body skin: a rounded section, swept along the length of the car.
   // Its width, roof line and floor line change along the way, the corners
@@ -668,23 +670,26 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
     const spin = new THREE.Group();
     p.group.add(spin);
     const put = (geo, m, x = 0) => { const mesh = add(p, geo, m, x); spin.add(mesh); mesh.rotation.z = Math.PI / 2; return mesh; };
-    const tyre = [[0.19, -TW], [0.27, -TW - 0.004], [0.296, -TW + 0.005], [WR, -TW + 0.04], [WR, TW - 0.04], [0.296, TW - 0.005], [0.27, TW + 0.004], [0.19, TW]].map(([r, y]) => new THREE.Vector2(r, y));
+    const tyre = [[RR - 0.004, -TW], [RR + 0.04, -TW - 0.004], [WR - 0.014, -TW + 0.005], [WR, -TW + 0.035], [WR, TW - 0.035], [WR - 0.014, TW - 0.005], [RR + 0.04, TW + 0.004], [RR - 0.004, TW]].map(([r, y]) => new THREE.Vector2(r, y));
     put(new THREE.LatheGeometry(tyre, 48), mat.rubber);
     // Deep-dish rims: a wide polished lip, and the spokes set far back.
-    const lip = put(new THREE.TorusGeometry(0.194, 0.014, 8, 48), mat.chrome, s * (TW + 0.002));
-    put(new THREE.CylinderGeometry(0.194, 0.194, 0.08, 40, 1, true), mat.chrome, s * (TW - 0.04));
+    const lip = put(new THREE.TorusGeometry(RR - 0.004, 0.012, 8, 56), mat.chrome, s * (TW + 0.002));
+    put(new THREE.CylinderGeometry(RR - 0.004, RR - 0.004, 0.06, 48, 1, true), mat.chrome, s * (TW - 0.04));
     lip.rotation.set(0, Math.PI / 2, 0);
-    put(new THREE.CylinderGeometry(0.2, 0.2, TW * 2 + 0.005, 32, 1, true), mat.dark);
-    put(new THREE.CylinderGeometry(0.185, 0.185, 0.02, 32), mat.bronze, s * (TW - 0.085));
+    put(new THREE.CylinderGeometry(RR, RR, TW * 2 + 0.005, 40, 1, true), mat.dark);
+    put(new THREE.CylinderGeometry(RR - 0.012, RR - 0.012, 0.02, 40), mat.bronze, s * (TW - 0.065));
     for (let k = 0; k < 10; k++) {
       // A mesh of crossed spokes, the rim most cars of this school wore.
       const a = (k / 10) * Math.PI * 2;
-      const sp = add(p, rbox(0.012, 0.36, 0.02, 0.005), mat.bronze, s * (TW - 0.075));
+      const sp = add(p, rbox(0.012, (RR - 0.016) * 2, 0.02, 0.005), mat.bronze, s * (TW - 0.055));
       sp.rotation.x = a + (k % 2 ? 0.35 : -0.35);
       spin.add(sp);
     }
     put(new THREE.CylinderGeometry(0.045, 0.045, 0.23, 16), mat.chrome);
-    const disc = add(p, new THREE.CylinderGeometry(0.15, 0.15, 0.02, 32), mat.metal, -s * 0.06);
+    const disc = add(p, new THREE.CylinderGeometry(0.19, 0.19, 0.022, 40), mat.metal, -s * 0.06);
+    // A bigger rim leaves room for a bigger brake, with its caliper.
+    const cal = add(p, rbox(0.05, 0.12, 0.07, 0.015), mat.strap, -s * 0.04, 0.14, front ? -0.06 : 0.06);
+    cal.rotation.x = front ? 0.5 : -0.5;
     disc.rotation.z = Math.PI / 2;
     wheels.push({ p, spin, front, s, z });
   }
