@@ -1010,6 +1010,46 @@ export function start(host, { onPart, onTelemetry, onMode, onDemo, onRun } = {})
   addEventListener("keyup", (e) => { if (keys[e.code]) input[keys[e.code]] = 0; });
   const lastMark = [null, null];
 
+  // What a driver can know, in metres and degrees: for the model that drives.
+  // Left is the way the car turns on the left key, which raises the heading.
+  const CLIPS = [0.6, 3.6];
+  function sense() {
+    const speed = Math.hypot(S.vx, S.vz);
+    const fx = Math.sin(S.h), fz = Math.cos(S.h);
+    const vLong = S.vx * fx + S.vz * fz, vLat = S.vx * Math.cos(S.h) - S.vz * Math.sin(S.h);
+    const R = WALL - 2.6;
+    // How far the car can go in a direction before it reaches the tyre wall.
+    const toWall = (a) => {
+      const dx = Math.sin(a), dz = Math.cos(a), pd = S.x * dx + S.z * dz;
+      return -pd + Math.sqrt(Math.max(0, pd * pd - (S.x * S.x + S.z * S.z) + R * R));
+    };
+    // Cones still standing within 15 m, less than 35 degrees off the nose.
+    let conesAhead = 0, nearestCone = Infinity;
+    for (const q of cones) {
+      if (q.hit) continue;
+      const dx = q.g.position.x - S.x, dz = q.g.position.z - S.z, d = Math.hypot(dx, dz);
+      if (d > 15 || d < 0.1) continue;
+      const off = Math.abs(Math.atan2(dx * fz - dz * fx, dx * fx + dz * fz));
+      if (off < 0.61) { conesAhead++; nearestCone = Math.min(nearestCone, d); }
+    }
+    const r = Math.hypot(S.x, S.z);
+    const ang = (Math.atan2(S.z, S.x) + Math.PI * 2) % (Math.PI * 2);
+    const onClip = Math.abs(r - 9) < 1.3 && CLIPS.some((c) => ang > c - 0.05 && ang < c + 0.55);
+    return {
+      kmh: Math.round(speed * 3.6),
+      sliding: speed > 3.5 && Math.abs(Math.atan2(vLat, Math.max(Math.abs(vLong), 2))) > 0.14,
+      slideDeg: speed > 2 ? Math.round(Math.abs(Math.atan2(vLat, Math.abs(vLong))) * 57.3) : 0,
+      wallAhead: Math.round(toWall(S.h)),
+      wallLeft: Math.round(toWall(S.h + 0.8)),
+      wallRight: Math.round(toWall(S.h - 0.8)),
+      fromCentre: Math.round(r),
+      edge: Math.round(R - r),
+      conesAhead,
+      nearestCone: Number.isFinite(nearestCone) ? Math.round(nearestCone) : null,
+      onClip,
+    };
+  }
+
   function step(dt) {
     const fx = Math.sin(S.h), fz = Math.cos(S.h), lx = Math.cos(S.h), lz = -Math.sin(S.h);
     const vLong = S.vx * fx + S.vz * fz, vLat = S.vx * lx + S.vz * lz, speed = Math.hypot(S.vx, S.vz);
@@ -1235,5 +1275,6 @@ export function start(host, { onPart, onTelemetry, onMode, onDemo, onRun } = {})
     setEngineOut: (v) => { endDemo(); engineOut = v; },
     setWide: (v) => { endDemo(); wide = v ? 1 : 0; },
     press: (k, v) => { input[k] = v ? 1 : 0; },
+    sense,
   };
 }

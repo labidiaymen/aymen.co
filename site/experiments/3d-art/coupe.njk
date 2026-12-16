@@ -32,6 +32,18 @@ headExtra: '<div class="cp-tabs" role="tablist" aria-label="Mode"> <button class
     <button class="xp-btn" data-lift>Lift the engine out</button>
     <button class="xp-btn" data-wide aria-pressed="false">Wide body</button>
   </div>
+  <div class="cp-row cp-drive" data-drive-row hidden>
+    <div class="cp-who" role="group" aria-label="Driver">
+      <button class="xp-btn" data-who="you" aria-pressed="true">You drive</button>
+      <button class="xp-btn" data-who="model" aria-pressed="false">Model drives</button>
+      <button class="xp-btn" data-who="random" aria-pressed="false">Random</button>
+    </div>
+    <span class="cp-dstatus" data-dstatus role="status"></span>
+  </div>
+  <div class="cp-mind" data-mind hidden>
+    <div><p class="cp-mh">What the model reads, about once a second</p><pre data-mprompt></pre></div>
+    <div><p class="cp-mh">Its chances, and what it picked</p><ul data-modds></ul></div>
+  </div>
   <p class="cp-info" data-info aria-live="polite">Tap a part to name it.</p>
 </div>
 <style>
@@ -64,6 +76,18 @@ headExtra: '<div class="cp-tabs" role="tablist" aria-label="Mode"> <button class
 .cp-info { min-height: 3em; margin: .7rem 0 0; font-size: .95rem; line-height: 1.5; }
 .cp-info b { font-weight: 600; }
 .cp-info span { color: var(--text-muted); }
+.cp-who { display: inline-flex; gap: .35rem; }
+.cp-who [aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.cp-dstatus { color: var(--text-muted); font-size: .85rem; }
+.cp-mind { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1rem; margin: .9rem 0 0; }
+.cp-mh { font-size: .75rem; color: var(--text-muted); margin: 0 0 .35rem; }
+.cp-mind pre { font-family: var(--mono); font-size: .74rem; line-height: 1.5; white-space: pre-wrap; margin: 0; padding: .7rem .8rem; border-radius: 12px; border: 1px solid var(--hairline); background: var(--bg-elevated); min-height: 8rem; }
+.cp-mind ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; }
+.cp-mind li { position: relative; display: flex; justify-content: space-between; font-size: .85rem; padding: .3rem .6rem; border-radius: 8px; border: 1px solid var(--hairline); overflow: hidden; font-variant-numeric: tabular-nums; }
+.cp-mind li::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p, 0%); background: color-mix(in srgb, var(--accent) 24%, transparent); }
+.cp-mind li > * { position: relative; }
+.cp-mind li.picked { border-color: var(--accent); font-weight: 600; }
+@media (max-width: 640px) { .cp-mind { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) { .cp-stage { height: min(56vh, 470px); min-height: 340px; } .cp-pad button { min-width: 3rem; height: 3rem; font-size: .72rem; padding: 0 .5rem; } .cp-pad [data-k="gas"] { height: 3.8rem; } }
 </style>
 <script type="module">
@@ -99,7 +123,8 @@ headExtra: '<div class="cp-tabs" role="tablist" aria-label="Mode"> <button class
       showScore();
     },
     onRun: ({ score, seconds }) => {
-      if (score <= world) return;
+      // The world best is for people. A run by the model or the random driver is not sent.
+      if ((window.__coupeWho || "you") !== "you" || score <= world) return;
       fetch("/api/coupe/best", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ score, seconds }) })
         .then((r) => (r.ok ? r.json() : null)).then((w) => { if (w) { world = w.score; showScore(); } }).catch(() => {});
     },
@@ -110,6 +135,9 @@ headExtra: '<div class="cp-tabs" role="tablist" aria-label="Mode"> <button class
       $("[data-pad]").hidden = !drive;
       const gas = $('[data-k="gas"]'); gas.classList.remove("on"); gas.setAttribute("aria-pressed", "false"); try { cp.press("gas", 0); } catch {}
       $("[data-apart-row]").hidden = drive;
+      $("[data-drive-row]").hidden = !drive;
+      if (!drive) window.__setWho?.("you");
+      else if (window.__setWho) window.__setWho(window.__coupeWho || "you");
       for (const t of document.querySelectorAll("[data-to]")) t.setAttribute("aria-selected", t.dataset.to === m);
       slider.value = 0; toggle.textContent = "Take it apart";
       engineOut = false; engineBtn.textContent = "Lift the engine out";
@@ -165,5 +193,80 @@ headExtra: '<div class="cp-tabs" role="tablist" aria-label="Mode"> <button class
     b.addEventListener("pointercancel", off);
     b.addEventListener("lostpointercapture", off);
   }
+  window.__coupe = cp;
   cp.setMode("apart");
+</script>
+<script type="module">
+  // The model driver. About once a second it reads the car and the lot as
+  // text and picks an action. Between picks, code holds the controls for it.
+  import { probe, dtypeFor, MODELS, loadModel, describe, scoreActions, pickWord, ACTIONS, hold, release } from "/js/experiments/coupe-driver.js";
+  const $ = (s) => document.querySelector(s);
+  const cp = window.__coupe;
+  const KEY = "smollm2-135m", EVERY = 900, TEMPERATURE = 0.7;
+  const status = $("[data-dstatus]"), mind = $("[data-mind]"), promptEl = $("[data-mprompt]"), odds = $("[data-modds]");
+  let gpu = { webgpu: false }, loaded = null, loading = false, loop = 0, current = null;
+  probe().then((g) => { gpu = g; label(); });
+  const modelBtn = $('[data-who="model"]');
+  function label() { modelBtn.textContent = loaded ? "Model drives" : "Model drives (" + MODELS[KEY].mb[dtypeFor(gpu)] + " MB)"; }
+
+  function showOdds(chances, picked) {
+    odds.innerHTML = "";
+    const total = chances ? ACTIONS.reduce((a, k) => a + chances[k], 0) || 1 : 1;
+    for (const k of ACTIONS) {
+      const li = document.createElement("li"), p = chances ? chances[k] / total : 0.25;
+      if (k === picked) li.className = "picked";
+      li.style.setProperty("--p", (p * 100).toFixed(1) + "%");
+      const a = document.createElement("span"); a.textContent = k;
+      const b = document.createElement("span"); b.textContent = Math.round(p * 100) + "%";
+      li.append(a, b); odds.appendChild(li);
+    }
+  }
+
+  async function drive(token, who) {
+    while (token === loop) {
+      const t0 = performance.now();
+      const s = cp.sense();
+      let action, chances = null;
+      const prompt = describe(s);
+      promptEl.textContent = prompt;
+      if (who === "model") {
+        chances = await scoreActions(loaded, prompt);
+        if (token !== loop) return;
+        action = pickWord(chances, ACTIONS, TEMPERATURE);
+        status.textContent = (loaded.device === "webgpu" ? "Graphics card" : "Processor") + ", " + Math.round(performance.now() - t0) + " ms to decide";
+      } else {
+        action = ACTIONS[Math.floor(Math.random() * ACTIONS.length)];
+        status.textContent = "Picking at random, once a second";
+      }
+      showOdds(chances, action);
+      current = { action, at: performance.now() };
+      await new Promise((r) => setTimeout(r, Math.max(0, EVERY - (performance.now() - t0))));
+    }
+  }
+  // Between picks, the controls are held for the action on every tick.
+  setInterval(() => { if (current) hold(cp.press, current.action, cp.sense(), (performance.now() - current.at) / 1000); }, 30);
+
+  async function setWho(who) {
+    loop++; current = null; release(cp.press);
+    window.__coupeWho = who;
+    for (const b of document.querySelectorAll("[data-who]")) b.setAttribute("aria-pressed", String(b.dataset.who === who));
+    $("[data-pad]").hidden = who !== "you" || $("[data-cp]").dataset.mode !== "drift";
+    mind.hidden = who === "you";
+    if (who === "you") { status.textContent = ""; return; }
+    if (who === "model" && !loaded) {
+      if (loading) return;
+      loading = true;
+      const progress = (a, b) => { if (b) status.textContent = "Downloading " + Math.round(a / 1e6) + " of " + Math.round(b / 1e6) + " MB"; };
+      try {
+        try { loaded = await loadModel(KEY, gpu, false, progress); }
+        catch (e) { if (!gpu.webgpu) throw e; loaded = await loadModel(KEY, gpu, true, progress); }
+      } catch (e) { loading = false; status.textContent = "Something failed: " + (e && e.message ? e.message : e); return; }
+      loading = false; label();
+      if (window.__coupeWho !== "model") return;
+    }
+    showOdds(null, null);
+    drive(loop, who);
+  }
+  window.__setWho = setWho;
+  for (const b of document.querySelectorAll("[data-who]")) b.addEventListener("click", () => setWho(b.dataset.who));
 </script>

@@ -11,88 +11,18 @@
 // agent stands, and with memory on, how often it has been down each one.
 // It can only pick an open way: walls are not offered.
 //
-// The models come from the Hugging Face Hub and run with transformers.js,
-// on the graphics card through WebGPU when there is one, else on the
-// processor through WebAssembly. The browser keeps the files after the first
-// download.
+// The model code is in small-model.js, shared with the Coupe driver.
 
-import {
-  AutoTokenizer,
-  AutoModelForCausalLM,
-  env,
-} from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/+esm";
-
-env.allowLocalModels = false;
-env.backends.onnx.wasm.proxy = true;
-
-// Sizes in MB of the file each version downloads, from the Hub listings.
-export const MODELS = {
-  "smollm2-135m": { id: "HuggingFaceTB/SmolLM2-135M-Instruct", name: "SmolLM2 135M", mb: { q4f16: 118, q4: 182, q8: 137 } },
-  "smollm2-360m": { id: "HuggingFaceTB/SmolLM2-360M-Instruct", name: "SmolLM2 360M", mb: { q4f16: 273, q4: 388, q8: 365 } },
-  "qwen2.5-0.5b": { id: "onnx-community/Qwen2.5-0.5B-Instruct", name: "Qwen2.5 0.5B", mb: { q4f16: 483, q4: 786, q8: 512 } },
-};
-
-export async function probe() {
-  const gpu = { webgpu: false, f16: false };
-  if (navigator.gpu) {
-    try {
-      const adapter = await navigator.gpu.requestAdapter();
-      if (adapter) { gpu.webgpu = true; gpu.f16 = adapter.features.has("shader-f16"); }
-    } catch {}
-  }
-  return gpu;
-}
-
-export const dtypeFor = (gpu, forceWasm) => (gpu.webgpu && !forceWasm ? (gpu.f16 ? "q4f16" : "q4") : "q8");
-
-import { MOVES, NAMES } from "./maze-core.js";
+import { NAMES } from "./maze-core.js";
+import { scoreWords } from "./small-model.js";
 export * from "./maze-core.js";
-
-export async function loadModel(key, gpu, forceWasm, onProgress) {
-  const { id } = MODELS[key];
-  const device = gpu.webgpu && !forceWasm ? "webgpu" : "wasm";
-  const dtype = dtypeFor(gpu, forceWasm);
-  const files = {};
-  const progress_callback = (e) => {
-    if (e.status === "progress" && e.total) files[e.file] = [e.loaded, e.total];
-    let a = 0, b = 0;
-    for (const f in files) { a += files[f][0]; b += files[f][1]; }
-    onProgress?.(a, b);
-  };
-  const tokenizer = await AutoTokenizer.from_pretrained(id, { progress_callback });
-  const model = await AutoModelForCausalLM.from_pretrained(id, { device, dtype, progress_callback });
-  // The first token of every spelling of every move, so "Right" and " right" both count.
-  const ids = {};
-  for (const m of NAMES) {
-    ids[m] = new Set();
-    for (const v of [m, m[0].toUpperCase() + m.slice(1), " " + m, " " + m[0].toUpperCase() + m.slice(1)]) ids[m].add(tokenizer.encode(v, { add_special_tokens: false })[0]);
-  }
-  return { key, tokenizer, model, ids, device, dtype };
-}
+export { MODELS, probe, dtypeFor, loadModel } from "./small-model.js";
 
 // The answer is started for the model, so the next word it writes is a move.
 export const ANSWER_START = "I move";
 
-/**
- * Reads the model's chances for the four moves, after the prompt.
- * Returns {up, down, left, right}: each the share of all the model's
- * probability that went to that move.
- */
-export async function scoreMoves(loaded, prompt) {
-  const { tokenizer, model, ids } = loaded;
-  const text = tokenizer.apply_chat_template([{ role: "user", content: prompt }], { add_generation_prompt: true, tokenize: false }) + ANSWER_START;
-  const inputs = tokenizer(text, { add_special_tokens: false });
-  const { logits } = await model(inputs);
-  const [, len, vocab] = logits.dims;
-  const last = logits.data.subarray((len - 1) * vocab, len * vocab);
-  let max = -Infinity;
-  for (let i = 0; i < vocab; i++) if (last[i] > max) max = last[i];
-  let sum = 0;
-  for (let i = 0; i < vocab; i++) sum += Math.exp(last[i] - max);
-  const p = {};
-  for (const m of NAMES) { p[m] = 0; for (const i of ids[m]) p[m] += Math.exp(last[i] - max) / sum; }
-  return p;
-}
+/** The model's chances for the four moves: {up, down, left, right}. */
+export const scoreMoves = (loaded, prompt) => scoreWords(loaded, prompt, NAMES, ANSWER_START);
 
 // ---------------------------------------------------------------- drawing
 
