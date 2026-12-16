@@ -4,7 +4,7 @@
 // glass is a flat top with a rounded edge: the edge bends the light, the top
 // lets it through.
 
-const MAX_SHAPES = 4;
+const MAX_SHAPES = 8;
 
 const VERTEX = /* glsl */ `#version 300 es
 in vec2 aPos;
@@ -172,87 +172,186 @@ export function start(host, { onScene } = {}) {
   // ------------------------------------------------------------ shapes
 
   // Positions are fractions of the stage, sizes are multiples of the scale.
+  // Every shape has a velocity, so it can be thrown, and a stretch that
+  // follows its speed, so it moves like something soft.
+  const make = (kind, fx, fy, w, h, r) => ({ kind, fx, fy, w, h, r, x: 0, y: 0, vx: 0, vy: 0, sx: 1, sy: 1, grow: 1, alive: true });
   const shapes = [
-    { name: "pill", fx: 0.42, fy: 0.5, w: 190, h: 74, r: 74 },
-    { name: "circle", fx: 0.72, fy: 0.42, w: 78, h: 78, r: 78 },
-    { name: "square", fx: 0.2, fy: 0.76, w: 64, h: 64, r: 26 },
+    make("pill", 0.42, 0.5, 190, 74, 74),
+    make("circle", 0.72, 0.42, 78, 78, 78),
+    make("square", 0.2, 0.76, 64, 64, 26),
   ];
+  // A small drop that follows the cursor. It melts into whatever it passes over.
+  const drop = make("drop", 0.5, 0.5, 24, 24, 24);
+  drop.grow = 0;
+  drop.alive = false;
+  const BUBBLES = 4;
   let W = 1, H = 1, scale = 1, dpr = 1;
-  for (const s of shapes) { s.x = 0; s.y = 0; s.placed = false; }
 
-  function layout() {
-    for (const s of shapes) {
-      if (!s.placed || s.userMoved !== true) { s.x = s.fx * W; s.y = s.fy * H; s.placed = true; }
-      s.x = Math.min(W - s.w * scale, Math.max(s.w * scale, s.x));
-      s.y = Math.min(H - s.h * scale, Math.max(s.h * scale, s.y));
-    }
-  }
+  function place() { for (const s of shapes) { s.x = s.fx * W; s.y = s.fy * H; } }
 
   function inside(s, px, py) {
-    const qx = Math.abs(px - s.x) - s.w * scale + s.r * scale;
-    const qy = Math.abs(py - s.y) - s.h * scale + s.r * scale;
+    const qx = Math.abs(px - s.x) - s.w * scale * s.sx + s.r * scale;
+    const qy = Math.abs(py - s.y) - s.h * scale * s.sy + s.r * scale;
     return Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - s.r * scale < 0;
   }
 
   // ------------------------------------------------------------ input
 
-  let dragging = null, grabX = 0, grabY = 0, demo = !reduce, sceneIndex = 0;
+  let dragging = null, grabX = 0, grabY = 0, sceneIndex = 0;
+  // Back to the loop after this long without a touch.
+  const IDLE_MS = 4500;
+  let lastTouch = -Infinity, looping = !reduce;
+  let pointerX = 0, pointerY = 0, pointerIn = false, fineCursor = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  let lastMove = { x: 0, y: 0, t: 0 }, throwVX = 0, throwVY = 0;
   const local = (e) => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+
   canvas.addEventListener("pointerdown", (e) => {
     const [x, y] = local(e);
+    lastTouch = performance.now();
     for (let i = shapes.length - 1; i >= 0; i--) {
-      if (inside(shapes[i], x, y)) {
-        demo = false;
+      if (shapes[i].alive && inside(shapes[i], x, y)) {
         dragging = shapes[i];
         grabX = x - dragging.x;
         grabY = y - dragging.y;
+        throwVX = throwVY = 0;
+        lastMove = { x, y, t: performance.now() };
         canvas.setPointerCapture(e.pointerId);
         return;
       }
     }
+    // A tap on empty space drops a new bubble there. The oldest one leaves.
+    const bubbles = shapes.filter((s) => s.kind === "bubble");
+    if (bubbles.length >= BUBBLES) shapes.splice(shapes.indexOf(bubbles[0]), 1);
+    const r = 44 + Math.random() * 26;
+    const b = make("bubble", 0, 0, r, r, r);
+    b.x = x; b.y = y; b.grow = 0;
+    shapes.push(b);
   });
   canvas.addEventListener("pointermove", (e) => {
     const [x, y] = local(e);
+    pointerX = x; pointerY = y; pointerIn = e.pointerType === "mouse";
     canvas.style.cursor = dragging ? "grabbing" : shapes.some((s) => inside(s, x, y)) ? "grab" : "default";
     if (!dragging) return;
-    dragging.x = x - grabX;
-    dragging.y = y - grabY;
-    dragging.userMoved = true;
+    lastTouch = performance.now();
+    const now = performance.now(), dt = Math.max(1, now - lastMove.t) / 1000;
+    throwVX = THREE_LERP(throwVX, (x - lastMove.x) / dt, 0.5);
+    throwVY = THREE_LERP(throwVY, (y - lastMove.y) / dt, 0.5);
+    lastMove = { x, y, t: now };
   });
-  const release = () => { dragging = null; };
+  canvas.addEventListener("pointerleave", () => { pointerIn = false; });
+  const release = () => {
+    if (dragging && performance.now() - lastMove.t < 80) {
+      // Let go while moving and it keeps going.
+      dragging.vx = Math.max(-2600, Math.min(2600, throwVX));
+      dragging.vy = Math.max(-2600, Math.min(2600, throwVY));
+    }
+    dragging = null;
+  };
   canvas.addEventListener("pointerup", release);
   canvas.addEventListener("pointercancel", release);
   for (const type of ["selectstart", "dblclick", "contextmenu"]) host.addEventListener(type, (e) => e.preventDefault());
+  function THREE_LERP(a, b, k) { return a + (b - a) * k; }
 
-  // ------------------------------------------------------------ loop
+  // ------------------------------------------------------------ motion
 
-  // Until someone touches it, the circle drifts into the pill and back out,
-  // and the square floats, so the melting shows on its own.
+  // The loop: the circle drifts into the pill and back out, and the square
+  // floats, so the melting shows on its own. It runs whenever nobody has
+  // touched the glass for a few seconds. It moves targets, and springs pull
+  // the shapes toward them, so it picks up from wherever they were left.
   function choreograph(t) {
     const [pill, circle, square] = shapes;
     const k = 0.5 - 0.5 * Math.cos(t * 0.55);
-    pill.x = pill.fx * W;
-    pill.y = pill.fy * H;
+    pill.tx = pill.fx * W;
+    pill.ty = pill.fy * H;
     const bx = circle.fx * W, by = circle.fy * H;
-    const dx = bx - pill.x, dy = by - pill.y, len = Math.hypot(dx, dy) || 1;
+    const dx = bx - pill.tx, dy = by - pill.ty, len = Math.hypot(dx, dy) || 1;
     const reach = (Math.abs(dx / len) * pill.w + Math.abs(dy / len) * pill.h + circle.w * 0.82) * scale;
-    const tx = pill.x + (dx / len) * reach, ty = pill.y + (dy / len) * reach;
-    circle.x = bx + (tx - bx) * k;
-    circle.y = by + (ty - by) * k;
-    square.x = square.fx * W + Math.sin(t * 0.4) * 24 * scale;
-    square.y = square.fy * H + Math.cos(t * 0.33) * 14 * scale;
+    const tx = pill.tx + (dx / len) * reach, ty = pill.ty + (dy / len) * reach;
+    circle.tx = bx + (tx - bx) * k;
+    circle.ty = by + (ty - by) * k;
+    square.tx = square.fx * W + Math.sin(t * 0.4) * 24 * scale;
+    square.ty = square.fy * H + Math.cos(t * 0.33) * 14 * scale;
+  }
+
+  function move(s, dt, t) {
+    if (s === dragging) {
+      // The held shape follows the finger on a stiff spring, so it lags a touch.
+      const tx = pointerX - grabX, ty = pointerY - grabY;
+      s.vx = (tx - s.x) * 22;
+      s.vy = (ty - s.y) * 22;
+    } else {
+      const drag = Math.pow(0.18, dt);
+      s.vx *= drag;
+      s.vy *= drag;
+      // Bubbles rise slowly, the rest drift a little.
+      if (s.kind === "bubble") s.vy -= 30 * dt;
+      s.vx += Math.sin(t * 0.5 + s.w) * 4 * dt;
+      s.vy += Math.cos(t * 0.43 + s.h) * 4 * dt;
+      if (looping && s.tx !== undefined) {
+        s.vx += ((s.tx - s.x) * 10 - s.vx * 3) * dt;
+        s.vy += ((s.ty - s.y) * 10 - s.vy * 3) * dt;
+      }
+    }
+    s.x += s.vx * dt;
+    s.y += s.vy * dt;
+    // Bounce off the edges. A hard hit squashes the shape for a moment.
+    const hw = s.w * scale * s.sx, hh = s.h * scale * s.sy;
+    if (s.x < hw) { s.x = hw; if (s.vx < 0) { s.vx *= -0.62; s.sx = 0.82; s.sy = 1.12; } }
+    if (s.x > W - hw) { s.x = W - hw; if (s.vx > 0) { s.vx *= -0.62; s.sx = 0.82; s.sy = 1.12; } }
+    if (s.y < hh) { s.y = hh; if (s.vy < 0) { s.vy *= -0.62; s.sy = 0.82; s.sx = 1.12; } }
+    if (s.y > H - hh) { s.y = H - hh; if (s.vy > 0) { s.vy *= -0.62; s.sy = 0.82; s.sx = 1.12; } }
+    // Stretch along the direction of travel, then settle back.
+    const speed = Math.hypot(s.vx, s.vy);
+    const st = Math.min(0.28, speed / 4000);
+    const ax = speed ? Math.abs(s.vx) / speed : 0, ay = speed ? Math.abs(s.vy) / speed : 0;
+    const wantX = 1 + st * ax - st * 0.55 * ay, wantY = 1 + st * ay - st * 0.55 * ax;
+    const k = 1 - Math.pow(0.002, dt);
+    s.sx += (wantX - s.sx) * k;
+    s.sy += (wantY - s.sy) * k;
+    s.grow += (1 - s.grow) * (1 - Math.pow(0.001, dt));
+  }
+
+  // Shapes that nearly touch pull together a little, like drops of water.
+  function attract(dt) {
+    const list = shapes.filter((s) => s.kind !== "drop");
+    for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+      const a = list[i], b = list[j];
+      const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1;
+      const reach = (Math.min(a.w, a.h) + Math.min(b.w, b.h)) * scale * 1.25;
+      if (d > reach) continue;
+      const f = (1 - d / reach) * 60 * dt;
+      if (a !== dragging) { a.vx += (dx / d) * f; a.vy += (dy / d) * f; }
+      if (b !== dragging) { b.vx -= (dx / d) * f; b.vy -= (dy / d) * f; }
+    }
   }
 
   const box = new Float32Array(MAX_SHAPES * 4);
   const round = new Float32Array(MAX_SHAPES);
   const start = performance.now();
+  let last = start;
   function frame() {
-    const t = (performance.now() - start) / 1000;
-    if (demo) choreograph(t);
+    const now = performance.now();
+    const t = (now - start) / 1000;
+    const dt = Math.min(0.033, (now - last) / 1000);
+    last = now;
+    looping = !reduce && !dragging && now - lastTouch > IDLE_MS;
+    choreograph(t);
+    for (const s of shapes) move(s, dt, t);
+    if (!looping) attract(dt);
+    // The cursor drop.
+    const showDrop = fineCursor && pointerIn && !dragging && !reduce;
+    drop.x += (pointerX - drop.x) * (1 - Math.pow(0.0005, dt));
+    drop.y += (pointerY - drop.y) * (1 - Math.pow(0.0005, dt));
+    drop.grow += ((showDrop ? 1 : 0) - drop.grow) * (1 - Math.pow(0.002, dt));
+
     box.fill(0);
-    shapes.forEach((s, i) => {
-      box.set([s.x * dpr, s.y * dpr, s.w * scale * dpr, s.h * scale * dpr], i * 4);
-      round[i] = s.r * scale * dpr;
+    round.fill(0);
+    const all = [...shapes, drop];
+    all.forEach((s, i) => {
+      if (i >= MAX_SHAPES || s.grow < 0.02) return;
+      const g = s.grow;
+      box.set([s.x * dpr, s.y * dpr, s.w * scale * s.sx * g * dpr, s.h * scale * s.sy * g * dpr], i * 4);
+      round[i] = s.r * scale * Math.min(s.sx, s.sy) * g * dpr;
     });
     gl.uniform2f(uniforms.res, canvas.width, canvas.height);
     gl.uniform1f(uniforms.time, reduce ? 0 : t);
@@ -266,6 +365,8 @@ export function start(host, { onScene } = {}) {
   }
 
   function resize() {
+    const first = W === 1;
+    const oldW = W, oldH = H;
     W = host.clientWidth;
     H = host.clientHeight;
     if (!W || !H) return;
@@ -284,7 +385,8 @@ export function start(host, { onScene } = {}) {
       Object.assign(shapes[2], { fx: 0.74, fy: 0.84 });
       scale = Math.min(W / 460, 1);
     }
-    layout();
+    if (first) { place(); choreograph(0); for (const sh of shapes) if (sh.tx !== undefined) { sh.x = sh.tx; sh.y = sh.ty; } }
+    else for (const s of shapes) { s.x *= W / oldW; s.y *= H / oldH; }
   }
   new ResizeObserver(resize).observe(host);
   resize();
@@ -298,5 +400,7 @@ export function start(host, { onScene } = {}) {
       sceneIndex = i;
       onScene?.(name);
     },
+    // For checks: throw a shape as if flicked.
+    fling(i, vx, vy) { lastTouch = performance.now(); shapes[i].vx = vx; shapes[i].vy = vy; },
   };
 }
