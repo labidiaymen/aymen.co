@@ -48,7 +48,7 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
 
   const std = (color, roughness = 0.6, metalness = 0) => new THREE.MeshStandardMaterial({ color, roughness, metalness });
   const mat = {
-    paint: new THREE.MeshPhysicalMaterial({ color: "#2f3439", metalness: 0.3, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.05 }),
+    paint: new THREE.MeshPhysicalMaterial({ color: "#1f4e8c", metalness: 0.35, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.05 }),
     rim: std("#f2f2ee", 0.35, 0.15),
     trim: std("#1a1b1d", 0.55),
     rubber: std("#141414", 0.92),
@@ -749,8 +749,8 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
     G(new THREE.CylinderGeometry(0.06, 0.06, 0.02, 16), mat.dark, 0, 0.17, 0.3, jack);
     beam({ group: jack, meshes: [] }, [0, 0.15, -0.3], [0, 0.85, -0.85], 0.015, mat.chrome);
     // An oil drum.
-    G(new THREE.CylinderGeometry(0.29, 0.29, 0.88, 32), std("#2f5d9b", 0.45, 0.4), -3.3, 0.44, 1.9);
-    for (const y of [0.3, 0.6]) G(new THREE.TorusGeometry(0.292, 0.012, 6, 32), std("#2f5d9b", 0.45, 0.4), -3.3, y, 1.9).rotation.x = Math.PI / 2;
+    G(new THREE.CylinderGeometry(0.29, 0.29, 0.88, 32), std("#3f7a4a", 0.45, 0.4), -3.3, 0.44, 1.9);
+    for (const y of [0.3, 0.6]) G(new THREE.TorusGeometry(0.292, 0.012, 6, 32), std("#3f7a4a", 0.45, 0.4), -3.3, y, 1.9).rotation.x = Math.PI / 2;
   }
   // An engine crane that rolls in when the engine comes out, with a chain
   // from the end of its boom down to the engine.
