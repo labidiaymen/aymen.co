@@ -102,6 +102,29 @@ export function start(host, { onPart, onTelemetry, onMode, onDemo } = {}) {
     return mesh;
   }
   const rbox = (w, h, d, r = 0.03) => new RoundedBoxGeometry(w, h, d, 3, r);
+  // A number plate in the Tunisian style: white characters on black, a
+  // number on each side and the word Tunis in Arabic in the middle. The
+  // numbers are made up.
+  mat.plate = std("#111214", 0.45);
+  mat.plateFace = new THREE.MeshStandardMaterial({ map: (() => {
+    const cv = document.createElement("canvas");
+    cv.width = 1024; cv.height = 224;
+    const x = cv.getContext("2d");
+    x.direction = "ltr";
+    x.fillStyle = "#111214"; x.fillRect(0, 0, cv.width, cv.height);
+    x.strokeStyle = "#e9e9e4"; x.lineWidth = 8; x.strokeRect(14, 14, cv.width - 28, cv.height - 28);
+    x.fillStyle = "#f1f1ec"; x.textBaseline = "middle"; x.textAlign = "center";
+    x.font = "600 150px system-ui, sans-serif";
+    x.fillText("142", 205, 118);
+    x.fillText("8137", 820, 118);
+    x.font = "600 120px 'Noto Naskh Arabic', 'Geeza Pro', 'Arial', sans-serif";
+    x.fillText("تونس", 512, 112);
+    const t = new THREE.CanvasTexture(cv);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 8;
+    return t;
+  })(), roughness: 0.4 });
+  const plateFace = () => new THREE.PlaneGeometry(0.47, 0.095);
   function beam(p, a, b, r, m, seg = 14) {
     const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b);
     const len = A.distanceTo(B);
@@ -255,7 +278,8 @@ export function start(host, { onPart, onTelemetry, onMode, onDemo } = {}) {
     add(shell, rbox(0.02, 0.03, 0.07, 0.01), mat.amber, sx * 0.83, 0.72, 1.86);
     add(shell, rbox(0.04, 0.06, 2.0, 0.02), mat.trim, sx * 0.8, 0.31, -0.01);
   }
-  add(shell, rbox(0.5, 0.11, 0.012, 0.01), std("#ecebe6", 0.4), 0, 0.6, -2.15);
+  add(shell, rbox(0.5, 0.11, 0.012, 0.01), mat.plate, 0, 0.6, -2.15);
+  add(shell, plateFace(), mat.plateFace, 0, 0.6, -2.157).rotation.y = Math.PI;
   // A splitter under the nose.
   add(shell, rbox(1.72, 0.022, 0.16, 0.008), mat.trim, 0, 0.245, 2.17);
   // Rear: a band of tail lamps.
@@ -314,7 +338,8 @@ export function start(host, { onPart, onTelemetry, onMode, onDemo } = {}) {
     add(b, rbox(1.7, 0.16, 0.16, 0.05), mat.trim, 0, 0.42, z);
     add(b, rbox(1.66, 0.03, 0.1, 0.012), mat.chrome, 0, 0.51, z);
     if (z > 0) {
-      add(b, rbox(0.5, 0.11, 0.012, 0.01), std("#ecebe6", 0.4), 0, 0.41, z + 0.085);
+      add(b, rbox(0.5, 0.11, 0.012, 0.01), mat.plate, 0, 0.41, z + 0.085);
+      add(b, plateFace(), mat.plateFace, 0, 0.41, z + 0.092);
       add(b, rbox(0.05, 0.012, 0.12, 0.004), mat.strap, -0.62, 0.36, z + 0.1);
     }
   }
@@ -1061,12 +1086,12 @@ export function start(host, { onPart, onTelemetry, onMode, onDemo } = {}) {
       }
     }
     if (mode === "apart" && demo) {
-      // A cycle of twenty seconds: rest, lift the engine out and put it back,
+      // A cycle of twenty-eight seconds: rest, lift the engine out and put it back,
       // then take the car apart and put it back together.
-      demoT = (demoT + dt) % 20;
+      demoT = (demoT + dt) % 28;
       const t = demoT, sm = (v) => v * v * (3 - 2 * v);
-      engineOut = t > 2 && t < 7.5 ? 1 : 0;
-      explode = 0.7 * (t < 11 ? 0 : t < 12.8 ? sm((t - 11) / 1.8) : t < 14.8 ? 1 : t < 16.6 ? 1 - sm((t - 14.8) / 1.8) : 0);
+      engineOut = t > 2 && t < 11 ? 1 : 0;
+      explode = 0.7 * (t < 18 ? 0 : t < 20 ? sm((t - 18) / 2) : t < 22.5 ? 1 : t < 24.5 ? 1 - sm((t - 22.5) / 2) : 0);
       onDemo?.(explode, engineOut);
     }
     if (mode === "apart") {
@@ -1078,7 +1103,7 @@ export function start(host, { onPart, onTelemetry, onMode, onDemo } = {}) {
       }
       // Lifting the engine out: the hood opens, the engine rises clear of
       // the bay and moves forward, then its own parts spread apart.
-      eK += (engineOut - eK) * Math.min(1, dt * 2.2);
+      eK += (engineOut - eK) * Math.min(1, dt * 0.9);
       const sm = (v) => { v = THREE.MathUtils.clamp(v, 0, 1); return v * v * (3 - 2 * v); };
       const k0 = sm(eK * 3), k1 = sm(eK * 2 - 0.15), k2 = sm(eK * 2 - 1);
       hood.pivot.rotation.x = -1.2 * k0;
