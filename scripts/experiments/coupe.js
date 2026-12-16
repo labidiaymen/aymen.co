@@ -1111,7 +1111,7 @@ export function start(host, { onPart, onTelemetry, onMode, onDemo, onRun } = {})
   const look = new THREE.Vector3();
   let last = performance.now(), tele = 0, run = 0, runTime = 0, best = 0, quiet = 0, crashed = false;
   try { best = +localStorage.getItem("coupe-best") || 0; } catch {}
-  let wide = 0, wK = 0;
+  let wide = 0, wK = 0, autopilot = null;
   const WIDE = 0.13;
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000);
@@ -1165,6 +1165,9 @@ export function start(host, { onPart, onTelemetry, onMode, onDemo, onRun } = {})
       controls.update();
     } else {
       let r = { slide: false, speed: 0, angle: 0 };
+      // A driver that decides on every frame, like the learned one, sets
+      // the keys here, just before the physics runs.
+      if (autopilot) autopilot(S, input);
       for (let i = 0; i < 4; i++) r = step(dt / 4);
       car.position.set(S.x, 0, S.z);
       car.rotation.y = S.h;
@@ -1278,6 +1281,7 @@ export function start(host, { onPart, onTelemetry, onMode, onDemo, onRun } = {})
     setEngineOut: (v) => { endDemo(); engineOut = v; },
     setWide: (v) => { endDemo(); wide = v ? 1 : 0; },
     press: (k, v) => { input[k] = v ? 1 : 0; },
+    setAutopilot: (fn) => { autopilot = fn; if (!fn) for (const k in input) input[k] = 0; },
     sense,
   };
 }

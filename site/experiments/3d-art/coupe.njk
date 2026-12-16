@@ -37,6 +37,7 @@ headExtra: '<div class="cp-tabs" role="tablist" aria-label="Mode"> <button class
       <button class="xp-btn" data-who="you" aria-pressed="true">You drive</button>
       <button class="xp-btn" data-who="model" aria-pressed="false">Model drives</button>
       <button class="xp-btn" data-who="random" aria-pressed="false">Random</button>
+      <button class="xp-btn" data-who="learned" aria-pressed="false">Learned driver</button>
     </div>
     <span class="cp-dstatus" data-dstatus role="status"></span>
   </div>
@@ -200,6 +201,7 @@ headExtra: '<div class="cp-tabs" role="tablist" aria-label="Mode"> <button class
   // The model driver. About once a second it reads the car and the lot as
   // text and picks an action. Between picks, code holds the controls for it.
   import { probe, dtypeFor, MODELS, loadModel, describe, scoreActions, pickWord, ACTIONS, hold, release } from "/js/experiments/coupe-driver.js";
+  import { learnedDriver, WEIGHT_COUNT } from "/js/experiments/coupe-learner.js";
   const $ = (s) => document.querySelector(s);
   const cp = window.__coupe;
   const KEY = "smollm2-135m", EVERY = 900, TEMPERATURE = 0.7;
@@ -247,12 +249,17 @@ headExtra: '<div class="cp-tabs" role="tablist" aria-label="Mode"> <button class
   setInterval(() => { if (current) hold(cp.press, current.action, cp.sense(), (performance.now() - current.at) / 1000); }, 30);
 
   async function setWho(who) {
-    loop++; current = null; release(cp.press);
+    loop++; current = null; release(cp.press); cp.setAutopilot(null);
     window.__coupeWho = who;
     for (const b of document.querySelectorAll("[data-who]")) b.setAttribute("aria-pressed", String(b.dataset.who === who));
     $("[data-pad]").hidden = who !== "you" || $("[data-cp]").dataset.mode !== "drift";
-    mind.hidden = who === "you";
+    mind.hidden = who === "you" || who === "learned";
     if (who === "you") { status.textContent = ""; return; }
+    if (who === "learned") {
+      cp.setAutopilot(learnedDriver);
+      status.textContent = "A small neural network of " + WEIGHT_COUNT + " numbers, trained by evolution. It decides on every frame.";
+      return;
+    }
     if (who === "model" && !loaded) {
       if (loading) return;
       loading = true;
