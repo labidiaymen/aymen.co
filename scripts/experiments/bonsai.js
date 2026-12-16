@@ -32,6 +32,8 @@ const SEASONS = {
   winter: { leaves: ["#e8eef3", "#ffffff", "#c9d5de"], key: "#dde8ff", rim: "#8db3ff", sky: ["#222b33", "#090c0f"], fall: ["#ffffff"] },
 };
 
+// How fast the tips grow. At this speed a tree takes about three seconds.
+const GROW_SPEED = 2.1;
 const SOIL_Y = 0.47;
 const TABLE_Y = 0.12;
 const ROOT = new THREE.Vector3(-0.16, SOIL_Y - 0.02, 0);
@@ -57,13 +59,13 @@ gl_Position = projectionMatrix * mvPosition;`;
 // A ring opens when the tip reaches it, then the branch keeps thickening.
 const WOOD_GROWTH = /* glsl */ `
 float age = uGrow - aArrival;
-float open = clamp(age / 0.45, 0.0, 1.0);
-float thick = mix(0.45, 1.0, clamp(age / 3.0, 0.0, 1.0));
+float open = clamp(age / 0.25, 0.0, 1.0);
+float thick = mix(0.45, 1.0, clamp(age / 1.6, 0.0, 1.0));
 vec3 transformed = aCenter + (position - aCenter) * open * thick;`;
 
 // A leaf pops open with a small overshoot.
 const LEAF_GROWTH = /* glsl */ `
-float s = clamp((uGrow - aArrival) / 0.5, 0.0, 1.0);
+float s = clamp((uGrow - aArrival) / 0.3, 0.0, 1.0);
 float x = s - 1.0;
 float pop = 1.0 + 2.70158 * x * x * x + 1.70158 * x * x;
 vec3 transformed = position * pop;`;
@@ -259,7 +261,7 @@ export function start(host, { onTree } = {}) {
     const tube = (points, r0, r1, start, speed, options = {}) => {
       const curve = new THREE.CatmullRomCurve3(points, false, "centripetal");
       const length = curve.getLength();
-      const t = { curve, length, r0, r1, start, duration: length / speed, ...options };
+      const t = { curve, length, r0, r1, start, duration: length / (speed * GROW_SPEED), ...options };
       tubes.push(t);
       return t;
     };
@@ -433,8 +435,8 @@ export function start(host, { onTree } = {}) {
         s.setScalar(0.75 + scatter() * 0.6);
         m4.compose(p, q.setFromEuler(e), s);
         leaves.setMatrixAt(n, m4);
-        arrivals[n] = pad.start + 0.15 + depth * 0.55 + scatter() * 0.35;
-        growEnd = Math.max(growEnd, arrivals[n] + 0.5);
+        arrivals[n] = pad.start + 0.08 + depth * 0.28 + scatter() * 0.18;
+        growEnd = Math.max(growEnd, arrivals[n] + 0.3);
         outward[n * 3] = d.x; outward[n * 3 + 1] = d.y * 2.2; outward[n * 3 + 2] = d.z;
         leafTone[n] = Math.floor(scatter() * 3);
         // Leaves inside and underneath the clump sit in shade.
@@ -534,7 +536,7 @@ export function start(host, { onTree } = {}) {
   let intro = !reduce;
   let demo = !reduce;
   // Once grown, a tree stays this many seconds before the next one starts.
-  const DEMO_HOLD = 7;
+  const DEMO_HOLD = 5;
 
   function endDemo() {
     demo = false;
@@ -565,7 +567,7 @@ export function start(host, { onTree } = {}) {
     if (demo && uniforms.uGrow.value > growEnd + DEMO_HOLD) grow();
     // On first load the camera starts low by the pot and pulls back as the tree grows.
     if (intro) {
-      const k = ease(Math.min(1, uniforms.uGrow.value / Math.max(4, growEnd)));
+      const k = ease(Math.min(1, uniforms.uGrow.value / Math.max(2.5, growEnd)));
       camera.position.lerpVectors(viewNear.position, viewFar.position, k);
       controls.target.lerpVectors(viewNear.target, viewFar.target, k);
       if (k >= 1) { intro = false; controls.autoRotate = true; }
@@ -612,6 +614,6 @@ export function start(host, { onTree } = {}) {
       for (const f of fallers) if (!f.alive) f.wait = Math.random() * 2;
     },
   };
-  if (debug) window.__bz = { api, camera, renderer, controls, uniforms, step: frame, get pads() { return pads; } };
+  if (debug) window.__bz = { api, camera, renderer, controls, uniforms, step: frame, get pads() { return pads; }, get growEnd() { return growEnd; } };
   return api;
 }
