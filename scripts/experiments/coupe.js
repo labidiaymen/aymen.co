@@ -63,6 +63,10 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
     seat: std("#2a2725", 0.85),
     copper: std("#a8693e", 0.45, 0.7),
     spring: std("#c9a227", 0.4, 0.5),
+    bronze: std("#a8814a", 0.28, 0.9),
+    cage: std("#dcdcdc", 0.35, 0.6),
+    stripe: std("#f1efe8", 0.4),
+    strap: std("#c8202a", 0.7),
   };
 
   // ------------------------------------------------------------ the car
@@ -71,6 +75,7 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
   const car = new THREE.Group();
   const sprung = new THREE.Group();
   car.add(sprung);
+  sprung.position.y = -0.05;
   scene.add(car);
 
   const parts = [];
@@ -118,7 +123,8 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
     return geo;
   }
 
-  const WB_F = 1.28, WB_R = -1.29, TRACK = 0.71, WR = 0.31;
+  // Built as a drift car: a wider track, wider tyres, and the body set low.
+  const WB_F = 1.28, WB_R = -1.29, TRACK = 0.77, WR = 0.31, TW = 0.125;
 
   // The shell: one long box with a flat belt line and arches cut for the wheels.
   const shell = part("Body shell", "The welded steel shell. Everything else bolts to it.", [0, 1.7, 0]);
@@ -139,8 +145,10 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
   for (let i = 0; i < 4; i++) add(shell, rbox(0.42, 0.014, 0.02, 0.006), mat.chrome, 0, 0.55 + i * 0.045, 2.165);
   // Lips round the wheel arches, an air dam and side repeaters.
   for (const z of [WB_F, WB_R]) for (const sx of [1, -1]) {
-    const lip = add(shell, new THREE.TorusGeometry(0.455, 0.022, 8, 40, Math.PI), mat.paint, sx * 0.815, 0.31, z);
+    // Flares bolted over the arches to cover the wider wheels.
+    const lip = add(shell, new THREE.TorusGeometry(0.47, 0.055, 10, 40, Math.PI), mat.paint, sx * 0.83, 0.31, z);
     lip.rotation.y = Math.PI / 2;
+    lip.scale.set(1, 1, 1.6);
   }
   add(shell, rbox(1.56, 0.09, 0.1, 0.03), mat.trim, 0, 0.29, 2.08);
   add(shell, rbox(1.5, 0.08, 0.08, 0.03), mat.trim, 0, 0.32, -2.08);
@@ -149,6 +157,12 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
     add(shell, rbox(0.04, 0.06, 2.0, 0.02), mat.trim, sx * 0.8, 0.31, -0.01);
   }
   add(shell, rbox(0.5, 0.11, 0.012, 0.01), std("#ecebe6", 0.4), 0, 0.6, -2.15);
+  // A splitter under the nose, and a stripe down each side.
+  add(shell, rbox(1.72, 0.022, 0.16, 0.008), mat.trim, 0, 0.245, 2.17);
+  for (const sx of [1, -1]) {
+    add(shell, rbox(0.006, 0.05, 2.9, 0.003), mat.stripe, sx * 0.823, 0.5, 0.05);
+    add(shell, rbox(0.006, 0.018, 2.9, 0.003), mat.stripe, sx * 0.823, 0.455, 0.05);
+  }
   // Rear: a band of tail lamps.
   for (const s of [1, -1]) {
     add(shell, rbox(0.46, 0.15, 0.04, 0.015), mat.tail, s * 0.5, 0.79, -2.135);
@@ -191,6 +205,7 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
   }
   const trunk = part("Trunk lid", "The lid over the boot at the back.", [0, 2.2, -1.3]);
   add(trunk, rbox(1.5, 0.035, 0.9, 0.016), mat.paint, 0, 0.985, -1.6);
+  { const tail = add(trunk, rbox(1.5, 0.05, 0.16, 0.02), mat.paint, 0, 1.02, -2.02); tail.rotation.x = 0.32; }
 
   for (const s of [1, -1]) {
     const d = part(s > 0 ? "Left door" : "Right door", "A long door, as two-door cars have, so the back seats can be reached.", [s * 1.5, 1.6, 0.1]);
@@ -203,7 +218,10 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
     const b = part(name, "A steel bar with a rubber face, mounted on its own brackets.", [0, 0.2, Math.sign(z) * 1.4]);
     add(b, rbox(1.7, 0.16, 0.16, 0.05), mat.trim, 0, 0.42, z);
     add(b, rbox(1.66, 0.03, 0.1, 0.012), mat.chrome, 0, 0.51, z);
-    if (z > 0) add(b, rbox(0.5, 0.11, 0.012, 0.01), std("#ecebe6", 0.4), 0, 0.41, z + 0.085);
+    if (z > 0) {
+      add(b, rbox(0.5, 0.11, 0.012, 0.01), std("#ecebe6", 0.4), 0, 0.41, z + 0.085);
+      add(b, rbox(0.05, 0.012, 0.12, 0.004), mat.strap, -0.62, 0.36, z + 0.1);
+    }
   }
 
   const floor = part("Floor pan", "The floor of the shell, with a tunnel down the middle for the driveshaft.", [0, -0.2, 0]);
@@ -365,7 +383,7 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
   const exhaust = part("Exhaust", "The pipe from the manifold runs under the floor to a silencer at the back.", [-1.5, 0.1, 0]);
   tube(exhaust, [[-0.24, 0.32, 0.92], [-0.24, 0.24, 0.6], [-0.26, 0.24, -0.3], [-0.3, 0.26, -0.9], [-0.42, 0.3, -1.55], [-0.45, 0.3, -1.75]], 0.032, mat.metal);
   add(exhaust, rbox(0.3, 0.17, 0.5, 0.07), mat.metal, -0.45, 0.31, -1.95);
-  beam(exhaust, [-0.5, 0.29, -2.15], [-0.52, 0.28, -2.33], 0.035, mat.chrome);
+  beam(exhaust, [-0.5, 0.29, -2.15], [-0.52, 0.28, -2.34], 0.05, mat.chrome);
 
   const gearbox = part("Gearbox", "Five gears, bolted to the back of the engine.", [0, 0.7, 0.6]);
   {
@@ -405,14 +423,27 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
   const seats = part("Seats", "Two buckets in front and a bench behind them.", [0, 1.1, -0.1]);
   for (const s of [1, -1]) {
     add(seats, rbox(0.46, 0.12, 0.5, 0.05), mat.seat, s * 0.36, 0.45, -0.1);
-    const back = add(seats, rbox(0.46, 0.62, 0.12, 0.05), mat.seat, s * 0.36, 0.77, -0.38);
-    back.rotation.x = -0.18;
-    add(seats, rbox(0.26, 0.14, 0.09, 0.04), mat.seat, s * 0.36, 1.13, -0.46);
+    // Racing buckets: a tall back with bolsters, and a slot for the harness.
+    const back = add(seats, rbox(0.46, 0.78, 0.1, 0.05), mat.seat, s * 0.36, 0.84, -0.4);
+    back.rotation.x = -0.14;
+    for (const b of [-1, 1]) { const w = add(seats, rbox(0.06, 0.6, 0.2, 0.03), mat.seat, s * 0.36 + b * 0.21, 0.8, -0.32); w.rotation.x = -0.14; }
+    for (const b of [-1, 1]) add(seats, rbox(0.05, 0.6, 0.012, 0.004), mat.strap, s * 0.36 + b * 0.09, 0.85, -0.335).rotation.x = -0.14;
   }
   add(seats, rbox(1.26, 0.14, 0.5, 0.05), mat.seat, 0, 0.47, -0.92);
   const bench = add(seats, rbox(1.26, 0.52, 0.12, 0.05), mat.seat, 0, 0.74, -1.16);
   bench.rotation.x = -0.25;
 
+  // A roll cage: a hoop behind the front seats, with bars back to the rear.
+  const cage = part("Roll cage", "Steel tubes inside the shell. They stiffen the body and protect the driver if the car rolls.", [0, 1.85, -0.2]);
+  for (const s of [1, -1]) {
+    beam(cage, [s * 0.64, 0.32, -0.5], [s * 0.6, 1.28, -0.5], 0.022, mat.cage);
+    beam(cage, [s * 0.6, 1.28, -0.5], [s * 0.6, 1.3, 0.2], 0.02, mat.cage);
+    beam(cage, [s * 0.6, 1.3, 0.2], [s * 0.66, 0.9, 0.9], 0.02, mat.cage);
+    beam(cage, [s * 0.6, 1.26, -0.52], [s * 0.55, 0.5, -1.55], 0.02, mat.cage);
+  }
+  beam(cage, [-0.6, 1.28, -0.5], [0.6, 1.28, -0.5], 0.022, mat.cage);
+  beam(cage, [-0.62, 0.35, -0.5], [0.6, 1.26, -0.5], 0.018, mat.cage);
+  beam(cage, [-0.6, 1.3, 0.2], [0.6, 1.3, 0.2], 0.02, mat.cage);
   const dash = part("Dashboard", "The dash, the dials and the steering wheel, on the left.", [0, 1.4, 0.6]);
   add(dash, rbox(1.42, 0.2, 0.34, 0.06), mat.trim, 0, 0.86, 0.72);
   {
@@ -431,19 +462,23 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
     const name = (front ? "Front " : "Rear ") + (s > 0 ? "left" : "right") + " wheel";
     const p = part(name, front ? "A front wheel: it steers, and a disc brake sits behind the rim." : "A back wheel: the engine drives these two.", [s * 1.1, 0.1, Math.sign(z) * 0.3], car);
     p.group.position.set(s * TRACK, WR, z);
+    // Negative camber: the tops of the wheels lean in, as drift cars set them.
+    p.group.rotation.z = s * (front ? -0.06 : -0.035);
     const spin = new THREE.Group();
     p.group.add(spin);
     const put = (geo, m, x = 0) => { const mesh = add(p, geo, m, x); spin.add(mesh); mesh.rotation.z = Math.PI / 2; return mesh; };
-    const tyre = [[0.19, -0.1], [0.27, -0.104], [0.296, -0.095], [WR, -0.06], [WR, 0.06], [0.296, 0.095], [0.27, 0.104], [0.19, 0.1]].map(([r, y]) => new THREE.Vector2(r, y));
+    const tyre = [[0.19, -TW], [0.27, -TW - 0.004], [0.296, -TW + 0.005], [WR, -TW + 0.04], [WR, TW - 0.04], [0.296, TW - 0.005], [0.27, TW + 0.004], [0.19, TW]].map(([r, y]) => new THREE.Vector2(r, y));
     put(new THREE.LatheGeometry(tyre, 48), mat.rubber);
-    const lip = put(new THREE.TorusGeometry(0.193, 0.011, 8, 48), mat.chrome, s * 0.103);
+    // Deep-dish rims: a wide polished lip, and the spokes set far back.
+    const lip = put(new THREE.TorusGeometry(0.194, 0.014, 8, 48), mat.chrome, s * (TW + 0.002));
+    put(new THREE.CylinderGeometry(0.194, 0.194, 0.08, 40, 1, true), mat.chrome, s * (TW - 0.04));
     lip.rotation.set(0, Math.PI / 2, 0);
-    put(new THREE.CylinderGeometry(0.2, 0.2, 0.205, 32), mat.dark);
-    put(new THREE.CylinderGeometry(0.19, 0.19, 0.21, 32), mat.metal, s * 0.002);
+    put(new THREE.CylinderGeometry(0.2, 0.2, TW * 2 + 0.005, 32, 1, true), mat.dark);
+    put(new THREE.CylinderGeometry(0.185, 0.185, 0.02, 32), mat.bronze, s * (TW - 0.085));
     for (let k = 0; k < 10; k++) {
       // A mesh of crossed spokes, the rim most cars of this school wore.
       const a = (k / 10) * Math.PI * 2;
-      const sp = add(p, rbox(0.012, 0.36, 0.02, 0.005), mat.chrome, s * 0.108);
+      const sp = add(p, rbox(0.012, 0.36, 0.02, 0.005), mat.bronze, s * (TW - 0.075));
       sp.rotation.x = a + (k % 2 ? 0.35 : -0.35);
       spin.add(sp);
     }
