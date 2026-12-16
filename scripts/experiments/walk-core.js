@@ -27,7 +27,7 @@ const KNEE = { min: -0.05, max: 1.8 };
 const ANKLE = { min: -0.6, max: 0.6 };
 const LIMITS = [HIP, KNEE, ANKLE];
 // Motor strength, kept in one place so it can be tuned.
-export const TUNE = { stiff: 1500, damp: 80, standBonus: 0.3, torsoDensity: 30, footX: 0.15, footZ: 0.09 };
+export const TUNE = { stiff: 1500, damp: 80, standBonus: 0.3, torsoDensity: 10, footX: 0.2, footZ: 0.11, seconds: 8 };
 const SIDES = [0.11, -0.11];
 export const LEGS = SIDES.length;
 export const JOINTS = LEGS * 3;
@@ -136,7 +136,7 @@ export function makeGeneration(R, genomes) {
   const creatures = genomes.map(() => makeCreature(R, world));
   const input = new Float32Array(INPUTS), out = new Float32Array(OUTPUTS);
   let steps = 0;
-  const total = SECONDS * HZ;
+  const total = TUNE.seconds * HZ;
 
   function step() {
     if (steps % THINK === 0) {
