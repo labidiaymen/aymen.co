@@ -9,7 +9,6 @@ tags: art
 artOrder: 3
 back: { url: "/experiments/3d-art/", label: "3D art" }
 og: /images/3d-art/coupe.png
-unlisted: true
 ---
 <div class="cp" data-cp data-mode="apart">
   <div class="cp-tabs" role="tablist" aria-label="Mode">
@@ -34,6 +33,7 @@ unlisted: true
     <label class="cp-slider">Apart <input type="range" min="0" max="1" step="0.01" value="0" data-explode></label>
     <button class="xp-btn" data-toggle>Take it apart</button>
     <button class="xp-btn" data-engine>Lift the engine out</button>
+    <button class="xp-btn" data-wide aria-pressed="false">Wide body</button>
   </div>
   <p class="cp-info" data-info aria-live="polite">Tap a part to name it.</p>
 </div>
@@ -84,6 +84,7 @@ unlisted: true
       const drive = m === "drift";
       hud.hidden = !drive;
       $("[data-pad]").hidden = !drive;
+      const gas = $('[data-k="gas"]'); gas.classList.remove("on"); gas.setAttribute("aria-pressed", "false"); try { cp.press("gas", 0); } catch {}
       $("[data-apart-row]").hidden = drive;
       for (const t of document.querySelectorAll("[data-to]")) t.setAttribute("aria-selected", t.dataset.to === m);
       slider.value = 0; toggle.textContent = "Take it apart";
@@ -92,6 +93,13 @@ unlisted: true
   });
   for (const t of document.querySelectorAll("[data-to]")) t.addEventListener("click", () => { cp.setMode(t.dataset.to); if (t.dataset.to === "drift") $("[data-stage]").scrollIntoView({ behavior: "smooth", block: "center" }); });
   // The engine comes out of an assembled car, so the car goes back together first.
+  const wideBtn = $("[data-wide]");
+  wideBtn.addEventListener("click", () => {
+    const v = wideBtn.getAttribute("aria-pressed") !== "true";
+    wideBtn.setAttribute("aria-pressed", String(v));
+    wideBtn.textContent = v ? "Narrow body" : "Wide body";
+    cp.setWide(v);
+  });
   const engineBtn = $("[data-engine]");
   let engineOut = false;
   engineBtn.addEventListener("click", () => {
@@ -117,8 +125,14 @@ unlisted: true
     anim = requestAnimationFrame(go);
     toggle.textContent = to ? "Put it back" : "Take it apart";
   });
-  // Pad buttons hold while pressed, so two can be held at once.
+  // Pad buttons hold while pressed, so two can be held at once. Gas is a toggle.
   for (const b of document.querySelectorAll("[data-k]")) {
+    if (b.dataset.k === "gas") {
+      // Gas stays down once tapped, so one thumb is free for the handbrake.
+      b.setAttribute("aria-pressed", "false");
+      b.addEventListener("pointerdown", (e) => { e.preventDefault(); const v = !b.classList.contains("on"); b.classList.toggle("on", v); b.setAttribute("aria-pressed", String(v)); cp.press("gas", v); });
+      continue;
+    }
     const on = (e) => { e.preventDefault(); b.setPointerCapture?.(e.pointerId); b.classList.add("on"); cp.press(b.dataset.k, 1); };
     const off = () => { b.classList.remove("on"); cp.press(b.dataset.k, 0); };
     b.addEventListener("pointerdown", on);

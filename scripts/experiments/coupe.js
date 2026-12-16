@@ -48,8 +48,8 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
 
   const std = (color, roughness = 0.6, metalness = 0) => new THREE.MeshStandardMaterial({ color, roughness, metalness });
   const mat = {
-    paint: new THREE.MeshPhysicalMaterial({ color: "#1f4e8c", metalness: 0.35, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.05 }),
-    rim: std("#f2f2ee", 0.35, 0.15),
+    paint: new THREE.MeshPhysicalMaterial({ color: "#2f3439", metalness: 0.3, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.05 }),
+    rim: std("#6e5524", 0.32, 0.85),
     trim: std("#1a1b1d", 0.55),
     rubber: std("#141414", 0.92),
     chrome: std("#d9dcdf", 0.14, 1),
@@ -216,6 +216,31 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
     const lip = add(shell, new THREE.TorusGeometry(0.47, 0.055, 10, 40, Math.PI), mat.paint, sx * 0.83, 0.31, z);
     lip.rotation.y = Math.PI / 2;
     lip.scale.set(1, 1, 1.6);
+  }
+  // The wide body kit: bolt-on fenders over all four arches, riveted to the
+  // shell, and skirts that fill the gap between them. It slides out with the
+  // wheels when it is fitted.
+  const wideKit = new THREE.Group();
+  wideKit.visible = false;
+  shell.group.add(wideKit);
+  {
+    const kit = { group: wideKit, meshes: shell.meshes };
+    for (const z of [WB_F, WB_R]) for (const sx of [1, -1]) {
+      const f = add(kit, new THREE.TorusGeometry(0.5, 0.075, 6, 40, Math.PI), mat.paint, sx * 0.88, 0.3, z);
+      f.rotation.y = Math.PI / 2;
+      f.scale.set(1, 1, 2.1);
+      f.userData.part = shell;
+      for (let k = 0; k < 9; k++) {
+        const a = 0.2 + (k / 8) * (Math.PI - 0.4);
+        const rv = add(kit, new THREE.CylinderGeometry(0.011, 0.011, 0.012, 10), mat.chrome, sx * 1.04, 0.3 + Math.sin(a) * 0.5, z - Math.cos(a) * 0.5);
+        rv.rotation.z = Math.PI / 2;
+        rv.userData.part = shell;
+      }
+    }
+    for (const sx of [1, -1]) {
+      const sk = add(kit, rbox(0.2, 0.1, 1.55, 0.03), mat.paint, sx * 0.9, 0.31, -0.01);
+      sk.userData.part = shell;
+    }
   }
   add(shell, rbox(1.56, 0.09, 0.1, 0.03), mat.trim, 0, 0.29, 2.08);
   add(shell, rbox(1.5, 0.08, 0.08, 0.03), mat.trim, 0, 0.32, -2.08);
@@ -692,7 +717,7 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
     const cal = add(p, rbox(0.05, 0.12, 0.07, 0.015), mat.strap, -s * 0.04, 0.14, front ? -0.06 : 0.06);
     cal.rotation.x = front ? 0.5 : -0.5;
     disc.rotation.z = Math.PI / 2;
-    wheels.push({ p, spin, front, s, z });
+    wheels.push({ p, spin, front, s, z, x: s * TRACK });
   }
 
   for (const p of parts) p.base = p.group.position.clone();
@@ -749,8 +774,8 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
     G(new THREE.CylinderGeometry(0.06, 0.06, 0.02, 16), mat.dark, 0, 0.17, 0.3, jack);
     beam({ group: jack, meshes: [] }, [0, 0.15, -0.3], [0, 0.85, -0.85], 0.015, mat.chrome);
     // An oil drum.
-    G(new THREE.CylinderGeometry(0.29, 0.29, 0.88, 32), std("#3f7a4a", 0.45, 0.4), -3.3, 0.44, 1.9);
-    for (const y of [0.3, 0.6]) G(new THREE.TorusGeometry(0.292, 0.012, 6, 32), std("#3f7a4a", 0.45, 0.4), -3.3, y, 1.9).rotation.x = Math.PI / 2;
+    G(new THREE.CylinderGeometry(0.29, 0.29, 0.88, 32), std("#2f5d9b", 0.45, 0.4), -3.3, 0.44, 1.9);
+    for (const y of [0.3, 0.6]) G(new THREE.TorusGeometry(0.292, 0.012, 6, 32), std("#2f5d9b", 0.45, 0.4), -3.3, y, 1.9).rotation.x = Math.PI / 2;
   }
   // An engine crane that rolls in when the engine comes out, with a chain
   // from the end of its boom down to the engine.
@@ -1006,9 +1031,23 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
   const look = new THREE.Vector3();
   let last = performance.now(), tele = 0, run = 0, best = 0, quiet = 0, crashed = false;
   try { best = +localStorage.getItem("coupe-best") || 0; } catch {}
+  let wide = 0, wK = 0;
+  const WIDE = 0.13;
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
+    // The wide body: the kit slides out and the wheels move out with it.
+    if (Math.abs(wide - wK) > 0.001) {
+      wK += (wide - wK) * Math.min(1, dt * 4);
+      if (Math.abs(wide - wK) < 0.002) wK = wide;
+      wideKit.visible = wK > 0.01;
+      wideKit.scale.x = 0.86 + 0.14 * wK;
+      for (const w of wheels) {
+        w.x = w.s * (TRACK + WIDE * wK);
+        w.p.base.x = w.x;
+        if (mode !== "apart") w.p.group.position.x = w.x;
+      }
+    }
     if (mode === "apart") {
       for (const p of parts) {
         const e = THREE.MathUtils.clamp(explode * 1.35 - (p.order / parts.length) * 0.35, 0, 1);
@@ -1047,7 +1086,7 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
       }
       vel.set(S.vx, 0, S.vz);
       for (const [i, w] of wheels.filter((q) => !q.front).entries()) {
-        tmp.set(w.s * TRACK, 0.02, w.z).applyMatrix4(car.matrixWorld);
+        tmp.set(w.x, 0.02, w.z).applyMatrix4(car.matrixWorld);
         if (r.slide) {
           if (Math.random() < dt * 40) emitSmoke(tmp.clone().setY(0.25), vel);
           const lm = lastMark[i];
@@ -1144,6 +1183,7 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
     setMode,
     setExplode: (v) => { explode = v; },
     setEngineOut: (v) => { engineOut = v; },
+    setWide: (v) => { wide = v ? 1 : 0; },
     press: (k, v) => { input[k] = v ? 1 : 0; },
   };
 }
