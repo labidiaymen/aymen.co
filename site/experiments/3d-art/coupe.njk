@@ -9,12 +9,9 @@ tags: art
 artOrder: 0
 back: { url: "/experiments/3d-art/", label: "3D Art" }
 og: /images/3d-art/coupe.png
+headExtra: '<div class="cp-tabs" role="tablist" aria-label="Mode"> <button class="xp-btn" role="tab" data-to="apart" aria-selected="true">Take apart</button> <button class="xp-btn" role="tab" data-to="drift" aria-selected="false">Drift</button> </div>'
 ---
 <div class="cp" data-cp data-mode="apart">
-  <div class="cp-tabs" role="tablist" aria-label="Mode">
-    <button class="xp-btn" role="tab" data-to="apart" aria-selected="true">Take apart</button>
-    <button class="xp-btn" role="tab" data-to="drift" aria-selected="false">Drift</button>
-  </div>
   <div class="cp-stage xp-bleed" data-stage>
     <p class="cp-hud" data-hud hidden><b data-kmh>0</b> km/h <span data-angle></span><span class="cp-score" data-score></span></p>
     <div class="cp-pad" data-pad hidden>
@@ -72,7 +69,6 @@ og: /images/3d-art/coupe.png
 <script type="module">
   import { start } from "/js/experiments/coupe.js";
   const $ = (s) => document.querySelector(s);
-  document.querySelector(".xp-head")?.appendChild(document.querySelector(".cp-tabs"));
   const root = $("[data-cp]"), info = $("[data-info]"), slider = $("[data-explode]"), toggle = $("[data-toggle]");
   const hud = $("[data-hud]");
   const cp = start($("[data-stage]"), {
