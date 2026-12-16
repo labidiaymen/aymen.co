@@ -240,7 +240,14 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
     for (const sx of [1, -1]) {
       const sk = add(kit, rbox(0.2, 0.1, 1.55, 0.03), mat.paint, sx * 0.9, 0.31, -0.01);
       sk.userData.part = shell;
+      // Corner pieces close the fenders off to the bumpers, front and back.
+      for (const cz of [1.99, -1.99]) {
+        const c = add(kit, rbox(0.2, 0.34, 0.44, 0.1), mat.paint, sx * 0.92, 0.43, cz);
+        c.userData.part = shell;
+      }
     }
+    const sp = add(kit, rbox(2.06, 0.024, 0.2, 0.008), mat.trim, 0, 0.245, 2.14);
+    sp.userData.part = shell;
   }
   add(shell, rbox(1.56, 0.09, 0.1, 0.03), mat.trim, 0, 0.29, 2.08);
   add(shell, rbox(1.5, 0.08, 0.08, 0.03), mat.trim, 0, 0.32, -2.08);
