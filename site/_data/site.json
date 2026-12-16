@@ -34,6 +34,11 @@
           "note": "A small model writes on your device, with the tokens it nearly wrote"
         },
         {
+          "label": "Maze",
+          "url": "/experiments/maze/",
+          "note": "A small model, a random walker and a learner race out of a maze"
+        },
+        {
           "label": "3D Art",
           "url": "/experiments/3d-art/",
           "note": "Small 3D pieces I made with Claude"
