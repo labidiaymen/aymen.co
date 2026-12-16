@@ -6,6 +6,8 @@
 
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
 // ---------------------------------------------------------------- the book
 
@@ -77,11 +79,15 @@ export function start(host, { onSelect, onInput } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: location.search.includes("debug") });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
   const scene = new THREE.Scene();
   // Everything in the piece hangs from one group, so the stack can open up
   // on arrival and float as a whole.
   const world = new THREE.Group();
   scene.add(world);
+  // A soft studio room, reflected in the glass and the spheres.
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 200);
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true;
@@ -100,6 +106,9 @@ export function start(host, { onSelect, onInput } = {}) {
     colors.accent = v("--accent", "#0d7377");
     colors.dark = document.documentElement.dataset.theme === "dark";
     scene.background = new THREE.Color().setStyle(colors.bg, THREE.SRGBColorSpace);
+    renderer.toneMappingExposure = colors.dark ? 0.9 : 1.05;
+    for (const g of glassMats) { g.color.setStyle(colors.dark ? "#c8dcdc" : "#ffffff", THREE.SRGBColorSpace); g.attenuationColor.setStyle(colors.accent, THREE.SRGBColorSpace); }
+    orbs[0].material.color.setStyle(colors.accent, THREE.SRGBColorSpace);
     linkMat.color.setStyle(colors.muted, THREE.SRGBColorSpace);
     linkMat.opacity = colors.dark ? 0.2 : 0.22;
     bgC.setStyle(colors.bg, THREE.SRGBColorSpace);
@@ -111,6 +120,22 @@ export function start(host, { onSelect, onInput } = {}) {
 
   // Each sheet is a plane with its grid drawn into a canvas texture. The
   // texture is drawn again only when a value or a highlight changes.
+  const glassMats = [];
+  // Glossy spheres float between the layers, so the glass has colour
+  // behind it to bend.
+  const orbs = [
+    [1.05, [4.2, 1.6, 0.4], null],
+    [0.7, [-4.8, 4.75, -0.4], "#f2a541"],
+    [0.55, [1.2, 4.9, 1.3], "#8b7cf6"],
+    [0.4, [-1.6, 1.5, -1.2], "#f2a541"],
+  ].map(([r, p, c], i) => {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(r, 48, 32), new THREE.MeshPhysicalMaterial({ color: c || "#0d7377", roughness: 0.18, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.05 }));
+    m.position.set(...p);
+    m.userData.base = p[1];
+    m.userData.phase = i * 1.7;
+    world.add(m);
+    return m;
+  });
   const sheets = SHEETS.map((def) => {
     const cols = def.head.length - 1, nr = def.rows.length;
     const w = LW + cols * CW, h = (nr + 1) * CH;
@@ -119,12 +144,18 @@ export function start(host, { onSelect, onInput } = {}) {
     const tex = new THREE.CanvasTexture(cv);
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide, depthWrite: false }));
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide, depthWrite: false, toneMapped: false }));
     mesh.rotation.x = -Math.PI / 2;
     mesh.position.set(0, def.y, 0);
     mesh.renderOrder = 1;
     mesh.userData.sheet = def.id;
     world.add(mesh);
+    // Under the printed grid, a slab of frosted glass.
+    const gm = new THREE.MeshPhysicalMaterial({ transmission: 1, roughness: 0.2, thickness: 0.4, ior: 1.45, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.08, attenuationDistance: 4, specularIntensity: 1 });
+    glassMats.push(gm);
+    const slab = new THREE.Mesh(new RoundedBoxGeometry(w + 0.12, 0.16, h + 0.12, 4, 0.07), gm);
+    slab.position.set(0, def.y - 0.095, 0);
+    world.add(slab);
     return { ...def, cols, nr, w, h, cv, tex, mesh, dirty: true };
   });
   const sheetOf = Object.fromEntries(sheets.map((s) => [s.id, s]));
@@ -138,7 +169,7 @@ export function start(host, { onSelect, onInput } = {}) {
   function draw(s, now) {
     const x = s.cv.getContext("2d"), W = s.cv.width, H = s.cv.height, cw = CW * P, ch = CH * P, lw = LW * P;
     x.clearRect(0, 0, W, H);
-    x.globalAlpha = colors.dark ? 0.9 : 0.94;
+    x.globalAlpha = colors.dark ? 0.42 : 0.5;
     x.fillStyle = colors.bg;
     x.beginPath(); x.roundRect(0, 0, W, H, 18); x.fill();
     // A faint tint of the accent sets the sheet apart from the stage.
@@ -185,7 +216,7 @@ export function start(host, { onSelect, onInput } = {}) {
       }
       if (isSel) { x.strokeStyle = colors.text; x.lineWidth = 3; x.beginPath(); x.roundRect(cx + 4, cy + 4, cw - 8, ch - 8, 8); x.stroke(); }
       x.fillStyle = a > 0.35 && !colors.dark ? "#fff" : colors.text;
-      x.font = `${c.input ? 600 : 400} ${Math.round(ch * 0.36)}px ${font}`;
+      x.font = `${c.input ? 600 : 500} ${Math.round(ch * 0.36)}px ${font}`;
       x.textAlign = "right";
       x.fillText(c.fmt(shown), cx + cw - 14, cy + ch / 2, cw - 20);
     }
@@ -210,7 +241,7 @@ export function start(host, { onSelect, onInput } = {}) {
     }
     links.push({ from: d, to: c.id, curve, pts: curve.getPoints(24) });
   }
-  const linkMat = new THREE.LineBasicMaterial({ transparent: true, depthWrite: false });
+  const linkMat = new THREE.LineBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false });
   const linkGeo = new THREE.BufferGeometry();
   {
     const v = [];
@@ -218,7 +249,7 @@ export function start(host, { onSelect, onInput } = {}) {
     linkGeo.setAttribute("position", new THREE.Float32BufferAttribute(v, 3));
   }
   world.add(new THREE.LineSegments(linkGeo, linkMat));
-  const hotMat = new THREE.LineBasicMaterial({ transparent: true, opacity: 0.95, depthWrite: false });
+  const hotMat = new THREE.LineBasicMaterial({ transparent: true, opacity: 0.95, depthWrite: false, toneMapped: false });
   const hot = new THREE.LineSegments(new THREE.BufferGeometry(), hotMat);
   world.add(hot);
   function setHot(c) {
@@ -238,7 +269,7 @@ export function start(host, { onSelect, onInput } = {}) {
   pulseGeo.setDrawRange(0, 0);
   const dot = document.createElement("canvas"); dot.width = dot.height = 64;
   { const x = dot.getContext("2d"); const gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.35, "rgba(255,255,255,.9)"); gr.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = gr; x.fillRect(0, 0, 64, 64); }
-  const pulseMat = new THREE.PointsMaterial({ size: 0.32, map: new THREE.CanvasTexture(dot), transparent: true, depthWrite: false, sizeAttenuation: true });
+  const pulseMat = new THREE.PointsMaterial({ size: 0.32, map: new THREE.CanvasTexture(dot), transparent: true, depthWrite: false, sizeAttenuation: true, toneMapped: false });
   const pulses = new THREE.Points(pulseGeo, pulseMat);
   pulses.renderOrder = 3;
   world.add(pulses);
@@ -252,7 +283,7 @@ export function start(host, { onSelect, onInput } = {}) {
   trailGeo.setAttribute("position", new THREE.BufferAttribute(trailPos, 3));
   trailGeo.setAttribute("color", new THREE.BufferAttribute(trailCol, 3));
   trailGeo.setDrawRange(0, 0);
-  const trail = new THREE.LineSegments(trailGeo, new THREE.LineBasicMaterial({ vertexColors: true, depthWrite: false }));
+  const trail = new THREE.LineSegments(trailGeo, new THREE.LineBasicMaterial({ vertexColors: true, depthWrite: false, toneMapped: false }));
   trail.renderOrder = 2;
   trail.frustumCulled = false;
   world.add(trail);
@@ -321,7 +352,10 @@ export function start(host, { onSelect, onInput } = {}) {
     for (const s of sheets) s.dirty = true;
     onSelect && onSelect(c ? info(c) : null);
   }
-  controls.addEventListener("start", () => { userAt = performance.now(); });
+  // The camera keeps moving on its own, and holds still only while dragged.
+  let dragging = false, swing = 0;
+  controls.addEventListener("start", () => { userAt = performance.now(); dragging = true; });
+  controls.addEventListener("end", () => { dragging = false; });
 
   // The camera frames the whole stack, and sways slowly while nobody
   // touches it.
@@ -410,11 +444,13 @@ export function start(host, { onSelect, onInput } = {}) {
       world.scale.y = 0.03 + 0.97 * e;
       world.rotation.y = (1 - e) * -0.5;
       // Then the whole stack floats, and the camera swings slowly from side
-      // to side while nobody touches it. It never goes round to the back,
+      // to side. It never goes round to the back,
       // where the text would read mirrored.
       world.position.y = Math.sin(t * 0.7) * 0.09 * e;
-      if (nowMs - userAt > 4000) {
-        off.copy(camera.position).sub(controls.target).applyAxisAngle(Y, dt * 0.09 * Math.sin((nowMs - born) / 3800));
+      for (const o of orbs) o.position.y = o.userData.base + Math.sin(t * 0.9 + o.userData.phase) * 0.18;
+      if (!dragging) {
+        swing += dt;
+        off.copy(camera.position).sub(controls.target).applyAxisAngle(Y, dt * 0.13 * Math.sin(swing / 4.4));
         camera.position.copy(controls.target).add(off);
       }
     }
