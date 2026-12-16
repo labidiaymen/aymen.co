@@ -2,7 +2,7 @@
 layout: layouts/experiment.njk
 title: "Maze"
 lede: "A small model drives the orange dot out of a maze, one move at a time, on your device. It only sees the squares near it. The grey dot moves at random in the same maze."
-explain: "<p>Each turn the page writes what the agent can see as text, and the model reads it. The page then reads the chance the model gives to each move and draws one. The model never sees the whole maze. It reads the squares near it as a small table, the direction of the exit, and the open ways from where it stands, so it cannot walk into a wall. With memory on, the table also marks the squares it has already visited, and the model gets the path it took, as a list of its last moves. A run that gets out is saved with its moves and chances, and nothing else, so anyone can replay it. The models come from Hugging Face and run in your browser with <a href=\"https://huggingface.co/docs/transformers.js\">transformers.js</a>. <a href=\"https://github.com/labidiaymen/aymen.co/blob/master/scripts/experiments/maze.js\">Read the script</a>.</p>"
+explain: "<p>Each turn the page writes what the agent can see as text, and the model reads it. The page then reads the chance the model gives to each move and draws one. The model never sees the whole maze. It reads the squares near it as a small table, the direction of the exit, and the open ways from where it stands, so it cannot walk into a wall. With memory on, the table also marks the squares it has already visited, and the model gets the path it took, as a list of its last moves. A run that gets out is saved with its moves and chances, and nothing else, so anyone can replay it. The models come from Hugging Face and run in your browser with <a href=\"https://huggingface.co/docs/transformers.js\">transformers.js</a>. <a href=\"https://github.com/labidiaymen/aymen.co/blob/master/scripts/experiments/maze.js\">Read the script</a>.</p><p>The learner below uses Q-learning. Every step costs it a point, and after each step it updates the score of the move it made from the score of the square it reached. Over many tries, the moves on short routes get the best scores. It learns this one maze by trying it again and again, so a new maze starts it from nothing. <a href=\"https://github.com/labidiaymen/aymen.co/blob/master/scripts/experiments/maze-learner.js\">Read the learner</a>.</p>"
 description: "A small language model in your browser drives an agent out of a maze, next to a random walker."
 permalink: /experiments/maze/
 unlisted: true
@@ -35,8 +35,40 @@ back: { url: "/experiments/", label: "Experiments" }
       <ol class="mz-runs" data-runs><li class="mz-none">None yet.</li></ol>
     </div>
   </div>
+  <section class="mz-learn" aria-labelledby="mz-learn-h">
+    <h2 class="mz-lh" id="mz-learn-h">A learner</h2>
+    <p class="mz-lp">The same maze, for a learner that tries it again and again. It starts knowing nothing. It has no words and no map, only the square it stands on, and a score it keeps for each move from each square.</p>
+    <div class="xp-row mz-row">
+      <button type="button" class="xp-btn" data-learn>Train the learner</button>
+      <button type="button" class="xp-btn" data-fast aria-pressed="false">Faster</button>
+      <span class="mz-status" data-lstatus role="status"></span>
+    </div>
+    <div class="mz-main">
+      <canvas class="mz-board" data-lboard aria-label="The learner in the maze"></canvas>
+      <div class="mz-side">
+        <dl class="mz-score mz-lscore">
+          <div><dt>This try</dt><dd data-ltry>Not started</dd></div>
+          <div><dt>Shortest way out</dt><dd data-lbest></dd></div>
+        </dl>
+        <p class="mz-h">Moves on each try, up to 100 tries</p>
+        <svg class="mz-chart" data-lchart viewBox="0 0 300 130" role="img" aria-label="Moves on each try"></svg>
+        <p class="mz-note">A grey bar is a try that gave up after 150 moves. The dashed line is the shortest way out.</p>
+      </div>
+    </div>
+  </section>
 </div>
 <style>
+.mz-learn { margin-top: 2.2rem; padding-top: 1.4rem; border-top: 1px solid var(--hairline); }
+.mz-lh { font-size: 1.1rem; margin: 0 0 .3rem; }
+.mz-lp { color: var(--text-muted); font-size: .9rem; margin: 0 0 .8rem; max-width: 40rem; }
+.mz-lscore dt::before { display: none !important; }
+.mz-chart { width: 100%; height: auto; display: block; border: 1px solid var(--hairline); border-radius: 12px; background: var(--bg-elevated); }
+.mz-chart .bar { fill: #ff5a1f; }
+.mz-chart .gave { fill: #9a948b; opacity: .55; }
+.mz-chart .best { stroke: var(--text-muted); stroke-dasharray: 3 3; stroke-width: 1; }
+.mz-chart text { fill: var(--text-muted); font-size: 9px; font-family: var(--mono); }
+.mz-note { font-size: .75rem; color: var(--text-muted); margin: .4rem 0 0; }
+[data-fast][aria-pressed=true] { border-color: #ff5a1f; }
 .mz-row { flex-wrap: wrap; gap: .6rem 1rem; align-items: center; }
 .mz-row select { font: inherit; font-size: .85rem; padding: .25rem .4rem; border-radius: 8px; border: 1px solid var(--hairline); background: var(--bg-elevated); color: var(--text); }
 .mz-go { font-weight: 500; }
@@ -66,7 +98,7 @@ back: { url: "/experiments/", label: "Experiments" }
 @media (max-width: 760px) { .mz-main { grid-template-columns: minmax(0, 1fr); } .mz-board { max-width: none; } }
 </style>
 <script type="module">
-  import { MODELS, probe, dtypeFor, loadModel, scoreMoves, makeMaze, openWays, walker, step, describe, pick, draw, seededRandom, SIZE, MAX_MOVES, MAZE_VERSION } from "/js/experiments/maze.js";
+  import { MODELS, probe, dtypeFor, loadModel, scoreMoves, makeLearner, shortest, makeMaze, openWays, walker, step, describe, pick, draw, seededRandom, SIZE, MAX_MOVES, MAZE_VERSION } from "/js/experiments/maze.js";
   const $ = (s) => document.querySelector(s);
   const board = $("[data-board]"), go = $("[data-go]"), status = $("[data-status]"), modelSel = $("[data-model]");
   const TEMPERATURE = 0.7, PAUSE = 220;
@@ -214,4 +246,58 @@ back: { url: "/experiments/", label: "Experiments" }
   reset();
   listRuns();
   probe().then((g) => { gpu = g; go.disabled = false; label(); });
+
+  // ------------------------------------------------------------ the learner
+  const lboard = $("[data-lboard]"), learnBtn = $("[data-learn]"), fastBtn = $("[data-fast]"), lstatus = $("[data-lstatus]"), chart = $("[data-lchart]");
+  const TRIES = 100, WATCH_MS = 30;
+  let lmaze, learner, ltry = null, lseed = null, training = false, fast = false, lbest = 0;
+  function learnReset() {
+    training = false; learnBtn.textContent = "Train the learner";
+    lseed = seed; lmaze = makeMaze(SIZE, lseed);
+    learner = makeLearner(lmaze, seededRandom(lseed * 31));
+    ltry = learner.start(); lbest = shortest(lmaze);
+    $("[data-ltry]").textContent = "Not started"; $("[data-lbest]").textContent = lbest + " moves";
+    lstatus.textContent = ""; drawChart(); draw(lboard, lmaze, ltry.w);
+  }
+  function drawChart() {
+    const h = learner.history, W = 300, H = 130, top = 8, base = H - 16, bw = W / TRIES;
+    const y = (m) => base - (m / MAX_MOVES) * (base - top);
+    let svg = "";
+    h.forEach((m, i) => {
+      const v = m === null ? MAX_MOVES : m, yy = y(v);
+      svg += '<rect class="' + (m === null ? "gave" : "bar") + '" x="' + (i * bw + 0.4).toFixed(1) + '" y="' + yy.toFixed(1) + '" width="' + Math.max(1, bw - 0.8).toFixed(1) + '" height="' + (base - yy).toFixed(1) + '"><title>Try ' + (i + 1) + ": " + (m === null ? "gave up at 150 moves" : m + " moves") + "</title></rect>";
+    });
+    if (lbest) svg += '<line class="best" x1="0" x2="' + W + '" y1="' + y(lbest).toFixed(1) + '" y2="' + y(lbest).toFixed(1) + '"/>';
+    svg += '<text x="2" y="' + (H - 4) + '">try 1</text><text x="' + (W - 2) + '" y="' + (H - 4) + '" text-anchor="end">try ' + TRIES + "</text>";
+    svg += '<text x="' + (W - 2) + '" y="' + (top + 6) + '" text-anchor="end">150 moves</text>';
+    chart.innerHTML = svg;
+  }
+  async function train() {
+    if (lseed !== seed) learnReset();
+    training = true; learnBtn.textContent = "Stop";
+    while (training && learner.history.length < TRIES) {
+      if (fast) {
+        while (ltry.next());
+      } else {
+        ltry.next();
+        $("[data-ltry]").textContent = "Try " + (learner.history.length + 1) + ", " + ltry.w.moves + " moves";
+        draw(lboard, lmaze, ltry.w);
+        await new Promise((r) => setTimeout(r, WATCH_MS));
+      }
+      if (ltry.w.done || ltry.w.moves >= MAX_MOVES) {
+        const n = learner.history.length, m = learner.history[n - 1];
+        $("[data-ltry]").textContent = "Try " + n + ": " + (m === null ? "gave up" : "out in " + m + " moves");
+        draw(lboard, lmaze, ltry.w); drawChart();
+        if (n < TRIES) ltry = learner.start();
+        if (fast) await new Promise((r) => setTimeout(r, 60));
+      }
+    }
+    if (learner.history.length >= TRIES) lstatus.textContent = TRIES + " tries done. New maze starts it again.";
+    training = false; learnBtn.textContent = learner.history.length >= TRIES ? "Done" : "Train the learner";
+  }
+  learnBtn.addEventListener("click", () => { if (training) { training = false; learnBtn.textContent = "Train the learner"; } else if (learner.history.length < TRIES || lseed !== seed) train(); });
+  fastBtn.addEventListener("click", () => { fast = !fast; fastBtn.setAttribute("aria-pressed", String(fast)); });
+  $("[data-new]").addEventListener("click", () => learnReset());
+  new ResizeObserver(() => draw(lboard, lmaze, ltry.w)).observe(lboard);
+  learnReset();
 </script>

@@ -17,6 +17,7 @@ import { NAMES } from "./maze-core.js";
 import { scoreWords } from "./small-model.js";
 export * from "./maze-core.js";
 export { MODELS, probe, dtypeFor, loadModel } from "./small-model.js";
+export { makeLearner, shortest } from "./maze-learner.js";
 
 // The answer is started for the model, so the next word it writes is a move.
 export const ANSWER_START = "I move";
