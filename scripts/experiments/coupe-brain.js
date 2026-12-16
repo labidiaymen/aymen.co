@@ -4,7 +4,10 @@
 
 export const RAYS = [0, 0.6, -0.6, 1.3, -1.3];
 export const HIDDEN = 14;
-export const INPUTS = 4 + RAYS.length + 3;
+// The figure eight it is trained to drive: two circles side by side, the
+// left one anticlockwise seen from above, the right one clockwise.
+export const PIVOTS = [[-6.5, -3], [6.5, -3]], LOOP_R = 6;
+export const INPUTS = 4 + RAYS.length + 3 + 4;
 export const OUTPUTS = 4;
 export const WEIGHTS = (INPUTS + 1) * HIDDEN + (HIDDEN + 1) * OUTPUTS;
 export const WALL_R = 34 - 2.6, CONE_RING = 15.5;
@@ -18,7 +21,8 @@ function toWall(S, a) {
  * What the driver reads: its speed forward and sideways, how fast it turns,
  * the steering, the distance to the tyre wall in five directions, how far it
  * is from the ring of cones, and where the nearest standing cone is, ahead
- * or behind and left or right. cones: [[x, z], ...] still standing.
+ * or behind and left or right, and where the centres of its figure eight
+ * are. cones: [[x, z], ...] still standing.
  */
 export function features(S, cones, x = new Float32Array(INPUTS)) {
   const fx = Math.sin(S.h), fz = Math.cos(S.h);
@@ -33,6 +37,12 @@ export function features(S, cones, x = new Float32Array(INPUTS)) {
     if (d < best) { best = d; cf = dx * fx + dz * fz; cl = dx * Math.cos(S.h) - dz * Math.sin(S.h); }
   }
   x[i++] = Math.max(-1, Math.min(1, cf / 15)); x[i++] = Math.max(-1, Math.min(1, cl / 15));
+  // Where the two circle centres are, ahead or behind and left or right.
+  for (const [px, pz] of PIVOTS) {
+    const dx = px - S.x, dz = pz - S.z;
+    x[i++] = Math.max(-1, Math.min(1, (dx * fx + dz * fz) / 20));
+    x[i++] = Math.max(-1, Math.min(1, (dx * Math.cos(S.h) - dz * Math.sin(S.h)) / 20));
+  }
   return x;
 }
 
