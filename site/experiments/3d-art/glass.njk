@@ -1,0 +1,34 @@
+---
+layout: layouts/experiment.njk
+title: "Glass"
+lede: "Clear glass that bends what is behind it. Drag one shape into another and they melt together."
+headExtra: '<div class="gs-tabs" role="group" aria-label="Background"><button type="button" data-scene="grid" aria-pressed="true">Grid</button><button type="button" data-scene="sunset" aria-pressed="false">Sunset</button><button type="button" data-scene="bloom" aria-pressed="false">Bloom</button></div>'
+explain: "<p>Each shape is a distance function, and a smooth minimum blends them where they meet. The glass has a flat top and a rounded edge. The edge bends the background like a thick lens, and each colour bends a little differently, which leaves a thin rainbow on the rim. It is one fragment shader. <a href=\"https://github.com/labidiaymen/aymen.co/blob/master/scripts/experiments/glass.js\">Read the script</a>.</p>"
+description: "Clear glass shapes that bend the background and melt together when they touch."
+permalink: /experiments/3d-art/glass/
+tags: art
+artOrder: 2
+unlisted: true
+back: { url: "/experiments/3d-art/", label: "3D Art" }
+og: /images/3d-art/glass.png
+---
+<div class="gs xp-bleed" data-gs></div>
+<style>
+.gs { position: relative; height: clamp(380px, calc(100svh - 220px), 860px); border-radius: 18px; overflow: hidden; background: #c9cbd0; border: 1px solid var(--hairline); -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.gs canvas { display: block; touch-action: none; }
+.xp-head .gs-tabs { margin: 0 0 .8rem auto; align-self: center; display: inline-flex; gap: .25rem; padding: .25rem; border-radius: 999px; border: 1px solid var(--hairline); }
+.gs-tabs button { font: inherit; font-size: .82rem; color: var(--text-muted); background: none; border: 0; border-radius: 999px; padding: .35rem .8rem; cursor: pointer; }
+.gs-tabs button[aria-pressed=true] { background: var(--text); color: var(--bg); }
+.gs-fail { padding: 2rem; margin: 0; }
+</style>
+<script type="module">
+  import { start } from "/js/experiments/glass.js";
+  const root = document.querySelector("[data-gs]");
+  const tabs = [...document.querySelectorAll("[data-scene]")];
+  try {
+    const glass = start(root, { onScene: (name) => tabs.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.scene === name))) });
+    tabs.forEach((b) => b.addEventListener("click", () => glass.setScene(b.dataset.scene)));
+  } catch (e) {
+    root.innerHTML = '<p class="gs-fail">This piece needs WebGL 2, and this browser did not start it.</p>';
+  }
+</script>
