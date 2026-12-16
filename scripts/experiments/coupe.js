@@ -126,12 +126,75 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
   // Built as a drift car: a wider track, wider tyres, and the body set low.
   const WB_F = 1.28, WB_R = -1.29, TRACK = 0.77, WR = 0.31, TW = 0.125;
 
-  // The shell: one long box with a flat belt line and arches cut for the wheels.
+  // The body skin: a rounded section, swept along the length of the car.
+  // Its width, roof line and floor line change along the way, the corners
+  // round off at the nose and tail, and the sides lift over the wheels.
+  const skin = (() => {
+    const NZ = 150, NU = 80, Z0 = -2.16, Z1 = 2.18, HW = 0.82, n = 5;
+    const lerpT = (t, z) => { for (let i = 1; i < t.length; i++) if (z <= t[i][0]) { const [a, va] = t[i - 1], [b, vb] = t[i]; const k = (z - a) / (b - a); return va + (vb - va) * k * k * (3 - 2 * k); } return t[t.length - 1][1]; };
+    const TOP = [[-2.16, 0.9], [-2.04, 0.965], [-1.15, 0.975], [0.95, 0.955], [1.95, 0.84], [2.18, 0.79]];
+    const BOT = [[-2.16, 0.4], [-1.9, 0.31], [-1.6, 0.29], [1.7, 0.29], [2.0, 0.3], [2.18, 0.34]];
+    const arch = (z) => { for (const zw of [WB_F, WB_R]) { const d = z - zw; if (Math.abs(d) < 0.46) return 0.31 + Math.sqrt(0.46 * 0.46 - d * d); } return -1; };
+    const pos = [], top = [];
+    for (let i = 0; i <= NZ; i++) {
+      const z = Z0 + ((Z1 - Z0) * i) / NZ;
+      const yt = lerpT(TOP, z), yb = lerpT(BOT, z), yc = (yt + yb) / 2, hh = (yt - yb) / 2;
+      // The corners of the car round off in plan, so the nose and tail narrow.
+      const e = Math.min(1, Math.min(z - Z0, Z1 - z) / 0.22);
+      const hw = HW * (0.9 + 0.1 * Math.sqrt(Math.max(0, 1 - (1 - e) * (1 - e))));
+      const ay = arch(z);
+      for (let j = 0; j < NU; j++) {
+        const u = (j / NU) * Math.PI * 2, cu = Math.cos(u), su = Math.sin(u);
+        let x = hw * Math.sign(cu) * Math.pow(Math.abs(cu), 2 / n);
+        let y = yc + hh * Math.sign(su) * Math.pow(Math.abs(su), 2 / n);
+        // Each side tucks in a little above the belt line.
+        if (y > yc) x *= 1 - 0.05 * ((y - yc) / hh) ** 2;
+        if (ay > 0 && y < ay && Math.abs(x) > hw * 0.55) y = ay;
+        pos.push(x, y, z);
+        top.push(y > yt - 0.035 && Math.abs(x) < hw - 0.04);
+      }
+    }
+    const full = new THREE.BufferGeometry();
+    full.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    const quads = [];
+    for (let i = 0; i < NZ; i++) for (let j = 0; j < NU; j++) {
+      const a = i * NU + j, b = i * NU + ((j + 1) % NU), c = (i + 1) * NU + j, d = (i + 1) * NU + ((j + 1) % NU);
+      quads.push([a, b, c, b, d, c]);
+    }
+    full.setIndex(quads.flat());
+    full.computeVertexNormals();
+    const nrm = full.getAttribute("normal").array;
+    // A panel is the part of the skin a test picks out, raised along the
+    // normal so it sits just proud of the shell under it.
+    function geo(keep, lift = 0, caps = false) {
+      const p2 = new Float32Array(pos.length);
+      for (let k = 0; k < pos.length; k++) p2[k] = pos[k] + nrm[k] * lift;
+      const idx = [];
+      quads.forEach((q, k) => {
+        const i = Math.floor(k / NU), j = k % NU, v = i * NU + j;
+        const zc = Z0 + ((Z1 - Z0) * (i + 0.5)) / NZ;
+        if (keep(zc, pos[v * 3 + 1], pos[v * 3], top[v] && top[(i + 1) * NU + j])) idx.push(...q);
+      });
+      const g = new THREE.BufferGeometry();
+      const extra = [];
+      if (caps) for (const i of [0, NZ]) {
+        let cx = 0, cy = 0;
+        for (let j = 0; j < NU; j++) cy += pos[(i * NU + j) * 3 + 1] / NU;
+        const c = p2.length / 3 + extra.length / 3;
+        extra.push(cx, cy, pos[i * NU * 3 + 2]);
+        for (let j = 0; j < NU; j++) { const a = i * NU + j, b = i * NU + ((j + 1) % NU); idx.push(...(i ? [a, b, c] : [b, a, c])); }
+      }
+      g.setAttribute("position", new THREE.Float32BufferAttribute([...p2, ...extra], 3));
+      g.setIndex(idx);
+      g.computeVertexNormals();
+      return g;
+    }
+    return { geo };
+  })();
+
+  // The shell is the skin, open over the engine bay and the cabin.
   const shell = part("Body shell", "The welded steel shell. Everything else bolts to it.", [0, 1.7, 0]);
-  add(shell, profile([
-    [2.13, 0.33], [1.74, 0.31], { arc: [WB_F, 0.31, 0.45, 0, Math.PI, false] }, [0.86, 0.29], [-0.87, 0.29],
-    { arc: [WB_R, 0.31, 0.45, 0, Math.PI, false] }, [-1.76, 0.31], [-2.12, 0.37], [-2.14, 0.93], [-1.15, 0.97], [0.95, 0.95], [2.12, 0.8],
-  ], 1.64), mat.paint);
+  add(shell, skin.geo((zc, y, x, top) => !(top && zc > -1.15), 0, true), mat.paint);
   add(shell, rbox(0.03, 0.05, 3.0, 0.012), mat.trim, 0.835, 0.62, 0);
   add(shell, rbox(0.03, 0.05, 3.0, 0.012), mat.trim, -0.835, 0.62, 0);
   // Front: a black grille across the nose, with four round lamps.
@@ -199,19 +262,19 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
     hood.pivot = new THREE.Group();
     hood.pivot.position.set(0, 0.955, 0.95);
     hood.group.add(hood.pivot);
-    const m = add(hood, rbox(1.56, 0.04, 1.18, 0.018), mat.paint, 0, -0.06, 0.58);
-    m.rotation.x = Math.atan2(0.15, 1.15);
+    const m = add(hood, skin.geo((zc, y, x, top) => top && zc > 0.97 && zc < 2.12, 0.006), mat.paint, 0, -0.955, -0.95);
+    m.material.side = THREE.DoubleSide;
     hood.pivot.add(m);
   }
   const trunk = part("Trunk lid", "The lid over the boot at the back.", [0, 2.2, -1.3]);
-  add(trunk, rbox(1.5, 0.035, 0.9, 0.016), mat.paint, 0, 0.985, -1.6);
+  add(trunk, skin.geo((zc, y, x, top) => top && zc < -1.17 && zc > -2.06, 0.006), mat.paint).material.side = THREE.DoubleSide;
   { const tail = add(trunk, rbox(1.5, 0.05, 0.16, 0.02), mat.paint, 0, 1.02, -2.02); tail.rotation.x = 0.32; }
 
   for (const s of [1, -1]) {
     const d = part(s > 0 ? "Left door" : "Right door", "A long door, as two-door cars have, so the back seats can be reached.", [s * 1.5, 1.6, 0.1]);
-    add(d, rbox(0.04, 0.6, 1.24, 0.02), mat.paint, s * 0.83, 0.66, 0.28);
+    add(d, skin.geo((zc, y, x) => zc > -0.34 && zc < 0.9 && y > 0.36 && y < 0.95 && x * s > 0.6, 0.006), mat.paint).material.side = THREE.DoubleSide;
     add(d, rbox(0.03, 0.03, 0.16, 0.01), mat.chrome, s * 0.855, 0.84, -0.12);
-    for (const z of [0.905, -0.345]) add(d, rbox(0.046, 0.6, 0.008, 0.003), mat.trim, s * 0.83, 0.66, z);
+    for (const z of [0.905, -0.345]) add(d, rbox(0.03, 0.46, 0.008, 0.003), mat.trim, s * 0.818, 0.64, z);
   }
 
   for (const [z, name] of [[2.22, "Front bumper"], [-2.22, "Rear bumper"]]) {
@@ -232,7 +295,7 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
   // a small assembly of its own: it lifts out of the bay, comes apart, and
   // while it is out its crank turns and its pistons run.
   const engine = part("Engine", "An inline six: six cylinders in one row, with the intake on one side and the exhaust on the other.", [0, 0.9, 1.5]);
-  engine.group.position.y = -0.13;
+  engine.group.position.y = -0.18;
   const eparts = [];
   function epart(name, note, dir) {
     const g = new THREE.Group();
