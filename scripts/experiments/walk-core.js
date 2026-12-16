@@ -3,11 +3,11 @@
 // Shared by the page and by a test in Node, so the page shows exactly what
 // was tested. Pass in the Rapier module once it is initialised.
 //
-// A creature is a box body on four legs. Each leg has a hip and a knee, so
-// eight joints in all. A small network reads the body 30 times a second and
+// A creature is a body on two legs. Each leg has a hip, a knee and an ankle,
+// so six joints in all. A small network reads the body 30 times a second and
 // sets a target angle for every joint. Motors pull each joint toward its
 // target. Nothing tells it how to walk: the network starts random, and the
-// creatures that get furthest are kept and copied with small changes.
+// walkers that get furthest are kept and copied with small changes.
 
 export const POP = 24;          // creatures per generation
 export const ELITE = 4;         // kept unchanged
@@ -17,16 +17,20 @@ export const HZ = 60;           // physics steps per second
 export const THINK = 2;         // the network decides every 2 steps
 export const HIDDEN = 16;
 
-const TORSO = { x: 0.5, y: 0.1, z: 0.3 };
-const UPPER = { x: 0.06, y: 0.2, z: 0.06 };
-const LOWER = { x: 0.05, y: 0.2, z: 0.05 };
-const START_Y = TORSO.y + 2 * (UPPER.y + LOWER.y) + 0.02;
-const HIP = { min: -1.0, max: 1.0 };
-const KNEE = { min: -1.6, max: 0.2 };
-const STIFF = 90, DAMP = 6;
-const CORNERS = [[0.42, 0.3], [0.42, -0.3], [-0.42, 0.3], [-0.42, -0.3]];
-export const LEGS = CORNERS.length;
-export const JOINTS = LEGS * 2;
+const TORSO = { x: 0.12, y: 0.28, z: 0.18 };
+const UPPER = { x: 0.05, y: 0.22, z: 0.05 };
+const LOWER = { x: 0.045, y: 0.22, z: 0.045 };
+const FOOT = { x: 0.15, y: 0.03, z: 0.09 };
+const START_Y = 2 * FOOT.y + 2 * (UPPER.y + LOWER.y) + TORSO.y + 0.01;
+const HIP = { min: -1.2, max: 0.9 };
+const KNEE = { min: -0.05, max: 1.8 };
+const ANKLE = { min: -0.6, max: 0.6 };
+const LIMITS = [HIP, KNEE, ANKLE];
+// Motor strength, kept in one place so it can be tuned.
+export const TUNE = { stiff: 1500, damp: 80, standBonus: 0.3 };
+const SIDES = [0.11, -0.11];
+export const LEGS = SIDES.length;
+export const JOINTS = LEGS * 3;
 export const INPUTS = 3 + 3 + 3 + 1 + JOINTS + 2;
 export const OUTPUTS = JOINTS;
 export const WEIGHTS = (INPUTS + 1) * HIDDEN + (HIDDEN + 1) * OUTPUTS;
@@ -97,25 +101,28 @@ function hinge(R, world, a, b, anchorA, anchorB, limits) {
   data.limitsEnabled = true;
   data.limits = [limits.min, limits.max];
   const j = world.createImpulseJoint(data, a, b, true);
-  j.configureMotorPosition(0, STIFF, DAMP);
+  j.configureMotorPosition(0, TUNE.stiff, TUNE.damp);
   return j;
 }
 
 function makeCreature(R, world) {
-  const torso = box(R, world, TORSO, { x: 0, y: START_Y, z: 0 }, 40);
+  const torso = box(R, world, TORSO, { x: 0, y: START_Y, z: 0 }, 30);
   const parts = [torso], joints = [], links = [];
-  for (const [cx, cz] of CORNERS) {
-    const upper = box(R, world, UPPER, { x: cx, y: START_Y - TORSO.y - UPPER.y, z: cz }, 30);
-    const lower = box(R, world, LOWER, { x: cx, y: START_Y - TORSO.y - 2 * UPPER.y - LOWER.y, z: cz }, 30);
-    joints.push(hinge(R, world, torso, upper, { x: cx, y: -TORSO.y, z: cz }, { x: 0, y: UPPER.y, z: 0 }, HIP));
+  for (const z of SIDES) {
+    const hipY = START_Y - TORSO.y;
+    const upper = box(R, world, UPPER, { x: 0, y: hipY - UPPER.y, z }, 20);
+    const lower = box(R, world, LOWER, { x: 0, y: hipY - 2 * UPPER.y - LOWER.y, z }, 20);
+    const foot = box(R, world, FOOT, { x: 0.04, y: FOOT.y, z }, 20);
+    joints.push(hinge(R, world, torso, upper, { x: 0, y: -TORSO.y, z }, { x: 0, y: UPPER.y, z: 0 }, HIP));
     joints.push(hinge(R, world, upper, lower, { x: 0, y: -UPPER.y, z: 0 }, { x: 0, y: LOWER.y, z: 0 }, KNEE));
-    links.push([torso, upper], [upper, lower]);
-    parts.push(upper, lower);
+    joints.push(hinge(R, world, lower, foot, { x: 0, y: -LOWER.y, z: 0 }, { x: -0.04, y: FOOT.y, z: 0 }, ANKLE));
+    links.push([torso, upper], [upper, lower], [lower, foot]);
+    parts.push(upper, lower, foot);
   }
-  return { torso, parts, joints, links, alive: true, x: 0, best: 0 };
+  return { torso, parts, joints, links, alive: true, x: 0, best: 0, standing: 0 };
 }
 
-export const SIZES = { TORSO, UPPER, LOWER };
+export const SIZES = { TORSO, UPPER, LOWER, FOOT };
 
 /**
  * One generation in one physics world. step() advances it by one physics
@@ -147,8 +154,8 @@ export function makeGeneration(R, genomes) {
         input[i++] = Math.sin(t * Math.PI * 3); input[i++] = Math.cos(t * Math.PI * 3);
         think(genomes[n], input, out);
         c.joints.forEach((j, k) => {
-          const lim = k % 2 === 0 ? HIP : KNEE;
-          j.configureMotorPosition(lim.min + (out[k] + 1) / 2 * (lim.max - lim.min), STIFF, DAMP);
+          const lim = LIMITS[k % 3];
+          j.configureMotorPosition(lim.min + (out[k] + 1) / 2 * (lim.max - lim.min), TUNE.stiff, TUNE.damp);
         });
       });
     }
@@ -160,7 +167,9 @@ export function makeGeneration(R, genomes) {
       c.x = p.x;
       c.best = Math.max(c.best, p.x);
       const up = rotate(c.torso.rotation(), { x: 0, y: 1, z: 0 });
-      if (up.y < 0.1 || p.y < 0.12) c.alive = false;
+      // Fallen: the body tips past about 60 degrees or drops low.
+      if (up.y < 0.5 || p.y < START_Y * 0.5) c.alive = false;
+      else c.standing = steps / HZ;
     }
   }
 
@@ -168,7 +177,9 @@ export function makeGeneration(R, genomes) {
     world, creatures, step,
     get done() { return steps >= total; },
     get time() { return steps / HZ; },
-    scores: () => creatures.map((c) => c.x),
+    // Distance forward, plus a little for every second still standing, so
+    // that early on the ones that keep their balance are kept too.
+    scores: () => creatures.map((c) => c.x + TUNE.standBonus * c.standing),
     free: () => world.free(),
   };
 }
