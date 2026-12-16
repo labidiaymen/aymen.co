@@ -1,13 +1,13 @@
 ---
 layout: layouts/base.njk
-title: "3D art"
+title: "3D Art"
 description: "Small 3D pieces I made with Claude."
 permalink: /experiments/3d-art/
 ---
 {#- The list is every page tagged "art", in artOrder. A card's picture is a
     screenshot in public/images/3d-art/<slug>.png. #}
 <section class="xpl"{% if not unlisted %} data-pagefind-body{% endif %}>
-  <h1>3D art</h1>
+  <h1>3D Art</h1>
   <p class="xpl-lede">Small 3D pieces I made with Claude.</p>
   <ul class="xpl-grid">
     {%- for x in collections.art | sort(false, false, "data.artOrder") %}{% if not x.data.unlisted %}
