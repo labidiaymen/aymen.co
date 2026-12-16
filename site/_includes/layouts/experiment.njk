@@ -18,6 +18,9 @@ layout: layouts/base.njk
   {%- if how %}
   <p class="xp-how">{{ how | safe }}</p>
   {%- endif %}
+  {%- if explain %}
+  <div class="xp-explain">{{ explain | safe }}</div>
+  {%- endif %}
 </section>
 <style>
 .xp { max-width: 64rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
@@ -28,6 +31,10 @@ layout: layouts/base.njk
 .xp-lede { font-size: 1.05rem; line-height: 1.55; max-width: 42rem; margin: 0 0 1.5rem; }
 .xp-stage { position: relative; }
 .xp-canvas { display: block; width: 100%; border: 1px solid var(--hairline); border-radius: 16px; background: var(--bg-elevated); touch-action: none; }
+.xp-explain { max-width: 42rem; margin: 2.5rem 0 0; font-size: 1rem; line-height: 1.65; }
+.xp-explain h2 { font-family: var(--serif); font-weight: 500; font-size: 1.5rem; margin: 0 0 .8rem; }
+.xp-explain h3 { font-size: 1rem; font-weight: 600; margin: 1.6rem 0 .3rem; }
+.xp-explain p { margin: 0 0 .8rem; }
 .xp-how { color: var(--text-muted); font-size: .875rem; line-height: 1.6; max-width: 42rem; margin: 1rem 0 0; }
 .xp-row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: 0 0 .9rem; font-size: .875rem; color: var(--text-muted); }
 .xp-row input[type=text] { font: inherit; font-size: 1rem; color: var(--text); background: var(--bg-elevated); border: 1px solid var(--hairline); border-radius: 999px; padding: .45rem .9rem; min-width: 12rem; }

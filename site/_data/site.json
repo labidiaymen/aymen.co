@@ -31,12 +31,12 @@
         {
           "label": "Next token",
           "url": "/experiments/next-token/",
-          "note": "A small model writes on your device, with the words it nearly wrote"
+          "note": "A small model writes on your device, with the tokens it nearly wrote"
         },
         {
           "label": "3D Art",
           "url": "/experiments/3d-art/",
-          "note": "Small 3D pieces that run in your browser"
+          "note": "Small 3D pieces I made with Claude"
         }
       ]
     },
