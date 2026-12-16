@@ -71,6 +71,17 @@ headExtra: '<div class="cp-tabs" role="tablist" aria-label="Mode"> <button class
   const $ = (s) => document.querySelector(s);
   const root = $("[data-cp]"), info = $("[data-info]"), slider = $("[data-explode]"), toggle = $("[data-toggle]");
   const hud = $("[data-hud]");
+  // The world best is one number shared by everyone, kept by the site's Worker.
+  let world = 0, lastTele = null;
+  const showScore = () => {
+    const t = lastTele || {};
+    const bits = [];
+    if (t.run) bits.push("Drift " + t.run);
+    if (t.best) bits.push("Best " + t.best);
+    if (world) bits.push("World " + world);
+    $("[data-score]").textContent = bits.join(" · ");
+  };
+  fetch("/api/coupe/best").then((r) => (r.ok ? r.json() : null)).then((w) => { if (w) { world = w.score; showScore(); } }).catch(() => {});
   const cp = start($("[data-stage]"), {
     onDemo: (v, e) => { slider.value = v; engineBtn.textContent = e ? "Put the engine back" : "Lift the engine out"; },
     onPart: (p) => {
@@ -84,7 +95,13 @@ headExtra: '<div class="cp-tabs" role="tablist" aria-label="Mode"> <button class
       $("[data-kmh]").textContent = t.kmh;
       $("[data-angle]").textContent = t.slide ? "Sliding at " + t.angle + "°" : "";
       hud.classList.toggle("slide", t.slide);
-      $("[data-score]").textContent = (t.run ? "Drift " + t.run + " · " : "") + (t.best ? "Best " + t.best : "");
+      lastTele = t;
+      showScore();
+    },
+    onRun: ({ score, seconds }) => {
+      if (score <= world) return;
+      fetch("/api/coupe/best", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ score, seconds }) })
+        .then((r) => (r.ok ? r.json() : null)).then((w) => { if (w) { world = w.score; showScore(); } }).catch(() => {});
     },
     onMode: (m) => {
       root.dataset.mode = m;

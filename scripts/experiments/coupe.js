@@ -10,7 +10,7 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 
 const Y = new THREE.Vector3(0, 1, 0);
 
-export function start(host, { onPart, onTelemetry, onMode, onDemo } = {}) {
+export function start(host, { onPart, onTelemetry, onMode, onDemo, onRun } = {}) {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const canvas = document.createElement("canvas");
   canvas.className = "cp-canvas";
@@ -1066,7 +1066,7 @@ export function start(host, { onPart, onTelemetry, onMode, onDemo } = {}) {
 
   const tmp = new THREE.Vector3(), vel = new THREE.Vector3(), camGoal = new THREE.Vector3(), lookGoal = new THREE.Vector3();
   const look = new THREE.Vector3();
-  let last = performance.now(), tele = 0, run = 0, best = 0, quiet = 0, crashed = false;
+  let last = performance.now(), tele = 0, run = 0, runTime = 0, best = 0, quiet = 0, crashed = false;
   try { best = +localStorage.getItem("coupe-best") || 0; } catch {}
   let wide = 0, wK = 0;
   const WIDE = 0.13;
@@ -1156,11 +1156,14 @@ export function start(host, { onPart, onTelemetry, onMode, onDemo } = {}) {
       knockCones(dt);
       // A drift scores for its angle and its speed while it lasts. It ends
       // after a short pause out of the slide, and a hit on the wall loses it.
-      if (crashed) { run = 0; crashed = false; }
+      if (crashed) { run = 0; runTime = 0; crashed = false; }
+      if (run > 0) runTime += dt;
       if (r.slide) { run += Math.abs(r.angle) * 57.3 * r.speed * dt * 0.12; quiet = 0; }
       else if (run > 0 && (quiet += dt) > 0.9) {
         if (run > best) { best = run; try { localStorage.setItem("coupe-best", String(Math.round(best))); } catch {} }
+        onRun?.({ score: Math.round(run), seconds: runTime });
         run = 0;
+        runTime = 0;
       }
       if ((tele += dt) > 0.1 && onTelemetry) { tele = 0; onTelemetry({ kmh: Math.round(r.speed * 3.6), angle: Math.round(Math.abs(r.angle) * 180 / Math.PI), slide: r.slide, run: Math.round(run), best: Math.round(Math.max(best, run)) }); }
     }

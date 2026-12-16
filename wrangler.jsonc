@@ -3,11 +3,20 @@
   // deploy creates a second Worker instead of updating the existing one.
   "name": "aymen-blog",
   "compatibility_date": "2026-08-01",
+  // A small Worker for /api/*: the Coupe's world best. Everything else is a file.
+  "main": "worker/index.js",
   "assets": {
     // Eleventy's build output. `_headers` and `_redirects` inside it are
     // applied by Workers static assets automatically.
     "directory": "./_site",
     // Serve _site/404.html for unknown paths instead of a bare 404.
-    "not_found_handling": "404-page"
-  }
+    "not_found_handling": "404-page",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  // One small SQLite store that holds the Coupe's world best drift score.
+  "durable_objects": {
+    "bindings": [{ "name": "COUPE_BEST", "class_name": "CoupeBest" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["CoupeBest"] }]
 }
