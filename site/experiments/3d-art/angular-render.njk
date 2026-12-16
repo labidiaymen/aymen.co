@@ -1,0 +1,65 @@
+---
+layout: layouts/experiment.njk
+title: "Angular render"
+lede: "An Angular app is a tree of components. Tap one to change its data, then watch which components Angular checks."
+headExtra: '<div class="ar-tabs" role="group" aria-label="Strategy"><button type="button" data-mode="zone" aria-pressed="true">Zone.js</button><button type="button" data-mode="onpush" aria-pressed="false">OnPush</button><button type="button" data-mode="signals" aria-pressed="false">Signals</button></div>'
+explain: "<p>With zone.js, any change starts a check of every component, from the root down. With OnPush on every component, Angular checks the one that changed and the ones above it. With signals, Angular walks down to the component that reads the signal and refreshes only that one. The components above it are passed through, not checked. Every cube is one instance of one mesh. <a href=\"https://github.com/labidiaymen/aymen.co/blob/master/scripts/experiments/angular-render.js\">Read the script</a>.</p>"
+description: "An Angular component tree built from cubes. Tap a component and watch zone.js, OnPush and signals check it."
+permalink: /experiments/3d-art/angular-render/
+tags: art
+artOrder: 5
+unlisted: true
+back: { url: "/experiments/3d-art/", label: "3D Art" }
+og: /images/3d-art/angular-render.png
+---
+<div class="ar xp-bleed" data-ar>
+  <div class="ar-ui">
+    <span class="ar-pill ar-count" data-count aria-live="polite">Tap a component</span>
+    <label class="ar-pill">Speed <input type="range" min="0.3" max="2" step="0.05" value="1" data-speed></label>
+    <button type="button" class="ar-pill ar-btn" data-rebuild>Rebuild</button>
+  </div>
+</div>
+<style>
+.ar { position: relative; height: clamp(420px, calc(100svh - 220px), 860px); border-radius: 18px; overflow: hidden; border: 1px solid var(--hairline); background: #e6e3dd radial-gradient(#cdc7bd 1px, transparent 1.2px) 0 0 / 22px 22px; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.ar canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.ar-labels { position: absolute; inset: 0; pointer-events: none; }
+.ar-labels span { position: absolute; left: 0; top: 0; font-family: var(--mono); font-size: .72rem; color: #6d675e; white-space: nowrap; transition: color .2s; }
+.ar-labels span::before { content: "<"; opacity: .5; }
+.ar-labels span::after { content: ">"; opacity: .5; }
+.ar-labels .is-checked { color: #c2541f; }
+.ar-labels .is-updated { color: #ff4a14; font-weight: 600; }
+.xp-head .ar-tabs { margin: 0 0 .8rem auto; align-self: center; display: inline-flex; gap: .25rem; padding: .25rem; border-radius: 999px; border: 1px solid var(--hairline); }
+.ar-tabs button { font: inherit; font-size: .82rem; color: var(--text-muted); background: none; border: 0; border-radius: 999px; padding: .35rem .8rem; cursor: pointer; }
+.ar-tabs button[aria-pressed=true] { background: var(--text); color: var(--bg); }
+.ar-ui { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; pointer-events: none; }
+.ar-pill { pointer-events: auto; display: inline-flex; align-items: center; gap: .55rem; padding: .45rem .9rem; border-radius: 999px; font: inherit; font-size: .8rem; color: #2a2723; background: rgb(255 255 255 / .6); border: 1px solid #d6d0c6; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.ar-pill input { width: 5.5rem; accent-color: #ff5a1f; }
+.ar-count { font-variant-numeric: tabular-nums; min-width: 12.5rem; justify-content: center; }
+.ar-count b { color: #ff4a14; font-weight: 600; }
+.ar-btn { cursor: pointer; font-weight: 500; }
+.ar-btn:hover { background: rgb(255 255 255 / .85); }
+@media (max-width: 640px) {
+  .ar-labels span { font-size: .62rem; }
+  .ar-ui { left: .6rem; right: .6rem; bottom: .6rem; gap: .35rem; }
+  .ar-count { flex: 1 1 100%; }
+}
+.ar-fail { padding: 2rem; margin: 0; }
+</style>
+<script type="module">
+  import { start } from "/js/experiments/angular-render.js";
+  const root = document.querySelector("[data-ar]");
+  const tabs = [...document.querySelectorAll("[data-mode]")];
+  const out = root.querySelector("[data-count]");
+  const names = { zone: "Zone.js", onpush: "OnPush", signals: "Signals" };
+  try {
+    const art = start(root, {
+      onMode: (name) => tabs.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === name))),
+      onCount: ({ checked, updated, total, mode }) => { out.innerHTML = `<span>${names[mode]}: checked <b>${checked}</b> of ${total}, updated ${updated}</span>`; },
+    });
+    tabs.forEach((b) => b.addEventListener("click", () => art.setMode(b.dataset.mode)));
+    root.querySelector("[data-speed]").addEventListener("input", (e) => art.setSpeed(+e.target.value));
+    root.querySelector("[data-rebuild]").addEventListener("click", () => art.rebuild());
+  } catch (e) {
+    root.innerHTML = '<p class="ar-fail">This piece needs WebGL, and this browser did not start it.</p>';
+  }
+</script>
