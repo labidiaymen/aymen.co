@@ -105,8 +105,7 @@ export function start(host, { onSelect, onInput } = {}) {
     colors.line = v("--hairline", "#ddd");
     colors.accent = v("--accent", "#0d7377");
     colors.dark = document.documentElement.dataset.theme === "dark";
-    paintWash();
-    scene.background = washTex;
+    scene.background = new THREE.Color().setStyle(colors.bg, THREE.SRGBColorSpace);
     renderer.toneMappingExposure = colors.dark ? 0.9 : 1.05;
     for (const g of glassMats) { g.color.setStyle(colors.dark ? "#c8dcdc" : "#ffffff", THREE.SRGBColorSpace); g.attenuationColor.setStyle(colors.accent, THREE.SRGBColorSpace); }
     linkMat.color.setStyle(colors.muted, THREE.SRGBColorSpace);
@@ -121,28 +120,6 @@ export function start(host, { onSelect, onInput } = {}) {
   // Each sheet is a plane with its grid drawn into a canvas texture. The
   // texture is drawn again only when a value or a highlight changes.
   const glassMats = [];
-  // Behind the glass, a soft wash of colour for it to bend. It is drawn
-  // into the background, so it never sits in front of a cell.
-  const wash = document.createElement("canvas");
-  wash.width = 512; wash.height = 320;
-  const washTex = new THREE.CanvasTexture(wash);
-  washTex.colorSpace = THREE.SRGBColorSpace;
-  function paintWash() {
-    const x = wash.getContext("2d"), W = wash.width, H = wash.height;
-    x.globalAlpha = 1;
-    x.fillStyle = colors.bg; x.fillRect(0, 0, W, H);
-    const blob = (cx, cy, r, c, a) => {
-      const g = x.createRadialGradient(cx * W, cy * H, 0, cx * W, cy * H, r * W);
-      g.addColorStop(0, c); g.addColorStop(1, "rgba(0,0,0,0)");
-      x.globalAlpha = a; x.fillStyle = g; x.fillRect(0, 0, W, H);
-    };
-    const k = colors.dark ? 0.5 : 0.32;
-    blob(0.72, 0.62, 0.42, colors.accent, k);
-    blob(0.25, 0.38, 0.36, "#f2a541", k * 0.8);
-    blob(0.58, 0.22, 0.3, "#8b7cf6", k * 0.75);
-    x.globalAlpha = 1;
-    washTex.needsUpdate = true;
-  }
   const sheets = SHEETS.map((def) => {
     const cols = def.head.length - 1, nr = def.rows.length;
     const w = LW + cols * CW, h = (nr + 1) * CH;
