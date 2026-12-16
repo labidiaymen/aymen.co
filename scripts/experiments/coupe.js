@@ -48,7 +48,8 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
 
   const std = (color, roughness = 0.6, metalness = 0) => new THREE.MeshStandardMaterial({ color, roughness, metalness });
   const mat = {
-    paint: new THREE.MeshPhysicalMaterial({ color: "#a8322b", metalness: 0.25, roughness: 0.38, clearcoat: 1, clearcoatRoughness: 0.06 }),
+    paint: new THREE.MeshPhysicalMaterial({ color: "#f1f1ec", metalness: 0.05, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.05 }),
+    rim: std("#f2f2ee", 0.35, 0.15),
     trim: std("#1a1b1d", 0.55),
     rubber: std("#141414", 0.92),
     chrome: std("#d9dcdf", 0.14, 1),
@@ -95,6 +96,7 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
     mesh.receiveShadow = true;
     mesh.userData.part = p;
     mesh.userData.lamp = m === mat.lamp || m === mat.tail || m === mat.amber;
+    mesh.userData.paint = m === mat.paint;
     p.group.add(mesh);
     p.meshes.push(mesh);
     return mesh;
@@ -222,12 +224,8 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
     add(shell, rbox(0.04, 0.06, 2.0, 0.02), mat.trim, sx * 0.8, 0.31, -0.01);
   }
   add(shell, rbox(0.5, 0.11, 0.012, 0.01), std("#ecebe6", 0.4), 0, 0.6, -2.15);
-  // A splitter under the nose, and a stripe down each side.
+  // A splitter under the nose.
   add(shell, rbox(1.72, 0.022, 0.16, 0.008), mat.trim, 0, 0.245, 2.17);
-  for (const sx of [1, -1]) {
-    add(shell, rbox(0.006, 0.05, 2.9, 0.003), mat.stripe, sx * 0.823, 0.5, 0.05);
-    add(shell, rbox(0.006, 0.018, 2.9, 0.003), mat.stripe, sx * 0.823, 0.455, 0.05);
-  }
   // Rear: a band of tail lamps.
   for (const s of [1, -1]) {
     add(shell, rbox(0.46, 0.15, 0.04, 0.015), mat.tail, s * 0.5, 0.79, -2.135);
@@ -672,18 +670,21 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
     const put = (geo, m, x = 0) => { const mesh = add(p, geo, m, x); spin.add(mesh); mesh.rotation.z = Math.PI / 2; return mesh; };
     const tyre = [[RR - 0.004, -TW], [RR + 0.04, -TW - 0.004], [WR - 0.014, -TW + 0.005], [WR, -TW + 0.035], [WR, TW - 0.035], [WR - 0.014, TW - 0.005], [RR + 0.04, TW + 0.004], [RR - 0.004, TW]].map(([r, y]) => new THREE.Vector2(r, y));
     put(new THREE.LatheGeometry(tyre, 48), mat.rubber);
-    // Deep-dish rims: a wide polished lip, and the spokes set far back.
-    const lip = put(new THREE.TorusGeometry(RR - 0.004, 0.012, 8, 56), mat.chrome, s * (TW + 0.002));
-    put(new THREE.CylinderGeometry(RR - 0.004, RR - 0.004, 0.06, 48, 1, true), mat.chrome, s * (TW - 0.04));
+    // White rally rims: a flat face with a ring of round holes, and a lip.
+    const lip = put(new THREE.TorusGeometry(RR - 0.004, 0.011, 8, 56), mat.rim, s * (TW - 0.004));
     lip.rotation.set(0, Math.PI / 2, 0);
     put(new THREE.CylinderGeometry(RR, RR, TW * 2 + 0.005, 40, 1, true), mat.dark);
-    put(new THREE.CylinderGeometry(RR - 0.012, RR - 0.012, 0.02, 40), mat.bronze, s * (TW - 0.065));
-    for (let k = 0; k < 10; k++) {
-      // A mesh of crossed spokes, the rim most cars of this school wore.
-      const a = (k / 10) * Math.PI * 2;
-      const sp = add(p, rbox(0.012, (RR - 0.016) * 2, 0.02, 0.005), mat.bronze, s * (TW - 0.055));
-      sp.rotation.x = a + (k % 2 ? 0.35 : -0.35);
-      spin.add(sp);
+    put(new THREE.CylinderGeometry(RR - 0.006, RR - 0.006, 0.03, 48, 1, true), mat.rim, s * (TW - 0.02));
+    put(new THREE.CylinderGeometry(RR - 0.008, RR - 0.008, 0.016, 48), mat.rim, s * (TW - 0.03));
+    for (let k = 0; k < 14; k++) {
+      const a = (k / 14) * Math.PI * 2;
+      const hole = put(new THREE.CylinderGeometry(0.028, 0.028, 0.018, 20), mat.dark, s * (TW - 0.028));
+      hole.position.y = Math.cos(a) * 0.168; hole.position.z = Math.sin(a) * 0.168;
+    }
+    for (let k = 0; k < 5; k++) {
+      const a = (k / 5) * Math.PI * 2;
+      const nut = put(new THREE.CylinderGeometry(0.01, 0.01, 0.02, 6), mat.chrome, s * (TW - 0.016));
+      nut.position.y = Math.cos(a) * 0.05; nut.position.z = Math.sin(a) * 0.05;
     }
     put(new THREE.CylinderGeometry(0.045, 0.045, 0.23, 16), mat.chrome);
     const disc = add(p, new THREE.CylinderGeometry(0.19, 0.19, 0.022, 40), mat.metal, -s * 0.06);
@@ -695,6 +696,37 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
   }
 
   for (const p of parts) p.base = p.group.position.clone();
+
+  // The livery: three bands that lean forward up each side, from behind the
+  // front wheels, and cross the hood ahead of the windscreen. They are worked out in the paint shader from
+  // where each point sits on the car, so their edges stay sharp on every panel.
+  car.updateMatrixWorld(true);
+  const inv = new THREE.Matrix4();
+  for (const p of parts) {
+    inv.copy(p.group.matrixWorld).invert();
+    for (const m of p.meshes) {
+      if (!m.userData.paint) continue;
+      const toCar = new THREE.Matrix4().multiplyMatrices(inv, m.matrixWorld);
+      m.material.onBeforeCompile = (sh) => {
+        sh.uniforms.uToCar = { value: toCar };
+        sh.vertexShader = sh.vertexShader
+          .replace("#include <common>", "#include <common>\nuniform mat4 uToCar;\nvarying vec3 vLiv;")
+          .replace("#include <begin_vertex>", "#include <begin_vertex>\nvLiv = (uToCar * vec4(position, 1.0)).xyz;");
+        sh.fragmentShader = sh.fragmentShader
+          .replace("#include <common>", "#include <common>\nvarying vec3 vLiv;")
+          .replace("vec4 diffuseColor = vec4( diffuse, opacity );", `
+            float t = vLiv.z - 0.58 * vLiv.y;
+            float w = fwidth(t) * 1.2;
+            vec3 col = diffuse;
+            float b1 = smoothstep(0.55 - w, 0.55 + w, t), b2 = smoothstep(0.7 - w, 0.7 + w, t), b3 = smoothstep(0.85 - w, 0.85 + w, t), b4 = smoothstep(1.0 - w, 1.0 + w, t);
+            col = mix(col, pow(vec3(0.949, 0.694, 0.204), vec3(2.2)), b1 - b2);
+            col = mix(col, pow(vec3(0.894, 0.341, 0.180), vec3(2.2)), b2 - b3);
+            col = mix(col, pow(vec3(0.122, 0.435, 0.471), vec3(2.2)), b3 - b4);
+            vec4 diffuseColor = vec4( col, opacity );`);
+      };
+      m.material.customProgramCacheKey = () => "livery";
+    }
+  }
   car.traverse((o) => { if (o.isMesh) o.castShadow = true; });
 
   // ------------------------------------------------------------ the floors
