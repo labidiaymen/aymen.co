@@ -209,7 +209,11 @@ og: /images/next-token.png
     go.textContent = "Stop";
     setStatus("Writing…");
     const prompt = runPrompt || "Explain what an AI agent is in two sentences.";
+    // A run that was replaced, by a second tap for example, may still send a
+    // token or two before it stops. Those belong to the old answer.
+    const mine = steps;
     const me = write(model, { prompt, prefix: steps.map((s) => s.id), temperature: +$("[data-temp]").value, k: 6, max: Math.max(8, 64 - steps.length) }, (s) => {
+      if (steps !== mine) return;
       steps.push(s); append(s, steps.length - 1);
     });
     run = me;
@@ -224,7 +228,13 @@ og: /images/next-token.png
     idle();
   }
 
+  let branching = false;
   async function branch(i, c) {
+    if (branching) return;
+    branching = true;
+    try { await branchNow(i, c); } finally { branching = false; }
+  }
+  async function branchNow(i, c) {
     stopReplay();
     if (!model && !(await ensureModel())) return;
     history.push(steps.slice());
