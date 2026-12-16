@@ -1,8 +1,8 @@
 {
   "startHere": [
+    "/ai/containing-ai-agents-a-breakout-experiment/",
     "/ai/the-workflow-around-our-coding-agent/",
-    "/ai/agentic-engineering/",
-    "/ai/claude-code-is-awesome-still-not-enough/"
+    "/ai/agentic-engineering/"
   ],
   "inPractice": [
     "/ai/micromanaging-agents/",
