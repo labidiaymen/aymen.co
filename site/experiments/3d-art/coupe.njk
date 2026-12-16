@@ -17,7 +17,7 @@ unlisted: true
     <button class="xp-btn" role="tab" data-to="drift" aria-selected="false">Drift</button>
   </div>
   <div class="cp-stage" data-stage>
-    <p class="cp-hud" data-hud hidden><b data-kmh>0</b> km/h <span data-angle></span></p>
+    <p class="cp-hud" data-hud hidden><b data-kmh>0</b> km/h <span data-angle></span><span class="cp-score" data-score></span></p>
     <div class="cp-pad" data-pad hidden>
       <div class="cp-pad-l">
         <button data-k="left" aria-label="Steer left"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -77,6 +77,7 @@ unlisted: true
       $("[data-kmh]").textContent = t.kmh;
       $("[data-angle]").textContent = t.slide ? "Sliding at " + t.angle + "°" : "";
       hud.classList.toggle("slide", t.slide);
+      $("[data-score]").textContent = (t.run ? "Drift " + t.run + " · " : "") + (t.best ? "Best " + t.best : "");
     },
     onMode: (m) => {
       root.dataset.mode = m;
