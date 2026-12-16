@@ -947,7 +947,7 @@ export function start(host, { onPart, onTelemetry, onMode, onDemo } = {}) {
   // Until someone touches it, the car takes itself apart and puts itself back
   // together every few seconds, to show that it can. Any touch ends this.
   let demo = !reduce, demoT = 0;
-  const endDemo = () => { if (!demo) return; demo = false; explode = 0; onDemo?.(0); };
+  const endDemo = () => { if (!demo) return; demo = false; explode = 0; engineOut = 0; onDemo?.(0, 0); };
   let mode = "apart", explode = 0, spread = 0, picked = null, engineOut = 0, eK = 0, crankAngle = 0;
   function pick(p) {
     // Lamps keep their own glow, so only the rest of a part is lit.
@@ -1061,11 +1061,13 @@ export function start(host, { onPart, onTelemetry, onMode, onDemo } = {}) {
       }
     }
     if (mode === "apart" && demo) {
-      // A cycle of nine seconds: rest, come apart, hold, go back together.
-      demoT = (demoT + dt) % 9;
+      // A cycle of twenty seconds: rest, lift the engine out and put it back,
+      // then take the car apart and put it back together.
+      demoT = (demoT + dt) % 20;
       const t = demoT, sm = (v) => v * v * (3 - 2 * v);
-      explode = 0.7 * (t < 2.5 ? 0 : t < 4.3 ? sm((t - 2.5) / 1.8) : t < 6 ? 1 : t < 7.8 ? 1 - sm((t - 6) / 1.8) : 0);
-      onDemo?.(explode);
+      engineOut = t > 2 && t < 7.5 ? 1 : 0;
+      explode = 0.7 * (t < 11 ? 0 : t < 12.8 ? sm((t - 11) / 1.8) : t < 14.8 ? 1 : t < 16.6 ? 1 - sm((t - 14.8) / 1.8) : 0);
+      onDemo?.(explode, engineOut);
     }
     if (mode === "apart") {
       for (const p of parts) {

@@ -37,8 +37,8 @@ layout: layouts/base.njk
 .xp-bleed { width: 100vw; margin-left: calc(50% - 50vw); border-radius: 0 !important; border-left: 0 !important; border-right: 0 !important; }
 body:has(.xp-bleed) { overflow-x: clip; }
 /* With a full-width stage, the title row and the controls use the full width too. */
-.xp:has(.xp-bleed) { max-width: none; padding-left: 2rem; padding-right: 2rem; }
-@media (max-width: 640px) { .xp:has(.xp-bleed) { padding-left: 1.25rem; padding-right: 1.25rem; } }
+.xp:has(.xp-bleed) { max-width: none; padding-left: 1rem; padding-right: 1rem; }
+@media (max-width: 640px) { .xp:has(.xp-bleed) { padding-left: .8rem; padding-right: .8rem; } }
 .xp-canvas { display: block; width: 100%; border: 1px solid var(--hairline); border-radius: 16px; background: var(--bg-elevated); touch-action: none; }
 .xp-explain { max-width: 42rem; margin: 2.5rem 0 0; font-size: 1rem; line-height: 1.65; }
 .xp-explain h2 { font-family: var(--serif); font-weight: 500; font-size: 1.5rem; margin: 0 0 .8rem; }

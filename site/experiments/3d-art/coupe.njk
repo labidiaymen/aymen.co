@@ -19,13 +19,13 @@ og: /images/3d-art/coupe.png
     <p class="cp-hud" data-hud hidden><b data-kmh>0</b> km/h <span data-angle></span><span class="cp-score" data-score></span></p>
     <div class="cp-pad" data-pad hidden>
       <div class="cp-pad-l">
-        <button data-k="left" aria-label="Steer left"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <button data-k="right" aria-label="Steer right"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button data-k="left" aria-label="Steer left"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><kbd>A</kbd></button>
+        <button data-k="right" aria-label="Steer right"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><kbd>D</kbd></button>
       </div>
       <div class="cp-pad-r">
-        <button data-k="hand">Handbrake</button>
-        <button data-k="brake">Brake</button>
-        <button data-k="gas">Gas</button>
+        <button data-k="hand">Handbrake<kbd>Space</kbd></button>
+        <button data-k="brake">Brake<kbd>S</kbd></button>
+        <button data-k="gas">Gas<kbd>W</kbd></button>
       </div>
     </div>
   </div>
@@ -55,6 +55,10 @@ og: /images/3d-art/coupe.png
 .cp-pad { position: absolute; z-index: 1; inset: auto .8rem .8rem; display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none; }
 .cp-pad > div { display: flex; gap: .5rem; pointer-events: auto; }
 .cp-pad button { font: inherit; font-size: .8rem; font-weight: 600; color: #fff; background: rgb(0 0 0 / .42); border: 1px solid rgb(255 255 255 / .25); border-radius: 14px; min-width: 3.4rem; height: 3.4rem; padding: 0 .7rem; display: grid; place-items: center; touch-action: none; user-select: none; -webkit-user-select: none; }
+/* Key hints under each button, only where there is a keyboard and a mouse. */
+.cp-pad button { grid-auto-flow: row; align-content: center; gap: .1rem; }
+.cp-pad kbd { display: none; font: inherit; font-size: .62rem; font-weight: 500; opacity: .65; }
+@media (hover: hover) and (pointer: fine) { .cp-pad kbd { display: block; } }
 .cp-pad button.on { background: rgb(0 0 0 / .7); border-color: #fff; }
 .cp-pad [data-k="gas"] { height: 4.2rem; }
 .cp-row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: .9rem 0 0; }
@@ -72,7 +76,7 @@ og: /images/3d-art/coupe.png
   const root = $("[data-cp]"), info = $("[data-info]"), slider = $("[data-explode]"), toggle = $("[data-toggle]");
   const hud = $("[data-hud]");
   const cp = start($("[data-stage]"), {
-    onDemo: (v) => { slider.value = v; },
+    onDemo: (v, e) => { slider.value = v; engineBtn.textContent = e ? "Put the engine back" : "Lift the engine out"; },
     onPart: (p) => {
       info.textContent = "";
       if (!p) { info.textContent = root.dataset.mode === "drift" ? "Arrow keys or WASD to drive, space for the handbrake." : "Tap a part to name it."; return; }
