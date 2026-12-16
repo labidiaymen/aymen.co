@@ -27,6 +27,13 @@ Rules for this task:
   script handles all of this — don't hand-write the file.
 - Don't invent notes. Never commit placeholder or example notes to `site/notes/`.
 
+## Content pipeline
+
+`pipeline.md` at the root holds the subjects the scheduled tasks propose. When
+Aymen says "approve P-001", "reject P-001" or "later P-001", move that entry to
+the matching section, then commit and push. Only he moves an entry out of
+Proposed. The file is outside `site/` and never built, but the repo is public.
+
 ## Series
 
 A post that belongs to a multi-part run carries `series: "Angular 14"` in its front
