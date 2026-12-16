@@ -10,7 +10,7 @@ permalink: /experiments/3d-art/
   <h1>3D art</h1>
   <p class="xpl-lede">Pieces in 3D, built with three.js. They run in your browser, on your own graphics card. Claude wrote the code for each one.</p>
   <ul class="xpl-grid">
-    {%- for x in collections.art | sort(false, false, "data.artOrder") %}
+    {%- for x in collections.art | sort(false, false, "data.artOrder") %}{% if not x.data.unlisted %}
     <li>
       <a href="{{ x.url }}">
         <img src="/images/3d-art/{{ x.fileSlug }}.png" alt="" width="1200" height="750" loading="lazy">
@@ -18,7 +18,7 @@ permalink: /experiments/3d-art/
         <span>{{ x.data.lede }}</span>
       </a>
     </li>
-    {%- endfor %}
+    {%- endif %}{%- endfor %}
   </ul>
 </section>
 <style>

@@ -1281,16 +1281,23 @@ a.lesson-btn { text-decoration: none; display: inline-block; }
 
 /* Below this the name cannot fit beside the nav without shrinking the type
    past legibility, so the avatar stands alone. Inner pages carry "Aymen."
-   where the home page carries none, so they are what sets this threshold. */
-@media (max-width: 359px) {
+   where the home page carries none, so they are what sets this threshold.
+   The Experiments menu, with its chevron, is what pushed it up to here. */
+@media (max-width: 459px) {
   .brand-name { display: none; }
 }
 
 /* Even without the name, six nav items plus the toggle need tighter setting
    to stay inside a 320px viewport. */
+/* The narrowest phones also drop the menu chevron. */
+@media (max-width: 379px) {
+  .nav-menu summary svg { display: none; }
+  .site-nav { gap: 0.5rem; }
+}
 @media (max-width: 344px) {
-  .site-nav { gap: 0.4rem; }
-  .site-nav a, .site-nav summary { font-size: 0.72rem; }
+  .header-inner { gap: 0.4rem; }
+  .site-nav { gap: 0.3rem; }
+  .site-nav a, .site-nav summary { font-size: 0.7rem; }
 }
 
 /* Tap-driven :hover would leave the enlarged photo stuck open on touch. */
