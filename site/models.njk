@@ -17,7 +17,7 @@ permalink: /experiments/models/
   {%- set fresh = models.models | recentModels(models.pulled, 30) %}
   {%- if fresh.length %}
   <section class="mx-new" aria-labelledby="mx-new-h">
-    <h2 id="mx-new-h" class="mx-h">New in the last 30 days</h2>
+    <h2 id="mx-new-h" class="mx-h">New this month</h2>
     <ul class="mx-new-row">
       {%- for x in fresh %}
       <li><a href="{{ x.url }}"><time datetime="{{ x.released }}">{{ x.released | fullDate }}</time><b>{{ x.name }}</b><span>{{ x.lab }}</span><span class="mx-new-p">{{ x.input | usd }} in, {{ x.out | usd }} out</span></a></li>
@@ -26,7 +26,7 @@ permalink: /experiments/models/
   </section>
   {%- endif %}
 
-  <details class="mx-work" data-work open>
+  <details class="mx-work" data-work>
     <summary><h2 id="mx-work-title" class="mx-h">Your workload</h2><span class="mx-work-sum" data-work-sum></span></summary>
     <div class="mx-work-grid" role="group" aria-labelledby="mx-work-title">
     <label class="mx-num"><span>Input tokens per run</span><input type="number" min="0" step="1000" value="10000" data-w="in"></label>
@@ -129,7 +129,13 @@ permalink: /experiments/models/
 .mx-head h1 { font-family: var(--serif); font-size: 1.7rem; font-weight: 500; margin: 0; }
 .mx-lead { flex: 1 1 24rem; max-width: 46rem; color: var(--text-muted); font-size: .95rem; line-height: 1.5; margin: 0; }
 .mx-stamp { color: var(--text-muted); font-size: .78rem; margin: 0; white-space: nowrap; }
-.mx-new { margin: 0 0 1rem; }
+.mx-new { margin: 0 0 .75rem; display: flex; align-items: center; gap: .75rem; min-width: 0; }
+.mx-new .mx-h { margin: 0; white-space: nowrap; }
+.mx-new .mx-new-row { flex: 1; min-width: 0; grid-auto-columns: max-content; padding: 0; scrollbar-width: none; }
+.mx-new .mx-new-row::-webkit-scrollbar { display: none; }
+.mx-new .mx-new-row a { display: flex; align-items: baseline; gap: .45rem; padding: .3rem .75rem; border-radius: 999px; white-space: nowrap; }
+.mx-new .mx-new-row time { margin: 0; font-size: .68rem; }
+.mx-new .mx-new-row span { display: none; }
 .mx-new-row { list-style: none; margin: 0; padding: 0 0 .5rem; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(12rem, 1fr); gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; }
 .mx-new-row li { scroll-snap-align: start; }
 .mx-new-row a { display: block; height: 100%; box-sizing: border-box; border: 1px solid var(--hairline); border-radius: 12px; background: var(--bg-elevated); padding: .55rem .75rem; text-decoration: none; color: var(--text); }
@@ -142,12 +148,14 @@ permalink: /experiments/models/
 .mx-table .mx-name a, .mx-cmp-name a { color: inherit; text-decoration: none; }
 .mx-table .mx-name a:hover, .mx-cmp-name a:hover { text-decoration: underline; }
 .mx-h { font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 .5rem; }
-.mx-work { padding: 1rem 1.1rem 1.1rem; border: 1px solid var(--hairline); border-radius: 12px; background: var(--bg-elevated); margin-bottom: 1rem; }
+.mx-work { padding: .6rem 1rem; border: 1px solid var(--hairline); border-radius: 12px; background: var(--bg-elevated); margin-bottom: 1rem; }
 .mx-work summary { list-style: none; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; cursor: pointer; }
 .mx-work summary::-webkit-details-marker { display: none; }
 .mx-work .mx-h { margin: 0; }
 .mx-work-sum { color: var(--text-muted); font-size: .85rem; font-variant-numeric: tabular-nums; text-align: right; }
 .mx-work[open] .mx-work-sum { display: none; }
+.mx-work[open] { padding-bottom: 1rem; }
+.mx-work:not([open]) .mx-work-sum::after { content: " · Edit"; color: var(--accent-strong); }
 .mx-work-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem 1rem; margin-top: .75rem; }
 .mx-tray[hidden] { display: none; }
 .mx-num { display: flex; flex-direction: column; gap: .35rem; font-size: .85rem; color: var(--text-muted); min-width: 0; }
@@ -286,8 +294,7 @@ permalink: /experiments/models/
   .mx-legend { display: none; }
   .mx-stamp { margin-bottom: 1.25rem; }
   .mx-new { margin-bottom: 1rem; }
-  .mx-new-row { grid-auto-columns: minmax(10.5rem, 46%); }
-  .mx-new-row a { padding: .55rem .7rem; }
+  .mx-new .mx-h { display: none; }
   .mx-new-row b { font-size: .875rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .mx-new-row .mx-new-p { display: none; }
   .mx-filters { flex-wrap: nowrap; overflow-x: auto; margin: 0 -1.25rem 1rem; padding: 0 1.25rem .25rem; scrollbar-width: none; }
@@ -729,7 +736,6 @@ permalink: /experiments/models/
       return '<label><input type="checkbox" value="' + esc(k) + '"> ' + esc(labs[k].name) + " <small>" + labs[k].n + "</small></label>";
     }).join("");
     load();
-    if (matchMedia("(max-width: 760px)").matches) $("[data-work]").removeAttribute("open");
 
     var typing;
     $("[data-f=q]").addEventListener("input", function (e) { clearTimeout(typing); typing = setTimeout(function () { state.q = e.target.value; render(); }, 120); });
