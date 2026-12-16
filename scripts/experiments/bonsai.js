@@ -83,7 +83,7 @@ function patch(material, uniforms, header, chunks) {
   return material;
 }
 
-export function start(host, { onTree } = {}) {
+export function start(host, { onTree, onSeason } = {}) {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const debug = location.search.includes("debug");
   const canvas = document.createElement("canvas");
@@ -534,9 +534,21 @@ export function start(host, { onTree } = {}) {
   const clock = new THREE.Clock();
   let growStart = 0;
   let intro = !reduce;
+  // Until someone touches it, it runs through the options on its own: a tree
+  // grows, turns to the next season, then a new tree grows in that season.
   let demo = !reduce;
-  // Once grown, a tree stays this many seconds before the next one starts.
-  const DEMO_HOLD = 5;
+  let demoStep = 0;
+  let demoAt = 0;
+  const DEMO_HOLD = 2.8;
+  const ORDER = ["summer", "autumn", "blossom", "winter"];
+  function demoTick() {
+    const grown = uniforms.uGrow.value > growEnd;
+    if (!grown || seasonBlend < 1) { demoAt = clock.elapsedTime; return; }
+    if (clock.elapsedTime - demoAt < DEMO_HOLD) return;
+    demoAt = clock.elapsedTime;
+    if (demoStep++ % 2 === 0) changeSeason(ORDER[(ORDER.indexOf(season) + 1) % ORDER.length]);
+    else grow();
+  }
 
   function endDemo() {
     demo = false;
@@ -558,13 +570,24 @@ export function start(host, { onTree } = {}) {
   canvas.addEventListener("wheel", endDemo, { passive: true });
   for (const type of ["selectstart", "dblclick", "contextmenu"]) host.addEventListener(type, (e) => e.preventDefault());
 
+  function changeSeason(name) {
+    if (!SEASONS[name] || name === season) return;
+    previousSeason = season;
+    season = name;
+    seasonBlend = reduce ? 1 : 0;
+    paintLeaves(seasonBlend);
+    paintFallers();
+    for (const f of fallers) if (!f.alive) f.wait = Math.random() * 2;
+    onSeason?.(name);
+  }
+
   const ease = (x) => x * x * (3 - 2 * x);
   function frame() {
     const dt = Math.min(clock.getDelta(), 0.05);
     const time = clock.elapsedTime;
     uniforms.uGrow.value = time - growStart;
     uniforms.uWind.value = reduce ? 0 : time;
-    if (demo && uniforms.uGrow.value > growEnd + DEMO_HOLD) grow();
+    if (demo) demoTick();
     // On first load the camera starts low by the pot and pulls back as the tree grows.
     if (intro) {
       const k = ease(Math.min(1, uniforms.uGrow.value / Math.max(2.5, growEnd)));
@@ -604,15 +627,7 @@ export function start(host, { onTree } = {}) {
       growStart = -1e3;
       buildTree();
     },
-    setSeason(name) {
-      if (!SEASONS[name] || name === season) return;
-      previousSeason = season;
-      season = name;
-      seasonBlend = reduce ? 1 : 0;
-      paintLeaves(seasonBlend);
-      paintFallers();
-      for (const f of fallers) if (!f.alive) f.wait = Math.random() * 2;
-    },
+    setSeason(name) { endDemo(); changeSeason(name); },
   };
   if (debug) window.__bz = { api, camera, renderer, controls, uniforms, step: frame, get pads() { return pads; }, get growEnd() { return growEnd; } };
   return api;

@@ -7,7 +7,6 @@ description: "A bonsai that grows from the same rules and a new seed on every ta
 permalink: /experiments/3d-art/bonsai/
 tags: art
 artOrder: 1
-unlisted: true
 back: { url: "/experiments/3d-art/", label: "3D Art" }
 og: /images/3d-art/bonsai.png
 ---
@@ -52,6 +51,7 @@ og: /images/3d-art/bonsai.png
   let tree;
   try {
     tree = start(root, {
+      onSeason: (name) => seasons.forEach((s) => s.setAttribute("aria-pressed", String(s.dataset.season === name))),
       onTree: ({ seed, randomness }) => {
         stat.textContent = randomness === 0
           ? "Randomness 0 · every tree is the same"
