@@ -1,7 +1,7 @@
 ---
 layout: layouts/experiment.njk
 title: "Maze"
-lede: "A small model drives the orange dot out of a maze, one move at a time, on your device. It only sees the squares near it. The grey dot moves at random in the same maze."
+lede: "A small model drives the orange dot out of a maze, one move at a time, on your device. It only sees the squares near it. The grey dot moves at random in the same maze. The blue dot is a learner, a small reinforcement learning agent that practised this maze 100 times first."
 explain: "<p>Each turn the page writes what the agent can see as text, and the model reads it. The page then reads the chance the model gives to each move and draws one. The model never sees the whole maze. It reads the squares near it as a small table, the direction of the exit, and the open ways from where it stands, so it cannot walk into a wall. With memory on, the table also marks the squares it has already visited, and the model gets the path it took, as a list of its last moves. A run that gets out is saved with its moves and chances, and nothing else, so anyone can replay it. The models come from Hugging Face and run in your browser with <a href=\"https://huggingface.co/docs/transformers.js\">transformers.js</a>. <a href=\"https://github.com/labidiaymen/aymen.co/blob/master/scripts/experiments/maze.js\">Read the script</a>.</p><p>The learner below uses Q-learning. Every step costs it a point, and after each step it updates the score of the move it made from the score of the square it reached. Over many tries, the moves on short routes get the best scores. It learns this one maze by trying it again and again, so a new maze starts it from nothing. <a href=\"https://github.com/labidiaymen/aymen.co/blob/master/scripts/experiments/maze-learner.js\">Read the learner</a>.</p>"
 description: "A small language model in your browser drives an agent out of a maze, next to a random walker."
 permalink: /experiments/maze/
@@ -26,6 +26,7 @@ back: { url: "/experiments/", label: "Experiments" }
       <dl class="mz-score">
         <div><dt>Model</dt><dd data-agent>0 moves</dd></div>
         <div><dt>Random</dt><dd data-ghost>0 moves</dd></div>
+        <div><dt>Learner</dt><dd data-race-learner>0 moves</dd></div>
       </dl>
       <p class="mz-h">What the model reads</p>
       <pre class="mz-prompt" data-prompt>Load a model to start.</pre>
@@ -75,12 +76,15 @@ back: { url: "/experiments/", label: "Experiments" }
 .mz-status { color: var(--text-muted); font-size: .85rem; }
 .mz-main { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 1.5rem; margin-top: 1rem; align-items: start; }
 .mz-board { width: 100%; min-width: 0; aspect-ratio: 1; border-radius: 16px; border: 1px solid var(--hairline); background: #e6e3dd radial-gradient(#cdc7bd 1px, transparent 1.2px) 0 0 / 18px 18px; display: block; max-width: 36rem; }
-.mz-score { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: 0 0 1rem; }
+.mz-score { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin: 0 0 1rem; }
+.mz-lscore { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .mz-score div { border: 1px solid var(--hairline); border-radius: 12px; padding: .5rem .7rem; }
 .mz-score dt { font-size: .75rem; color: var(--text-muted); }
-.mz-score div:first-child dt::before { content: ""; display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; background: #ff5a1f; margin-right: .35rem; }
-.mz-score div:last-child dt::before { content: ""; display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; background: #9a948b; margin-right: .35rem; }
+.mz-score div:nth-child(1) dt::before { content: ""; display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; background: #ff5a1f; margin-right: .35rem; }
+.mz-score div:nth-child(2) dt::before { content: ""; display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; background: #9a948b; margin-right: .35rem; }
+.mz-score div:nth-child(3) dt::before { content: ""; display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; background: #2f6fde; margin-right: .35rem; }
 .mz-score dd { margin: .15rem 0 0; font-variant-numeric: tabular-nums; font-size: .95rem; }
+@media (max-width: 480px) { .mz-score div { padding: .45rem .55rem; } .mz-score dd { font-size: .8rem; } }
 .mz-h { font-size: .75rem; color: var(--text-muted); margin: 0 0 .35rem; }
 .mz-prompt { font-family: var(--mono); font-size: .7rem; line-height: 1.45; white-space: pre; overflow-x: auto; margin: 0 0 1rem; padding: .7rem .8rem; border-radius: 12px; border: 1px solid var(--hairline); background: var(--bg-elevated); min-height: 9rem; }
 .mz-odds { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; }
@@ -104,20 +108,27 @@ back: { url: "/experiments/", label: "Experiments" }
   const TEMPERATURE = 0.7, PAUSE = 220;
   const NAMES4 = ["up", "down", "left", "right"];
   let gpu = { webgpu: false }, loaded = null, running = false, seed = 1 + Math.floor(Math.random() * 9999);
-  let maze, agent, ghost, rand, ghostRand, record, replay = null, memoryUsed = true;
+  let maze, agent, ghost, rand, ghostRand, record, replay = null, memoryUsed = true, racer, racerQ;
+  const RACER = "#2f6fde", PRACTICE = 100;
+  const others = () => [{ pos: racer.pos, color: RACER }];
 
   function reset(version = MAZE_VERSION) {
     replay = null;
     maze = makeMaze(SIZE, seed, version);
     agent = walker(maze); ghost = walker(maze);
+    // The learner practises this maze first, then races on what it learned.
+    // Its practice is seeded by the maze, so a replay races it the same way.
+    racerQ = makeLearner(maze, seededRandom(seed * 31));
+    for (let i = 0; i < PRACTICE; i++) { const t = racerQ.start(); while (t.next()); }
+    racer = walker(maze);
     // The random walker has its own dice, so a replay moves it the same way.
     rand = seededRandom(seed * 7); ghostRand = seededRandom(seed * 13);
     record = { moves: [], odds: [], ms: 0 };
     for (const b of document.querySelectorAll("[data-runs] button")) b.setAttribute("aria-pressed", "false");
-    $("[data-agent]").textContent = "0 moves"; $("[data-ghost]").textContent = "0 moves";
+    $("[data-agent]").textContent = "0 moves"; $("[data-ghost]").textContent = "0 moves"; $("[data-race-learner]").textContent = "0 moves";
     $("[data-odds]").innerHTML = "";
     $("[data-prompt]").textContent = loaded ? describe(maze, agent, $("[data-memory]").checked) : "Load a model to start.";
-    draw(board, maze, agent, ghost);
+    draw(board, maze, agent, ghost, others());
   }
   const mb = (key) => MODELS[key].mb[dtypeFor(gpu)];
   function label() { go.textContent = running ? "Stop" : loaded && loaded.key === modelSel.value ? "Run" : "Load and run (" + mb(modelSel.value) + " MB)"; }
@@ -155,8 +166,8 @@ back: { url: "/experiments/", label: "Experiments" }
       step(maze, agent, move);
       ghostStep();
       record.moves.push(move); record.odds.push(NAMES4.map((k) => chances[k]));
-      $("[data-agent]").textContent = tally(agent); $("[data-ghost]").textContent = tally(ghost);
-      draw(board, maze, agent, ghost);
+      $("[data-agent]").textContent = tally(agent); $("[data-ghost]").textContent = tally(ghost); $("[data-race-learner]").textContent = tally(racer);
+      draw(board, maze, agent, ghost, others());
       const ms = performance.now() - t0;
       record.ms += ms;
       status.textContent = (loaded.device === "webgpu" ? "Graphics card" : "Processor") + ", " + Math.round(ms) + " ms a move";
@@ -168,6 +179,7 @@ back: { url: "/experiments/", label: "Experiments" }
   }
 
   function ghostStep() {
+    if (!racer.done && racer.moves < MAX_MOVES) step(maze, racer, racerQ.bestMove(...racer.pos) || openWays(maze, racer.pos)[0]);
     if (ghost.done || ghost.moves >= MAX_MOVES) return;
     const g = openWays(maze, ghost.pos);
     step(maze, ghost, g[Math.floor(ghostRand() * g.length)]);
@@ -216,8 +228,8 @@ back: { url: "/experiments/", label: "Experiments" }
       showOdds(chances, ways, r.moves[i]);
       step(maze, agent, r.moves[i]);
       ghostStep();
-      $("[data-agent]").textContent = tally(agent); $("[data-ghost]").textContent = tally(ghost);
-      draw(board, maze, agent, ghost);
+      $("[data-agent]").textContent = tally(agent); $("[data-ghost]").textContent = tally(ghost); $("[data-race-learner]").textContent = tally(racer);
+      draw(board, maze, agent, ghost, others());
       await new Promise((res) => setTimeout(res, PAUSE));
     }
     if (replay === token) replay = null;
@@ -242,7 +254,7 @@ back: { url: "/experiments/", label: "Experiments" }
   });
   modelSel.addEventListener("change", () => { if (!running) label(); });
   $("[data-new]").addEventListener("click", () => { running = false; seed = 1 + Math.floor(Math.random() * 9999); reset(); label(); });
-  new ResizeObserver(() => draw(board, maze, agent, ghost)).observe(board);
+  new ResizeObserver(() => draw(board, maze, agent, ghost, others())).observe(board);
   reset();
   listRuns();
   probe().then((g) => { gpu = g; go.disabled = false; label(); });

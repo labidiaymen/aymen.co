@@ -27,7 +27,8 @@ export const scoreMoves = (loaded, prompt) => scoreWords(loaded, prompt, NAMES, 
 
 // ---------------------------------------------------------------- drawing
 
-export function draw(canvas, maze, agent, ghost) {
+// extra: more walkers to draw as dots, each {pos, color}.
+export function draw(canvas, maze, agent, ghost, extra = []) {
   const dpr = Math.min(devicePixelRatio, 2);
   // Capped, so the drawing can never push its own box wider.
   const size = Math.min(canvas.clientWidth, 1200);
@@ -58,5 +59,6 @@ export function draw(canvas, maze, agent, ghost) {
   // The random walker, then the agent on top.
   const dot = (p, fill, r) => { ctx.beginPath(); ctx.arc((p[0] + 0.5) * c, (p[1] + 0.5) * c, c * r, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.fill(); };
   if (ghost) dot(ghost.pos, "rgba(95, 90, 82, 0.55)", 0.26);
+  for (const e of extra) dot(e.pos, e.color, 0.28);
   dot(agent.pos, "#ff5a1f", 0.32);
 }
