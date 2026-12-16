@@ -20,6 +20,9 @@ uniform int uScene;
 uniform vec4 uBox[${MAX_SHAPES}];     // centre x, y, half width, half height (pixels)
 uniform float uRound[${MAX_SHAPES}];  // corner radius
 uniform float uMelt;                 // how far the shapes reach to merge
+uniform float uBend;                 // how hard the edge bends the light
+uniform float uFrost;                // how milky the top is
+uniform float uRainbow;              // how far the colours split on the rim
 
 // ---------------------------------------------------------------- backgrounds
 
@@ -114,14 +117,16 @@ void main() {
 
     // The edge pulls the background inward, like a thick lens. Each colour bends
     // a little differently, which leaves a thin rainbow on the rim.
-    vec2 bend = -grad * edge * 38.0 * uScale;
+    vec2 bend = -grad * edge * 38.0 * uScale * uBend;
     vec3 seen;
     seen.r = scene(p + bend * 1.00).r;
-    seen.g = scene(p + bend * 1.06).g;
-    seen.b = scene(p + bend * 1.12).b;
+    seen.g = scene(p + bend * (1.0 + 0.06 * uRainbow)).g;
+    seen.b = scene(p + bend * (1.0 + 0.12 * uRainbow)).b;
     // A light frost on top.
-    vec3 frost = (scene(p + vec2(3.0, 1.0)) + scene(p - vec2(3.0, 1.0)) + scene(p + vec2(-1.0, 3.0)) + scene(p - vec2(-1.0, 3.0))) * 0.25;
-    seen = mix(seen, frost, 0.35 * depth);
+    float fr = (1.0 + 7.0 * uFrost) * uScale;
+    vec3 frost = (scene(p + vec2(fr, fr * 0.3)) + scene(p - vec2(fr, fr * 0.3)) + scene(p + vec2(-fr * 0.3, fr)) + scene(p - vec2(-fr * 0.3, fr))) * 0.25;
+    seen = mix(seen, frost, min(1.0, 0.7 * uFrost) * depth);
+    seen += 0.06 * uFrost * depth;
     seen = seen * 1.04 + 0.035;
 
     // Light from the top left catches the upper edge; the lower edge darkens.
@@ -167,7 +172,9 @@ export function start(host, { onScene } = {}) {
   gl.enableVertexAttribArray(aPos);
   gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
   const u = (name) => gl.getUniformLocation(program, name);
-  const uniforms = { res: u("uRes"), time: u("uTime"), scale: u("uScale"), scene: u("uScene"), box: u("uBox"), round: u("uRound"), melt: u("uMelt") };
+  const uniforms = { res: u("uRes"), time: u("uTime"), scale: u("uScale"), scene: u("uScene"), box: u("uBox"), round: u("uRound"), melt: u("uMelt"), bend: u("uBend"), frost: u("uFrost"), rainbow: u("uRainbow") };
+  // The settings on the page. 1 is the default look.
+  const settings = { bend: 1, frost: 0.5, melt: 1, rainbow: 1 };
 
   // ------------------------------------------------------------ shapes
 
@@ -359,7 +366,10 @@ export function start(host, { onScene } = {}) {
     gl.uniform1i(uniforms.scene, sceneIndex);
     gl.uniform4fv(uniforms.box, box);
     gl.uniform1fv(uniforms.round, round);
-    gl.uniform1f(uniforms.melt, 70 * scale * dpr);
+    gl.uniform1f(uniforms.melt, Math.max(1, 70 * settings.melt) * scale * dpr);
+    gl.uniform1f(uniforms.bend, settings.bend);
+    gl.uniform1f(uniforms.frost, settings.frost);
+    gl.uniform1f(uniforms.rainbow, settings.rainbow);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     requestAnimationFrame(frame);
   }
@@ -399,6 +409,12 @@ export function start(host, { onScene } = {}) {
       if (i < 0) return;
       sceneIndex = i;
       onScene?.(name);
+    },
+    set(name, value) { if (name in settings) settings[name] = value; },
+    // Put the three shapes back where they started and pop the bubbles.
+    reset() {
+      for (let i = shapes.length - 1; i >= 0; i--) if (shapes[i].kind === "bubble") shapes.splice(i, 1);
+      lastTouch = -Infinity;
     },
     // For checks: throw a shape as if flicked.
     fling(i, vx, vy) { lastTouch = performance.now(); shapes[i].vx = vx; shapes[i].vy = vy; },
