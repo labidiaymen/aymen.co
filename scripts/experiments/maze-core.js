@@ -7,7 +7,7 @@ export const NAMES = Object.keys(MOVES);
 export const SIZE = 5;
 export const MAX_MOVES = 150;
 // Version 1 had one path only. Version 2 has a few loops. Version 3 has many
-// loops, and the model reads the whole maze as a table. A saved run keeps its version.
+// loops, and the model reads what it can see as a table, with its path. A saved run keeps its version.
 export const MAZE_VERSION = 3;
 export const MODEL_KEYS = ["smollm2-135m", "smollm2-360m", "qwen2.5-0.5b"];
 
@@ -83,24 +83,43 @@ export function describe(maze, w, memory, version = MAZE_VERSION) {
 }
 
 /**
- * The whole maze as a markdown table, one cell per square, so the model can
- * see every path at once. A is the agent, E the exit, # a wall, . open floor.
- * With memory on, o marks a square the agent has already stood on.
+ * What the agent can see: a 5 by 5 window of the maze around it, as a
+ * markdown table, not the whole maze. A is the agent, E the exit when it is
+ * in sight, # a wall, . open floor. With memory on, o marks a square the
+ * agent has already stood on, and the prompt lists the path it took.
  */
+const VIEW = 2;
 function describeMap(maze, w, memory) {
-  const W = maze.W;
-  let t = "This is a maze. # is a wall, . is open floor, A is you, E is the exit." + (memory ? " o is a square you have already visited." : "") + "\n\n";
-  t += "|   | " + Array.from({ length: W }, (_, i) => i + 1).join(" | ") + " |\n|" + "---|".repeat(W + 1) + "\n";
-  for (let y = 0; y < W; y++) {
-    const row = maze.g[y].map((c, x) => {
-      if (x === w.pos[0] && y === w.pos[1]) return "A";
-      if (x === maze.exit[0] && y === maze.exit[1]) return "E";
-      if (memory && c !== "#" && w.visits.has(x + "," + y)) return "o";
-      return c;
-    });
-    t += "| " + (y + 1) + " | " + row.join(" | ") + " |\n";
+  const [ax, ay] = w.pos;
+  const ex = maze.exit[0] - ax, ey = maze.exit[1] - ay;
+  const dir = [ey < 0 ? "up" : ey > 0 ? "down" : "", ex < 0 ? "left" : ex > 0 ? "right" : ""].filter(Boolean).join(" and ");
+  let t = "You are A in a maze. You only see the squares near you. # is a wall, . is open floor, E is the exit." + (memory ? " o is a square you have already visited." : "") + "\n\n";
+  t += "|" + "   |".repeat(VIEW * 2 + 1) + "\n|" + "---|".repeat(VIEW * 2 + 1) + "\n";
+  for (let y = ay - VIEW; y <= ay + VIEW; y++) {
+    const row = [];
+    for (let x = ax - VIEW; x <= ax + VIEW; x++) {
+      const c = maze.g[y]?.[x] ?? "#";
+      row.push(x === ax && y === ay ? "A" : x === maze.exit[0] && y === maze.exit[1] ? "E" : memory && c !== "#" && w.visits.has(x + "," + y) ? "o" : c);
+    }
+    t += "| " + row.join(" | ") + " |\n";
   }
-  return t + "\nOpen ways from A: " + openWays(maze, w.pos).join(", ") + ".\nWhich way do you move to reach E?";
+  t += "\nThe exit is " + dir + ".";
+  if (memory) t += "\n" + pathSoFar(w);
+  return t + "\nOpen ways from A: " + openWays(maze, w.pos).join(", ") + ".\nWhich way do you move?";
+}
+
+// The moves the agent has made, read back from its trail, oldest first.
+// Only the last ones are kept, so the prompt stays short.
+const PATH_KEEP = 20;
+function pathSoFar(w) {
+  const moves = [];
+  for (let i = 1; i < w.trail.length; i++) {
+    const [ax, ay] = w.trail[i - 1].split(",").map(Number), [bx, by] = w.trail[i].split(",").map(Number);
+    moves.push(bx > ax ? "right" : bx < ax ? "left" : by > ay ? "down" : "up");
+  }
+  if (!moves.length) return "You have not moved yet.";
+  const shown = moves.slice(-PATH_KEEP);
+  return (moves.length > PATH_KEEP ? "Your last " + PATH_KEEP + " moves" : "Your moves so far") + ", oldest first: " + shown.join(", ") + ".";
 }
 
 /** Draws one of the open ways, in proportion to the chances. */

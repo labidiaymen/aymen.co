@@ -1,8 +1,8 @@
 ---
 layout: layouts/experiment.njk
 title: "Maze"
-lede: "A small model reads the whole maze and drives the orange dot out, one move at a time, on your device. The grey dot moves at random in the same maze."
-explain: "<p>Each turn the page writes what the agent can see as text, and the model reads it. The page then reads the chance the model gives to each move and draws one. The model reads the whole maze as a table, with every path, and the open ways from where it stands, so it cannot walk into a wall. With memory on, the table also marks the squares it has already visited. A run that gets out is saved with its moves and chances, and nothing else, so anyone can replay it. The models come from Hugging Face and run in your browser with <a href=\"https://huggingface.co/docs/transformers.js\">transformers.js</a>. <a href=\"https://github.com/labidiaymen/aymen.co/blob/master/scripts/experiments/maze.js\">Read the script</a>.</p>"
+lede: "A small model drives the orange dot out of a maze, one move at a time, on your device. It only sees the squares near it. The grey dot moves at random in the same maze."
+explain: "<p>Each turn the page writes what the agent can see as text, and the model reads it. The page then reads the chance the model gives to each move and draws one. The model never sees the whole maze. It reads the squares near it as a small table, the direction of the exit, and the open ways from where it stands, so it cannot walk into a wall. With memory on, the table also marks the squares it has already visited, and the model gets the path it took, as a list of its last moves. A run that gets out is saved with its moves and chances, and nothing else, so anyone can replay it. The models come from Hugging Face and run in your browser with <a href=\"https://huggingface.co/docs/transformers.js\">transformers.js</a>. <a href=\"https://github.com/labidiaymen/aymen.co/blob/master/scripts/experiments/maze.js\">Read the script</a>.</p>"
 description: "A small language model in your browser drives an agent out of a maze, next to a random walker."
 permalink: /experiments/maze/
 unlisted: true

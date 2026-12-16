@@ -1036,6 +1036,9 @@ export function start(host, { onPart, onTelemetry, onMode, onDemo, onRun } = {})
     const ang = (Math.atan2(S.z, S.x) + Math.PI * 2) % (Math.PI * 2);
     const onClip = Math.abs(r - 9) < 1.3 && CLIPS.some((c) => ang > c - 0.05 && ang < c + 0.55);
     return {
+      x: S.x, z: S.z, heading: S.h, radius: R,
+      cones: cones.filter((q) => !q.hit).map((q) => [q.g.position.x, q.g.position.z]),
+      clips: CLIPS,
       kmh: Math.round(speed * 3.6),
       sliding: speed > 3.5 && Math.abs(Math.atan2(vLat, Math.max(Math.abs(vLong), 2))) > 0.14,
       slideDeg: speed > 2 ? Math.round(Math.abs(Math.atan2(vLat, Math.abs(vLong))) * 57.3) : 0,
