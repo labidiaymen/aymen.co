@@ -97,7 +97,9 @@ export function start(host, { onSelect, onInput } = {}) {
     colors.dark = document.documentElement.dataset.theme === "dark";
     scene.background = new THREE.Color().setStyle(colors.bg, THREE.SRGBColorSpace);
     linkMat.color.setStyle(colors.muted, THREE.SRGBColorSpace);
-    linkMat.opacity = colors.dark ? 0.28 : 0.32;
+    linkMat.opacity = colors.dark ? 0.2 : 0.22;
+    bgC.setStyle(colors.bg, THREE.SRGBColorSpace);
+    acC.setStyle(colors.accent, THREE.SRGBColorSpace);
     hotMat.color.setStyle(colors.accent, THREE.SRGBColorSpace);
     pulseMat.color.setStyle(colors.accent, THREE.SRGBColorSpace);
     for (const s of sheets) s.dirty = true;
@@ -135,9 +137,16 @@ export function start(host, { onSelect, onInput } = {}) {
     x.globalAlpha = colors.dark ? 0.9 : 0.94;
     x.fillStyle = colors.bg;
     x.beginPath(); x.roundRect(0, 0, W, H, 18); x.fill();
+    // A faint tint of the accent sets the sheet apart from the stage.
+    x.globalAlpha = colors.dark ? 0.05 : 0.04;
+    x.fillStyle = colors.accent;
+    x.beginPath(); x.roundRect(0, 0, W, H, 18); x.fill();
     x.globalAlpha = 1;
     x.strokeStyle = colors.line; x.lineWidth = 2;
     x.beginPath(); x.roundRect(1, 1, W - 2, H - 2, 18); x.stroke();
+    x.save(); x.globalAlpha = 0.5; x.strokeStyle = colors.muted; x.lineWidth = 3;
+    x.beginPath(); x.roundRect(1.5, 1.5, W - 3, H - 3, 18); x.stroke(); x.restore();
+    x.strokeStyle = colors.line; x.lineWidth = 2;
     for (let r = 1; r <= s.nr; r++) { x.beginPath(); x.moveTo(12, r * ch); x.lineTo(W - 12, r * ch); x.stroke(); }
     for (let c = 0; c < s.cols; c++) { x.beginPath(); x.moveTo(lw + c * cw, ch * 0.2); x.lineTo(lw + c * cw, H - ch * 0.2); x.stroke(); }
     x.textBaseline = "middle";
@@ -229,6 +238,20 @@ export function start(host, { onSelect, onInput } = {}) {
   const pulses = new THREE.Points(pulseGeo, pulseMat);
   pulses.renderOrder = 3;
   scene.add(pulses);
+
+  // Trails: each pulse inks its link in the accent as it runs, and the ink
+  // fades back into the stage once the pulse has arrived.
+  const SEG = 24, FADE = reduce ? 0 : 1.4;
+  const bgC = new THREE.Color(), acC = new THREE.Color(), tmpC = new THREE.Color();
+  const trailPos = new Float32Array(MAXP * SEG * 6), trailCol = new Float32Array(MAXP * SEG * 6);
+  const trailGeo = new THREE.BufferGeometry();
+  trailGeo.setAttribute("position", new THREE.BufferAttribute(trailPos, 3));
+  trailGeo.setAttribute("color", new THREE.BufferAttribute(trailCol, 3));
+  trailGeo.setDrawRange(0, 0);
+  const trail = new THREE.LineSegments(trailGeo, new THREE.LineBasicMaterial({ vertexColors: true, depthWrite: false }));
+  trail.renderOrder = 2;
+  trail.frustumCulled = false;
+  scene.add(trail);
   let live = [];
   const STEP = reduce ? 0 : 0.2, RUN = reduce ? 0 : 0.36;
 
@@ -378,7 +401,25 @@ export function start(host, { onSelect, onInput } = {}) {
     for (const s of sheets) if (s.dirty) draw(s, nowMs);
     const now = nowMs / 1000;
     let n = 0;
-    live = live.filter((p) => now < p.t0 + RUN + 0.05);
+    live = live.filter((p) => now < p.t0 + RUN + FADE);
+    let m = 0;
+    for (const p of live) {
+      const t = Math.min(1, (now - p.t0) / RUN);
+      if (t <= 0) continue;
+      const f = now < p.t0 + RUN ? 1 : 1 - (now - p.t0 - RUN) / FADE;
+      tmpC.copy(bgC).lerp(acC, Math.max(0, f) * 0.85);
+      const upto = Math.ceil(t * SEG);
+      for (let i = 0; i < upto; i++) {
+        const q0 = p.l.pts[i], q1 = p.l.pts[i + 1], o = m * 6;
+        trailPos[o] = q0.x; trailPos[o + 1] = q0.y; trailPos[o + 2] = q0.z;
+        trailPos[o + 3] = q1.x; trailPos[o + 4] = q1.y; trailPos[o + 5] = q1.z;
+        for (let j = 0; j < 6; j += 3) { trailCol[o + j] = tmpC.r; trailCol[o + j + 1] = tmpC.g; trailCol[o + j + 2] = tmpC.b; }
+        m++;
+      }
+    }
+    trailGeo.attributes.position.needsUpdate = true;
+    trailGeo.attributes.color.needsUpdate = true;
+    trailGeo.setDrawRange(0, m * 2);
     for (const p of live) {
       const t = (now - p.t0) / RUN;
       if (t < 0 || t > 1) continue;
