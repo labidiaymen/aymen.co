@@ -16,7 +16,9 @@ export const ANSWER_START = "I pick";
 
 const metres = (n) => n + (n === 1 ? " metre" : " metres");
 
-// The lot seen from above, as a table: one cell for every 4.5 metres.
+// The lot seen from above, one character for every 4.5 metres. Plain rows,
+// with no table pipes: the table form cost three times the tokens, and the
+// longer prompt crashed phones.
 // Seen from above with the car facing up, its left is on the left: so the
 // columns run along -x, left to right, and the rows along -z, top to bottom.
 const CELL = 4.5, HALF = 7;
@@ -38,7 +40,7 @@ function map(s) {
   }
   for (const [x, z] of s.cones) { const row = -cell(z) + HALF, col = -cell(x) + HALF; if (grid[row][col] === "." || grid[row][col] === "=") grid[row][col] = "c"; }
   grid[-cell(s.z) + HALF][-cell(s.x) + HALF] = "A";
-  return "| " + grid.map((l) => l.join(" | ")).join(" |\n| ") + " |";
+  return grid.map((l) => l.join("").trimEnd()).join("\n");
 }
 
 const side = (v, plus, minus) => metres(Math.abs(Math.round(v))) + " " + (v >= 0 ? plus : minus);
