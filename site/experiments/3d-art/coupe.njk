@@ -47,6 +47,9 @@ og: /images/3d-art/coupe.png
 .cp-hud { position: absolute; z-index: 1; top: .8rem; left: .9rem; margin: 0; padding: .3rem .7rem; border-radius: 999px; background: rgb(0 0 0 / .45); color: #fff; font-size: .85rem; font-variant-numeric: tabular-nums; }
 .cp-hud span { opacity: .8; margin-left: .4rem; }
 .cp-hud.slide span { opacity: 1; color: #ffd28a; }
+/* No text selection, callout or double-tap zoom on the stage: a quick pair of taps on the pad must not select the page. */
+.cp-stage, .cp-stage *, .cp-tabs, .cp-row { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.cp-stage canvas, .cp-pad button { touch-action: none; }
 .cp-pad { position: absolute; z-index: 1; inset: auto .8rem .8rem; display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none; }
 .cp-pad > div { display: flex; gap: .5rem; pointer-events: auto; }
 .cp-pad button { font: inherit; font-size: .8rem; font-weight: 600; color: #fff; background: rgb(0 0 0 / .42); border: 1px solid rgb(255 255 255 / .25); border-radius: 14px; min-width: 3.4rem; height: 3.4rem; padding: 0 .7rem; display: grid; place-items: center; touch-action: none; user-select: none; -webkit-user-select: none; }
@@ -91,6 +94,7 @@ og: /images/3d-art/coupe.png
       engineOut = false; engineBtn.textContent = "Lift the engine out";
     },
   });
+  for (const ev of ["selectstart", "dblclick", "contextmenu"]) $("[data-stage]").addEventListener(ev, (e) => e.preventDefault());
   for (const t of document.querySelectorAll("[data-to]")) t.addEventListener("click", () => { cp.setMode(t.dataset.to); if (t.dataset.to === "drift") $("[data-stage]").scrollIntoView({ behavior: "smooth", block: "center" }); });
   // The engine comes out of an assembled car, so the car goes back together first.
   const wideBtn = $("[data-wide]");
