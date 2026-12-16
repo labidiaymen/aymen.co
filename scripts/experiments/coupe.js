@@ -137,6 +137,18 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
     lens.rotation.x = Math.PI / 2;
   }
   for (let i = 0; i < 4; i++) add(shell, rbox(0.42, 0.014, 0.02, 0.006), mat.chrome, 0, 0.55 + i * 0.045, 2.165);
+  // Lips round the wheel arches, an air dam and side repeaters.
+  for (const z of [WB_F, WB_R]) for (const sx of [1, -1]) {
+    const lip = add(shell, new THREE.TorusGeometry(0.455, 0.022, 8, 40, Math.PI), mat.paint, sx * 0.815, 0.31, z);
+    lip.rotation.y = Math.PI / 2;
+  }
+  add(shell, rbox(1.56, 0.09, 0.1, 0.03), mat.trim, 0, 0.29, 2.08);
+  add(shell, rbox(1.5, 0.08, 0.08, 0.03), mat.trim, 0, 0.32, -2.08);
+  for (const sx of [1, -1]) {
+    add(shell, rbox(0.02, 0.03, 0.07, 0.01), mat.amber, sx * 0.83, 0.72, 1.86);
+    add(shell, rbox(0.04, 0.06, 2.0, 0.02), mat.trim, sx * 0.8, 0.31, -0.01);
+  }
+  add(shell, rbox(0.5, 0.11, 0.012, 0.01), std("#ecebe6", 0.4), 0, 0.6, -2.15);
   // Rear: a band of tail lamps.
   for (const s of [1, -1]) {
     add(shell, rbox(0.46, 0.15, 0.04, 0.015), mat.tail, s * 0.5, 0.79, -2.135);
@@ -156,13 +168,26 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
       beam(cabin, [s * 0.7, 0.97, -0.32], [s * 0.69, 1.37, -0.3], 0.03, mat.trim);
       beam(cabin, [s * 0.7, 0.97, -1.08], [s * 0.68, 1.36, -0.64], 0.06, mat.paint);
       add(cabin, rbox(0.12, 0.08, 0.14, 0.03), mat.trim, s * 0.86, 1.03, 0.72);
+      // Rubber seals and a bright strip along the bottom of the side glass.
+      beam(cabin, [s * 0.705, 0.975, 0.93], [s * 0.705, 0.975, -1.06], 0.012, mat.chrome);
+      beam(cabin, [s * 0.69, 1.37, 0.26], [s * 0.69, 1.375, -0.65], 0.014, mat.trim);
+      beam(cabin, [s * 0.05, 0.99, 0.9], [s * 0.55, 1.02, 0.86], 0.008, mat.trim);
     }
+    beam(cabin, [-0.67, 0.965, 0.955], [0.67, 0.965, 0.955], 0.016, mat.trim);
+    beam(cabin, [-0.66, 1.36, 0.275], [0.66, 1.36, 0.275], 0.014, mat.trim);
+    beam(cabin, [-0.66, 0.98, -1.115], [0.66, 0.98, -1.115], 0.016, mat.trim);
+    beam(cabin, [-0.64, 1.365, -0.655], [0.64, 1.365, -0.655], 0.014, mat.trim);
   }
 
   const hood = part("Hood", "The bonnet over the engine bay.", [0, 2.3, 1.3]);
   {
-    const m = add(hood, rbox(1.56, 0.04, 1.18, 0.018), mat.paint, 0, 0.895, 1.53);
+    // Hinged at the windscreen, so it can open for the engine to come out.
+    hood.pivot = new THREE.Group();
+    hood.pivot.position.set(0, 0.955, 0.95);
+    hood.group.add(hood.pivot);
+    const m = add(hood, rbox(1.56, 0.04, 1.18, 0.018), mat.paint, 0, -0.06, 0.58);
     m.rotation.x = Math.atan2(0.15, 1.15);
+    hood.pivot.add(m);
   }
   const trunk = part("Trunk lid", "The lid over the boot at the back.", [0, 2.2, -1.3]);
   add(trunk, rbox(1.5, 0.035, 0.9, 0.016), mat.paint, 0, 0.985, -1.6);
@@ -171,34 +196,165 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
     const d = part(s > 0 ? "Left door" : "Right door", "A long door, as two-door cars have, so the back seats can be reached.", [s * 1.5, 1.6, 0.1]);
     add(d, rbox(0.04, 0.6, 1.24, 0.02), mat.paint, s * 0.83, 0.66, 0.28);
     add(d, rbox(0.03, 0.03, 0.16, 0.01), mat.chrome, s * 0.855, 0.84, -0.12);
+    for (const z of [0.905, -0.345]) add(d, rbox(0.046, 0.6, 0.008, 0.003), mat.trim, s * 0.83, 0.66, z);
   }
 
   for (const [z, name] of [[2.22, "Front bumper"], [-2.22, "Rear bumper"]]) {
     const b = part(name, "A steel bar with a rubber face, mounted on its own brackets.", [0, 0.2, Math.sign(z) * 1.4]);
     add(b, rbox(1.7, 0.16, 0.16, 0.05), mat.trim, 0, 0.42, z);
     add(b, rbox(1.66, 0.03, 0.1, 0.012), mat.chrome, 0, 0.51, z);
+    if (z > 0) add(b, rbox(0.5, 0.11, 0.012, 0.01), std("#ecebe6", 0.4), 0, 0.41, z + 0.085);
   }
 
   const floor = part("Floor pan", "The floor of the shell, with a tunnel down the middle for the driveshaft.", [0, -0.2, 0]);
   add(floor, rbox(1.52, 0.03, 3.1, 0.01), mat.dark, 0, 0.27, -0.1);
   add(floor, rbox(0.3, 0.16, 2.2, 0.06), mat.dark, 0, 0.34, -0.2);
 
-  // The engine: six cylinders in a row, along the car, set well back.
+  // The engine: six cylinders in a row, along the car, set well back. It is
+  // a small assembly of its own: it lifts out of the bay, comes apart, and
+  // while it is out its crank turns and its pistons run.
   const engine = part("Engine", "An inline six: six cylinders in one row, with the intake on one side and the exhaust on the other.", [0, 0.9, 1.5]);
-  // The engine sits low enough to clear the hood.
   engine.group.position.y = -0.13;
-  add(engine, rbox(0.38, 0.36, 0.74, 0.03), mat.block, 0, 0.57, 1.3);
-  add(engine, rbox(0.34, 0.12, 0.72, 0.03), mat.block, 0, 0.8, 1.3);
-  add(engine, rbox(0.28, 0.08, 0.68, 0.035), mat.cover, 0, 0.9, 1.3);
-  add(engine, rbox(0.3, 0.12, 0.6, 0.03), mat.dark, 0, 0.34, 1.32);
-  for (let i = 0; i < 6; i++) {
-    const z = 1.03 + i * 0.108;
-    add(engine, new THREE.CylinderGeometry(0.018, 0.018, 0.05, 10), mat.copper, 0, 0.955, z);
-    tube(engine, [[0.17, 0.8, z], [0.27, 0.86, z], [0.33, 0.92, z * 0.96 + 0.05], [0.31, 0.95, 1.3]], 0.024, mat.metal);
+  const eparts = [];
+  function epart(name, note, dir) {
+    const g = new THREE.Group();
+    engine.group.add(g);
+    const p = { name, note, group: g, dir: new THREE.Vector3(...dir), meshes: [], base: new THREE.Vector3() };
+    eparts.push(p);
+    return p;
   }
-  add(engine, rbox(0.12, 0.12, 0.62, 0.04), mat.metal, 0.33, 0.95, 1.3);
-  const pulley = add(engine, new THREE.CylinderGeometry(0.09, 0.09, 0.04, 24), mat.dark, 0, 0.55, 1.7);
-  pulley.rotation.x = Math.PI / 2;
+  const CY = (i) => 1.03 + i * 0.108, C = 0.42, THROW = 0.04, ROD = 0.17;
+  // Cylinders 1 and 6, 2 and 5, 3 and 4 share a crank angle, a third of a turn apart.
+  const PHASE = [0, 240, 120, 120, 240, 0].map((d) => (d * Math.PI) / 180);
+  const along = (m) => { m.rotation.x = Math.PI / 2; return m; };
+
+  const pan = epart("Oil pan", "The sump under the crank. It holds the oil the pump sends round the engine.", [0, -0.6, 0]);
+  add(pan, rbox(0.3, 0.12, 0.64, 0.03), mat.dark, 0, 0.33, 1.32);
+  const filter = epart("Oil filter", "Cleans the oil on its way round. It screws onto the side of the block.", [0.45, -0.25, 0]);
+  { const m = add(filter, new THREE.CylinderGeometry(0.045, 0.045, 0.11, 20), mat.amber, 0.25, 0.47, 1.46); m.rotation.z = Math.PI / 2; m.userData.lamp = false; }
+
+  const block = epart("Engine block", "The cast iron block. Six bores in a row, one for each piston.", [0, 0, 0]);
+  add(block, rbox(0.38, 0.36, 0.74, 0.03), mat.block, 0, 0.56, 1.3);
+  for (let i = 0; i < 6; i++) {
+    add(block, new THREE.CylinderGeometry(0.044, 0.044, 0.004, 24), mat.trim, 0, 0.742, CY(i));
+    const plug = add(block, new THREE.CylinderGeometry(0.016, 0.016, 0.01, 12), mat.metal, -0.192, 0.52, CY(i) + 0.05);
+    plug.rotation.z = Math.PI / 2;
+  }
+  for (const sx of [1, -1]) add(block, new THREE.CylinderGeometry(0.035, 0.035, 0.06, 16), mat.rubber, sx * 0.22, 0.5, 1.18).rotation.z = Math.PI / 2;
+  beam(block, [0.2, 0.5, 1.12], [0.24, 0.86, 1.08], 0.006, mat.metal);
+  add(block, new THREE.TorusGeometry(0.014, 0.005, 8, 16), mat.amber, 0.24, 0.87, 1.08).userData.lamp = false;
+
+  const crank = epart("Crankshaft", "Turns the up and down of the pistons into rotation. With six in a row the pistons balance each other, which is why the engine runs smooth.", [0, -0.32, 0]);
+  const crankSpin = new THREE.Group();
+  crankSpin.position.set(0, C, 1.3);
+  crank.group.add(crankSpin);
+  {
+    const shaft = add(crank, new THREE.CylinderGeometry(0.022, 0.022, 0.84, 16), mat.metal);
+    along(shaft); crankSpin.add(shaft);
+    for (let i = 0; i < 6; i++) {
+      const z = CY(i) - 1.3, f = PHASE[i];
+      const pin = add(crank, new THREE.CylinderGeometry(0.017, 0.017, 0.05, 12), mat.chrome, THROW * Math.sin(f), THROW * Math.cos(f), z);
+      along(pin); crankSpin.add(pin);
+      for (const dz of [-0.03, 0.03]) {
+        const web = add(crank, rbox(0.05, 0.1, 0.014, 0.008), mat.metal, 0, 0, z + dz);
+        web.rotation.z = -f; crankSpin.add(web);
+      }
+    }
+  }
+  const pistons = epart("Pistons and rods", "Six pistons on connecting rods. Each is pushed down in turn and turns the crank.", [0, 0.42, 0]);
+  const rods = [];
+  for (let i = 0; i < 6; i++) {
+    const pis = add(pistons, new THREE.CylinderGeometry(0.04, 0.04, 0.06, 24), mat.chrome, 0, 0, CY(i));
+    add(pistons, new THREE.CylinderGeometry(0.041, 0.041, 0.006, 24), mat.dark, 0, 0, CY(i)); // a ring groove, placed each frame
+    const ring = pistons.meshes[pistons.meshes.length - 1];
+    const rod = add(pistons, rbox(0.018, ROD, 0.014, 0.005), mat.metal, 0, 0, CY(i));
+    rods.push({ pis, ring, rod, f: PHASE[i] });
+  }
+  function runEngine(theta) {
+    crankSpin.rotation.z = theta;
+    for (const r of rods) {
+      const a = r.f - theta, px = THROW * Math.sin(a), py = THROW * Math.cos(a);
+      const yp = py + Math.sqrt(ROD * ROD - px * px);
+      r.pis.position.set(0, C + yp + 0.02, r.pis.position.z);
+      r.ring.position.set(0, C + yp + 0.04, r.ring.position.z);
+      r.rod.position.set(px / 2, C + (py + yp) / 2, r.rod.position.z);
+      r.rod.rotation.z = Math.asin(px / ROD);
+    }
+    camSpin.rotation.z = theta / 2;
+  }
+
+  const gasket = epart("Head gasket", "A thin seal between the block and the head.", [0, 0.62, 0]);
+  add(gasket, rbox(0.37, 0.008, 0.73, 0.003), mat.copper, 0, 0.746, 1.3);
+  const head = epart("Cylinder head", "Closes the top of each cylinder and holds the valves that let the air in and the burnt gas out.", [0, 0.8, 0]);
+  add(head, rbox(0.35, 0.12, 0.72, 0.03), mat.block, 0, 0.81, 1.3);
+  const cam = epart("Camshaft", "Its lobes open the valves. It turns at half the speed of the crank.", [0, 1.02, 0]);
+  const camSpin = new THREE.Group();
+  camSpin.position.set(0, 0.85, 1.3);
+  cam.group.add(camSpin);
+  {
+    const shaft = add(cam, new THREE.CylinderGeometry(0.016, 0.016, 0.78, 12), mat.metal);
+    along(shaft); camSpin.add(shaft);
+    for (let i = 0; i < 12; i++) {
+      const lobe = add(cam, rbox(0.03, 0.05, 0.016, 0.012), mat.chrome, 0, 0.008, CY(Math.floor(i / 2)) - 1.3 + (i % 2 ? 0.025 : -0.025));
+      lobe.geometry.translate(0, 0.012, 0);
+      lobe.position.set(0, 0, lobe.position.z);
+      const pivot = new THREE.Group();
+      pivot.rotation.z = PHASE[Math.floor(i / 2)] / 2 + (i % 2) * 1.3;
+      pivot.add(lobe);
+      camSpin.add(pivot);
+    }
+  }
+  const cover = epart("Valve cover", "The lid over the camshaft and valves, with the oil filler cap on top.", [0, 1.24, 0]);
+  add(cover, rbox(0.29, 0.07, 0.68, 0.03), mat.cover, 0, 0.905, 1.3);
+  for (let i = 0; i < 5; i++) add(cover, rbox(0.006, 0.012, 0.6, 0.003), mat.metal, -0.1 + i * 0.05, 0.942, 1.3);
+  add(cover, new THREE.CylinderGeometry(0.03, 0.03, 0.02, 20), mat.trim, 0.08, 0.948, 1.55);
+
+  const spark = epart("Spark plugs and distributor", "One plug for each cylinder. The distributor sends each its spark in turn.", [0, 1.45, 0.2]);
+  add(spark, new THREE.CylinderGeometry(0.03, 0.035, 0.07, 20), mat.trim, 0.12, 0.9, 1.69);
+  add(spark, new THREE.CylinderGeometry(0.038, 0.038, 0.02, 20), mat.trim, 0.12, 0.94, 1.69);
+  for (let i = 0; i < 6; i++) {
+    add(spark, new THREE.CylinderGeometry(0.009, 0.009, 0.05, 10), mat.lamp, 0, 0.955, CY(i)).userData.lamp = false;
+    add(spark, new THREE.CylinderGeometry(0.014, 0.014, 0.03, 10), mat.trim, 0, 0.985, CY(i));
+    tube(spark, [[0, 1.0, CY(i)], [0.05, 1.03, (CY(i) + 1.69) / 2], [0.11, 0.97, 1.69]], 0.006, mat.trim);
+  }
+
+  const intake = epart("Intake", "Air comes in through the filter box and the throttle, then six runners carry it to each cylinder.", [0.8, 0.45, 0]);
+  for (let i = 0; i < 6; i++) tube(intake, [[0.17, 0.79, CY(i)], [0.25, 0.86, CY(i)], [0.31, 0.93, CY(i) * 0.9 + 0.13]], 0.024, mat.metal);
+  add(intake, rbox(0.12, 0.12, 0.66, 0.04), mat.metal, 0.33, 0.95, 1.3);
+  along(add(intake, new THREE.CylinderGeometry(0.045, 0.045, 0.1, 24), mat.chrome, 0.33, 0.95, 1.68));
+  tube(intake, [[0.33, 0.95, 1.72], [0.38, 0.93, 1.8], [0.5, 0.88, 1.72], [0.52, 0.86, 1.6]], 0.04, mat.trim);
+  add(intake, rbox(0.22, 0.13, 0.32, 0.03), mat.trim, 0.52, 0.86, 1.45);
+
+  const manifold = epart("Exhaust manifold", "Six pipes take the burnt gas out of the head and join into one.", [-0.8, 0.3, 0]);
+  for (let i = 0; i < 6; i++) tube(manifold, [[-0.17, 0.78, CY(i)], [-0.26, 0.7, CY(i)], [-0.27, 0.5, (CY(i) + 1.3) / 2], [-0.24, 0.32, 0.92]], 0.022, mat.copper);
+
+  const timing = epart("Timing belt", "A toothed belt that keeps the camshaft in step with the crank, behind its cover.", [0, 0.15, 0.6]);
+  along(add(timing, new THREE.CylinderGeometry(0.05, 0.05, 0.03, 28), mat.metal, 0, C, 1.72));
+  along(add(timing, new THREE.CylinderGeometry(0.075, 0.075, 0.03, 28), mat.metal, 0, 0.85, 1.72));
+  {
+    const pts = [];
+    for (let i = 0; i < 48; i++) {
+      const a = (i / 48) * Math.PI * 2;
+      const top = Math.sin(a) > 0;
+      pts.push(new THREE.Vector3(Math.cos(a) * (top ? 0.08 : 0.055), (top ? 0.85 : C) + Math.sin(a) * (top ? 0.08 : 0.055), 1.72));
+    }
+    add(timing, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 96, 0.008, 6, true), mat.trim);
+  }
+  add(timing, rbox(0.24, 0.6, 0.03, 0.02), mat.cover, 0, 0.63, 1.76);
+
+  const alt = epart("Alternator and water pump", "Driven by a belt from the crank. The pump moves the coolant and the alternator charges the battery.", [-0.6, 0.15, 0.6]);
+  along(add(alt, new THREE.CylinderGeometry(0.07, 0.07, 0.14, 24), mat.metal, -0.25, 0.62, 1.66));
+  along(add(alt, new THREE.CylinderGeometry(0.04, 0.04, 0.03, 20), mat.dark, -0.25, 0.62, 1.75));
+  along(add(alt, new THREE.CylinderGeometry(0.055, 0.055, 0.03, 20), mat.dark, 0, 0.62, 1.8));
+  along(add(alt, new THREE.CylinderGeometry(0.08, 0.08, 0.03, 28), mat.dark, 0, C, 1.8));
+  tube(alt, [[-0.25, 0.66, 1.785], [0, 0.68, 1.81], [0.08, 0.42, 1.81], [0, 0.34, 1.81], [-0.29, 0.6, 1.785], [-0.25, 0.66, 1.785]], 0.008, mat.trim);
+
+  const fly = epart("Flywheel", "A heavy wheel on the back of the crank. It smooths the pulses and carries the clutch.", [0, 0, -0.5]);
+  along(add(fly, new THREE.CylinderGeometry(0.16, 0.16, 0.03, 40), mat.metal, 0, C, 0.9));
+  along(add(fly, new THREE.TorusGeometry(0.16, 0.008, 6, 60), mat.chrome, 0, C, 0.9)).rotation.x = 0;
+  const starter = epart("Starter motor", "Turns the engine over until it fires.", [-0.5, -0.2, -0.3]);
+  along(add(starter, new THREE.CylinderGeometry(0.045, 0.045, 0.2, 20), mat.dark, -0.21, 0.42, 1.0));
+  for (const p of eparts) p.base.copy(p.group.position);
 
   const radiator = part("Radiator", "Cools the water that runs through the engine.", [0, 0.8, 2.4]);
   add(radiator, rbox(0.66, 0.42, 0.05, 0.01), mat.dark, 0, 0.6, 1.98);
@@ -206,11 +362,7 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
   fan.rotation.x = Math.PI / 2;
 
   // The exhaust: six pipes from the head, joined, then one pipe to the back.
-  const exhaust = part("Exhaust", "Six pipes leave the head, join, and run under the car to a silencer at the back.", [-1.5, 0.1, 0]);
-  for (let i = 0; i < 6; i++) {
-    const z = 1.03 + i * 0.108;
-    tube(exhaust, [[-0.17, 0.78, z], [-0.26, 0.7, z], [-0.27, 0.5, (z + 1.3) / 2], [-0.24, 0.32, 0.92]], 0.022, mat.copper);
-  }
+  const exhaust = part("Exhaust", "The pipe from the manifold runs under the floor to a silencer at the back.", [-1.5, 0.1, 0]);
   tube(exhaust, [[-0.24, 0.32, 0.92], [-0.24, 0.24, 0.6], [-0.26, 0.24, -0.3], [-0.3, 0.26, -0.9], [-0.42, 0.3, -1.55], [-0.45, 0.3, -1.75]], 0.032, mat.metal);
   add(exhaust, rbox(0.3, 0.17, 0.5, 0.07), mat.metal, -0.45, 0.31, -1.95);
   beam(exhaust, [-0.5, 0.29, -2.15], [-0.52, 0.28, -2.33], 0.035, mat.chrome);
@@ -282,8 +434,10 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
     const spin = new THREE.Group();
     p.group.add(spin);
     const put = (geo, m, x = 0) => { const mesh = add(p, geo, m, x); spin.add(mesh); mesh.rotation.z = Math.PI / 2; return mesh; };
-    put(new THREE.CylinderGeometry(WR, WR, 0.2, 40), mat.rubber);
-    put(new THREE.TorusGeometry(WR - 0.015, 0.03, 10, 40), mat.rubber).rotation.set(0, Math.PI / 2, 0);
+    const tyre = [[0.19, -0.1], [0.27, -0.104], [0.296, -0.095], [WR, -0.06], [WR, 0.06], [0.296, 0.095], [0.27, 0.104], [0.19, 0.1]].map(([r, y]) => new THREE.Vector2(r, y));
+    put(new THREE.LatheGeometry(tyre, 48), mat.rubber);
+    const lip = put(new THREE.TorusGeometry(0.193, 0.011, 8, 48), mat.chrome, s * 0.103);
+    lip.rotation.set(0, Math.PI / 2, 0);
     put(new THREE.CylinderGeometry(0.2, 0.2, 0.205, 32), mat.dark);
     put(new THREE.CylinderGeometry(0.19, 0.19, 0.21, 32), mat.metal, s * 0.002);
     for (let k = 0; k < 10; k++) {
@@ -381,7 +535,7 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
 
   // ------------------------------------------------------------ taking it apart
 
-  let mode = "apart", explode = 0, spread = 0, picked = null;
+  let mode = "apart", explode = 0, spread = 0, picked = null, engineOut = 0, eK = 0, crankAngle = 0;
   function pick(p) {
     // Lamps keep their own glow, so only the rest of a part is lit.
     if (picked) for (const m of picked.meshes) if (!m.userData.lamp && m.material.emissive) m.material.emissive.setRGB(0, 0, 0);
@@ -400,7 +554,7 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
     const r = canvas.getBoundingClientRect();
     ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ndc, camera);
-    const hit = ray.intersectObjects(parts.flatMap((p) => p.meshes))[0];
+    const hit = ray.intersectObjects([...parts, ...eparts].flatMap((p) => p.meshes))[0];
     pick(hit ? hit.object.userData.part : null);
   });
 
@@ -478,11 +632,22 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
         const k = p.e * p.e * (3 - 2 * p.e);
         p.group.position.copy(p.base).addScaledVector(p.dir, k);
       }
+      // Lifting the engine out: the hood opens, the engine rises clear of
+      // the bay and moves forward, then its own parts spread apart.
+      eK += (engineOut - eK) * Math.min(1, dt * 2.2);
+      const sm = (v) => { v = THREE.MathUtils.clamp(v, 0, 1); return v * v * (3 - 2 * v); };
+      const k0 = sm(eK * 3), k1 = sm(eK * 2 - 0.15), k2 = sm(eK * 2 - 1);
+      hood.pivot.rotation.x = -1.2 * k0;
+      engine.group.position.y += 1.7 * k1;
+      engine.group.position.z += 2.3 * k1 * k1;
+      for (const q of eparts) q.group.position.copy(q.base).addScaledVector(q.dir, k2 * 0.62);
+      if (!reduce) { crankAngle += dt * Math.PI * 2 * (0.4 + 0.8 * k1); runEngine(crankAngle); }
       // The view widens and lifts as the parts spread, so all of them stay in frame.
       spread += (explode - spread) * Math.min(1, dt * 4);
-      camera.zoom = 1 / (1 + 0.55 * spread);
+      const ek = THREE.MathUtils.smoothstep(eK, 0, 1);
+      camera.zoom = (1 / (1 + 0.55 * spread)) * (1 + 0.25 * ek);
       camera.updateProjectionMatrix();
-      controls.target.y = 0.7 + spread * 0.9;
+      controls.target.set(0, THREE.MathUtils.lerp(0.7 + spread * 0.9, 2.1, ek), THREE.MathUtils.lerp(0, 2.6, ek));
       controls.update();
     } else {
       let r = { slide: false, speed: 0, angle: 0 };
@@ -541,7 +706,9 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
     garage.visible = !drive;
     controls.enabled = !drive;
     for (const p of parts) { p.e = 0; p.group.position.copy(p.base); }
-    explode = 0;
+    for (const q of eparts) q.group.position.copy(q.base);
+    hood.pivot.rotation.x = 0;
+    explode = 0; engineOut = 0; eK = 0;
     Object.assign(S, { x: 0, z: 0, h: 0, vx: 0, vz: 0, w: 0, steer: 0, roll: 0, pitch: 0 });
     car.position.set(0, 0, 0);
     car.rotation.set(0, 0, 0);
@@ -579,6 +746,7 @@ export function start(host, { onPart, onTelemetry, onMode } = {}) {
     parts: parts.map((p) => p.name),
     setMode,
     setExplode: (v) => { explode = v; },
+    setEngineOut: (v) => { engineOut = v; },
     press: (k, v) => { input[k] = v ? 1 : 0; },
   };
 }
