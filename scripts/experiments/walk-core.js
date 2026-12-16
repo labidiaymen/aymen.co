@@ -27,7 +27,7 @@ const KNEE = { min: -0.05, max: 1.8 };
 const ANKLE = { min: -0.6, max: 0.6 };
 const LIMITS = [HIP, KNEE, ANKLE];
 // Motor strength, kept in one place so it can be tuned.
-export const TUNE = { stiff: 1500, damp: 80, standBonus: 0.3 };
+export const TUNE = { stiff: 1500, damp: 80, standBonus: 0.3, torsoDensity: 30, footX: 0.15, footZ: 0.09 };
 const SIDES = [0.11, -0.11];
 export const LEGS = SIDES.length;
 export const JOINTS = LEGS * 3;
@@ -106,13 +106,13 @@ function hinge(R, world, a, b, anchorA, anchorB, limits) {
 }
 
 function makeCreature(R, world) {
-  const torso = box(R, world, TORSO, { x: 0, y: START_Y, z: 0 }, 30);
+  const torso = box(R, world, TORSO, { x: 0, y: START_Y, z: 0 }, TUNE.torsoDensity);
   const parts = [torso], joints = [], links = [];
   for (const z of SIDES) {
     const hipY = START_Y - TORSO.y;
     const upper = box(R, world, UPPER, { x: 0, y: hipY - UPPER.y, z }, 20);
     const lower = box(R, world, LOWER, { x: 0, y: hipY - 2 * UPPER.y - LOWER.y, z }, 20);
-    const foot = box(R, world, FOOT, { x: 0.04, y: FOOT.y, z }, 20);
+    const foot = box(R, world, { x: TUNE.footX, y: FOOT.y, z: TUNE.footZ }, { x: 0.04, y: FOOT.y, z }, 20);
     joints.push(hinge(R, world, torso, upper, { x: 0, y: -TORSO.y, z }, { x: 0, y: UPPER.y, z: 0 }, HIP));
     joints.push(hinge(R, world, upper, lower, { x: 0, y: -UPPER.y, z: 0 }, { x: 0, y: LOWER.y, z: 0 }, KNEE));
     joints.push(hinge(R, world, lower, foot, { x: 0, y: -LOWER.y, z: 0 }, { x: -0.04, y: FOOT.y, z: 0 }, ANKLE));
