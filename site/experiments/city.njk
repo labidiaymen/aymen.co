@@ -1,0 +1,191 @@
+---
+layout: layouts/experiment.njk
+title: "City"
+lede: "A car drives itself through a small city, on your device. A small neural network steers and brakes, a vision model looks for people, and at each crossing something picks the way: the shortest route, a coin, or a language model."
+explain: "<div class=\"wk-col\"><p>Each part does the job it fits. The network drives 30 times a second, which no language model can do on a laptop. The vision model only answers one question: is there a person ahead? The way to the goal is a search over the map, a few lines of code, and it is always right.</p><p>The language model gets where the goal is, in words, and the ways it can go. The page reads the chance it gives to each way as the next word, and takes the highest. It does not beat the coin. In my tests it picks by the position of the word in the list, not by where the goal is. When I reverse the list, its pick follows the position.</p><h3>The network</h3><ul class=\"wk-tech\"><li><b>What it reads</b><span>11 of the 31 lidar rays, and how far the road ahead is clear, worked out from all 31 and the map. Then the speed, where the lane is 4, 8, 14 and 20 metres ahead, the angle to the lane, and the vision model&rsquo;s answer.</span></li><li><b>What it decides</b><span>Steering, and speed: above zero it speeds up, below zero it brakes.</span></li><li><b>What it was scored on</b><span>Metres along the lane. It lost points for drifting from the lane centre, for driving fast while a person was in view, and for standing still with the road clear. A crash cost it the most, and ended the drive.</span></li><li><b>Its limits</b><span>There are no other cars and no traffic lights. People step out without looking. It trained with a perfect camera that was sometimes wrong on purpose, not with the vision model.</span></li></ul></div><div class=\"wk-col\"><h3>Built with</h3><ul class=\"wk-tech\"><li><b>Drawing</b><span><a href=\"https://threejs.org\">three.js</a>.</span></li><li><b>The network</b><span>19 inputs, 16 hidden units and 2 outputs, with tanh. That is 354 numbers.</span></li><li><b>Training</b><span>Evolution strategies with Adam, the same method as the <a href=\"/experiments/walker/\">Walker</a>, in Node. First the lane with nobody crossing, then with people stepping out, then with a higher cost for hitting one.</span></li><li><b>Vision</b><span><a href=\"https://huggingface.co/Xenova/detr-resnet-50\">DETR ResNet-50</a>, trained on photos, 43 MB, on the processor. It takes a while for each picture, so the car slows for where a person was, not where they are. The time it took is under the camera.</span></li><li><b>Language</b><span><a href=\"https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct\">SmolLM2 360M</a>, the same model as in the <a href=\"/experiments/maze/\">Maze</a>.</span></li><li><b>Both models</b><span>Run in your browser with <a href=\"https://huggingface.co/docs/transformers.js\">transformers.js</a>.</span></li><li><b>The code</b><span><a href=\"https://github.com/labidiaymen/aymen.co/blob/master/scripts/experiments/city-core.js\">The city, the car and the training</a>, <a href=\"https://github.com/labidiaymen/aymen.co/blob/master/scripts/experiments/city-models.js\">the two models</a> and <a href=\"https://github.com/labidiaymen/aymen.co/blob/master/scripts/experiments/city.js\">the page</a>.</span></li></ul></div>"
+description: "A self-driving car in a small 3D city: a small network drives, a vision model looks for people, and a language model picks the way at crossings."
+permalink: /experiments/city/
+unlisted: true
+back: { url: "/experiments/", label: "Experiments" }
+---
+<div class="ct xp-bleed" data-ct>
+  <p class="ct-stat" data-stat aria-live="polite">Loading the city…</p>
+  <div class="ct-ui">
+    <div class="ct-pill" role="group" aria-label="Who picks the way at crossings">
+      <button type="button" data-decider="shortest" aria-pressed="true">Shortest route</button>
+      <button type="button" data-decider="coin" aria-pressed="false">Coin</button>
+      <button type="button" data-decider="model" aria-pressed="false">Language model</button>
+    </div>
+    <button type="button" class="ct-btn" data-fast aria-pressed="false">Faster</button>
+  </div>
+</div>
+<p class="ct-note" data-lm-note hidden></p>
+
+<div class="ct-panels">
+  <figure class="ct-cam">
+    <div class="ct-cam-box">
+      <canvas data-cam aria-label="The windshield camera, with the people the vision model found"></canvas>
+      <button type="button" class="ct-btn ct-cam-on" data-vision>Turn on the vision model, 43 MB</button>
+    </div>
+    <figcaption data-cam-cap>The windshield camera. With the vision model on, this shows the last picture it read, with a box on each person it found. Orange means near enough to slow down for.</figcaption>
+  </figure>
+  <figure class="wk-net ct-net">
+    <canvas data-net aria-label="The driving network: what it reads, its hidden units, and what it decides"></canvas>
+    <figcaption>The network, live. Orange is positive and blue is negative. A line is a weight times the value it carries.</figcaption>
+  </figure>
+</div>
+
+<div class="ct-turn" data-turn hidden>
+  <p class="ct-turn-q" data-turn-q></p>
+  <div class="ct-bars" data-turn-bars></div>
+</div>
+
+<table class="ct-tally">
+  <caption>Trips to the orange column, by who picked the way</caption>
+  <thead><tr><th scope="col"></th><th scope="col">Trips</th><th scope="col">Crossings taken</th><th scope="col">Shortest possible</th><th scope="col">Turns toward the goal</th><th scope="col">A coin would</th></tr></thead>
+  <tbody data-tally></tbody>
+</table>
+
+<style>
+.ct { position: relative; height: clamp(380px, calc(100svh - 240px), 820px); overflow: hidden; background: #c4d6e4; border: 1px solid var(--hairline); -webkit-user-select: none; user-select: none; }
+.ct canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.ct-stat { position: absolute; top: .8rem; left: 1rem; max-width: calc(100% - 2rem); margin: 0; padding: .35rem .7rem; border-radius: 999px; font: 500 .78rem var(--mono); color: #e8e2d8; background: rgb(20 22 24 / .72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); pointer-events: none; }
+.ct-ui { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .6rem; pointer-events: none; }
+.ct-ui > * { pointer-events: auto; }
+.ct-pill { display: inline-flex; gap: .25rem; padding: .3rem; border-radius: 999px; background: rgb(20 22 24 / .72); border: 1px solid rgb(255 255 255 / .12); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.ct-pill button, .ct-btn { font: inherit; font-size: .82rem; color: #d6d0c5; background: none; border: 0; border-radius: 999px; padding: .4rem .8rem; cursor: pointer; }
+.ct-pill button:hover, .ct-btn:hover { color: #fff; }
+.ct-pill button[aria-pressed=true], .ct-btn[aria-pressed=true] { background: #f4efe6; color: #1a1714; }
+.ct-btn { padding: .55rem 1rem; background: rgb(20 22 24 / .72); border: 1px solid rgb(255 255 255 / .12); }
+.ct-btn:disabled { opacity: .6; cursor: default; }
+.ct.is-failed .ct-ui { display: none; }
+.ct.is-failed .ct-stat { position: static; padding: 2rem; font-size: .95rem; }
+.ct-note { font-size: .85rem; color: var(--text-muted); margin: .6rem 0 0; }
+.ct-panels { display: grid; gap: 1rem; margin: 1rem 0 0; }
+@media (min-width: 900px) { .ct-panels { grid-template-columns: 1fr 1fr; } }
+.ct-panels figure { margin: 0; }
+.ct-panels figcaption { font-size: .8rem; color: var(--text-muted); margin: .5rem 0 0; }
+.ct-cam-box { position: relative; border-radius: 18px; overflow: hidden; background: #141618; border: 1px solid var(--hairline); aspect-ratio: 16 / 9; }
+.ct-cam-box canvas { display: block; width: 100%; height: 100%; }
+.ct-cam-on { position: absolute; left: 50%; bottom: 1rem; transform: translateX(-50%); white-space: nowrap; }
+.ct-net canvas { display: block; width: 100%; height: 100%; min-height: 360px; border-radius: 18px; background: #141618; border: 1px solid var(--hairline); }
+@media (min-width: 900px) { .ct-net { display: flex; flex-direction: column; } .ct-net canvas { flex: 1; min-height: 0; aspect-ratio: auto; } }
+.ct-turn { margin: 1rem 0 0; padding: 1rem 1.1rem; border-radius: 14px; border: 1px solid var(--hairline); background: var(--bg-elevated); }
+.ct-turn-q { font: .82rem/1.5 var(--mono); margin: 0 0 .7rem; color: var(--text-muted); }
+.ct-bars { display: grid; gap: .35rem; }
+.ct-bar { display: grid; grid-template-columns: 5.5rem 1fr 3.5rem; align-items: center; gap: .6rem; font-size: .85rem; }
+.ct-bar i { display: block; height: .55rem; border-radius: 4px; background: var(--hairline); }
+.ct-bar i b { display: block; height: 100%; border-radius: 4px; background: #8a8f95; }
+.ct-bar.is-pick i b { background: #ff5a1f; }
+.ct-bar.is-pick span:first-child { font-weight: 600; }
+.ct-bar span:last-child { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-muted); }
+.ct-tally { width: 100%; border-collapse: collapse; margin: 1.2rem 0 0; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.ct-tally caption { text-align: left; font-weight: 600; margin: 0 0 .5rem; }
+.ct-tally th, .ct-tally td { padding: .45rem .5rem; border-bottom: 1px solid var(--hairline); text-align: right; }
+.ct-tally th:first-child, .ct-tally td:first-child { text-align: left; }
+.ct-tally thead th { font-weight: 500; color: var(--text-muted); }
+@media (max-width: 600px) { .ct-tally { font-size: .75rem; } .ct-tally th, .ct-tally td { padding: .4rem .25rem; } }
+{# The same two-column text and list style as the Walker. #}
+@media (min-width: 900px) {
+  .xp:has(.ct) .xp-explain { max-width: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; align-items: start; }
+  .xp:has(.ct) .wk-col > h3:first-child { margin-top: 0; }
+}
+.xp-explain .wk-col h3 { margin-bottom: .8rem; }
+.xp-explain .wk-tech { padding: 0; list-style: none; }
+.xp-explain .wk-tech li { display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; margin: 0 0 .6rem; }
+.xp-explain .wk-tech b { font-weight: 600; }
+@media (max-width: 560px) { .xp-explain .wk-tech li { display: block; } .xp-explain .wk-tech b { display: block; } }
+</style>
+<script type="module">
+  import { start } from "/js/experiments/city.js";
+  const root = document.querySelector("[data-ct]");
+  const stat = root.querySelector("[data-stat]");
+  const deciders = [...root.querySelectorAll("[data-decider]")];
+  const fast = root.querySelector("[data-fast]");
+  const visionBtn = document.querySelector("[data-vision]");
+  const lmNote = document.querySelector("[data-lm-note]");
+  const turnBox = document.querySelector("[data-turn]");
+  const camCap = document.querySelector("[data-cam-cap]");
+  const NAMES = { shortest: "Shortest route", coin: "Coin", model: "Language model" };
+  const mb = (a, b) => b ? ` ${Math.round(a / 1e6)} of ${Math.round(b / 1e6)} MB` : "";
+  let models = null;
+  const loadModels = async () => (models ??= await import("/js/experiments/city-models.js"));
+
+  function tally(t) {
+    document.querySelector("[data-tally]").innerHTML = Object.keys(NAMES).map((k) => {
+      const r = t[k];
+      const toward = r.turns ? `${r.closer} of ${r.turns}` : "–";
+      const coin = r.turns ? `${Math.round(r.chance)} of ${r.turns}` : "–";
+      return `<tr><th scope="row">${NAMES[k]}</th><td>${r.trips}${r.gaveUp ? ` <small>(${r.gaveUp} given up)</small>` : ""}</td><td>${r.trips ? r.moves : "–"}</td><td>${r.trips ? r.best : "–"}</td><td>${toward}</td><td>${coin}</td></tr>`;
+    }).join("");
+  }
+
+  function turn({ prompt, opts, chances, pick, closer }) {
+    turnBox.hidden = false;
+    turnBox.querySelector("[data-turn-q]").textContent = prompt;
+    const total = opts.reduce((a, o) => a + chances[o], 0) || 1;
+    turnBox.querySelector("[data-turn-bars]").innerHTML = opts.map((o) => {
+      const share = chances[o] / total;
+      return `<div class="ct-bar${o === pick ? " is-pick" : ""}"><span>${o}</span><i><b style="width:${(share * 100).toFixed(1)}%"></b></i><span>${Math.round(share * 100)}%</span></div>`;
+    }).join("") + `<p class="ct-turn-q" style="margin:.6rem 0 0">It picked ${pick}. That way ${closer ? "gets closer to" : "does not get closer to"} the goal.</p>`;
+  }
+
+  try {
+    const city = await start(root, {
+      onStat: (t) => { stat.textContent = t; },
+      onTally: tally,
+      onTurn: turn,
+      onVision: ({ ms, people, seen }) => {
+        camCap.textContent = `The vision model read the last picture in ${(ms / 1000).toFixed(1)} s and found ${people === 0 ? "no person" : people === 1 ? "1 person" : people + " people"}${seen ? ", one near enough to slow down for" : ""}. The picture above is the one it read.`;
+      },
+      net: document.querySelector("[data-net]"),
+      cam: document.querySelector("[data-cam]"),
+    });
+    tally(city.tally);
+    let language = null, loadingLanguage = false;
+    const choose = (b) => {
+      deciders.forEach((m) => m.setAttribute("aria-pressed", String(m === b)));
+      city.setDecider(b.dataset.decider);
+    };
+    deciders.forEach((b) => b.addEventListener("click", async () => {
+      if (b.dataset.decider !== "model" || language) return choose(b);
+      if (loadingLanguage) return;
+      loadingLanguage = true;
+      lmNote.hidden = false;
+      try {
+        const M = await loadModels();
+        lmNote.textContent = `Downloading ${M.LANGUAGE_NAME}, about ${await M.languageMb()} MB, once. The browser keeps it.`;
+        language = await M.loadLanguage((a, t) => { lmNote.textContent = `Downloading ${M.LANGUAGE_NAME}:${mb(a, t)}`; });
+        city.setLanguage(language);
+        lmNote.textContent = `${M.LANGUAGE_NAME} picks the way at the next crossing.`;
+        choose(b);
+      } catch (e) {
+        console.error(e);
+        lmNote.textContent = "The language model did not load in this browser.";
+      }
+      loadingLanguage = false;
+    }));
+    fast.addEventListener("click", () => {
+      const on = fast.getAttribute("aria-pressed") !== "true";
+      fast.setAttribute("aria-pressed", String(on));
+      city.setFast(on);
+    });
+    visionBtn.addEventListener("click", async () => {
+      visionBtn.disabled = true;
+      visionBtn.textContent = "Downloading…";
+      try {
+        const M = await loadModels();
+        const v = await M.loadVision((a, t) => { visionBtn.textContent = `Downloading${mb(a, t)}`; });
+        city.setVision(v);
+        visionBtn.hidden = true;
+      } catch (e) {
+        console.error(e);
+        visionBtn.textContent = "The vision model did not load";
+      }
+    });
+  } catch (e) {
+    console.error(e);
+    root.classList.add("is-failed");
+    stat.textContent = "This piece needs WebGL, and this browser did not start it.";
+  }
+</script>

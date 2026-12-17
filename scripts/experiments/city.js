@@ -1,0 +1,512 @@
+// City
+// ====
+//
+// A car drives through a small city. Three models share the work, each on
+// the part it fits:
+//
+// - A small neural network drives, 30 times a second: it reads the lidar,
+//   the speed and the lane ahead, and answers with steering and speed.
+// - A vision model reads the windshield camera and says when a person is in
+//   view. The network was trained to slow down when it does.
+// - At each crossing, something picks the way: the shortest route, a coin,
+//   or a language model that reads where the goal is.
+//
+// The simulation is in city-core.js, shared with the training. The language
+// model and the vision model are in city-models.js, loaded only when asked.
+
+import * as THREE from "three";
+import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import * as C from "./city-core.js";
+import trained from "./city-trained.json";
+import { makePerson } from "./city-person.js";
+import { makeNetView } from "./net-view.js";
+
+const WALKERS = 34;
+const CAM_W = 480, CAM_H = 270;     // the windshield camera, in pixels
+const CAM_FOV = 45;                 // vertical, so about 72 degrees across
+const SEEN_HEIGHT = 0.12;           // a person box this tall in the picture, about 16 m away, is near enough to slow for
+const ASK_AT = 45;                  // metres before the crossing, when the way is asked for
+const HOLD_AT = 12;                 // metres before it, the car waits if there is still no answer
+const MAX_MOVES = 30;               // a trip longer than this is given up
+
+export const NET = { INPUTS: C.INPUTS, HIDDEN: C.HIDDEN, OUTPUTS: C.OUTPUTS, IN_LABELS: C.IN_LABELS, OUT_LABELS: C.OUT_LABELS, verb: "drives" };
+
+export async function start(host, { onStat, onTally, onTurn, onVision, net, cam } = {}) {
+  const genome = Float32Array.from(trained.genome);
+  const rand = C.seededRandom((Date.now() % 100000) + 7);
+
+  // ------------------------------------------------------------ renderer
+  const canvas = document.createElement("canvas");
+  host.appendChild(canvas);
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+
+  const scene = new THREE.Scene();
+  const SKY = 0xc4d6e4;
+  scene.background = new THREE.Color(SKY);
+  scene.fog = new THREE.Fog(SKY, 90, 260);
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.5, 600);
+  const controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = true;
+  controls.enablePan = false;
+  controls.minDistance = 8;
+  controls.maxDistance = 180;
+  controls.maxPolarAngle = Math.PI * 0.47;
+
+  scene.add(new THREE.HemisphereLight(0xf2f5ff, 0x5a554c, 1.25));
+  const sun = new THREE.DirectionalLight(0xfff0da, 2.3);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -70, right: 70, top: 70, bottom: -70, near: 10, far: 260 });
+  sun.shadow.bias = -0.0004;
+  scene.add(sun, sun.target);
+
+  // ------------------------------------------------------------ the city
+  const std = (color, roughness = 0.85) => new THREE.MeshStandardMaterial({ color, roughness });
+  const SIZE = C.N * C.L;
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(SIZE + 400, SIZE + 400), std(0x8d8a7f, 1));
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.set(SIZE / 2, -0.02, SIZE / 2);
+  ground.receiveShadow = true;
+  scene.add(ground);
+  const road = new THREE.Mesh(new THREE.PlaneGeometry(SIZE + 2 * C.RW, SIZE + 2 * C.RW), std(0x3b3e43, 0.95));
+  road.rotation.x = -Math.PI / 2;
+  road.position.set(SIZE / 2, 0, SIZE / 2);
+  road.receiveShadow = true;
+  scene.add(road);
+
+  // Thin flat boxes, many at once: lane lines, stop lines, crossings.
+  function marks(list, color) {
+    const m = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.02, 1), new THREE.MeshStandardMaterial({ color, roughness: 0.7 }), list.length);
+    const o = new THREE.Object3D();
+    list.forEach(([x, z, w, d], i) => { o.position.set(x, 0.012, z); o.scale.set(w, 1, d); o.updateMatrix(); m.setMatrixAt(i, o.matrix); });
+    m.receiveShadow = true;
+    scene.add(m);
+  }
+  const dashes = [], stops = [], zebra = [];
+  for (let a = 0; a <= C.N; a++) for (let b = 0; b < C.N; b++) {
+    const s0 = b * C.L + C.RW + 9, s1 = (b + 1) * C.L - C.RW - 9;
+    for (let s = s0; s < s1; s += 5) { dashes.push([a * C.L, s + 1.25, 0.15, 2.5]); dashes.push([s + 1.25, a * C.L, 2.5, 0.15]); }
+  }
+  for (let i = 0; i <= C.N; i++) for (let j = 0; j <= C.N; j++) {
+    const x = i * C.L, z = j * C.L;
+    for (const [dx, dz] of C.DIRS) {
+      if (i + dx < 0 || i + dx > C.N || j + dz < 0 || j + dz > C.N) continue;
+      // Stripes across the road where people cross, just outside the crossing.
+      for (let k = -4; k <= 4; k++) {
+        const off = C.RW + 1.6;
+        if (dx) zebra.push([x + dx * off, z + k * 1.1, 2.4, 0.55]);
+        else zebra.push([x + k * 1.1, z + dz * off, 0.55, 2.4]);
+      }
+      // The stop line, on the side cars arrive from.
+      const off = C.RW + 3.3;
+      if (dx) stops.push([x + dx * off, z - dx * C.RW / 2, 0.35, C.RW]);
+      else stops.push([x + dz * C.RW / 2, z + dz * off, C.RW, 0.35]);
+    }
+  }
+  marks(dashes, 0xe9e5da);
+  marks(stops, 0xe9e5da);
+  marks(zebra, 0xdedad0);
+
+  // Blocks: a raised sidewalk, then buildings.
+  const walkM = std(0xa7a39a, 0.9), grassM = std(0x6f8a58, 1);
+  const towers = [0xb9a68e, 0x8f99a3, 0xcbc3b5, 0x7f8b7c, 0xa58f7a, 0x9ea6ad, 0xd6cfc2];
+  const towerMats = towers.map((c) => windowMaterial(c));
+  for (const b of C.BLOCKS) {
+    const w = b.x1 - b.x0, d = b.y1 - b.y0;
+    const slab = new THREE.Mesh(new THREE.BoxGeometry(w, 0.16, d), walkM);
+    slab.position.set((b.x0 + b.x1) / 2, 0.08, (b.y0 + b.y1) / 2);
+    slab.receiveShadow = true;
+    scene.add(slab);
+    const inner = C.WALK + 0.6, iw = w - 2 * inner, id = d - 2 * inner;
+    if (rand() < 0.15) {
+      const park = new THREE.Mesh(new THREE.BoxGeometry(iw, 0.2, id), grassM);
+      park.position.set(slab.position.x, 0.1, slab.position.z);
+      park.receiveShadow = true;
+      scene.add(park);
+      continue;
+    }
+    // Two by two lots, each its own height.
+    for (let u = 0; u < 2; u++) for (let v = 0; v < 2; v++) {
+      const h = 7 + rand() * 17, bw = iw / 2 - 1, bd = id / 2 - 1;
+      const t = new THREE.Mesh(towerGeometry(bw, h, bd), towerMats[Math.floor(rand() * towerMats.length)]);
+      t.position.set(b.x0 + inner + (u + 0.5) * iw / 2, h / 2, b.y0 + inner + (v + 0.5) * id / 2);
+      t.castShadow = t.receiveShadow = true;
+      scene.add(t);
+    }
+  }
+
+  // A box whose walls repeat the window tile once every 4 by 3.5 metres. The
+  // roof samples a corner of the tile, which is plain wall colour.
+  function towerGeometry(w, h, d) {
+    const g = new THREE.BoxGeometry(w, h, d);
+    const uv = g.attributes.uv;
+    const spans = [[d, h], [d, h], null, null, [w, h], [w, h]];
+    for (let f = 0; f < 6; f++) for (let v = 0; v < 4; v++) {
+      const i = f * 4 + v, s = spans[f];
+      if (s) uv.setXY(i, uv.getX(i) * Math.max(1, Math.round(s[0] / 4)), uv.getY(i) * Math.max(1, Math.round(s[1] / 3.5)));
+      else uv.setXY(i, 0.02, 0.02);
+    }
+    return g;
+  }
+
+  // Windows, drawn once on a canvas and repeated up the walls.
+  function windowMaterial(color) {
+    const c = document.createElement("canvas");
+    c.width = 64; c.height = 64;
+    const g = c.getContext("2d");
+    g.fillStyle = "#" + color.toString(16).padStart(6, "0");
+    g.fillRect(0, 0, 64, 64);
+    g.fillStyle = "rgba(40, 52, 64, 0.55)";
+    g.fillRect(12, 14, 40, 30);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    return new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8 });
+  }
+
+  // ------------------------------------------------------------ the car
+  // An original shape: a low body, a glass cabin, a sensor on the roof.
+  const car3 = new THREE.Group();
+  const paint = new THREE.MeshStandardMaterial({ color: 0xff5a1f, roughness: 0.35, metalness: 0.2 });
+  const glass = new THREE.MeshStandardMaterial({ color: 0x1b2229, roughness: 0.15, metalness: 0.4 });
+  const tyre = std(0x16181a, 0.9);
+  const body = new THREE.Mesh(new RoundedBoxGeometry(C.CAR.len, 0.7, C.CAR.wid, 3, 0.22), paint);
+  body.position.y = 0.62;
+  const cabin = new THREE.Mesh(new RoundedBoxGeometry(2.3, 0.62, 1.66, 3, 0.2), glass);
+  cabin.position.set(-0.25, 1.18, 0);
+  const lidarPod = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.2, 0.22, 20), std(0x22262a, 0.4));
+  lidarPod.position.set(0.1, 1.6, 0);
+  for (const m of [body, cabin, lidarPod]) { m.castShadow = true; car3.add(m); }
+  for (const [x, z] of [[1.35, 0.86], [1.35, -0.86], [-1.35, 0.86], [-1.35, -0.86]]) {
+    const w = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.26, 20), tyre);
+    w.rotation.x = Math.PI / 2;
+    w.position.set(x, 0.36, z);
+    w.castShadow = true;
+    car3.add(w);
+  }
+  scene.add(car3);
+
+  // The lidar rays, from the front of the car.
+  const rayGeo = new THREE.BufferGeometry();
+  const rayPos = new Float32Array(C.SCAN.length * 6), rayCol = new Float32Array(C.SCAN.length * 6);
+  rayGeo.setAttribute("position", new THREE.BufferAttribute(rayPos, 3));
+  rayGeo.setAttribute("color", new THREE.BufferAttribute(rayCol, 3));
+  const rays3 = new THREE.LineSegments(rayGeo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.9 }));
+  rays3.frustumCulled = false;
+  scene.add(rays3);
+
+  // The goal: a column of light over a crossing.
+  const goal3 = new THREE.Group();
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 60, 24, 1, true), new THREE.MeshBasicMaterial({ color: 0xff5a1f, transparent: true, opacity: 0.18, depthWrite: false, side: THREE.DoubleSide }));
+  beam.position.y = 30;
+  const ring = new THREE.Mesh(new THREE.RingGeometry(3, 3.6, 40), new THREE.MeshBasicMaterial({ color: 0xff5a1f, transparent: true, opacity: 0.85, side: THREE.DoubleSide }));
+  ring.rotation.x = -Math.PI / 2;
+  ring.position.y = 0.05;
+  goal3.add(beam, ring);
+  scene.add(goal3);
+
+  // ------------------------------------------------------------ people
+  const people = [];
+  function addPerson(p) {
+    p.mesh = makePerson(rand);
+    scene.add(p.mesh);
+    people.push(p);
+    return p;
+  }
+  for (let k = 0; k < WALKERS; k++) addPerson(C.makeWalker(rand));
+
+  // ------------------------------------------------------------ the windshield camera
+  const eye = new THREE.PerspectiveCamera(CAM_FOV, CAM_W / CAM_H, 0.3, 300);
+  // The car and its rays are on layer 1, which only the main view draws, so
+  // the windshield camera sees the street and not its own bonnet.
+  car3.traverse((o) => o.layers.set(1));
+  rays3.layers.set(1);
+  camera.layers.enable(1);
+  sun.shadow.camera.layers.enable(1);
+  const target = new THREE.WebGLRenderTarget(CAM_W, CAM_H, { colorSpace: THREE.SRGBColorSpace });
+  const pixels = new Uint8Array(CAM_W * CAM_H * 4);
+  const shot = document.createElement("canvas");
+  shot.width = CAM_W; shot.height = CAM_H;
+  const shotCtx = shot.getContext("2d", { willReadFrequently: true });
+  const shotData = shotCtx.createImageData(CAM_W, CAM_H);
+  const camCtx = cam?.getContext("2d");
+  const reading = document.createElement("canvas"), read = document.createElement("canvas");
+  reading.width = read.width = CAM_W; reading.height = read.height = CAM_H;
+  if (cam) { cam.width = CAM_W; cam.height = CAM_H; }
+
+  function grabCamera() {
+    renderer.setRenderTarget(target);
+    renderer.render(scene, eye);
+    renderer.setRenderTarget(null);
+    renderer.readRenderTargetPixels(target, 0, 0, CAM_W, CAM_H, pixels);
+    // The pixels come bottom row first.
+    const row = CAM_W * 4;
+    for (let y = 0; y < CAM_H; y++) shotData.data.set(pixels.subarray((CAM_H - 1 - y) * row, (CAM_H - y) * row), y * row);
+    shotCtx.putImageData(shotData, 0, 0);
+  }
+
+  // ------------------------------------------------------------ state
+  const S = {
+    decider: "shortest",
+    fast: false,
+    vision: null,       // { detect(canvas) -> boxes }, once loaded
+    language: null,     // { choose(prompt, options) -> { pick, chances } }, once loaded
+    boxes: [], boxesAt: 0, seen: false, detecting: false, lastDetectMs: 0,
+    pending: null, waiting: false,
+    crashes: 0, message: "", messageUntil: 0,
+    tally: { shortest: tallyRow(), coin: tallyRow(), model: tallyRow() },
+  };
+  function tallyRow() { return { trips: 0, moves: 0, best: 0, turns: 0, closer: 0, chance: 0, gaveUp: 0 }; }
+
+  let route, car, goal, shownGoal, trip, nextCross;
+  const input = new Float32Array(C.INPUTS), out = new Float32Array(C.OUTPUTS), rays = new Float32Array(C.SCAN.length);
+  const probe = { input, hidden: new Float32Array(C.HIDDEN), out };
+
+  function randomNode() { return [Math.floor(rand() * (C.N + 1)), Math.floor(rand() * (C.N + 1))]; }
+  function newGoal(from) {
+    let g;
+    do g = randomNode(); while (Math.abs(g[0] - from[0]) + Math.abs(g[1] - from[1]) < 3);
+    return g;
+  }
+  function startTrip() {
+    const { node, d } = C.pendingCrossing(route);
+    trip = { from: node, d, decider: S.decider, moves: 0, best: C.shortestLength(node, d, goal), crashed: false };
+  }
+  function place() {
+    const node = randomNode();
+    let d = Math.floor(rand() * 4);
+    for (let k = 0; k < 4; k++) {
+      const [dx, dy] = C.DIRS[d];
+      if (node[0] + dx >= 0 && node[0] + dx <= C.N && node[1] + dy >= 0 && node[1] + dy <= C.N) break;
+      d = (d + 1) % 4;
+    }
+    route = C.makeRoute(node, d);
+    car = C.makeCar(route);
+    car.v = 4;
+    S.pending = null;
+    S.waiting = false;
+    nextCross = 6 + rand() * 6;
+  }
+  place();
+  goal = newGoal(route.node);
+  shownGoal = goal;
+  startTrip();
+  camera.position.set(car.x - 28, 80, car.y + 38);
+  controls.target.set(car.x, 0, car.y);
+
+  // ------------------------------------------------------------ deciding a way
+  async function decide() {
+    const { node, d } = C.pendingCrossing(route);
+    // Arrived: the crossing ahead is the goal. Close the trip and set a new one from here.
+    if (node[0] === goal[0] && node[1] === goal[1]) {
+      finishTrip(false);
+      goal = newGoal(node);
+      startTrip();
+    } else if (trip.moves >= MAX_MOVES) {
+      finishTrip(true);
+      goal = newGoal(node);
+      startTrip();
+    } else if (trip.decider !== S.decider) startTrip(); // a new decider starts a new trip, from here, to the same goal
+    const opts = C.options(node, d);
+    const rel = C.relative(node, d, goal);
+    const who = trip.decider;
+    let pick, chances = null;
+    if (who === "shortest") pick = C.shortestTurn(node, d, goal);
+    else if (who === "coin" || !S.language) pick = opts[Math.floor(rand() * opts.length)];
+    else {
+      const prompt = C.describeTurn(rel, opts);
+      const r = await S.language.choose(prompt, opts);
+      pick = r.pick;
+      chances = r.chances;
+      onTurn?.({ prompt, opts, chances, pick, closer: C.closer(rel, pick) });
+    }
+    const row = S.tally[who];
+    row.turns++;
+    if (C.closer(rel, pick)) row.closer++;
+    row.chance += opts.filter((o) => C.closer(rel, o)).length / opts.length;
+    trip.moves++;
+    return pick;
+  }
+  function finishTrip(gaveUp) {
+    const row = S.tally[trip.decider];
+    if (gaveUp) row.gaveUp++;
+    else if (!trip.crashed && trip.best > 0) { row.trips++; row.moves += trip.moves; row.best += trip.best; }
+    onTally?.(S.tally);
+  }
+
+  // ------------------------------------------------------------ one step of the world
+  function step(dt) {
+    const left = route.s[route.s.length - 1] - route.s[car.idx];
+    if (!S.pending && left < ASK_AT) {
+      // A crash can replace the route while the model thinks: the answer is then dropped.
+      const r = route;
+      S.pending = decide().then((pick) => { if (r !== route) return; C.addTurn(route, pick); S.pending = null; S.waiting = false; });
+    }
+    S.waiting = !!S.pending && left < HOLD_AT;
+
+    // Now and then someone steps into the road ahead, without looking.
+    nextCross -= dt;
+    if (nextCross <= 0) {
+      const c = C.crossAhead(route, car, people, rand);
+      if (c) { people.pop(); addPerson(c); nextCross = 8 + rand() * 8; } else nextCross = 0.5;
+    }
+
+    C.sense(car, route, people, S.seen, input, rays);
+    C.think(genome, input, out, probe.hidden);
+    if (S.waiting) out[1] = -1;
+    C.drive(car, out, dt);
+    for (const p of people) if (p.mode === "cross" && p.left - p.speed * dt <= 0) scene.remove(p.mesh);
+    C.movePeople(people, dt, rand, car);
+
+    const crash = C.hit(car, people) || (Math.hypot(route.pts[car.idx][0] - car.x, route.pts[car.idx][1] - car.y) > C.LOST ? "lost" : null);
+    if (crash) {
+      S.crashes++;
+      trip.crashed = true;
+      say(crash === "person" ? "It hit a person. Starting again." : crash === "curb" ? "It hit the curb. Starting again." : "It left its lane. Starting again.");
+      for (let n = people.length - 1; n >= 0; n--) if (people[n].mode === "cross") { scene.remove(people[n].mesh); people.splice(n, 1); }
+      const keepGoal = goal;
+      place();
+      goal = keepGoal;
+      if (route.node[0] === goal[0] && route.node[1] === goal[1]) goal = newGoal(route.node);
+      startTrip();
+    }
+    // The column moves once the car is at the old goal.
+    if (shownGoal !== goal) {
+      const [gx, gy] = C.nodePos(shownGoal);
+      if (Math.hypot(gx - car.x, gy - car.y) < 9 || !routeHas(shownGoal)) shownGoal = goal;
+    }
+  }
+  const routeHas = (n) => route.nodes.some((m) => m[0] === n[0] && m[1] === n[1]);
+  function say(t) { S.message = t; S.messageUntil = performance.now() + 2500; }
+
+  // ------------------------------------------------------------ vision
+  async function detectLoop() {
+    if (!S.vision || S.detecting) return;
+    S.detecting = true;
+    const t0 = performance.now();
+    // Keep the picture being read, so its boxes are drawn on it and not on a later one.
+    reading.getContext("2d").drawImage(shot, 0, 0);
+    try {
+      const boxes = await S.vision.detect(reading);
+      read.getContext("2d").drawImage(reading, 0, 0);
+      S.boxes = boxes;
+      S.boxesAt = performance.now();
+      S.seen = boxes.some((b) => b.label === "person" && (b.box.ymax - b.box.ymin) / CAM_H >= SEEN_HEIGHT);
+    } catch (e) { console.error(e); }
+    S.lastDetectMs = performance.now() - t0;
+    S.detecting = false;
+    onVision?.({ ms: S.lastDetectMs, people: S.boxes.filter((b) => b.label === "person").length, seen: S.seen });
+  }
+
+  function drawCamera() {
+    if (!camCtx) return;
+    // Live, until the vision model has read a picture. Then the last picture it read, with what it found.
+    if (!S.vision || !S.boxesAt) return camCtx.drawImage(shot, 0, 0);
+    camCtx.drawImage(read, 0, 0);
+    camCtx.lineWidth = 2;
+    camCtx.font = "600 12px ui-monospace, monospace";
+    for (const b of S.boxes) {
+      if (b.label !== "person") continue;
+      const { xmin, ymin, xmax, ymax } = b.box;
+      const near = (ymax - ymin) / CAM_H >= SEEN_HEIGHT;
+      camCtx.strokeStyle = near ? "#ff5a1f" : "#f4efe6";
+      camCtx.strokeRect(xmin, ymin, xmax - xmin, ymax - ymin);
+      // Far boxes are small and close together: only the near ones get a label.
+      if (!near) continue;
+      camCtx.fillStyle = camCtx.strokeStyle;
+      camCtx.fillText(`person ${Math.round(b.score * 100)}%`, xmin + 2, Math.max(12, ymin - 4));
+    }
+  }
+
+  // ------------------------------------------------------------ drawing
+  const netView = net ? makeNetView(net, NET) : null;
+
+  function sync() {
+    car3.position.set(car.x, 0, car.y);
+    car3.rotation.y = -car.h;
+    const fx = car.x + Math.cos(car.h) * C.CAR.len / 2, fy = car.y + Math.sin(car.h) * C.CAR.len / 2;
+    C.SCAN.forEach((a, k) => {
+      const t = rays[k], dx = Math.cos(car.h + a), dy = Math.sin(car.h + a), i = k * 6;
+      rayPos.set([fx, 0.9, fy, fx + dx * t, 0.9, fy + dy * t], i);
+      // Near is orange, far is pale.
+      const n = 1 - t / C.RANGE;
+      const col = [0.75 + 0.25 * n, 0.75 - 0.4 * n, 0.72 - 0.6 * n];
+      rayCol.set([...col, ...col], i);
+    });
+    rayGeo.attributes.position.needsUpdate = true;
+    rayGeo.attributes.color.needsUpdate = true;
+    for (const p of people) {
+      p.mesh.position.set(p.x, p.mode === "walk" ? 0.16 : 0, p.y);
+      p.mesh.rotation.y = Math.PI / 2 - p.h;
+      p.mesh.userData.walk(p.phase, 1);
+    }
+    const [gx, gy] = C.nodePos(shownGoal);
+    goal3.position.set(gx, 0, gy);
+    // The windshield camera rides behind the glass.
+    eye.position.set(car.x + Math.cos(car.h) * 0.4, 1.35, car.y + Math.sin(car.h) * 0.4);
+    eye.lookAt(car.x + Math.cos(car.h) * 20, 1.1, car.y + Math.sin(car.h) * 20);
+  }
+
+  function resize() {
+    const w = host.clientWidth, h = host.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(host);
+  resize();
+
+  let last = performance.now(), acc = 0, frame = 0, camAt = 0;
+  function loop(now) {
+    requestAnimationFrame(loop);
+    const dt = Math.min(0.1, (now - last) / 1000);
+    last = now;
+    acc += dt * (S.fast ? 4 : 1);
+    const before = [car.x, car.y];
+    let n = 0;
+    while (acc >= 1 / C.HZ && n < 16) { step(1 / C.HZ); acc -= 1 / C.HZ; n++; }
+    sync();
+    // The view follows the car, and keeps the angle the visitor chose.
+    const k = Math.min(1, dt * 2.5);
+    const sx = (car.x - controls.target.x) * k, sz = (car.y - controls.target.z) * k;
+    if (Math.hypot(car.x - before[0], car.y - before[1]) > 20) { controls.target.set(car.x, 0, car.y); }
+    controls.target.x += sx; controls.target.z += sz;
+    camera.position.x += sx; camera.position.z += sz;
+    controls.update();
+    sun.position.set(controls.target.x + 60, 110, controls.target.z + 40);
+    sun.target.position.copy(controls.target);
+    renderer.render(scene, camera);
+    // The camera view, about ten times a second, and the model whenever it is free.
+    if (now - camAt > 100) { camAt = now; grabCamera(); detectLoop(); drawCamera(); }
+    if (netView && frame++ % 2 === 0) netView.draw(genome, probe);
+    onStat?.(status());
+  }
+  requestAnimationFrame(loop);
+
+  function status() {
+    if (performance.now() < S.messageUntil) return S.message;
+    const kmh = Math.round(car.v * 3.6);
+    const parts = [`${kmh} km/h`];
+    if (S.waiting) parts.push("waiting for the language model");
+    else if (S.vision) parts.push(S.seen ? "person in view: slowing" : "no person in view");
+    else parts.push("camera off");
+    parts.push(`${S.crashes} ${S.crashes === 1 ? "crash" : "crashes"}`);
+    return parts.join(" · ");
+  }
+
+  return {
+    setDecider(name) { S.decider = name; },
+    setFast(on) { S.fast = on; },
+    setVision(v) { S.vision = v; S.boxes = []; S.boxesAt = 0; S.seen = false; },
+    setLanguage(l) { S.language = l; },
+    get tally() { return S.tally; },
+    get detectMs() { return S.lastDetectMs; },
+  };
+}
