@@ -65,6 +65,14 @@ permalink: /experiments/
 .xpl-chips button:hover { border-color: var(--dots); }
 .xpl-chips button[aria-pressed=true] { background: var(--text); color: var(--bg); border-color: var(--text); }
 .xpl-grid li[hidden] { display: none; }
+/* On a phone, two smaller cards a row. */
+@media (max-width: 600px) {
+  .xpl-grid { grid-template-columns: 1fr 1fr; gap: .75rem; }
+  .xpl-grid a { border-radius: 12px; }
+  .xpl-grid b { font-size: 1rem; margin: .6rem .7rem .2rem; }
+  .xpl-grid span { font-size: .78rem; line-height: 1.4; margin: 0 .7rem .6rem; }
+  .xpl-tags { margin: 0 .7rem .7rem; }
+}
 .xpl-tags { display: flex; gap: .35rem; margin: 0 1.1rem 1.1rem; font-style: normal; }
 .xpl-tags em { font: 500 .68rem var(--mono); font-style: normal; letter-spacing: .04em; color: var(--text-muted); border: 1px solid var(--hairline); border-radius: 999px; padding: .1rem .5rem; }
 </style>
