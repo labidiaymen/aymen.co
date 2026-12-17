@@ -29,8 +29,15 @@ og: /images/3d-art/walker.png
 .wk-net canvas { display: block; width: 100%; height: 400px; border-radius: 18px; background: #141618; border: 1px solid var(--hairline); }
 .wk-net figcaption { font-size: .8rem; color: var(--text-muted); margin: .5rem 0 0; }
 @media (max-width: 520px) { .wk-net canvas { height: 340px; } }
+/* On a wide screen the text fills the width in two columns: how it works, and what it is built with. */
+@media (min-width: 900px) {
+  .xp:has(.wk) .xp-explain { max-width: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; align-items: start; }
+  .xp:has(.wk) .xp-explain > p { grid-column: 1; grid-row: 1 / span 2; }
+  .xp:has(.wk) .xp-explain > h3 { grid-column: 2; grid-row: 1; margin: 0 0 .8rem; }
+  .xp:has(.wk) .xp-explain > ul { grid-column: 2; grid-row: 2; margin: 0; }
+}
 .xp-explain .wk-tech { padding: 0; list-style: none; }
-.xp-explain .wk-tech li { display: grid; grid-template-columns: 13rem 1fr; gap: 1rem; margin: 0 0 .6rem; }
+.xp-explain .wk-tech li { display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; margin: 0 0 .6rem; }
 .xp-explain .wk-tech b { font-weight: 600; }
 @media (max-width: 560px) { .xp-explain .wk-tech li { display: block; } .xp-explain .wk-tech b { display: block; } }
 .wk { position: relative; height: clamp(380px, calc(100svh - 220px), 860px); border-radius: 18px; overflow: hidden; background: radial-gradient(ellipse 70% 80% at 50% 38%, #2b3134, #0c0e0f); border: 1px solid var(--hairline); -webkit-user-select: none; user-select: none; }
