@@ -45,7 +45,7 @@ export async function start(host, { cam, onStat, onTally, onAnswer, replay = rec
   const canvas = document.createElement("canvas");
   host.appendChild(canvas);
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.shadowMap.enabled = true;
   const scene = new THREE.Scene();
@@ -214,8 +214,8 @@ export async function start(host, { cam, onStat, onTally, onAnswer, replay = rec
     const w = e.clone().addScaledVector(d, L2 * Math.cos(p.b)).add(new THREE.Vector3(0, L2 * Math.sin(p.b), 0));
     return { e, w, tip: w.clone().add(new THREE.Vector3(0, -TOOL, 0)) };
   }
-  // Rest low behind the bench, where the camera cannot see any of the arm.
-  const HOME = solve(new THREE.Vector3(0, 0.3, 2.1));
+  // Rest parked beside the red bin, tool down, where the camera cannot see any of the arm.
+  const HOME = solve(new THREE.Vector3(-1.5, 0.7, 1.5));
   let pose = { ...HOME };
   function drawArm() {
     const { e, w, tip } = points(pose);
@@ -284,6 +284,71 @@ export async function start(host, { cam, onStat, onTally, onAnswer, replay = rec
   mark.rotation.x = -Math.PI / 2;
   mark.visible = false;
   scene.add(mark);
+  // What the model said, drawn in the scene too: a frame around each box it
+  // named, with the colour it said. Orange is the one the arm takes.
+  const said = onlyView(new THREE.Group());
+  scene.add(said);
+  const labels = {};
+  function label(text, color) {
+    const key = text + color;
+    if (!labels[key]) {
+      const c = document.createElement("canvas");
+      c.width = 256; c.height = 96;
+      const g = c.getContext("2d");
+      g.font = "600 52px ui-monospace, monospace";
+      const w = g.measureText(text).width + 36;
+      g.fillStyle = color;
+      g.beginPath(); g.roundRect((256 - w) / 2, 14, w, 68, 34); g.fill();
+      g.fillStyle = color === "#ff5a1f" ? "#fff" : "#1d1d1b";
+      g.textAlign = "center"; g.textBaseline = "middle";
+      g.fillText(text, 128, 50);
+      const t = new THREE.CanvasTexture(c);
+      t.colorSpace = THREE.SRGBColorSpace;
+      labels[key] = new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true });
+    }
+    const sp = new THREE.Sprite(labels[key]);
+    sp.scale.set(0.32, 0.12, 1);
+    sp.renderOrder = 3;
+    return sp;
+  }
+  function clearSaid() {
+    for (const o of [...said.children]) {
+      said.remove(o);
+      o.traverse((m) => { if (m.isSprite) return; m.geometry?.dispose(); m.material?.dispose(); });
+    }
+  }
+  function showSaid(found) {
+    clearSaid();
+    found.forEach((f, i) => {
+      const color = i === 0 ? "#ff5a1f" : "#f4efe6";
+      const [, x0, y0, x1, y1] = f.box;
+      const c = tableAt((x0 + x1) / 2, (y0 + y1) / 2);
+      const b = boxes.find((q) => Math.hypot(q.x - c.x, q.z - c.z) < q.s * 0.6);
+      const mat = new THREE.LineBasicMaterial({ color, depthTest: false, transparent: true });
+      let o, top;
+      if (b) {
+        // A box is there: frame it.
+        const pad = 0.035, geo = new THREE.BoxGeometry(b.s + pad, b.h + pad, b.s + pad);
+        o = new THREE.LineSegments(new THREE.EdgesGeometry(geo), mat);
+        o.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: i === 0 ? 0.22 : 0.12, depthWrite: false })));
+        o.position.set(b.x, b.h / 2, b.z);
+        o.rotation.y = b.mesh.rotation.y;
+        top = new THREE.Vector3(b.x, b.h + 0.13, b.z);
+      } else {
+        // Nothing there: the box it drew, laid on the table.
+        const pts = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(([x, y]) => { const p = tableAt(x, y); p.y = 0.006; return p; });
+        o = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), mat);
+        top = new THREE.Vector3(c.x, 0.12, c.z);
+      }
+      o.renderOrder = 2;
+      said.add(o);
+      const sp = label(f.name, color);
+      sp.position.copy(top);
+      said.add(sp);
+      if (i === 0) S.pickFrame = [o, sp];
+    });
+    said.traverse((m) => m.layers.set(1));
+  }
   let flash = 0;
   const target = new THREE.WebGLRenderTarget(CAM_W, CAM_H, { colorSpace: THREE.SRGBColorSpace });
   const pixels = new Uint8Array(CAM_W * CAM_H * 4);
@@ -337,6 +402,7 @@ export async function start(host, { cam, onStat, onTally, onAnswer, replay = rec
     boxes.length = binned.length = 0;
     held = null;
     pose = { ...HOME };
+    clearSaid();
     addBoxes();
     S.tally = { pictures: 0, answered: 0, picks: 0, right: 0, wrong: 0, empty: 0, none: 0, ms: 0 };
     Object.assign(S, { phase: "look", wait: 0, moves: [], said: null, asking: false, ri: 0 });
@@ -376,6 +442,7 @@ export async function start(host, { cam, onStat, onTally, onAnswer, replay = rec
   }
 
   function look() {
+    clearSaid();
     takePicture();
     S.asking = true;
     S.tally.pictures++;
@@ -403,6 +470,7 @@ export async function start(host, { cam, onStat, onTally, onAnswer, replay = rec
     const found = readAnswer(a.list);
     onAnswer?.({ ms: a.ms, found: found.map((f) => ({ name: f.name, x: Math.round((f.box[1] + f.box[3]) / 2), y: Math.round((f.box[2] + f.box[4]) / 2) })), replay: !!S.replay });
     drawAnswer(found, 0);
+    showSaid(found);
     if (!found.length) {
       // Nothing it can name: more boxes arrive, so the next picture differs.
       S.tally.none++;
@@ -428,6 +496,7 @@ export async function start(host, { cam, onStat, onTally, onAnswer, replay = rec
       if (!under) { S.tally.empty++; S.message = "Nothing there. It looks again."; mark.visible = false; return; }
       held = under;
       boxes.splice(boxes.indexOf(under), 1);
+      for (const o of S.pickFrame || []) said.remove(o);
     });
     moveTo(new THREE.Vector3(c.x, 0.5, c.z), () => {
       if (!held) { goHome(); return; }
