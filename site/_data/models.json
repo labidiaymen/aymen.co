@@ -1,5 +1,5 @@
 {
- "pulled": "2026-12-15",
+ "pulled": "2026-12-17",
  "sources": {
   "modelsdev": {
    "name": "models.dev",
@@ -215,7 +215,7 @@
      "setting": "max",
      "log": null,
      "rank": 4,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 1,
@@ -226,9 +226,9 @@
     }
    },
    "eci": {
-    "v": 174.91,
-    "lo": 170.94,
-    "hi": 179.3,
+    "v": 175.08,
+    "lo": 171.1,
+    "hi": 179.63,
     "rank": 1,
     "of": 73
    },
@@ -320,7 +320,7 @@
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FZkBM4S2PAWdY6jtakf4GcL.eval",
      "rank": 52,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 0.997,
@@ -331,9 +331,9 @@
     }
    },
    "eci": {
-    "v": 160.16,
-    "lo": 157.7,
-    "hi": 162.85,
+    "v": 160.25,
+    "lo": 157.81,
+    "hi": 162.96,
     "rank": 22,
     "of": 73
    },
@@ -341,7 +341,7 @@
     "openai/gpt-5.4-pro",
     "anthropic/claude-haiku-5-5",
     "openai/gpt-5.5",
-    "alibaba/qwen4-max"
+    "openai/gpt-5.6-terra"
    ]
   },
   {
@@ -389,7 +389,7 @@
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F7RQ4abX6PfmL9cWTb8YQNV.eval",
      "rank": 56,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 0.967,
@@ -401,8 +401,8 @@
    },
    "eci": {
     "v": 151.21,
-    "lo": 149.21,
-    "hi": 153.33,
+    "lo": 149.17,
+    "hi": 153.28,
     "rank": 57,
     "of": 73
    },
@@ -623,7 +623,7 @@
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FJjagkYRRaBuoTJpLYDh9De.eval",
      "rank": 44,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 0.972,
@@ -634,9 +634,9 @@
     }
    },
    "eci": {
-    "v": 156.68,
-    "lo": 154.59,
-    "hi": 158.96,
+    "v": 156.66,
+    "lo": 154.61,
+    "hi": 158.83,
     "rank": 40,
     "of": 73
    },
@@ -644,7 +644,7 @@
     "openai/gpt-6-luna",
     "anthropic/claude-sonnet-5",
     "openai/gpt-5.6-luna",
-    "zai/glm-5.3"
+    "xai/grok-4.7"
    ]
   },
   {
@@ -694,7 +694,7 @@
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FoNv3qiZwkezTmFHngNKsne.eval",
      "rank": 6,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 1,
@@ -705,9 +705,9 @@
     }
    },
    "eci": {
-    "v": 170.44,
+    "v": 170.48,
     "lo": 167.4,
-    "hi": 173.75,
+    "hi": 173.95,
     "rank": 4,
     "of": 73
    },
@@ -763,7 +763,7 @@
      "setting": "max",
      "log": null,
      "rank": 2,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 1,
@@ -774,9 +774,9 @@
     }
    },
    "eci": {
-    "v": 170.58,
-    "lo": 167.57,
-    "hi": 173.95,
+    "v": 170.54,
+    "lo": 167.53,
+    "hi": 173.9,
     "rank": 3,
     "of": 73
    },
@@ -832,7 +832,7 @@
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FF59Jq8ubsUwmvwK7q7xUfq.eval",
      "rank": 11,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 1,
@@ -843,17 +843,17 @@
     }
    },
    "eci": {
-    "v": 167.49,
-    "lo": 164.71,
-    "hi": 170.53,
-    "rank": 9,
+    "v": 168.18,
+    "lo": 165.32,
+    "hi": 171.38,
+    "rank": 7,
     "of": 73
    },
    "similar": [
-    "anthropic/claude-opus-5-5",
     "openai/gpt-6.1-sol",
+    "anthropic/claude-opus-5-5",
     "google/gemini-4-carbon",
-    "openai/gpt-6.1-terra"
+    "openai/gpt-6-astra"
    ]
   },
   {
@@ -902,7 +902,7 @@
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FkJsZPr4qVFgYzKv39fBRk6.eval",
      "rank": 26,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 1,
@@ -913,7 +913,7 @@
     }
    },
    "eci": {
-    "v": 159.73,
+    "v": 159.75,
     "lo": 157.61,
     "hi": 162.08,
     "rank": 26,
@@ -973,7 +973,7 @@
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FBTWvEjbekh8TC7kWurJnrR.eval",
      "rank": 10,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 1,
@@ -984,17 +984,17 @@
     }
    },
    "eci": {
-    "v": 165.92,
-    "lo": 163.3,
-    "hi": 168.8,
-    "rank": 12,
+    "v": 165.58,
+    "lo": 163.06,
+    "hi": 168.43,
+    "rank": 13,
     "of": 73
    },
    "similar": [
     "anthropic/claude-sonnet-5-5",
     "anthropic/claude-fable-5-1",
     "openai/gpt-6.1-terra",
-    "openai/gpt-6.2-sol"
+    "anthropic/claude-opus-5"
    ]
   },
   {
@@ -1044,7 +1044,7 @@
      "setting": "high",
      "log": null,
      "rank": 3,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 1,
@@ -1055,17 +1055,17 @@
     }
    },
    "eci": {
-    "v": 168.29,
-    "lo": 165.53,
-    "hi": 171.41,
+    "v": 168.64,
+    "lo": 165.82,
+    "hi": 171.76,
     "rank": 6,
     "of": 73
    },
    "similar": [
     "openai/gpt-6-astra",
+    "openai/gpt-6.2-sol",
     "openai/gpt-6.1-sol",
-    "anthropic/claude-opus-5-5",
-    "openai/gpt-6.2-sol"
+    "anthropic/claude-opus-5-5"
    ]
   },
   {
@@ -1113,7 +1113,7 @@
      "setting": "max",
      "log": null,
      "rank": 1,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 0.997,
@@ -1124,9 +1124,9 @@
     }
    },
    "eci": {
-    "v": 172.26,
-    "lo": 169.14,
-    "hi": 175.77,
+    "v": 172.06,
+    "lo": 168.99,
+    "hi": 175.57,
     "rank": 2,
     "of": 73
    },
@@ -1181,9 +1181,9 @@
     }
    },
    "eci": {
-    "v": 158.21,
-    "lo": 156.15,
-    "hi": 160.44,
+    "v": 158.16,
+    "lo": 156.02,
+    "hi": 160.45,
     "rank": 31,
     "of": 73
    },
@@ -1191,7 +1191,7 @@
     "meta/muse-spark-1.3",
     "moonshotai/kimi-k3",
     "google/gemini-3.8-flash",
-    "xai/grok-4.6"
+    "openai/gpt-5.4"
    ]
   },
   {
@@ -1273,7 +1273,7 @@
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FBixeio8A6SejZtUzFXFSXK.eval",
      "rank": 23,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 1,
@@ -1284,17 +1284,17 @@
     }
    },
    "eci": {
-    "v": 166.65,
-    "lo": 164.06,
-    "hi": 169.57,
+    "v": 166.77,
+    "lo": 164.15,
+    "hi": 169.73,
     "rank": 10,
     "of": 73
    },
    "similar": [
     "anthropic/claude-fable-5-1",
-    "google/gemini-4-hydrogen",
+    "anthropic/claude-opus-5-5",
     "anthropic/claude-sonnet-5-5",
-    "openai/gpt-6.2-sol"
+    "openai/gpt-6.1-sol"
    ]
   },
   {
@@ -1324,17 +1324,17 @@
    ],
    "scores": {},
    "eci": {
-    "v": 160.82,
-    "lo": 158.67,
-    "hi": 163.13,
+    "v": 160.9,
+    "lo": 158.82,
+    "hi": 163.23,
     "rank": 20,
     "of": 73
    },
    "similar": [
     "openai/gpt-5.6-terra",
+    "meta/muse-wonder-1.0",
     "meta/muse-ember-1.1",
-    "openai/gpt-5.4-pro",
-    "meta/muse-wonder-1.0"
+    "openai/gpt-5.4-pro"
    ]
   },
   {
@@ -1444,17 +1444,17 @@
     }
    },
    "eci": {
-    "v": 161.51,
-    "lo": 159.42,
-    "hi": 163.83,
+    "v": 161.26,
+    "lo": 159.17,
+    "hi": 163.58,
     "rank": 19,
     "of": 73
    },
    "similar": [
     "moonshotai/kimi-k3.1-pro",
     "openai/gpt-5.6-terra",
-    "openai/gpt-5.5-pro",
-    "openai/gpt-5.6-sol"
+    "meta/muse-ember-1.1",
+    "openai/gpt-5.4-pro"
    ]
   },
   {
@@ -1502,7 +1502,7 @@
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FNwnrUMtveqHDYB2Um4ycmA.eval",
      "rank": 54,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 0.989,
@@ -1513,16 +1513,16 @@
     }
    },
    "eci": {
-    "v": 160.01,
-    "lo": 157.98,
-    "hi": 162.21,
+    "v": 160.1,
+    "lo": 158.03,
+    "hi": 162.38,
     "rank": 24,
     "of": 73
    },
    "similar": [
-    "openai/gpt-5.5",
     "openai/gpt-5.4-pro",
     "meta/muse-ember-1.1",
+    "openai/gpt-5.5",
     "alibaba/qwen4-max"
    ]
   },
@@ -1553,15 +1553,15 @@
    ],
    "scores": {},
    "eci": {
-    "v": 154.9,
-    "lo": 152.6,
-    "hi": 157.29,
-    "rank": 46,
+    "v": 154.91,
+    "lo": 152.47,
+    "hi": 157.39,
+    "rank": 47,
     "of": 73
    },
    "similar": [
-    "xai/grok-4.5",
     "meta/muse-spark-1.2",
+    "xai/grok-4.5",
     "meta/muse-spark-1.1",
     "google/gemini-3.6-flash"
    ]
@@ -1611,7 +1611,7 @@
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FdfT5VD7cQug8XW6GQHyJUF.eval",
      "rank": 7,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 1,
@@ -1622,10 +1622,10 @@
     }
    },
    "eci": {
-    "v": 167.89,
-    "lo": 165.24,
-    "hi": 170.91,
-    "rank": 7,
+    "v": 167.9,
+    "lo": 165.25,
+    "hi": 170.86,
+    "rank": 8,
     "of": 73
    },
    "similar": [
@@ -1680,7 +1680,7 @@
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FGtJ5yd3ZPQ7HVcm6Q9ssQz.eval",
      "rank": 34,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 1,
@@ -1691,17 +1691,17 @@
     }
    },
    "eci": {
-    "v": 165.82,
-    "lo": 163.34,
-    "hi": 168.66,
-    "rank": 13,
+    "v": 165.74,
+    "lo": 163.24,
+    "hi": 168.59,
+    "rank": 12,
     "of": 73
    },
    "similar": [
     "google/gemini-4-hydrogen",
     "anthropic/claude-fable-5-1",
     "openai/gpt-6.1-terra",
-    "openai/gpt-6.2-sol"
+    "anthropic/claude-opus-5"
    ]
   },
   {
@@ -1749,7 +1749,7 @@
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FCgLfiGcNwMPVzxr8GdNUAK.eval",
      "rank": 9,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 1,
@@ -1761,9 +1761,9 @@
    },
    "eci": {
     "v": 167.79,
-    "lo": 165.12,
-    "hi": 170.78,
-    "rank": 8,
+    "lo": 165.2,
+    "hi": 170.73,
+    "rank": 9,
     "of": 73
    },
    "similar": [
@@ -1818,7 +1818,7 @@
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FHX9sRVWJtZiNvneALnVzs8.eval",
      "rank": 40,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 0.989,
@@ -1829,9 +1829,9 @@
     }
    },
    "eci": {
-    "v": 156.63,
-    "lo": 154.85,
-    "hi": 158.5,
+    "v": 156.65,
+    "lo": 154.84,
+    "hi": 158.57,
     "rank": 41,
     "of": 73
    },
@@ -1887,7 +1887,7 @@
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FdonMeEKBZZdqpQsojKWJEm.eval",
      "rank": 19,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 1,
@@ -1898,17 +1898,17 @@
     }
    },
    "eci": {
-    "v": 163.44,
-    "lo": 161.14,
-    "hi": 165.98,
+    "v": 163.32,
+    "lo": 161.15,
+    "hi": 165.83,
     "rank": 16,
     "of": 73
    },
    "similar": [
     "anthropic/claude-fable-5",
-    "anthropic/claude-opus-5",
     "openai/gpt-5.6-sol",
-    "openai/gpt-5.5-pro"
+    "openai/gpt-5.5-pro",
+    "anthropic/claude-opus-5"
    ]
   },
   {
@@ -2052,7 +2052,7 @@
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F6izDCw5ygCLZJEKPS8jV5T.eval",
      "rank": 24,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 0.981,
@@ -2063,17 +2063,17 @@
     }
    },
    "eci": {
-    "v": 156.4,
-    "lo": 154.57,
-    "hi": 158.31,
+    "v": 156.51,
+    "lo": 154.71,
+    "hi": 158.48,
     "rank": 42,
     "of": 73
    },
    "similar": [
     "openai/gpt-6-luna",
-    "anthropic/claude-opus-4-6",
     "zai/glm-5.4",
-    "anthropic/claude-sonnet-5"
+    "anthropic/claude-sonnet-5",
+    "openai/gpt-5.6-luna"
    ]
   },
   {
@@ -2145,37 +2145,6 @@
    ]
   },
   {
-   "id": "cohere/north-small-translate-1.0",
-   "name": "North Small Translate",
-   "url": "/experiments/models/cohere/north-small-translate-1.0/",
-   "description": "Open-weight translation model for more than 50 languages and locale variants",
-   "lab": "Cohere",
-   "labId": "cohere",
-   "doc": "https://docs.cohere.com/docs/models",
-   "released": "2026-09-09",
-   "knowledge": null,
-   "context": 32768,
-   "output": 16000,
-   "input": 0,
-   "out": 0,
-   "cache": null,
-   "tools": false,
-   "reasoning": false,
-   "structured": false,
-   "open": true,
-   "beta": false,
-   "modalities": [
-    "text"
-   ],
-   "scores": {},
-   "similar": [
-    "cohere/north-small-translate-09-2026",
-    "cohere/north-mini-code-1.0",
-    "cohere/north-mini-code-1-0",
-    "cohere/command-a-plus-05-2026"
-   ]
-  },
-  {
    "id": "cohere/north-small-translate-09-2026",
    "name": "North Small Translate",
    "url": "/experiments/models/cohere/north-small-translate-09-2026/",
@@ -2201,6 +2170,37 @@
    "scores": {},
    "similar": [
     "cohere/north-small-translate-1.0",
+    "cohere/north-mini-code-1.0",
+    "cohere/north-mini-code-1-0",
+    "cohere/command-a-plus-05-2026"
+   ]
+  },
+  {
+   "id": "cohere/north-small-translate-1.0",
+   "name": "North Small Translate",
+   "url": "/experiments/models/cohere/north-small-translate-1.0/",
+   "description": "Open-weight translation model for more than 50 languages and locale variants",
+   "lab": "Cohere",
+   "labId": "cohere",
+   "doc": "https://docs.cohere.com/docs/models",
+   "released": "2026-09-09",
+   "knowledge": null,
+   "context": 32768,
+   "output": 16000,
+   "input": 0,
+   "out": 0,
+   "cache": null,
+   "tools": false,
+   "reasoning": false,
+   "structured": false,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text"
+   ],
+   "scores": {},
+   "similar": [
+    "cohere/north-small-translate-09-2026",
     "cohere/north-mini-code-1.0",
     "cohere/north-mini-code-1-0",
     "cohere/command-a-plus-05-2026"
@@ -2251,7 +2251,7 @@
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FPppwnX7EjXx2SeTcFN8Ujn.eval",
      "rank": 5,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 1,
@@ -2262,17 +2262,17 @@
     }
    },
    "eci": {
-    "v": 168.35,
-    "lo": 165.68,
-    "hi": 171.36,
+    "v": 168.71,
+    "lo": 166.02,
+    "hi": 171.79,
     "rank": 5,
     "of": 73
    },
    "similar": [
     "google/gemini-4-carbon",
+    "openai/gpt-6.2-sol",
     "openai/gpt-6.1-sol",
-    "anthropic/claude-opus-5-5",
-    "openai/gpt-6.2-sol"
+    "anthropic/claude-opus-5-5"
    ]
   },
   {
@@ -2322,7 +2322,7 @@
      "setting": "high",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FgZ4bwozTKtpmZTqnqX3a33.eval",
      "rank": 14,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 0.989,
@@ -2333,9 +2333,9 @@
     }
    },
    "eci": {
-    "v": 158.56,
-    "lo": 156.7,
-    "hi": 160.63,
+    "v": 158.55,
+    "lo": 156.68,
+    "hi": 160.53,
     "rank": 28,
     "of": 73
    },
@@ -2343,7 +2343,7 @@
     "moonshotai/kimi-k3",
     "meta/muse-spark-1.3",
     "meta/muse-ember-1.0",
-    "xai/grok-4.6"
+    "openai/gpt-5.4"
    ]
   },
   {
@@ -2390,9 +2390,9 @@
     }
    },
    "eci": {
-    "v": 158.26,
-    "lo": 156.34,
-    "hi": 160.37,
+    "v": 158.2,
+    "lo": 156.26,
+    "hi": 160.32,
     "rank": 30,
     "of": 73
    },
@@ -2400,7 +2400,7 @@
     "meta/muse-ember-1.0",
     "moonshotai/kimi-k3",
     "google/gemini-3.8-flash",
-    "xai/grok-4.6"
+    "openai/gpt-5.4"
    ]
   },
   {
@@ -2441,7 +2441,7 @@
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FExyL3GN8s34tizrXV3VmS3.eval",
      "rank": 11,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 1,
@@ -2452,17 +2452,17 @@
     }
    },
    "eci": {
-    "v": 166.3,
-    "lo": 163.83,
-    "hi": 169.09,
+    "v": 166.05,
+    "lo": 163.65,
+    "hi": 168.8,
     "rank": 11,
     "of": 73
    },
    "similar": [
-    "openai/gpt-6.1-terra",
-    "google/gemini-4-hydrogen",
     "anthropic/claude-sonnet-5-5",
-    "openai/gpt-6.2-sol"
+    "google/gemini-4-hydrogen",
+    "openai/gpt-6.1-terra",
+    "anthropic/claude-opus-5-5"
    ]
   },
   {
@@ -2515,9 +2515,9 @@
     }
    },
    "eci": {
-    "v": 153.66,
-    "lo": 152.03,
-    "hi": 155.41,
+    "v": 153.64,
+    "lo": 151.97,
+    "hi": 155.4,
     "rank": 52,
     "of": 73
    },
@@ -2604,7 +2604,7 @@
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTY8R8FV7zCwByEipkqyg2P.eval",
      "rank": 41,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 0.911,
@@ -2615,17 +2615,17 @@
     }
    },
    "eci": {
-    "v": 156.94,
-    "lo": 155.05,
-    "hi": 159,
+    "v": 156.97,
+    "lo": 155.08,
+    "hi": 159.06,
     "rank": 37,
     "of": 73
    },
    "similar": [
     "openai/gpt-5.6-luna",
     "anthropic/claude-sonnet-5",
-    "zai/glm-5.4",
-    "openai/gpt-6-luna"
+    "openai/gpt-5.2-pro",
+    "zai/glm-5.4"
    ]
   },
   {
@@ -2678,7 +2678,7 @@
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FSq9xqkVTmFvELpQy9KH5TM.eval",
      "rank": 32,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 0.967,
@@ -2690,8 +2690,8 @@
    },
    "eci": {
     "v": 150.2,
-    "lo": 148.59,
-    "hi": 151.94,
+    "lo": 148.48,
+    "hi": 151.91,
     "rank": 59,
     "of": 73
    },
@@ -2747,7 +2747,7 @@
      "setting": "high",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTpHYtuPG6kYZFvMK7Z6Hqj.eval",
      "rank": 30,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 0.992,
@@ -2759,9 +2759,9 @@
    },
    "eci": {
     "v": 157.68,
-    "lo": 155.84,
-    "hi": 159.72,
-    "rank": 32,
+    "lo": 155.79,
+    "hi": 159.73,
+    "rank": 33,
     "of": 73
    },
    "similar": [
@@ -2804,21 +2804,21 @@
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FmLLmVVvo6t23MM5yxq7ryW.eval",
      "rank": 20,
-     "of": 58
+     "of": 57
     }
    },
    "eci": {
-    "v": 154.79,
-    "lo": 152.48,
-    "hi": 157.19,
-    "rank": 48,
+    "v": 154.94,
+    "lo": 152.75,
+    "hi": 157.28,
+    "rank": 46,
     "of": 73
    },
    "similar": [
-    "meta/muse-spark-1.1",
-    "xai/grok-4.5",
     "mistral/mistral-large-4",
-    "google/gemini-3.6-flash"
+    "xai/grok-4.5",
+    "google/gemini-3.6-flash",
+    "meta/muse-spark-1.1"
    ]
   },
   {
@@ -2867,7 +2867,7 @@
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fbfftd5EzUK9yAekafEofvK.eval",
      "rank": 36,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 0.994,
@@ -2879,16 +2879,16 @@
    },
    "eci": {
     "v": 157.42,
-    "lo": 155.47,
-    "hi": 159.57,
+    "lo": 155.43,
+    "hi": 159.52,
     "rank": 34,
     "of": 73
    },
    "similar": [
     "anthropic/claude-opus-4-7",
     "openai/gpt-5.2-pro",
-    "openai/gpt-5.4",
-    "xai/grok-4.6"
+    "xai/grok-4.6",
+    "openai/gpt-5.4"
    ]
   },
   {
@@ -2936,7 +2936,7 @@
      "setting": "max",
      "log": null,
      "rank": 21,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 0.989,
@@ -2947,9 +2947,9 @@
     }
    },
    "eci": {
-    "v": 164.1,
-    "lo": 161.8,
-    "hi": 166.69,
+    "v": 164.11,
+    "lo": 161.76,
+    "hi": 166.76,
     "rank": 14,
     "of": 73
    },
@@ -2957,7 +2957,7 @@
     "anthropic/claude-fable-5",
     "openai/gpt-6-sol",
     "openai/gpt-5.6-sol",
-    "openai/gpt-5.5-pro"
+    "google/gemini-4-hydrogen"
    ]
   },
   {
@@ -3011,10 +3011,10 @@
     }
    },
    "eci": {
-    "v": 145.5,
-    "lo": 143.93,
-    "hi": 147.08,
-    "rank": 67,
+    "v": 145.48,
+    "lo": 143.9,
+    "hi": 147.06,
+    "rank": 68,
     "of": 73
    },
    "similar": [
@@ -3071,7 +3071,7 @@
      "setting": "high",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FF83pa7Gfsb4UNVttTnS5Hk.eval",
      "rank": 17,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 0.942,
@@ -3083,15 +3083,15 @@
    },
    "eci": {
     "v": 155.09,
-    "lo": 153.31,
-    "hi": 156.98,
+    "lo": 153.38,
+    "hi": 156.94,
     "rank": 45,
     "of": 73
    },
    "similar": [
+    "meta/muse-spark-1.2",
     "mistral/mistral-large-4",
     "xai/grok-4.5",
-    "meta/muse-spark-1.2",
     "meta/muse-spark-1.1"
    ]
   },
@@ -3140,7 +3140,7 @@
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FmZLWt2JSYvJyGhMvji7CT8.eval",
      "rank": 29,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 0.972,
@@ -3151,17 +3151,17 @@
     }
    },
    "eci": {
-    "v": 158.35,
-    "lo": 156.52,
-    "hi": 160.42,
+    "v": 158.38,
+    "lo": 156.59,
+    "hi": 160.4,
     "rank": 29,
     "of": 73
    },
    "similar": [
+    "google/gemini-3.8-flash",
     "meta/muse-spark-1.3",
     "meta/muse-ember-1.0",
-    "google/gemini-3.8-flash",
-    "xai/grok-4.6"
+    "openai/gpt-5.4"
    ]
   },
   {
@@ -3297,7 +3297,7 @@
      "setting": "max",
      "log": null,
      "rank": 41,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 0.983,
@@ -3308,9 +3308,9 @@
     }
    },
    "eci": {
-    "v": 156.75,
-    "lo": 155,
-    "hi": 158.64,
+    "v": 156.77,
+    "lo": 155.03,
+    "hi": 158.68,
     "rank": 38,
     "of": 73
    },
@@ -3366,7 +3366,7 @@
      "setting": "max",
      "log": null,
      "rank": 14,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 1,
@@ -3377,9 +3377,9 @@
     }
    },
    "eci": {
-    "v": 162.76,
-    "lo": 160.6,
-    "hi": 165.19,
+    "v": 162.77,
+    "lo": 160.62,
+    "hi": 165.15,
     "rank": 17,
     "of": 73
    },
@@ -3387,7 +3387,7 @@
     "openai/gpt-5.5-pro",
     "openai/gpt-6-sol",
     "anthropic/claude-fable-5",
-    "meta/muse-wonder-1.0"
+    "anthropic/claude-opus-5"
    ]
   },
   {
@@ -3435,7 +3435,7 @@
      "setting": "max",
      "log": null,
      "rank": 39,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 0.997,
@@ -3446,9 +3446,9 @@
     }
    },
    "eci": {
-    "v": 160.59,
-    "lo": 158.51,
-    "hi": 162.9,
+    "v": 160.64,
+    "lo": 158.53,
+    "hi": 162.97,
     "rank": 21,
     "of": 73
    },
@@ -3504,7 +3504,7 @@
      "setting": "high",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F7HWW3sjRstKzb9JpcnvLaV.eval",
      "rank": 31,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 0.978,
@@ -3515,10 +3515,10 @@
     }
    },
    "eci": {
-    "v": 154.85,
+    "v": 154.86,
     "lo": 153.18,
-    "hi": 156.64,
-    "rank": 47,
+    "hi": 156.65,
+    "rank": 48,
     "of": 73
    },
    "similar": [
@@ -3573,7 +3573,7 @@
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FLPo74T9L3CawnKX5LLUrSZ.eval",
      "rank": 48,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 0.947,
@@ -3585,8 +3585,8 @@
    },
    "eci": {
     "v": 156.74,
-    "lo": 154.83,
-    "hi": 158.78,
+    "lo": 154.84,
+    "hi": 158.77,
     "rank": 39,
     "of": 73
    },
@@ -3647,7 +3647,7 @@
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FWgjFZzojpiv54XqUhvfuUG.eval",
      "rank": 46,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 0.864,
@@ -3658,9 +3658,9 @@
     }
    },
    "eci": {
-    "v": 153.09,
-    "lo": 151.52,
-    "hi": 154.85,
+    "v": 153.1,
+    "lo": 151.49,
+    "hi": 154.88,
     "rank": 53,
     "of": 73
    },
@@ -3696,8 +3696,8 @@
    ],
    "scores": {},
    "similar": [
-    "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
+    "cohere/north-small-translate-1.0",
     "cohere/north-mini-code-1-0",
     "cohere/command-a-plus-05-2026"
    ]
@@ -3727,8 +3727,8 @@
    ],
    "scores": {},
    "similar": [
-    "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
+    "cohere/north-small-translate-1.0",
     "cohere/north-mini-code-1.0",
     "cohere/command-a-plus-05-2026"
    ]
@@ -3778,7 +3778,7 @@
      "setting": "xhigh",
      "log": null,
      "rank": 13,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 1,
@@ -3789,9 +3789,9 @@
     }
    },
    "eci": {
-    "v": 163.7,
-    "lo": 161.42,
-    "hi": 166.17,
+    "v": 163.68,
+    "lo": 161.44,
+    "hi": 166.21,
     "rank": 15,
     "of": 73
    },
@@ -3851,9 +3851,9 @@
     }
    },
    "eci": {
-    "v": 148.02,
-    "lo": 146.07,
-    "hi": 150.1,
+    "v": 148.01,
+    "lo": 146.01,
+    "hi": 150.01,
     "rank": 64,
     "of": 73
    },
@@ -3906,9 +3906,9 @@
     }
    },
    "eci": {
-    "v": 148.83,
-    "lo": 146.86,
-    "hi": 150.79,
+    "v": 148.82,
+    "lo": 146.84,
+    "hi": 150.81,
     "rank": 63,
     "of": 73
    },
@@ -3964,7 +3964,7 @@
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FViC6pxQZUVS3E9M9iEubF7.eval",
      "rank": 27,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 0.983,
@@ -3975,9 +3975,9 @@
     }
    },
    "eci": {
-    "v": 159.63,
-    "lo": 157.64,
-    "hi": 161.78,
+    "v": 159.64,
+    "lo": 157.74,
+    "hi": 161.69,
     "rank": 27,
     "of": 73
    },
@@ -4038,7 +4038,7 @@
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FDMjUrG6eZEqwcQ4SqUoViu.eval",
      "rank": 25,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 0.956,
@@ -4049,17 +4049,17 @@
     }
    },
    "eci": {
-    "v": 154.4,
+    "v": 154.39,
     "lo": 152.55,
-    "hi": 156.34,
+    "hi": 156.33,
     "rank": 51,
     "of": 73
    },
    "similar": [
     "openai/gpt-5.2",
     "meta/muse-spark-1.1",
-    "meta/muse-spark-1.2",
-    "xai/grok-4.5"
+    "xai/grok-4.5",
+    "mistral/mistral-large-4"
    ]
   },
   {
@@ -4088,8 +4088,8 @@
    ],
    "scores": {},
    "similar": [
-    "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
+    "cohere/north-small-translate-1.0",
     "cohere/north-mini-code-1.0",
     "cohere/north-mini-code-1-0"
    ]
@@ -4139,7 +4139,7 @@
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FFoMSS4FmH3VxpsvZiUJPCv.eval",
      "rank": 55,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 0.844,
@@ -4150,17 +4150,17 @@
     }
    },
    "eci": {
-    "v": 143.93,
-    "lo": 142.02,
-    "hi": 145.81,
+    "v": 143.96,
+    "lo": 142.06,
+    "hi": 145.84,
     "rank": 70,
     "of": 73
    },
    "similar": [
     "alibaba/qwen3.6-35b-a3b",
     "zai/glm-4.7",
-    "google/gemma-4-31b-it",
-    "google/gemini-3.5-flash-lite"
+    "google/gemini-3.5-flash-lite",
+    "anthropic/claude-haiku-4-5-20251001"
    ]
   },
   {
@@ -4208,7 +4208,7 @@
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTijCafTTJUFrJ6jPGvBbgq.eval",
      "rank": 18,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 0.844,
@@ -4219,17 +4219,17 @@
     }
    },
    "eci": {
-    "v": 159.89,
+    "v": 159.94,
     "lo": 158.04,
-    "hi": 162.01,
+    "hi": 162.13,
     "rank": 25,
     "of": 73
    },
    "similar": [
     "anthropic/claude-haiku-5-5",
     "alibaba/qwen4-max",
-    "anthropic/claude-opus-4-8",
-    "openai/gpt-5.4-pro"
+    "openai/gpt-5.4-pro",
+    "anthropic/claude-opus-4-8"
    ]
   },
   {
@@ -4267,17 +4267,17 @@
     }
    },
    "eci": {
-    "v": 162.56,
-    "lo": 159.95,
-    "hi": 165.43,
+    "v": 162.59,
+    "lo": 160,
+    "hi": 165.41,
     "rank": 18,
     "of": 73
    },
    "similar": [
     "openai/gpt-5.6-sol",
     "openai/gpt-6-sol",
-    "meta/muse-wonder-1.0",
-    "anthropic/claude-fable-5"
+    "anthropic/claude-fable-5",
+    "meta/muse-wonder-1.0"
    ]
   },
   {
@@ -4329,17 +4329,17 @@
     }
    },
    "eci": {
-    "v": 146.86,
-    "lo": 144.88,
-    "hi": 148.87,
+    "v": 146.85,
+    "lo": 144.85,
+    "hi": 148.9,
     "rank": 65,
     "of": 73
    },
    "similar": [
     "zai/glm-5",
+    "google/gemma-4-31b-it",
     "alibaba/qwen3.7-plus",
-    "google/gemini-3.5-flash-lite",
-    "google/gemma-4-31b-it"
+    "google/gemini-3.5-flash-lite"
    ]
   },
   {
@@ -4457,7 +4457,7 @@
      "setting": "high",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FY39ZRp553ULpUDBV2XrBbc.eval",
      "rank": 49,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 0.933,
@@ -4469,8 +4469,8 @@
    },
    "eci": {
     "v": 150.01,
-    "lo": 148.17,
-    "hi": 151.87,
+    "lo": 148.16,
+    "hi": 151.91,
     "rank": 60,
     "of": 73
    },
@@ -4530,17 +4530,17 @@
     }
    },
    "eci": {
-    "v": 144.22,
-    "lo": 142.38,
-    "hi": 146.02,
+    "v": 144.23,
+    "lo": 142.42,
+    "hi": 146.01,
     "rank": 69,
     "of": 73
    },
    "similar": [
     "alibaba/qwen3.6-flash",
     "zai/glm-4.7",
-    "google/gemma-4-31b-it",
-    "google/gemini-3.5-flash-lite"
+    "google/gemini-3.5-flash-lite",
+    "anthropic/claude-haiku-4-5-20251001"
    ]
   },
   {
@@ -4595,7 +4595,7 @@
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F2c4rvmf5N7QXTugrFLMZ83.eval",
      "rank": 28,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 0.978,
@@ -4608,7 +4608,7 @@
    "eci": {
     "v": 157.28,
     "lo": 155.49,
-    "hi": 159.19,
+    "hi": 159.2,
     "rank": 35,
     "of": 73
    },
@@ -4616,7 +4616,7 @@
     "openai/gpt-5.2-pro",
     "alibaba/qwen3.8-max",
     "zai/glm-5.3",
-    "openai/gpt-5.4"
+    "xai/grok-4.6"
    ]
   },
   {
@@ -4652,20 +4652,20 @@
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FbCdwpRXgZtvQLYC4wA9JXr.eval",
      "rank": 22,
-     "of": 58
+     "of": 57
     }
    },
    "eci": {
-    "v": 154.74,
-    "lo": 152.22,
+    "v": 154.75,
+    "lo": 152.28,
     "hi": 157.36,
     "rank": 49,
     "of": 73
    },
    "similar": [
-    "meta/muse-spark-1.2",
     "xai/grok-4.5",
     "mistral/mistral-large-4",
+    "meta/muse-spark-1.2",
     "openai/gpt-5.2"
    ]
   },
@@ -4719,7 +4719,7 @@
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FR2fMFAtRXah864hMifdQGV.eval",
      "rank": 47,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 0.933,
@@ -4730,9 +4730,9 @@
     }
    },
    "eci": {
-    "v": 150.66,
-    "lo": 148.7,
-    "hi": 152.73,
+    "v": 150.67,
+    "lo": 148.76,
+    "hi": 152.63,
     "rank": 58,
     "of": 73
    },
@@ -4784,9 +4784,9 @@
     }
    },
    "eci": {
-    "v": 141.78,
-    "lo": 139.6,
-    "hi": 144.06,
+    "v": 141.77,
+    "lo": 139.53,
+    "hi": 144.03,
     "rank": 73,
     "of": 73
    },
@@ -4829,13 +4829,6 @@
      "rank": 62,
      "of": 65
     },
-    "sqa": {
-     "v": 0.104,
-     "setting": null,
-     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FD5cbXacPnJ8akq2jAtifEQ.eval",
-     "rank": 58,
-     "of": 58
-    },
     "aime": {
      "v": 0.733,
      "setting": "minimal",
@@ -4845,17 +4838,17 @@
     }
    },
    "eci": {
-    "v": 145.48,
-    "lo": 143.54,
-    "hi": 147.41,
-    "rank": 68,
+    "v": 146.47,
+    "lo": 144.74,
+    "hi": 148.24,
+    "rank": 67,
     "of": 73
    },
    "similar": [
-    "google/gemini-3.5-flash-lite",
     "zai/glm-5",
-    "alibaba/qwen3.6-35b-a3b",
-    "alibaba/qwen3.6-27b"
+    "alibaba/qwen3.6-27b",
+    "google/gemini-3.5-flash-lite",
+    "alibaba/qwen3.7-plus"
    ]
   },
   {
@@ -4944,7 +4937,7 @@
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F4LWNorP8Fy8V8doxirNFcH.eval",
      "rank": 38,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 0.933,
@@ -4955,9 +4948,9 @@
     }
    },
    "eci": {
-    "v": 148.91,
-    "lo": 146.98,
-    "hi": 150.84,
+    "v": 148.92,
+    "lo": 147.02,
+    "hi": 150.88,
     "rank": 62,
     "of": 73
    },
@@ -5080,7 +5073,7 @@
      "setting": "high",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FZ3pjKgAULY9j9wmzQpdqZG.eval",
      "rank": 53,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 0.889,
@@ -5091,9 +5084,9 @@
     }
    },
    "eci": {
-    "v": 149.44,
-    "lo": 147.83,
-    "hi": 151.12,
+    "v": 149.45,
+    "lo": 147.87,
+    "hi": 151.07,
     "rank": 61,
     "of": 73
    },
@@ -5246,7 +5239,7 @@
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FGVm7khGvtdnQKGfkgAHD8q.eval",
      "rank": 51,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 0.922,
@@ -5257,9 +5250,9 @@
     }
    },
    "eci": {
-    "v": 152.18,
-    "lo": 150.54,
-    "hi": 153.92,
+    "v": 152.2,
+    "lo": 150.58,
+    "hi": 153.88,
     "rank": 56,
     "of": 73
    },
@@ -5355,7 +5348,7 @@
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FAzCkm282PLhDdLJ8DnAQQc.eval",
      "rank": 37,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 0.978,
@@ -5366,10 +5359,10 @@
     }
    },
    "eci": {
-    "v": 157.67,
-    "lo": 155.94,
-    "hi": 159.6,
-    "rank": 33,
+    "v": 157.71,
+    "lo": 155.96,
+    "hi": 159.63,
+    "rank": 32,
     "of": 73
    },
    "similar": [
@@ -5423,19 +5416,19 @@
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FRfSJbuuuMkeVHQj7xrth4u.eval",
      "rank": 35,
-     "of": 58
+     "of": 57
     }
    },
    "eci": {
     "v": 160.15,
-    "lo": 157.79,
-    "hi": 162.81,
+    "lo": 157.85,
+    "hi": 162.64,
     "rank": 23,
     "of": 73
    },
    "similar": [
-    "meta/muse-ember-1.1",
     "anthropic/claude-haiku-5-5",
+    "meta/muse-ember-1.1",
     "openai/gpt-5.5",
     "alibaba/qwen4-max"
    ]
@@ -5487,7 +5480,7 @@
      "setting": "high",
      "log": null,
      "rank": 8,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 0.956,
@@ -5498,9 +5491,9 @@
     }
    },
    "eci": {
-    "v": 156,
-    "lo": 154.36,
-    "hi": 157.8,
+    "v": 156.02,
+    "lo": 154.37,
+    "hi": 157.83,
     "rank": 44,
     "of": 73
    },
@@ -5599,7 +5592,7 @@
      "setting": "high",
      "log": null,
      "rank": 45,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 0.858,
@@ -5610,9 +5603,9 @@
     }
    },
    "eci": {
-    "v": 152.75,
-    "lo": 151.11,
-    "hi": 154.46,
+    "v": 152.77,
+    "lo": 151.16,
+    "hi": 154.45,
     "rank": 54,
     "of": 73
    },
@@ -5670,16 +5663,16 @@
     }
    },
    "eci": {
-    "v": 146.47,
-    "lo": 144.97,
-    "hi": 147.99,
+    "v": 146.48,
+    "lo": 144.91,
+    "hi": 148.08,
     "rank": 66,
     "of": 73
    },
    "similar": [
+    "google/gemma-4-31b-it",
     "alibaba/qwen3.6-27b",
     "google/gemini-3.5-flash-lite",
-    "google/gemma-4-31b-it",
     "alibaba/qwen3.7-plus"
    ]
   },
@@ -5735,7 +5728,7 @@
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F85fhMxLaebWtLoi6oLpTbi.eval",
      "rank": 32,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 0.944,
@@ -5747,8 +5740,8 @@
    },
    "eci": {
     "v": 156.13,
-    "lo": 154.44,
-    "hi": 157.92,
+    "lo": 154.49,
+    "hi": 157.97,
     "rank": 43,
     "of": 73
    },
@@ -5934,7 +5927,7 @@
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FaYau6EG7CCaWVSyVq3vvQc.eval",
      "rank": 50,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 0.833,
@@ -5945,9 +5938,9 @@
     }
    },
    "eci": {
-    "v": 143.39,
-    "lo": 141.54,
-    "hi": 145.26,
+    "v": 143.42,
+    "lo": 141.51,
+    "hi": 145.31,
     "rank": 71,
     "of": 73
    },
@@ -6012,7 +6005,7 @@
      "setting": "high",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F7cc6cDCXjsPjtKt36bbeMR.eval",
      "rank": 16,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 0.956,
@@ -6023,9 +6016,9 @@
     }
    },
    "eci": {
-    "v": 152.27,
-    "lo": 150.77,
-    "hi": 153.85,
+    "v": 152.29,
+    "lo": 150.83,
+    "hi": 153.88,
     "rank": 55,
     "of": 73
    },
@@ -6087,7 +6080,7 @@
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FE3325ytkSNYP8ez53VA4fE.eval",
      "rank": 43,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 0.961,
@@ -6099,16 +6092,16 @@
    },
    "eci": {
     "v": 154.48,
-    "lo": 152.94,
-    "hi": 156.17,
+    "lo": 152.93,
+    "hi": 156.16,
     "rank": 50,
     "of": 73
    },
    "similar": [
     "alibaba/qwen3.7-max",
     "meta/muse-spark-1.1",
-    "meta/muse-spark-1.2",
-    "xai/grok-4.5"
+    "xai/grok-4.5",
+    "mistral/mistral-large-4"
    ]
   },
   {
@@ -6145,17 +6138,17 @@
     }
    },
    "eci": {
-    "v": 157.28,
-    "lo": 155.07,
-    "hi": 159.7,
-    "rank": 35,
+    "v": 157.27,
+    "lo": 155.1,
+    "hi": 159.6,
+    "rank": 36,
     "of": 73
    },
    "similar": [
     "anthropic/claude-opus-4-7",
     "alibaba/qwen3.8-max",
     "zai/glm-5.3",
-    "openai/gpt-5.4"
+    "xai/grok-4.6"
    ]
   },
   {
@@ -6423,7 +6416,7 @@
      "setting": "32K",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FVhBM9HgJ2RuSVwXriRXMVJ.eval",
      "rank": 57,
-     "of": 58
+     "of": 57
     },
     "aime": {
      "v": 0.667,
@@ -6434,9 +6427,9 @@
     }
    },
    "eci": {
-    "v": 142.04,
-    "lo": 140.38,
-    "hi": 143.62,
+    "v": 142.09,
+    "lo": 140.43,
+    "hi": 143.68,
     "rank": 72,
     "of": 73
    },
@@ -6536,8 +6529,8 @@
    ],
    "scores": {},
    "similar": [
-    "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
+    "cohere/north-small-translate-1.0",
     "cohere/north-mini-code-1.0",
     "cohere/north-mini-code-1-0"
    ]
@@ -6567,8 +6560,8 @@
    ],
    "scores": {},
    "similar": [
-    "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
+    "cohere/north-small-translate-1.0",
     "cohere/north-mini-code-1.0",
     "cohere/north-mini-code-1-0"
    ]
@@ -6632,8 +6625,8 @@
    ],
    "scores": {},
    "similar": [
-    "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
+    "cohere/north-small-translate-1.0",
     "cohere/north-mini-code-1.0",
     "cohere/north-mini-code-1-0"
    ]
@@ -6855,8 +6848,8 @@
    ],
    "scores": {},
    "similar": [
-    "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
+    "cohere/north-small-translate-1.0",
     "cohere/north-mini-code-1.0",
     "cohere/north-mini-code-1-0"
    ]
@@ -6886,8 +6879,8 @@
    ],
    "scores": {},
    "similar": [
-    "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
+    "cohere/north-small-translate-1.0",
     "cohere/north-mini-code-1.0",
     "cohere/north-mini-code-1-0"
    ]
@@ -6948,8 +6941,8 @@
    ],
    "scores": {},
    "similar": [
-    "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
+    "cohere/north-small-translate-1.0",
     "cohere/north-mini-code-1.0",
     "cohere/north-mini-code-1-0"
    ]
@@ -7011,8 +7004,8 @@
    ],
    "scores": {},
    "similar": [
-    "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
+    "cohere/north-small-translate-1.0",
     "cohere/north-mini-code-1.0",
     "cohere/north-mini-code-1-0"
    ]
@@ -7042,8 +7035,8 @@
    ],
    "scores": {},
    "similar": [
-    "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
+    "cohere/north-small-translate-1.0",
     "cohere/north-mini-code-1.0",
     "cohere/north-mini-code-1-0"
    ]
@@ -7073,8 +7066,8 @@
    ],
    "scores": {},
    "similar": [
-    "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
+    "cohere/north-small-translate-1.0",
     "cohere/north-mini-code-1.0",
     "cohere/north-mini-code-1-0"
    ]
