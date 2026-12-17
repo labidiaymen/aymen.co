@@ -15,6 +15,8 @@ get switch-transformers       https://arxiv.org/pdf/2101.03961
 get word2vec                  https://arxiv.org/pdf/1301.3781
 get rag                       https://arxiv.org/pdf/2005.11401
 get leiden                    https://arxiv.org/pdf/1810.08473
+get evolution-strategies      https://arxiv.org/pdf/1703.03864
+get adam                      https://arxiv.org/pdf/1412.6980
 # Committed, listed so a fresh checkout can re-download them too.
 get paged-attention           https://arxiv.org/pdf/2309.06180
 get mixtral                   https://arxiv.org/pdf/2401.04088

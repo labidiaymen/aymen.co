@@ -885,6 +885,18 @@ a.lesson-btn { text-decoration: none; display: inline-block; }
 .lesson-end-art .course-art-svg { width: 100%; height: 100%; }
 .lesson-end-title { font-family: var(--serif); font-weight: 600; font-size: 1.15rem; }
 .lesson-end-others { font-size: 0.92rem; color: var(--text-muted); }
+/* Lines of real code on a slide. They wrap instead of scrolling: the slides
+   already scroll sideways, and a second scroll inside one fights the swipe. */
+.lesson-code {
+  margin: 0 0 0.75rem; padding: 0.4rem 0.7rem;
+  background: var(--code-bg); border: 1px solid var(--hairline); border-radius: 6px;
+  font-family: var(--mono); font-size: 0.74rem; line-height: 1.4;
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.lesson-steps p code {
+  font-family: var(--mono); font-size: 0.82em;
+  background: var(--code-bg); border: 1px solid var(--hairline); border-radius: 4px; padding: 0.05em 0.3em;
+}
 
 
 /* A phone gets the tall drawing, and room for the longest step so the buttons
