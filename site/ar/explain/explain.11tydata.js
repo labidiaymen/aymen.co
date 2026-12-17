@@ -1,15 +1,11 @@
-// The share-card fonts have no Arabic letters, so an Arabic explainer shares
-// the English card of its translation (`translation:` names the other side).
-// /explain/rag/ -> /og/explain-rag.png, /explain/ -> /og/explain.png.
-const cardFor = (url) => {
-  const match = (url || "").match(/^\/explain\/(?:([^/]+)\/)?$/);
-  if (!match) return undefined;
-  return match[1] ? `/og/explain-${match[1]}.png` : "/og/explain.png";
-};
+// The share image of each Arabic explainer is a screenshot of its own first
+// slide, made by scripts/course-cards.mjs: public/images/explain/ar-<name>.png,
+// and ar-index.png for /ar/explain/.
+const fileName = (data) => data.page.inputPath.split("/").pop().replace(/\.njk$/, "");
 
 module.exports = {
   eleventyComputed: {
     ogCard: (data) =>
-      data.og || data.cover || data.thumb ? undefined : cardFor(data.translation && data.translation.url),
+      data.og || data.cover || data.thumb ? undefined : `/images/explain/ar-${fileName(data)}.png`,
   },
 };
