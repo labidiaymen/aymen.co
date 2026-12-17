@@ -68,8 +68,9 @@ back: { url: "/experiments/", label: "Experiments" }
 .ct-cam-box { position: relative; border-radius: 18px; overflow: hidden; background: #141618; border: 1px solid var(--hairline); aspect-ratio: 16 / 9; }
 .ct-cam-box canvas { display: block; width: 100%; height: 100%; }
 .ct-cam-on { position: absolute; left: 50%; bottom: 1rem; transform: translateX(-50%); white-space: nowrap; }
-.ct-net canvas { display: block; width: 100%; height: 100%; min-height: 360px; border-radius: 18px; background: #141618; border: 1px solid var(--hairline); }
-@media (min-width: 900px) { .ct-net { display: flex; flex-direction: column; } .ct-net canvas { flex: 1; min-height: 0; aspect-ratio: auto; } }
+{# A fixed height: with height 100% of an auto-height box, each resize fed the drawing size back into the height, and it grew without end on phones. #}
+.ct-net canvas { display: block; width: 100%; height: 460px; border-radius: 18px; background: #141618; border: 1px solid var(--hairline); }
+@media (min-width: 900px) { .ct-net { display: flex; flex-direction: column; } .ct-net canvas { flex: 1; height: auto; min-height: 0; aspect-ratio: auto; } }
 .ct-turn { margin: 1rem 0 0; padding: 1rem 1.1rem; border-radius: 14px; border: 1px solid var(--hairline); background: var(--bg-elevated); }
 .ct-turn-q { font: .82rem/1.5 var(--mono); margin: 0 0 .7rem; color: var(--text-muted); }
 .ct-bars { display: grid; gap: .35rem; }
