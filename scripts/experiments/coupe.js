@@ -896,6 +896,7 @@ export function start(host, { onPart, onTelemetry, onMode, onDemo, onRun } = {})
     for (let i = 0; i < 18; i++) { const a = (i / 18) * Math.PI * 2; place(Math.cos(a) * 15.5, Math.sin(a) * 15.5); }
     for (let i = 0; i < 6; i++) place(-1.6 + (i % 2) * 3.2, 8 + Math.floor(i / 2) * 3);
   }
+  const standingCones = () => cones.filter((q) => !q.hit).map((q) => [q.g.position.x, q.g.position.z]);
   function resetCones() { for (const q of cones) { q.g.position.copy(q.home); q.g.rotation.set(0, 0, 0); q.v.set(0, 0, 0); q.hit = false; } }
   resetCones();
   const local = new THREE.Vector3(), carInv = new THREE.Matrix4();
@@ -1167,7 +1168,7 @@ export function start(host, { onPart, onTelemetry, onMode, onDemo, onRun } = {})
       let r = { slide: false, speed: 0, angle: 0 };
       // A driver that decides on every frame, like the learned one, sets
       // the keys here, just before the physics runs.
-      if (autopilot) autopilot(S, input);
+      if (autopilot) autopilot(S, input, standingCones());
       for (let i = 0; i < 4; i++) r = step(dt / 4);
       car.position.set(S.x, 0, S.z);
       car.rotation.y = S.h;
