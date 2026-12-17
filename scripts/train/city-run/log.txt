@@ -98,3 +98,28 @@ Stage traffic done. Best at generation 280, test score -184.
 2026-12-17T07:37 careful gen 200 | test score -646 metres 82 lane Infinity other lane 0.0s fast 0.8 idle 0.3 crashes {"lost":28,"car":8,"person":4} | 983 ms a generation
 2026-12-17T07:37 careful gen 210 | test score -644 metres 82 lane Infinity other lane 0.0s fast 0.8 idle 0.2 crashes {"lost":28,"car":8,"person":4} | 1127 ms a generation
 2026-12-17T08:02 Restarted the traffic stage from the lane best: a car that starts to pass was counted as lost.
+Going on from stage 2, generation 0.
+2026-12-17T08:02 traffic gen 10 | test score -209 metres 148 lane 0.67 other lane 0.0s fast 7.5 idle 0.1 crashes {"curb":4,"car":23,"person":13} | 1393 ms a generation
+2026-12-17T08:02 traffic gen 20 | test score -211 metres 147 lane 0.56 other lane 0.0s fast 8.1 idle 0.1 crashes {"curb":4,"car":23,"person":13} | 1366 ms a generation
+2026-12-17T08:03 traffic gen 30 | test score -210 metres 149 lane 0.63 other lane 0.0s fast 7.9 idle 0.1 crashes {"car":26,"person":14} | 1446 ms a generation
+2026-12-17T08:03 traffic gen 40 | test score -217 metres 150 lane 0.53 other lane 0.0s fast 9.1 idle 0.1 crashes {"curb":2,"car":24,"person":14} | 1700 ms a generation
+2026-12-17T08:03 traffic gen 50 | test score -214 metres 147 lane 0.52 other lane 0.0s fast 8.6 idle 0.1 crashes {"car":24,"person":16} | 1243 ms a generation
+2026-12-17T08:03 traffic gen 60 | test score -211 metres 147 lane 0.56 other lane 0.0s fast 8.1 idle 0.1 crashes {"car":25,"person":15} | 1544 ms a generation
+2026-12-17T08:03 traffic gen 70 | test score -219 metres 152 lane 0.52 other lane 0.0s fast 9.5 idle 0.1 crashes {"car":26,"person":14} | 2022 ms a generation
+2026-12-17T08:04 traffic gen 80 | test score -222 metres 145 lane 0.56 other lane 0.0s fast 9.0 idle 0.1 crashes {"car":25,"person":15} | 1653 ms a generation
+2026-12-17T08:04 traffic gen 90 | test score -207 metres 154 lane 0.53 other lane 0.0s fast 8.4 idle 0.1 crashes {"car":26,"person":14} | 1838 ms a generation
+2026-12-17T08:04 traffic gen 100 | test score -210 metres 159 lane 0.54 other lane 0.0s fast 9.1 idle 0.1 crashes {"car":26,"person":14} | 1510 ms a generation
+2026-12-17T08:04 traffic gen 110 | test score -212 metres 152 lane 0.62 other lane 0.0s fast 8.3 idle 0.1 crashes {"car":24,"person":16} | 1275 ms a generation
+2026-12-17T08:05 traffic gen 120 | test score -208 metres 151 lane 0.58 other lane 0.0s fast 8.1 idle 0.1 crashes {"car":21,"person":14,"curb":5} | 1856 ms a generation
+2026-12-17T08:05 traffic gen 130 | test score -208 metres 158 lane 0.58 other lane 0.0s fast 8.5 idle 0.1 crashes {"car":19,"person":12,"curb":9} | 1405 ms a generation
+2026-12-17T08:05 traffic gen 140 | test score -212 metres 151 lane 0.65 other lane 0.0s fast 8.1 idle 0.1 crashes {"car":26,"person":14} | 1348 ms a generation
+2026-12-17T08:05 traffic gen 150 | test score -203 metres 151 lane 0.61 other lane 0.0s fast 7.4 idle 0.1 crashes {"car":25,"person":15} | 2411 ms a generation
+2026-12-17T08:06 traffic gen 160 | test score -226 metres 143 lane 0.80 other lane 0.0s fast 8.2 idle 0.1 crashes {"car":24,"person":16} | 1212 ms a generation
+2026-12-17T08:06 traffic gen 170 | test score -214 metres 147 lane 0.60 other lane 0.0s fast 8.2 idle 0.1 crashes {"car":25,"person":15} | 1502 ms a generation
+2026-12-17T08:06 traffic gen 180 | test score -227 metres 145 lane 0.68 other lane 0.0s fast 8.9 idle 0.1 crashes {"car":25,"person":15} | 1811 ms a generation
+2026-12-17T08:06 traffic gen 190 | test score -214 metres 154 lane 0.61 other lane 0.1s fast 8.6 idle 0.1 crashes {"car":26,"person":14} | 1740 ms a generation
+2026-12-17T08:07 traffic gen 200 | test score -205 metres 214 lane 0.75 other lane 0.8s fast 11.6 idle 0.1 crashes {"car":22,"person":17,"curb":1} | 1674 ms a generation
+2026-12-17T08:07 traffic gen 210 | test score -189 metres 275 lane 0.89 other lane 2.0s fast 14.7 idle 0.1 crashes {"person":33,"car":5} | 3817 ms a generation
+2026-12-17T08:08 traffic gen 220 | test score -173 metres 346 lane 0.82 other lane 1.9s fast 20.2 idle 0.1 crashes {"person":29,"curb":2,"car":5} | 4792 ms a generation
+2026-12-17T08:08 traffic gen 230 | test score -139 metres 386 lane 0.85 other lane 2.5s fast 22.3 idle 0.1 crashes {"curb":1,"car":8,"person":22} | 2914 ms a generation
+2026-12-17T08:08 traffic gen 240 | test score -176 metres 351 lane 0.91 other lane 2.3s fast 20.3 idle 0.1 crashes {"person":26,"car":9} | 3997 ms a generation

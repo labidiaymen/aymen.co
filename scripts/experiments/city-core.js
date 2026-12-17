@@ -633,13 +633,16 @@ export function episode(g, seed, seconds = 30, opts = {}) {
     drive(car, out);
     movePeople(people, 1 / HZ, rand, car);
     moveCars(cars, 1 / HZ, car);
+    // The lane it is asked to follow costs it the distance. Lost means far
+    // from both lanes: the moment it starts to pass, it is still in the other.
     const p = lanePointAt(r, k, 0, car.shift ? 2 * LANE : 0), dist = Math.hypot(p[0] - car.x, p[1] - car.y);
+    const q = lanePointAt(r, k, 0, car.shift ? 0 : 2 * LANE), near = Math.min(dist, Math.hypot(q[0] - car.x, q[1] - car.y));
     lane += dist / HZ;
     other += car.shift / HZ;
     if (seen.person && car.v > SLOW_V) fast += (car.v - SLOW_V) / HZ;
     // Stopped with the lane clear, or stopped behind a car that will not move.
     if (car.v < 2 && (input[17] < 0.5 || stuckBehind(car, cars))) idle += 1 / HZ;
-    crash = hit(car, people, cars) || (dist > LOST ? "lost" : null);
+    crash = hit(car, people, cars) || (near > LOST ? "lost" : null);
     if (crash) break;
   }
   const progress = r.s[car.idx];
