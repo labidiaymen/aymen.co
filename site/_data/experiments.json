@@ -1,0 +1,22 @@
+[
+  { "title": "Models", "url": "/experiments/models/", "image": "/images/experiments/models.png", "tags": ["data"],
+    "text": "Prices, features and benchmark scores for the main labs, side by side, with a page per model and its history. Refreshed every day." },
+  { "title": "Maze", "url": "/experiments/maze/", "image": "/images/experiments/maze.png", "tags": ["ai"],
+    "text": "A small language model, a random walker and a learner race out of the same maze, on your device." },
+  { "title": "Walker", "url": "/experiments/3d-art/walker/", "image": "/images/3d-art/walker.png", "tags": ["ai", "3d"],
+    "text": "A body on two legs, a physics engine and a small neural network. Nobody told it how to walk." },
+  { "title": "Next token", "url": "/experiments/next-token/", "image": "/images/next-token.png", "tags": ["ai"],
+    "text": "A small language model writes on your device, one word at a time, with the words it nearly wrote under each one." },
+  { "title": "Coupe", "url": "/experiments/3d-art/coupe/", "image": "/images/3d-art/coupe.png", "tags": ["ai", "3d"],
+    "text": "An original 1980s coupe. Take it apart, or take it drifting, with a small model or a learned driver at the wheel." },
+  { "title": "Bonsai", "url": "/experiments/3d-art/bonsai/", "image": "/images/3d-art/bonsai.png", "tags": ["3d"],
+    "text": "Every tap grows a new tree from the same rules. Turn the randomness to zero and every tree comes out the same." },
+  { "title": "Angular render", "url": "/experiments/3d-art/angular-render/", "image": "/images/3d-art/angular-render.png", "tags": ["3d"],
+    "text": "An Angular app is a tree of components. Tap one to change its data, then watch which components Angular checks." },
+  { "title": "Murmuration", "url": "/experiments/3d-art/murmuration/", "image": "/images/3d-art/murmuration.png", "tags": ["3d"],
+    "text": "A quarter of a million particles that gather into shapes and swirl around your pointer." },
+  { "title": "Glass", "url": "/experiments/3d-art/glass/", "image": "/images/3d-art/glass.png", "tags": ["3d"],
+    "text": "Clear glass that bends what is behind it. Throw the shapes, melt them together, tap to drop a bubble." },
+  { "title": "Workbook", "url": "/experiments/3d-art/workbook/", "image": "/images/3d-art/workbook.png", "tags": ["3d"],
+    "text": "A spreadsheet in 3D. Change an input and watch it run through to the summary." }
+]

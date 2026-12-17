@@ -29,19 +29,9 @@
           "note": "Prices, features and benchmark scores, side by side"
         },
         {
-          "label": "Next token",
-          "url": "/experiments/next-token/",
-          "note": "A small model writes on your device, with the tokens it nearly wrote"
-        },
-        {
-          "label": "Maze",
-          "url": "/experiments/maze/",
-          "note": "A small model, a random walker and a learner race out of a maze"
-        },
-        {
-          "label": "Walker",
-          "url": "/experiments/3d-art/walker/",
-          "note": "A body on two legs learns to walk, in 3D"
+          "label": "AI experiments",
+          "url": "/experiments/#ai",
+          "note": "Small models and small networks that run in your browser"
         },
         {
           "label": "3D Art",
