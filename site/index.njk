@@ -82,7 +82,7 @@ layout: layouts/base.njk
 {%- if liveCourses.length %}
 <section class="container home-section">
   <h2 class="rule-heading">Explainers</h2>
-  <ul class="home-courses">
+  <ul class="home-courses home-row">
     {%- for item in liveCourses | limit(4) %}
     <li>
       <a class="home-course" href="{{ item.url }}">
@@ -100,7 +100,7 @@ layout: layouts/base.njk
 {#- Four experiments, by hand: the order is the point, so it is not a collection. #}
 <section class="container home-section">
   <h2 class="rule-heading">Experiments</h2>
-  <ul class="home-courses">
+  <ul class="home-courses home-row">
     {%- for x in [
       { url: "/experiments/maze/", image: "/images/experiments/maze.png", title: "Maze", meta: "A small model, a random walker and a learner" },
       { url: "/experiments/3d-art/walker/", image: "/images/3d-art/walker.png", title: "Walker", meta: "A small network learns to walk" },
