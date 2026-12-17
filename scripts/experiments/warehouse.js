@@ -51,75 +51,151 @@ export async function start(host, { cam, onStat, onTally, onAnswer, replay = rec
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0xd9d6cf);
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
-  camera.position.set(2.9, 2.6, 3.6);
+  camera.position.set(2.6, 2.9, 3.5);
   const controls = new OrbitControls(camera, canvas);
-  controls.target.set(0, 0.2, 0.35);
+  controls.target.set(0, 0.1, 0.45);
   controls.enableDamping = true;
   controls.enablePan = false;
   controls.minDistance = 2.5;
   controls.maxDistance = 12;
   controls.maxPolarAngle = Math.PI * 0.48;
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x777777, 1.6));
-  const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8478, 1.5));
+  const sun = new THREE.DirectionalLight(0xfff4e6, 1.8);
   sun.position.set(3, 8, 4);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(1024, 1024);
+  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.bias = -0.0005;
   Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4 });
   scene.add(sun);
+  const fill = new THREE.DirectionalLight(0xdfe8ff, 0.5);
+  fill.position.set(-4, 3, -2);
+  scene.add(fill);
 
   const std = (color, roughness = 0.8, metalness = 0) => new THREE.MeshStandardMaterial({ color, roughness, metalness });
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), std(0xc9c5bc, 1));
+  // Things only the visitor sees, never the camera over the table: on layer 1.
+  const onlyView = (o) => { o.traverse((m) => m.layers.set(1)); return o; };
+  camera.layers.enable(1);
+
+  // The work cell: a concrete floor and a taped line around it.
+  const FLOOR = -0.8;
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), std(0xbdb8ae, 1));
   floor.rotation.x = -Math.PI / 2;
-  floor.position.y = -0.8;
+  floor.position.y = FLOOR;
   floor.receiveShadow = true;
   scene.add(floor);
-  const table = new THREE.Mesh(new THREE.BoxGeometry(TABLE.w, 0.06, TABLE.d), std(0x8a8f95, 0.9));
+  {
+    const yellow = std(0xe3b51e, 0.7), black = std(0x1d1f22, 0.7), stripe = 0.12;
+    const edge = (x0, z0, x1, z1) => {
+      const len = Math.hypot(x1 - x0, z1 - z0), n = Math.round(len / stripe);
+      for (let i = 0; i < n; i++) {
+        const t = (i + 0.5) / n, m = new THREE.Mesh(new THREE.BoxGeometry(len / n, 0.004, 0.08), i % 2 ? black : yellow);
+        m.position.set(x0 + (x1 - x0) * t, FLOOR + 0.002, z0 + (z1 - z0) * t);
+        m.rotation.y = -Math.atan2(z1 - z0, x1 - x0);
+        m.receiveShadow = true;
+        scene.add(onlyView(m));
+      }
+    };
+    const X = 2.3, Z0 = -1.4, Z1 = 2.6;
+    edge(-X, Z0, X, Z0); edge(X, Z0, X, Z1); edge(X, Z1, -X, Z1); edge(-X, Z1, -X, Z0);
+  }
+
+  // A steel table: a grey top on a dark frame.
+  const steel = std(0x50555c, 0.5, 0.5), top = std(0x8a8f95, 0.85, 0.1);
+  const table = new THREE.Mesh(new THREE.BoxGeometry(TABLE.w, 0.06, TABLE.d), top);
   table.position.y = -0.03;
   table.receiveShadow = true;
   scene.add(table);
-  for (const [x, z] of [[-1.1, -0.7], [1.1, -0.7], [-1.1, 0.7], [1.1, 0.7]]) {
-    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.77, 0.06), std(0x5b6067));
-    leg.position.set(x, -0.43, z);
+  const apron = new THREE.Mesh(new THREE.BoxGeometry(TABLE.w - 0.1, 0.1, TABLE.d - 0.1), steel);
+  apron.position.y = -0.11;
+  scene.add(apron);
+  for (const [x, z] of [[-1.12, -0.72], [1.12, -0.72], [-1.12, 0.72], [1.12, 0.72]]) {
+    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.07, -FLOOR - 0.06, 0.07), steel);
+    leg.position.set(x, (FLOOR - 0.06) / 2, z);
+    leg.castShadow = true;
     scene.add(leg);
   }
-  // A low shelf beside the table holds the bins and the arm, out of the camera's view.
-  const shelf = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.06, 0.8), std(0x6f747a, 0.9));
-  shelf.position.set(0, -0.03, 1.3);
-  shelf.receiveShadow = true;
-  scene.add(shelf);
+  // A low bench beside the table holds the crates and the arm, out of the camera's view.
+  const bench = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.06, 0.8), std(0x6f747a, 0.85, 0.2));
+  bench.position.set(0, -0.03, 1.3);
+  bench.receiveShadow = true;
+  scene.add(bench);
+  const benchBody = new THREE.Mesh(new THREE.BoxGeometry(3.3, -FLOOR - 0.06, 0.7), std(0x3b3f45, 0.8));
+  benchBody.position.set(0, (FLOOR - 0.06) / 2, 1.3);
+  benchBody.castShadow = benchBody.receiveShadow = true;
+  scene.add(benchBody);
 
-  // Bins: four walls, and a stripe of their colour on the front.
+  // Crates in the colour they take, dark inside.
   for (const n of NAMES) {
-    const [x, z] = BINS[n], g = new THREE.Group();
-    const wall = std(0x3d4248, 0.7);
+    const [x, z] = BINS[n], g = new THREE.Group(), body = std(COLORS[n], 0.55), inner = std(0x26292d, 0.9);
+    const floorIn = new THREE.Mesh(new THREE.BoxGeometry(BIN - 0.04, 0.02, BIN - 0.04), inner);
+    floorIn.position.y = 0.01;
+    floorIn.receiveShadow = true;
+    g.add(floorIn);
     for (const [w, d, dx, dz] of [[BIN, 0.03, 0, -BIN / 2], [BIN, 0.03, 0, BIN / 2], [0.03, BIN, -BIN / 2, 0], [0.03, BIN, BIN / 2, 0]]) {
-      const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.24, d), wall);
+      const m = new THREE.Mesh(new RoundedBoxGeometry(w, 0.24, d, 2, 0.012), body);
       m.position.set(dx, 0.12, dz);
-      m.castShadow = true;
+      m.castShadow = m.receiveShadow = true;
       g.add(m);
     }
-    const stripe = new THREE.Mesh(new THREE.BoxGeometry(BIN + 0.01, 0.06, 0.035), std(COLORS[n], 0.6));
-    stripe.position.set(0, 0.17, BIN / 2);
-    g.add(stripe);
+    // A handle cut on the front, drawn as a dark slot.
+    const slot = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.035, 0.034), inner);
+    slot.position.set(0, 0.18, BIN / 2);
+    g.add(slot);
     g.position.set(x, 0, z);
     scene.add(g);
   }
 
   // ------------------------------------------------------------ the arm
-  // An original shape: a round base, two links, a wrist and a suction cup.
-  const armMat = std(0xf2f1ec, 0.45, 0.1), jointMat = std(0x2a2e33, 0.5, 0.2), accent = std(0xff5a1f, 0.4);
-  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.24, SHOULDER.y, 32), jointMat);
-  base.position.set(SHOULDER.x, SHOULDER.y / 2, SHOULDER.z);
-  const link1 = new THREE.Mesh(new RoundedBoxGeometry(0.13, L1, 0.13, 3, 0.05), armMat);
-  const link2 = new THREE.Mesh(new RoundedBoxGeometry(0.11, L2, 0.11, 3, 0.045), armMat);
-  const tool = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, TOOL, 16), jointMat);
-  const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.05, 0.04, 20), accent);
-  const joints = [0.11, 0.09, 0.07].map((r) => new THREE.Mesh(new THREE.SphereGeometry(r, 20, 14), jointMat));
-  for (const m of [base, link1, link2, tool, cup, ...joints]) { m.castShadow = true; scene.add(m); }
+  // An original industrial arm: a pedestal, a turret that turns, two links
+  // with round joint housings, a wrist, and a suction cup on bellows.
+  const white = std(0xeeede8, 0.38, 0.05), dark = std(0x2a2e33, 0.45, 0.35), accent = std(0xff5a1f, 0.4, 0.05), rubber = std(0x141618, 0.85);
+  const arm = new THREE.Group();
+  scene.add(arm);
+  const add = (m, parent = arm) => { m.castShadow = true; m.receiveShadow = true; parent.add(m); return m; };
+  const pedestal = add(new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.24, 0.08, 40), dark));
+  pedestal.position.set(SHOULDER.x, 0.04, SHOULDER.z);
+  const turret = new THREE.Group();
+  turret.position.set(SHOULDER.x, 0, SHOULDER.z);
+  arm.add(turret);
+  add(new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, SHOULDER.y - 0.08, 40), white), turret).position.y = 0.08 + (SHOULDER.y - 0.08) / 2 - 0.04;
+  add(new THREE.Mesh(new THREE.CylinderGeometry(0.185, 0.185, 0.03, 40), accent), turret).position.y = 0.1;
+  // Joint housings: cylinders across the arm, with a coloured cap on each side.
+  function housing(r, w) {
+    const g = new THREE.Group();
+    add(new THREE.Mesh(new THREE.CylinderGeometry(r, r, w, 36), dark), g);
+    for (const s of [-1, 1]) add(new THREE.Mesh(new THREE.CylinderGeometry(r * 0.72, r * 0.72, 0.012, 36), accent), g).position.y = s * (w / 2 + 0.006);
+    arm.add(g);
+    return g;
+  }
+  const shoulderJ = housing(0.12, 0.26), elbowJ = housing(0.095, 0.21), wristJ = housing(0.07, 0.15);
+  // Links: rounded beams, wide at the joint they hang from.
+  function beam(len, w0, w1, d) {
+    const shape = new THREE.Shape();
+    shape.moveTo(-w0 / 2, 0); shape.lineTo(w0 / 2, 0); shape.lineTo(w1 / 2, len); shape.lineTo(-w1 / 2, len); shape.closePath();
+    const g = new THREE.ExtrudeGeometry(shape, { depth: d, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 3 });
+    g.translate(0, 0, -d / 2);
+    return g;
+  }
+  const link1 = add(new THREE.Mesh(beam(L1, 0.17, 0.13, 0.12), white));
+  const link2 = add(new THREE.Mesh(beam(L2, 0.12, 0.09, 0.1), white));
+  const tool = new THREE.Group();
+  arm.add(tool);
+  add(new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, TOOL - 0.06, 20), dark), tool).position.y = -(TOOL - 0.06) / 2;
+  for (let i = 0; i < 3; i++) add(new THREE.Mesh(new THREE.TorusGeometry(0.035, 0.012, 8, 24), rubber), tool).position.set(0, -(TOOL - 0.06) - 0.012 - i * 0.016, 0), tool.children.at(-1).rotation.x = Math.PI / 2;
+  const cup = add(new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.045, 0.03, 28), rubber), tool);
+  cup.position.y = -TOOL + 0.015;
+  const ring = add(new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.012, 28), accent), tool);
+  ring.position.y = -TOOL + 0.05;
   const UP = new THREE.Vector3(0, 1, 0);
-  function placeLink(m, a, b) {
-    m.position.copy(a).add(b).multiplyScalar(0.5);
-    m.quaternion.setFromUnitVectors(UP, b.clone().sub(a).normalize());
+  // A link from a to b, its width across the arm along "across".
+  function placeLink(m, a, b, across) {
+    const y = b.clone().sub(a).normalize(), x = across.clone(), z = new THREE.Vector3().crossVectors(x, y);
+    m.position.copy(a);
+    m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(z, y, x.negate()));
+  }
+  function placeHousing(g, at, across) {
+    g.position.copy(at);
+    g.quaternion.setFromUnitVectors(UP, across);
   }
 
   // A pose is the yaw of the base, the angle of the upper arm and the angle
@@ -138,23 +214,29 @@ export async function start(host, { cam, onStat, onTally, onAnswer, replay = rec
     const w = e.clone().addScaledVector(d, L2 * Math.cos(p.b)).add(new THREE.Vector3(0, L2 * Math.sin(p.b), 0));
     return { e, w, tip: w.clone().add(new THREE.Vector3(0, -TOOL, 0)) };
   }
-  // Rest low behind the shelf, where the camera cannot see any of the arm.
+  // Rest low behind the bench, where the camera cannot see any of the arm.
   const HOME = solve(new THREE.Vector3(0, 0.3, 2.1));
   let pose = { ...HOME };
   function drawArm() {
     const { e, w, tip } = points(pose);
-    placeLink(link1, SHOULDER, e);
-    placeLink(link2, e, w);
-    placeLink(tool, w, tip);
-    cup.position.copy(tip).add(new THREE.Vector3(0, 0.02, 0));
-    joints[0].position.copy(SHOULDER);
-    joints[1].position.copy(e);
-    joints[2].position.copy(w);
+    const across = new THREE.Vector3(-Math.sin(pose.yaw), 0, Math.cos(pose.yaw));
+    turret.rotation.y = -pose.yaw;
+    placeHousing(shoulderJ, SHOULDER, across);
+    placeHousing(elbowJ, e, across);
+    placeHousing(wristJ, w, across);
+    placeLink(link1, SHOULDER, e, across);
+    placeLink(link2, e, w, across);
+    tool.position.copy(w);
+    tool.rotation.set(0, -pose.yaw, 0);
     if (held) held.mesh.position.set(tip.x, tip.y - held.h / 2, tip.z);
   }
 
   // ------------------------------------------------------------ boxes
   let rand = seeded(1);
+  // Only for the eye: a box falls into place. Where it ends is set before it
+  // falls, so the camera, which looks after it lands, sees the same either way.
+  const falling = [];
+  function drop(m, y, from) { m.position.y = y + from; falling.push({ m, y, v: 0 }); }
   const boxes = [], binned = [];
   function addBoxes() {
     while (boxes.length < BOXES) {
@@ -164,6 +246,7 @@ export async function start(host, { cam, onStat, onTally, onAnswer, replay = rec
       const m = new THREE.Mesh(new THREE.BoxGeometry(s, s * 0.8, s), std(COLORS[name], 0.6));
       m.position.set(x, s * 0.4, z);
       m.rotation.y = rand() * Math.PI;
+      drop(m, s * 0.4, 0.5 + Math.random() * 0.3);
       m.castShadow = m.receiveShadow = true;
       scene.add(m);
       boxes.push({ name, x, z, s, h: s * 0.8, mesh: m });
@@ -175,9 +258,33 @@ export async function start(host, { cam, onStat, onTally, onAnswer, replay = rec
   eye.position.set(0, 2.08, 1.28);
   eye.lookAt(0, 0, 0);
   eye.updateMatrixWorld();
-  const pole = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.08, 0.16), jointMat);
-  pole.position.copy(eye.position);
-  scene.add(pole);
+  // The camera, on a post behind it: a body and a lens, pointed at the table.
+  const rig = new THREE.Group();
+  // It hangs from the ceiling on a rod, so nothing stands between the visitor and the table.
+  const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 4, 12), steel);
+  rod.position.set(eye.position.x, eye.position.y + 2, eye.position.z);
+  const body = new THREE.Mesh(new RoundedBoxGeometry(0.16, 0.11, 0.2, 2, 0.02), dark);
+  body.position.copy(eye.position);
+  body.quaternion.copy(eye.quaternion);
+  const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.045, 0.06, 24), rubber);
+  lens.position.copy(eye.position).add(new THREE.Vector3(0, 0, -0.12).applyQuaternion(eye.quaternion));
+  lens.quaternion.copy(eye.quaternion).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI / 2));
+  const led = new THREE.Mesh(new THREE.SphereGeometry(0.012, 12, 8), new THREE.MeshBasicMaterial({ color: 0x3a3f44 }));
+  led.position.copy(eye.position).add(new THREE.Vector3(0.055, 0.03, -0.1).applyQuaternion(eye.quaternion));
+  for (const m of [rod, body, lens]) rig.add(m);
+  rig.add(led);
+  scene.add(onlyView(rig));
+  // What the camera sees, drawn as faint lines while it takes a picture.
+  const corners = [[0, 0], [CAM_W, 0], [CAM_W, CAM_H], [0, CAM_H]];
+  const fovGeo = new THREE.BufferGeometry();
+  const fov = onlyView(new THREE.LineSegments(fovGeo, new THREE.LineBasicMaterial({ color: 0xff5a1f, transparent: true, opacity: 0 })));
+  scene.add(fov);
+  // Where the model pointed: a ring on the table.
+  const mark = onlyView(new THREE.Mesh(new THREE.RingGeometry(0.11, 0.14, 40), new THREE.MeshBasicMaterial({ color: 0xff5a1f, transparent: true, opacity: 0.9, side: THREE.DoubleSide, depthWrite: false })));
+  mark.rotation.x = -Math.PI / 2;
+  mark.visible = false;
+  scene.add(mark);
+  let flash = 0;
   const target = new THREE.WebGLRenderTarget(CAM_W, CAM_H, { colorSpace: THREE.SRGBColorSpace });
   const pixels = new Uint8Array(CAM_W * CAM_H * 4);
   const shot = document.createElement("canvas");
@@ -187,11 +294,10 @@ export async function start(host, { cam, onStat, onTally, onAnswer, replay = rec
   const camCtx = cam?.getContext("2d");
   if (cam) { cam.width = CAM_W; cam.height = CAM_H; }
   function takePicture() {
-    pole.visible = false;
     renderer.setRenderTarget(target);
     renderer.render(scene, eye);
     renderer.setRenderTarget(null);
-    pole.visible = true;
+    flash = 1;
     renderer.readRenderTargetPixels(target, 0, 0, CAM_W, CAM_H, pixels);
     const row = CAM_W * 4;
     for (let y = 0; y < CAM_H; y++) shotData.data.set(pixels.subarray((CAM_H - 1 - y) * row, (CAM_H - y) * row), y * row);
@@ -300,22 +406,26 @@ export async function start(host, { cam, onStat, onTally, onAnswer, replay = rec
     if (!found.length) {
       // Nothing it can name: more boxes arrive, so the next picture differs.
       S.tally.none++;
-      S.message = "It found no box. More boxes arrive.";
+      S.message = "It found no box. A new batch arrives.";
+      // The table may already be full: swap the batch, so the next picture differs.
+      for (const b of boxes.splice(0)) { scene.remove(b.mesh); b.mesh.geometry.dispose(); }
       addBoxes();
       S.phase = "look";
-      S.wait = 0.8;
+      S.wait = 1.2;
       onTally?.(S.tally);
       return;
     }
     const f = found[0], c = tableAt((f.box[1] + f.box[3]) / 2, (f.box[2] + f.box[4]) / 2);
     S.said = f.name;
+    mark.position.set(c.x, 0.004, c.z);
+    mark.visible = true;
     S.message = `It sees ${f.name}. Picking it up.`;
     // Down until the cup touches something: a box under it, or the table.
     const under = boxes.find((b) => Math.hypot(b.x - c.x, b.z - c.z) < b.s * 0.6);
     const top = under ? under.h : 0;
     moveTo(new THREE.Vector3(c.x, 0.45, c.z));
     moveTo(new THREE.Vector3(c.x, top + 0.005, c.z), () => {
-      if (!under) { S.tally.empty++; S.message = "Nothing there. It looks again."; return; }
+      if (!under) { S.tally.empty++; S.message = "Nothing there. It looks again."; mark.visible = false; return; }
       held = under;
       boxes.splice(boxes.indexOf(under), 1);
     });
@@ -330,7 +440,10 @@ export async function start(host, { cam, onStat, onTally, onAnswer, replay = rec
         if (ok) S.tally.right++; else S.tally.wrong++;
         S.message = ok ? `Into the ${S.said} bin.` : `Into the ${S.said} bin, but the box is ${held.name}.`;
         const n = binned.filter((b) => b.bin === S.said).length;
-        held.mesh.position.set(bx + ((n % 2) - 0.5) * 0.18, held.h / 2 + 0.01 + Math.floor(n / 4) * 0.05, bz + ((Math.floor(n / 2) % 2) - 0.5) * 0.18);
+        const y = held.h / 2 + 0.02 + Math.floor(n / 4) * 0.05, fromY = held.mesh.position.y;
+        held.mesh.position.set(bx + ((n % 2) - 0.5) * 0.18, y, bz + ((Math.floor(n / 2) % 2) - 0.5) * 0.18);
+        drop(held.mesh, y, fromY - y);
+        mark.visible = false;
         held.bin = S.said;
         binned.push(held);
         // A full bin is emptied.
@@ -342,7 +455,7 @@ export async function start(host, { cam, onStat, onTally, onAnswer, replay = rec
     });
   }
   function goHome() {
-    S.moves.push({ to: { ...HOME }, after: () => { if (!boxes.length) addBoxes(); S.phase = "look"; S.wait = 0.3; } });
+    S.moves.push({ to: { ...HOME }, after: () => { S.phase = "look"; S.wait = 0.3; if (!boxes.length) { addBoxes(); S.message = "New boxes arrive."; S.wait = 1.2; } } });
     S.phase = "move";
   }
 
@@ -357,6 +470,8 @@ export async function start(host, { cam, onStat, onTally, onAnswer, replay = rec
     if (S.wait > 0) return;
     if (S.replay && S.ri >= S.replay.answers.length) { reset(S.replay.seed); return; }
     if (!S.replay && !S.model) return;
+    // The camera looks only once every box has landed.
+    if (falling.length) return;
     look();
   }
 
@@ -366,17 +481,41 @@ export async function start(host, { cam, onStat, onTally, onAnswer, replay = rec
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
+    // On a narrow screen keep the width of the cell in view, not its height.
+    const keep = 1.5, half = Math.tan(THREE.MathUtils.degToRad(20));
+    camera.fov = camera.aspect >= keep ? 40
+      : Math.min(75, THREE.MathUtils.radToDeg(2 * Math.atan(half * keep / camera.aspect)));
     camera.updateProjectionMatrix();
   }
   new ResizeObserver(resize).observe(host);
   resize();
-  let last = performance.now(), acc = 0;
+  let last = performance.now(), acc = 0, speed = 1;
   function loop(now) {
     requestAnimationFrame(loop);
-    acc += Math.min(0.1, (now - last) / 1000);
+    const dt = Math.min(0.1, (now - last) / 1000);
+    acc += dt * speed;
     last = now;
-    while (acc >= 1 / HZ) { step(1 / HZ); acc -= 1 / HZ; }
+    let n = 0;
+    while (acc >= 1 / HZ && n++ < 40) { step(1 / HZ); acc -= 1 / HZ; }
     drawArm();
+    for (let i = falling.length - 1; i >= 0; i--) {
+      const f = falling[i];
+      f.v += 9.8 * dt;
+      f.m.position.y -= f.v * dt;
+      if (f.m.position.y <= f.y) { f.m.position.y = f.y; falling.splice(i, 1); }
+    }
+    if (!fovGeo.attributes.position) {
+      const pts = [];
+      for (const [x, y] of corners) { const p = tableAt(x, y); pts.push(...eye.position.toArray(), p.x, 0.002, p.z); }
+      const q = corners.map(([x, y]) => tableAt(x, y));
+      for (let k = 0; k < 4; k++) pts.push(q[k].x, 0.002, q[k].z, q[(k + 1) % 4].x, 0.002, q[(k + 1) % 4].z);
+      fovGeo.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+    }
+    flash = Math.max(0, flash - dt * 1.2);
+    fov.material.opacity = 0.9 * flash;
+    fov.visible = flash > 0;
+    led.material.color.setHex(S.asking ? 0xff5a1f : 0x3a3f44);
+    mark.material.opacity = 0.55 + 0.35 * Math.sin(now / 160);
     controls.update();
     renderer.render(scene, camera);
     onStat?.(status());
@@ -394,6 +533,7 @@ export async function start(host, { cam, onStat, onTally, onAnswer, replay = rec
 
   return {
     get tally() { return S.tally; },
+    setSpeed(k) { speed = k; },
     get replaying() { return !!S.replay; },
     // Leave the replay: the live model takes over from a fresh table.
     live(model) {

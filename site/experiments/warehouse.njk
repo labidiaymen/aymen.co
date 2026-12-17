@@ -10,6 +10,9 @@ back: { url: "/experiments/", label: "Experiments" }
 ---
 <div class="ct xp-bleed" data-wh>
   <p class="ct-stat" data-stat aria-live="polite">Loading the warehouse…</p>
+  <div class="ct-ui">
+    <button type="button" class="ct-btn" data-fast aria-pressed="false">Faster</button>
+  </div>
 </div>
 
 <div class="ct-panels">
@@ -42,6 +45,9 @@ back: { url: "/experiments/", label: "Experiments" }
 .ct-btn { font: inherit; font-size: .82rem; color: #d6d0c5; border-radius: 999px; padding: .55rem 1rem; cursor: pointer; background: rgb(20 22 24 / .72); border: 1px solid rgb(255 255 255 / .12); }
 .ct-btn:hover { color: #fff; }
 .ct-btn:disabled { opacity: .6; cursor: default; }
+.ct-btn[aria-pressed=true] { background: #f4efe6; color: #1a1714; }
+.ct-ui { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; display: flex; justify-content: center; gap: .6rem; pointer-events: none; }
+.ct-ui > * { pointer-events: auto; }
 .ct-panels { display: grid; gap: 1rem; margin: 1rem 0 0; }
 @media (min-width: 900px) { .ct-panels { grid-template-columns: 1fr 1fr; } }
 .ct-panels figure { margin: 0; }
@@ -94,6 +100,13 @@ back: { url: "/experiments/", label: "Experiments" }
     });
     if (window.loadModel) window.wh = wh;
     tally(wh.tally);
+    const fast = root.querySelector("[data-fast]");
+    fast.addEventListener("click", () => {
+      const on = fast.getAttribute("aria-pressed") !== "true";
+      fast.setAttribute("aria-pressed", String(on));
+      // Four times as fast: the arm, and in the replay the wait for the model too.
+      wh.setSpeed(on ? 4 : 1);
+    });
     liveBtn.addEventListener("click", async () => {
       liveBtn.disabled = true;
       liveBtn.textContent = "Downloading…";
