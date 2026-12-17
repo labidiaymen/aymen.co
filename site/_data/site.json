@@ -39,6 +39,11 @@
           "note": "A small model, a random walker and a learner race out of a maze"
         },
         {
+          "label": "Walker",
+          "url": "/experiments/3d-art/walker/",
+          "note": "A body on two legs learns to walk, in 3D"
+        },
+        {
           "label": "3D Art",
           "url": "/experiments/3d-art/",
           "note": "Small 3D pieces I made with Claude"
