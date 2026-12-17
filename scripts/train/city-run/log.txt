@@ -68,3 +68,33 @@ Stage lane done. Best at generation 100, test score 503.
 2026-12-17T07:32 traffic gen 510 | test score -193 metres 80 lane Infinity other lane 0.0s fast 0.6 idle 0.1 crashes {"lost":30,"car":7,"person":3} | 964 ms a generation
 2026-12-17T07:32 traffic gen 520 | test score -191 metres 83 lane Infinity other lane 0.0s fast 0.8 idle 0.1 crashes {"lost":30,"car":8,"person":2} | 1104 ms a generation
 2026-12-17T07:32 traffic gen 530 | test score -190 metres 86 lane Infinity other lane 0.0s fast 0.9 idle 0.1 crashes {"lost":30,"car":8,"person":2} | 689 ms a generation
+2026-12-17T07:32 traffic gen 540 | test score -191 metres 84 lane Infinity other lane 0.0s fast 0.7 idle 0.1 crashes {"lost":28,"car":10,"person":2} | 558 ms a generation
+2026-12-17T07:33 traffic gen 550 | test score -189 metres 87 lane Infinity other lane 0.0s fast 0.6 idle 0.1 crashes {"lost":29,"car":8,"person":3} | 659 ms a generation
+2026-12-17T07:33 traffic gen 560 | test score -188 metres 90 lane Infinity other lane 0.0s fast 0.8 idle 0.2 crashes {"lost":29,"car":10,"person":1} | 869 ms a generation
+2026-12-17T07:33 traffic gen 570 | test score -194 metres 82 lane Infinity other lane 0.0s fast 0.9 idle 0.1 crashes {"lost":33,"person":1,"car":6} | 505 ms a generation
+2026-12-17T07:33 traffic gen 580 | test score -192 metres 81 lane Infinity other lane 0.0s fast 0.7 idle 0.1 crashes {"lost":28,"car":10,"person":2} | 657 ms a generation
+2026-12-17T07:33 traffic gen 590 | test score -190 metres 86 lane Infinity other lane 0.0s fast 0.7 idle 0.1 crashes {"lost":27,"car":10,"person":3} | 609 ms a generation
+2026-12-17T07:33 traffic gen 600 | test score -191 metres 84 lane Infinity other lane 0.0s fast 0.6 idle 0.1 crashes {"car":8,"lost":30,"person":2} | 466 ms a generation
+Stage traffic done. Best at generation 280, test score -184.
+2026-12-17T07:33 careful gen 10 | test score -641 metres 86 lane Infinity other lane 0.0s fast 0.8 idle 0.2 crashes {"car":8,"lost":27,"person":5} | 1108 ms a generation
+2026-12-17T07:33 careful gen 20 | test score -635 metres 92 lane Infinity other lane 0.0s fast 0.7 idle 0.2 crashes {"lost":26,"car":9,"person":5} | 1506 ms a generation
+2026-12-17T07:34 careful gen 30 | test score -637 metres 91 lane Infinity other lane 0.0s fast 0.8 idle 0.2 crashes {"car":10,"lost":27,"person":2,"curb":1} | 1125 ms a generation
+2026-12-17T07:34 careful gen 40 | test score -639 metres 89 lane Infinity other lane 0.0s fast 0.7 idle 0.2 crashes {"car":10,"lost":26,"person":4} | 1329 ms a generation
+2026-12-17T07:34 careful gen 50 | test score -643 metres 85 lane Infinity other lane 0.0s fast 0.8 idle 0.3 crashes {"lost":29,"car":8,"person":2,"curb":1} | 1591 ms a generation
+2026-12-17T07:34 careful gen 60 | test score -644 metres 86 lane Infinity other lane 0.0s fast 0.8 idle 0.3 crashes {"lost":30,"car":6,"person":3,"curb":1} | 982 ms a generation
+2026-12-17T07:34 careful gen 70 | test score -643 metres 83 lane Infinity other lane 0.0s fast 0.7 idle 0.2 crashes {"car":8,"lost":29,"person":3} | 922 ms a generation
+2026-12-17T07:35 careful gen 80 | test score -643 metres 84 lane Infinity other lane 0.0s fast 0.7 idle 0.2 crashes {"car":9,"lost":27,"person":4} | 1316 ms a generation
+2026-12-17T07:35 careful gen 90 | test score -641 metres 82 lane Infinity other lane 0.0s fast 0.7 idle 0.1 crashes {"lost":30,"car":8,"person":2} | 1192 ms a generation
+2026-12-17T07:35 careful gen 100 | test score -640 metres 89 lane Infinity other lane 0.0s fast 0.8 idle 0.3 crashes {"lost":28,"car":8,"person":4} | 1298 ms a generation
+2026-12-17T07:35 careful gen 110 | test score -641 metres 87 lane Infinity other lane 0.0s fast 0.8 idle 0.3 crashes {"car":9,"lost":27,"person":4} | 1511 ms a generation
+2026-12-17T07:35 careful gen 120 | test score -639 metres 88 lane Infinity other lane 0.0s fast 0.7 idle 0.3 crashes {"car":10,"lost":26,"person":4} | 1143 ms a generation
+2026-12-17T07:36 careful gen 130 | test score -645 metres 82 lane Infinity other lane 0.0s fast 0.8 idle 0.3 crashes {"lost":29,"car":8,"person":3} | 1485 ms a generation
+2026-12-17T07:36 careful gen 140 | test score -642 metres 83 lane Infinity other lane 0.0s fast 0.9 idle 0.1 crashes {"lost":30,"car":8,"person":2} | 1508 ms a generation
+2026-12-17T07:36 careful gen 150 | test score -641 metres 85 lane Infinity other lane 0.0s fast 0.9 idle 0.1 crashes {"lost":28,"car":9,"person":3} | 1358 ms a generation
+2026-12-17T07:36 careful gen 160 | test score -639 metres 87 lane Infinity other lane 0.0s fast 0.9 idle 0.1 crashes {"car":10,"lost":28,"person":2} | 1462 ms a generation
+2026-12-17T07:36 careful gen 170 | test score -645 metres 84 lane Infinity other lane 0.0s fast 0.8 idle 0.3 crashes {"car":9,"lost":26,"person":4,"curb":1} | 1244 ms a generation
+2026-12-17T07:36 careful gen 180 | test score -649 metres 78 lane Infinity other lane 0.0s fast 0.9 idle 0.2 crashes {"lost":29,"car":8,"person":3} | 1347 ms a generation
+2026-12-17T07:37 careful gen 190 | test score -646 metres 83 lane Infinity other lane 0.0s fast 0.9 idle 0.3 crashes {"lost":28,"car":8,"person":4} | 1748 ms a generation
+2026-12-17T07:37 careful gen 200 | test score -646 metres 82 lane Infinity other lane 0.0s fast 0.8 idle 0.3 crashes {"lost":28,"car":8,"person":4} | 983 ms a generation
+2026-12-17T07:37 careful gen 210 | test score -644 metres 82 lane Infinity other lane 0.0s fast 0.8 idle 0.2 crashes {"lost":28,"car":8,"person":4} | 1127 ms a generation
+2026-12-17T08:02 Restarted the traffic stage from the lane best: a car that starts to pass was counted as lost.
