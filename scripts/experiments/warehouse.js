@@ -53,6 +53,8 @@ function seeded(seed) {
 export async function start(host, { cam, onStat, onTally, onAnswer, replay = recorded } = {}) {
   if (!replay?.answers?.length) replay = null;
   await RAPIER.init();
+  // The body is built the way it was trained.
+  Object.assign(C.BODY, walkTrained.body || {});
   const walkG = Float32Array.from(walkTrained.genome), reachG = Float32Array.from(reachTrained.genome);
 
   // ------------------------------------------------------------ renderer
@@ -66,8 +68,8 @@ export async function start(host, { cam, onStat, onTally, onAnswer, replay = rec
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.9;
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0xcfd2d4);
-  scene.fog = new THREE.Fog(0xcfd2d4, 12, 26);
+  scene.background = new THREE.Color(0x9aa0a6);
+  scene.fog = new THREE.Fog(0x9aa0a6, 12, 26);
   // Soft reflections from a plain room, so the shell and the steel catch light.
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -107,14 +109,14 @@ export async function start(host, { cam, onStat, onTally, onAnswer, replay = rec
   const UP = new THREE.Vector3(0, 1, 0);
 
   // ------------------------------------------------------------ the cell
-  // Polished concrete with saw cuts every two metres.
+  // A dark grey epoxy floor with saw cuts every two metres, so the white robot stands out on it.
   const floorTex = (() => {
     const c = document.createElement("canvas");
     c.width = c.height = 256;
     const g = c.getContext("2d");
-    g.fillStyle = "#b9b6b0"; g.fillRect(0, 0, 256, 256);
-    for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${Math.random() < 0.5 ? "255,255,255" : "60,55,50"},0.05)`; g.fillRect(Math.random() * 256, Math.random() * 256, 2 + Math.random() * 6, 2 + Math.random() * 6); }
-    g.fillStyle = "rgba(70,66,60,0.35)"; g.fillRect(0, 0, 256, 2); g.fillRect(0, 0, 2, 256);
+    g.fillStyle = "#5b6066"; g.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 1400; i++) { g.fillStyle = `rgba(${Math.random() < 0.5 ? "255,255,255" : "20,22,25"},0.035)`; g.fillRect(Math.random() * 256, Math.random() * 256, 1 + Math.random() * 2, 1 + Math.random() * 2); }
+    g.fillStyle = "rgba(30,32,35,0.5)"; g.fillRect(0, 0, 256, 2); g.fillRect(0, 0, 2, 256);
     const t = new THREE.CanvasTexture(c);
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
     t.repeat.set(20, 20);
@@ -147,7 +149,7 @@ export async function start(host, { cam, onStat, onTally, onAnswer, replay = rec
   // of stock along it. Only the visitor sees these.
   {
     const hall = new THREE.Group();
-    const wall = new THREE.Mesh(new THREE.BoxGeometry(18, 6, 0.2), std(0xe4e2dc, 0.9));
+    const wall = new THREE.Mesh(new THREE.BoxGeometry(18, 6, 0.2), std(0xb8bcc0, 0.9));
     wall.position.set(1.5, 3, -4.2);
     wall.receiveShadow = true;
     hall.add(wall);
@@ -158,7 +160,7 @@ export async function start(host, { cam, onStat, onTally, onAnswer, replay = rec
     stripe.position.set(1.5, 0.55, -4.09);
     hall.add(stripe);
     for (let x = -7; x <= 10; x += 1.5) {
-      const rib = new THREE.Mesh(new THREE.BoxGeometry(0.12, 6, 0.1), std(0xcfcdc6, 0.8));
+      const rib = new THREE.Mesh(new THREE.BoxGeometry(0.12, 6, 0.1), std(0xa3a8ad, 0.8));
       rib.position.set(x, 3, -4.06);
       hall.add(rib);
     }
@@ -437,51 +439,73 @@ export async function start(host, { cam, onStat, onTally, onAnswer, replay = rec
   }
 
   // ------------------------------------------------------------ the robot
-  // An original design: a white shell, dark joints with orange caps, a light
-  // bar for a face. It has no eyes of its own: the camera over the belt is
-  // all it sees with.
+  // An original humanoid: a smooth white shell over black joints, a glossy
+  // dark visor, a thin orange light across it. The visor is no eye: the
+  // camera over the belt is all it sees with. The shapes are drawn around the
+  // physics bodies, which stay boxes.
   const root = new THREE.Group();      // the legs' physics frame, placed in the world
   scene.add(root);
-  const shellMat = new THREE.MeshPhysicalMaterial({ color: 0xf2f1ec, roughness: 0.3, metalness: 0.05, clearcoat: 0.8, clearcoatRoughness: 0.2 });
-  const jointMat = new THREE.MeshPhysicalMaterial({ color: 0x25282d, roughness: 0.35, metalness: 0.6, clearcoat: 0.4 });
+  const shellMat = new THREE.MeshPhysicalMaterial({ color: 0xf4f4f1, roughness: 0.22, metalness: 0.0, clearcoat: 1, clearcoatRoughness: 0.12 });
+  const jointMat = new THREE.MeshPhysicalMaterial({ color: 0x1c1e22, roughness: 0.42, metalness: 0.55, clearcoat: 0.3 });
+  const visorMat = new THREE.MeshPhysicalMaterial({ color: 0x07080a, roughness: 0.06, metalness: 0.8, clearcoat: 1, clearcoatRoughness: 0.03 });
+  // A smooth part: a sphere stretched to size.
+  const blob = (sx, sy, sz, mat, parent, x = 0, y = 0, z = 0) => {
+    const m = add(new THREE.Mesh(new THREE.SphereGeometry(1, 32, 22), mat), parent);
+    m.scale.set(sx, sy, sz);
+    m.position.set(x, y, z);
+    return m;
+  };
+  // A limb that narrows from top to bottom, along y, of length len, centred.
+  const limb = (r0, r1, len, mat, parent) => {
+    const m = add(new THREE.Mesh(new THREE.CylinderGeometry(r0, r1, len, 24, 1), mat), parent);
+    blob(r0, r0 * 0.9, r0, mat, m, 0, len / 2, 0).scale.multiplyScalar(1 / 1);
+    blob(r1, r1 * 0.9, r1, mat, m, 0, -len / 2, 0);
+    return m;
+  };
+  const ring = (r, parent, y) => {
+    const m = add(new THREE.Mesh(new THREE.TorusGeometry(r, 0.008, 8, 28), accent), parent);
+    m.rotation.x = Math.PI / 2;
+    m.position.y = y;
+    return m;
+  };
   const torsoV = new THREE.Group();
   root.add(torsoV);
   {
-    const T = C.TORSO;
-    add(new THREE.Mesh(new RoundedBoxGeometry(T.x * 2 + 0.02, T.y * 1.4, T.z * 2 + 0.04, 4, 0.06), shellMat), torsoV).position.y = T.y * 0.3;
-    add(new THREE.Mesh(new RoundedBoxGeometry(T.x * 2, T.y * 0.62, T.z * 2 - 0.02, 3, 0.04), jointMat), torsoV).position.y = -T.y * 0.66;
-    const stripe = add(new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.035, T.z * 1.5), accent), torsoV);
-    stripe.position.set(T.x + 0.012, T.y * 0.5, 0);
-    const pack = add(new THREE.Mesh(new RoundedBoxGeometry(0.08, T.y * 1.0, T.z * 1.4, 3, 0.02), jointMat), torsoV);
-    pack.position.set(-T.x - 0.04, T.y * 0.35, 0);
-    const neck = add(new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.045, 0.06, 16), jointMat), torsoV);
-    neck.position.y = T.y + 0.04;
-    const head = add(new THREE.Mesh(new RoundedBoxGeometry(0.19, 0.17, 0.2, 4, 0.05), shellMat), torsoV);
-    head.position.y = T.y + 0.15;
-    const face = add(new THREE.Mesh(new RoundedBoxGeometry(0.02, 0.07, 0.16, 2, 0.008), jointMat), torsoV);
-    face.position.set(0.095, T.y + 0.15, 0);
+    // Chest wide over a narrow black waist, then the pelvis.
+    blob(0.135, 0.165, 0.225, shellMat, torsoV, 0.005, 0.12, 0);
+    const waist = add(new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.09, 0.16, 28), jointMat), torsoV);
+    waist.scale.z = 1.35;
+    waist.position.y = -0.07;
+    blob(0.115, 0.085, 0.185, shellMat, torsoV, 0, -0.2, 0);
+    // A seam down the chest and a battery on the back.
+    const seam = add(new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.2, 0.006), jointMat), torsoV);
+    seam.position.set(0.137, 0.12, 0);
+    blob(0.05, 0.12, 0.13, jointMat, torsoV, -0.12, 0.1, 0);
+    // Neck, helmet, visor.
+    const neck = add(new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.045, 0.09, 18), jointMat), torsoV);
+    neck.position.y = C.TORSO.y + 0.03;
+    blob(0.1, 0.118, 0.092, shellMat, torsoV, -0.005, C.TORSO.y + 0.14, 0);
+    blob(0.082, 0.07, 0.083, visorMat, torsoV, 0.032, C.TORSO.y + 0.135, 0);
   }
-  const faceBar = new THREE.Mesh(new THREE.BoxGeometry(0.006, 0.012, 0.12), new THREE.MeshBasicMaterial({ color: 0xff5a1f }));
-  faceBar.position.set(0.106, C.TORSO.y + 0.155, 0);
+  const faceBar = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.006, 0.07), new THREE.MeshBasicMaterial({ color: 0xff5a1f }));
+  faceBar.position.set(0.112, C.TORSO.y + 0.14, 0);
   torsoV.add(faceBar);
-  function housing(r, w, parent) {
-    const g = new THREE.Group();
-    add(new THREE.Mesh(new THREE.CylinderGeometry(r, r, w, 24), jointMat), g).rotation.x = Math.PI / 2;
-    for (const s of [-1, 1]) { const cap = add(new THREE.Mesh(new THREE.CylinderGeometry(r * 0.7, r * 0.7, 0.01, 24), accent), g); cap.rotation.x = Math.PI / 2; cap.position.z = s * (w / 2 + 0.005); }
-    parent.add(g);
-    return g;
-  }
   const legV = [];
   for (let k = 0; k < 2; k++) {
     const upper = new THREE.Group(), lower = new THREE.Group(), foot = new THREE.Group();
-    add(new THREE.Mesh(new RoundedBoxGeometry(C.UPPER.x * 2 + 0.04, C.UPPER.y * 2, C.UPPER.z * 2 + 0.04, 3, 0.03), shellMat), upper);
-    housing(0.06, 0.13, upper).position.y = C.UPPER.y;
-    add(new THREE.Mesh(new RoundedBoxGeometry(C.LOWER.x * 2 + 0.03, C.LOWER.y * 2, C.LOWER.z * 2 + 0.03, 3, 0.03), shellMat), lower);
-    housing(0.05, 0.12, lower).position.y = C.LOWER.y;
-    housing(0.035, 0.1, lower).position.y = -C.LOWER.y;
-    add(new THREE.Mesh(new RoundedBoxGeometry(C.FOOT.x * 2, C.FOOT.y * 2, C.FOOT.z * 2, 2, 0.015), jointMat), foot);
-    const toe = add(new THREE.Mesh(new THREE.BoxGeometry(0.02, C.FOOT.y * 1.2, C.FOOT.z * 1.6), accent), foot);
-    toe.position.x = C.FOOT.x - 0.01;
+    // Thigh: a hip joint, a tapered shell, a knee.
+    blob(0.06, 0.06, 0.06, jointMat, upper, 0, C.UPPER.y, 0);
+    limb(0.068, 0.05, C.UPPER.y * 2 - 0.12, shellMat, upper);
+    blob(0.05, 0.05, 0.05, jointMat, upper, 0, -C.UPPER.y, 0);
+    ring(0.052, upper, -C.UPPER.y + 0.04);
+    // Shin: a knee cap, a tapered shell, an ankle.
+    blob(0.035, 0.045, 0.04, shellMat, lower, 0.045, C.LOWER.y - 0.01, 0);
+    limb(0.055, 0.036, C.LOWER.y * 2 - 0.12, shellMat, lower);
+    blob(0.035, 0.035, 0.035, jointMat, lower, 0, -C.LOWER.y, 0);
+    // Foot: a slim black sole, flat on the ground like the box under it.
+    add(new THREE.Mesh(new RoundedBoxGeometry(C.FOOT.x * 2 - 0.04, 0.05, 0.13, 3, 0.02), jointMat), foot).position.y = -0.005;
+    const toe = add(new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.02, 0.1), accent), foot);
+    toe.position.set(C.FOOT.x - 0.026, 0.0, 0);
     for (const g of [upper, lower, foot]) root.add(g);
     legV.push({ upper, lower, foot });
   }
@@ -489,12 +513,12 @@ export async function start(host, { cam, onStat, onTally, onAnswer, replay = rec
   const armV = [1, -1].map((side) => {
     const g = new THREE.Group();
     torsoV.add(g);
-    const shoulder = add(new THREE.Mesh(new THREE.SphereGeometry(0.065, 20, 14), jointMat), g);
-    const elbow = add(new THREE.Mesh(new THREE.SphereGeometry(0.05, 18, 12), jointMat), g);
-    const up = add(new THREE.Mesh(new THREE.CapsuleGeometry(0.045, C.ARM.upper - 0.07, 6, 14), shellMat), g);
-    const fore = add(new THREE.Mesh(new THREE.CapsuleGeometry(0.04, C.ARM.fore - 0.06, 6, 14), shellMat), g);
-    const hand = add(new THREE.Mesh(new RoundedBoxGeometry(0.07, 0.1, 0.035, 2, 0.012), jointMat), g);
-    const cuff = add(new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.015, 16), accent), g);
+    const shoulder = blob(0.07, 0.068, 0.07, shellMat, g);
+    const elbow = blob(0.04, 0.04, 0.04, jointMat, g);
+    const up = add(new THREE.Mesh(new THREE.CapsuleGeometry(0.042, C.ARM.upper - 0.08, 8, 18), shellMat), g);
+    const fore = add(new THREE.Mesh(new THREE.CapsuleGeometry(0.036, C.ARM.fore - 0.07, 8, 18), shellMat), g);
+    const hand = add(new THREE.Mesh(new RoundedBoxGeometry(0.06, 0.095, 0.03, 3, 0.012), jointMat), g);
+    const cuff = add(new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.02, 16), jointMat), g);
     return { side, shoulder, elbow, up, fore, hand, cuff, q: [0, 0.1, 0.15] };
   });
   const tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3(), tmpQ = new THREE.Quaternion();
