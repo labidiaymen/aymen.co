@@ -1,5 +1,6 @@
-// One animated scene per slide of the explainer "How two small networks move the robot".
-//   node scripts/diagrams/robot-networks-scenes.mjs > scenes.html
+// One animated scene per slide of the explainer "What is a neural network".
+// The Warehouse robot is its worked example, from slide 2 on.
+//   node scripts/diagrams/neural-networks-scenes.mjs > scenes.html
 //
 // Same grammar as the other course scenes: parts carry class "sa" (fade in) or
 // "sd" (draw the stroke) with a --d delay, and play when the lesson script marks
@@ -59,7 +60,22 @@ const dots = (pts, r = 3.2, accent = []) => pts.map(([x, y], i) => dot(x, y, r, 
 
 const scenes = [];
 
-// 1. What looks and what moves.
+// 1. Numbers in, numbers out: a small network, nothing else.
+{
+  const inp = column(118, 5, 44, 196);
+  const hid = column(200, 4, 64, 176);
+  const out = column(282, 3, 84, 156);
+  scenes.push(
+    at(0, dots(inp, 4) + tx(104, 30, "numbers in", "dg-sub", "end")) +
+    at(0.5, wires(inp, hid, "dg-line dg-human", 0.9)) +
+    at(0.8, dots(hid, 4)) +
+    at(1.1, wires(hid, out, "dg-line dg-human", 0.9)) +
+    at(1.4, dots(out, 4) + tx(296, 70, "numbers out", "dg-sub", "start")) +
+    at(1.8, tx(200, 226, "every line is a weight, a number it learned", "dg-sub dg-human-text"))
+  );
+}
+
+// 2. The example: what looks and what moves.
 scenes.push(
   step(12, 24, 112, "camera", "", 0) +
   at(0.3, arrow(68, 68, 68, 96)) +
@@ -74,7 +90,7 @@ scenes.push(
   at(2.6, tx(341, 222, "move the joints", "dg-sub"))
 );
 
-// 2. One unit: multiply, add, squash.
+// 3. One unit: multiply, add, squash.
 {
   const ins = [[40, 56], [40, 120], [40, 184]];
   const names = ["input 1", "input 2", "input 3"];
@@ -98,7 +114,7 @@ scenes.push(
   );
 }
 
-// 3. The legs: twenty numbers in, six out.
+// 4. The legs: twenty numbers in, six out.
 {
   const groups = [["tilt", 3], ["speed", 3], ["spin", 3], ["height", 1], ["joint angles", 6], ["clock", 2], ["distance left", 1], ["box", 1]];
   const starts = []; let n = 0;
@@ -125,7 +141,7 @@ scenes.push(
   );
 }
 
-// 4. A loop, read and answer, again and again.
+// 5. A loop, read and answer, again and again.
 scenes.push(
   step(140, 14, 120, "the body", "", 0) +
   at(0.3, arrow(262, 40, 316, 92)) +
@@ -138,7 +154,7 @@ scenes.push(
   at(2.1, tx(200, 106, "every second", "dg-sub") + tx(200, 122, "physics step", "dg-sub") + tx(200, 138, "no plan", "dg-sub dg-human-text"))
 );
 
-// 5. The Walker's network, with two new inputs weighted zero.
+// 6. The Walker's network, with two new inputs weighted zero.
 {
   const inp = column(150, 20, 22, 218, [18], 14);
   const hid = column(250, 16, 30, 210);
@@ -158,7 +174,7 @@ scenes.push(
 // the right of the centre free for its label.
 const PAIRS = [[35, 72], [80, 64], [120, 70], [150, 66]].map(([a, r]) => [r * Math.cos(a * Math.PI / 180), -r * Math.sin(a * Math.PI / 180)]);
 
-// 6. Copies with small changes, each tried both ways.
+// 7. Copies with small changes, each tried both ways.
 {
   const c = [170, 112];
   const dirs = PAIRS;
@@ -177,7 +193,7 @@ const PAIRS = [[35, 72], [80, 64], [120, 70], [150, 66]].map(([a, r]) => [r * Ma
   );
 }
 
-// 7. Rank the copies, step toward the ones that cost less.
+// 8. Rank the copies, step toward the ones that cost less.
 {
   const c = [150, 116];
   let g = "";
@@ -200,7 +216,7 @@ const PAIRS = [[35, 72], [80, 64], [120, 70], [150, 66]].map(([a, r]) => [r * Ma
   );
 }
 
-// 8. The cost of one trip.
+// 9. The cost of one trip.
 {
   const x0 = 30, x1 = 380, y = 170;
   // Walk 6 s, stand 2.5 s, twice: TRIP.walk and TRIP.stand.
@@ -231,7 +247,7 @@ function figure(x, hip, knee, ankle, cls = "dg-line") {
     `<path class="${cls}" d="M${x},${hipY} L${r1(kx)},${r1(ky)} L${r1(ax)},${r1(ay)} L${r1(ax + 22 * Math.cos(ankle))},${r1(ay + 22 * Math.sin(ankle))}"/>`;
 }
 
-// 9. Walking is the network. Standing is plain code.
+// 10. Walking is the network. Standing is plain code.
 scenes.push(
   at(0, figure(90, 0.5, 0.7, 0.1) + `<path class="dg-line dg-ghost" d="M90,118 L${r1(90 - 18)},${r1(118 + 40)} L${r1(90 - 26)},206 L${r1(90 - 4)},206"/>`) +
   at(0.3, tx(90, 40, "walking", "dg-sub") + tx(90, 232, "the network", "dg-sub")) +
@@ -241,7 +257,7 @@ scenes.push(
   at(1.8, tx(318, 96, "upright", "dg-sub", "start") + tx(318, 168, "straight", "dg-sub", "start"))
 );
 
-// 10. The clock restarts at zero for every walk.
+// 11. The clock restarts at zero for every walk.
 {
   const x0 = 40, x1 = 380, y = 118, amp = 50, per = 120;
   const wave = Array.from({ length: 69 }, (_, k) => { const x = x0 + k * 5; return `${x},${r1(y - amp * Math.sin((x - x0) / per * 2 * Math.PI))}`; });
@@ -255,7 +271,7 @@ scenes.push(
   );
 }
 
-// 11. The arms: nine in, three out.
+// 12. The arms: nine in, three out.
 {
   const inp = column(150, 9, 30, 210, [3, 6], 16);
   const hid = column(238, 16, 30, 210);
@@ -276,7 +292,7 @@ scenes.push(
   );
 }
 
-// 12. Training the reach: angles only, toward a target.
+// 13. Training the reach: angles only, toward a target.
 {
   const sx = 80, sy = 60;
   const pose = (p, el, cls) => {
@@ -297,7 +313,7 @@ scenes.push(
   );
 }
 
-// 13. One large model looks, two small networks move.
+// 14. One large model looks, two small networks move.
 scenes.push(
   at(0, box(14, 40, 180, 150, "dg-ghost") + tx(104, 110, "Florence-2", "dg-label") + tx(104, 130, "looks", "dg-sub")) +
   at(0.6, box(236, 70, 70, 40, "dg-human") + tx(271, 95, "legs", "dg-label dg-human-text")) +
@@ -306,7 +322,7 @@ scenes.push(
   at(1.5, tx(200, 226, "trained by trying changes, not by examples", "dg-sub"))
 );
 
-// 14. Read further.
+// 15. Read further.
 {
   const paper = (x, y, name, sub, d) => at(d,
     box(x, y, 104, 128) + `<path class="dg-line" d="M${x + 80},${y} L${x + 104},${y + 24}"/>` +

@@ -49,4 +49,4 @@ cover republishing them in a public repository. `fetch.sh` downloads them and
 | How Lumen compiles TypeScript | `lumen.md` | https://aymen.co/explain/lumen/ |
 | How GraphRAG works | `graph-rag.md` | https://aymen.co/explain/graph-rag/ |
 | How agent identity works | `agent-identity.md` | https://aymen.co/explain/agent-identity/ |
-| How two small networks move a robot | `robot-networks.md` | https://aymen.co/explain/robot-networks/ (unlisted draft) |
+| What is a neural network | `neural-networks.md` | https://aymen.co/explain/neural-networks/ (unlisted draft) |
