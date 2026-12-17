@@ -22,7 +22,7 @@ import trained from "./city-trained.json";
 import { makePerson } from "./city-person.js";
 import { makeNetView } from "./net-view.js";
 
-const WALKERS = 34;
+const WALKERS = 26;
 const CAM_W = 480, CAM_H = 270;     // the windshield camera, in pixels
 const CAM_FOV = 45;                 // vertical, so about 72 degrees across
 const SEEN_HEIGHT = 0.12;           // a person box this tall in the picture, about 16 m away, is near enough to slow for
@@ -32,7 +32,7 @@ const MAX_MOVES = 30;               // a trip longer than this is given up
 
 export const NET = { INPUTS: C.INPUTS, HIDDEN: C.HIDDEN, OUTPUTS: C.OUTPUTS, IN_LABELS: C.IN_LABELS, OUT_LABELS: C.OUT_LABELS, verb: "drives" };
 
-export async function start(host, { onStat, onTally, onTurn, onVision, net, cam } = {}) {
+export async function start(host, { onStat, onTally, onTurn, onVision, onLanguageError, net, cam } = {}) {
   const genome = Float32Array.from(trained.genome);
   const rand = C.seededRandom((Date.now() % 100000) + 7);
 
@@ -40,7 +40,7 @@ export async function start(host, { onStat, onTally, onTurn, onVision, net, cam 
   const canvas = document.createElement("canvas");
   host.appendChild(canvas);
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.shadowMap.enabled = true;
@@ -61,8 +61,8 @@ export async function start(host, { onStat, onTally, onTurn, onVision, net, cam 
   scene.add(new THREE.HemisphereLight(0xf2f5ff, 0x5a554c, 1.25));
   const sun = new THREE.DirectionalLight(0xfff0da, 2.3);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
-  Object.assign(sun.shadow.camera, { left: -70, right: 70, top: 70, bottom: -70, near: 10, far: 260 });
+  sun.shadow.mapSize.set(1024, 1024);
+  Object.assign(sun.shadow.camera, { left: -55, right: 55, top: 55, bottom: -55, near: 10, far: 260 });
   sun.shadow.bias = -0.0004;
   scene.add(sun, sun.target);
 
@@ -215,6 +215,8 @@ export async function start(host, { onStat, onTally, onTurn, onVision, net, cam 
   const people = [];
   function addPerson(p) {
     p.mesh = makePerson(rand);
+    // Too small to see their shadows from above, and each one is a draw call.
+    p.mesh.traverse((o) => { o.castShadow = false; });
     scene.add(p.mesh);
     people.push(p);
     return p;
@@ -321,16 +323,27 @@ export async function start(host, { onStat, onTally, onTurn, onVision, net, cam 
     else if (who === "coin" || !S.language) pick = opts[Math.floor(rand() * opts.length)];
     else {
       const prompt = C.describeTurn(rel, opts);
-      const r = await S.language.choose(prompt, opts);
-      pick = r.pick;
-      chances = r.chances;
-      onTurn?.({ prompt, opts, chances, pick, closer: C.closer(rel, pick) });
+      try {
+        const r = await S.language.choose(prompt, opts);
+        pick = r.pick;
+        chances = r.chances;
+        onTurn?.({ prompt, opts, chances, pick, closer: C.closer(rel, pick) });
+      } catch (e) {
+        // The model failed: the shortest route takes over, and this trip is not counted.
+        console.error(e);
+        S.language = null;
+        S.decider = "shortest";
+        trip.crashed = true;
+        onLanguageError?.(e);
+        return C.shortestTurn(node, d, goal);
+      }
     }
     const row = S.tally[who];
     row.turns++;
     if (C.closer(rel, pick)) row.closer++;
     row.chance += opts.filter((o) => C.closer(rel, o)).length / opts.length;
     trip.moves++;
+    onTally?.(S.tally);
     return pick;
   }
   function finishTrip(gaveUp) {
@@ -346,7 +359,9 @@ export async function start(host, { onStat, onTally, onTurn, onVision, net, cam 
     if (!S.pending && left < ASK_AT) {
       // A crash can replace the route while the model thinks: the answer is then dropped.
       const r = route;
-      S.pending = decide().then((pick) => { if (r !== route) return; C.addTurn(route, pick); S.pending = null; S.waiting = false; });
+      S.pending = decide()
+        .catch((e) => { console.error(e); const o = C.options(route.node, route.d); return o[Math.floor(rand() * o.length)]; })
+        .then((pick) => { if (r !== route) return; C.addTurn(route, pick); S.pending = null; S.waiting = false; });
     }
     S.waiting = !!S.pending && left < HOLD_AT;
 
@@ -390,6 +405,8 @@ export async function start(host, { onStat, onTally, onTurn, onVision, net, cam 
     if (!S.vision || S.detecting) return;
     S.detecting = true;
     const t0 = performance.now();
+    // The windshield is drawn only when the model is free to read it.
+    grabCamera();
     // Keep the picture being read, so its boxes are drawn on it and not on a later one.
     reading.getContext("2d").drawImage(shot, 0, 0);
     try {
@@ -401,13 +418,14 @@ export async function start(host, { onStat, onTally, onTurn, onVision, net, cam 
     } catch (e) { console.error(e); }
     S.lastDetectMs = performance.now() - t0;
     S.detecting = false;
+    drawCamera();
     onVision?.({ ms: S.lastDetectMs, people: S.boxes.filter((b) => b.label === "person").length, seen: S.seen });
   }
 
   function drawCamera() {
     if (!camCtx) return;
-    // Live, until the vision model has read a picture. Then the last picture it read, with what it found.
-    if (!S.vision || !S.boxesAt) return camCtx.drawImage(shot, 0, 0);
+    // The last picture the vision model read, with what it found.
+    if (!S.vision || !S.boxesAt) return;
     camCtx.drawImage(read, 0, 0);
     camCtx.lineWidth = 2;
     camCtx.font = "600 12px ui-monospace, monospace";
@@ -442,6 +460,9 @@ export async function start(host, { onStat, onTally, onTurn, onVision, net, cam 
     rayGeo.attributes.position.needsUpdate = true;
     rayGeo.attributes.color.needsUpdate = true;
     for (const p of people) {
+      // People far from the car are hidden: the view never reaches them.
+      p.mesh.visible = Math.abs(p.x - car.x) < 90 && Math.abs(p.y - car.y) < 90;
+      if (!p.mesh.visible) continue;
       p.mesh.position.set(p.x, p.mode === "walk" ? 0.16 : 0, p.y);
       p.mesh.rotation.y = Math.PI / 2 - p.h;
       p.mesh.userData.walk(p.phase, 1);
@@ -463,7 +484,7 @@ export async function start(host, { onStat, onTally, onTurn, onVision, net, cam 
   new ResizeObserver(resize).observe(host);
   resize();
 
-  let last = performance.now(), acc = 0, frame = 0, camAt = 0;
+  let last = performance.now(), acc = 0, frame = 0;
   function loop(now) {
     requestAnimationFrame(loop);
     const dt = Math.min(0.1, (now - last) / 1000);
@@ -484,8 +505,8 @@ export async function start(host, { onStat, onTally, onTurn, onVision, net, cam 
     sun.target.position.copy(controls.target);
     renderer.render(scene, camera);
     // The camera view, about ten times a second, and the model whenever it is free.
-    if (now - camAt > 100) { camAt = now; grabCamera(); detectLoop(); drawCamera(); }
-    if (netView && frame++ % 2 === 0) netView.draw(genome, probe);
+    detectLoop();
+    if (netView && frame++ % 3 === 0) netView.draw(genome, probe);
     onStat?.(status());
   }
   requestAnimationFrame(loop);

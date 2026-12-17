@@ -1,68 +1,69 @@
 // A person for the city, built from simple shapes with human proportions,
 // so a vision model trained on photos can still tell it is a person.
 // Legs and arms hang from joints, so the person can walk.
+//
+// Each still part is merged into one mesh, coloured per vertex: the body,
+// and each moving limb with what it carries. Nine meshes a person, so a
+// crowd stays cheap to draw.
 
 import * as THREE from "three";
-
-const geo = {};
-const G = (key, make) => (geo[key] ??= make());
-const mats = new Map();
-const mat = (c) => { if (!mats.has(c)) mats.set(c, new THREE.MeshStandardMaterial({ color: c, roughness: 0.75 })); return mats.get(c); };
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 const SKINS = [0xe0b48f, 0xc68f63, 0x8d5a3b, 0xf0c9a5, 0x6b4230];
 const HAIR = [0x1c1712, 0x3b2a1e, 0x6a4a2c, 0xb08850, 0x2a2a2a];
 const TOPS = [0x2f6fde, 0xc0392b, 0x27ae60, 0xe2e0da, 0x8e44ad, 0xd98b2b, 0x30343c, 0x7fa7c9];
 const LEGS = [0x2b2f3a, 0x3c5a85, 0x4a4036, 0x1d1d1f, 0x7b7466];
+const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.75 });
 
-// A limb part: a capsule that hangs down from its joint.
-function limb(parent, r, len, color, y) {
-  const joint = new THREE.Group();
-  joint.position.y = y;
-  const m = new THREE.Mesh(G(`c${r}${len}`, () => new THREE.CapsuleGeometry(r, len, 4, 10)), mat(color));
-  m.position.y = -len / 2 - r * 0.3;
-  m.castShadow = true;
-  joint.add(m);
-  parent.add(joint);
-  return joint;
+// A shape, placed and painted one colour, ready to merge.
+function part(geo, color, x = 0, y = 0, z = 0, sx = 1, sy = 1, sz = 1, rx = 0, rz = 0) {
+  const g = geo.index ? geo.toNonIndexed() : geo.clone();
+  g.applyMatrix4(new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, 0, rz)), new THREE.Vector3(sx, sy, sz)));
+  const c = new THREE.Color(color), n = g.attributes.position.count, col = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) col.set([c.r, c.g, c.b], i * 3);
+  g.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  for (const k of Object.keys(g.attributes)) if (!["position", "normal", "color"].includes(k)) g.deleteAttribute(k);
+  return g;
 }
+const mesh = (parts) => new THREE.Mesh(mergeGeometries(parts), material);
+
+const capsule = (r, len) => new THREE.CapsuleGeometry(r, len, 4, 10);
 
 /** Makes a person. rand: a function giving numbers in [0, 1). Returns a group with walk(phase). */
 export function makePerson(rand = Math.random) {
   const pick = (a) => a[Math.floor(rand() * a.length)];
   const skin = pick(SKINS), hair = pick(HAIR), top = pick(TOPS), legs = pick(LEGS);
-  const s = 0.92 + rand() * 0.16;
   const root = new THREE.Group();
   const body = new THREE.Group();
-  body.scale.setScalar(s);
+  body.scale.setScalar(0.92 + rand() * 0.16);
   root.add(body);
-  const add = (g, c, x, y, z, sx = 1, sy = 1, sz = 1) => {
-    const m = new THREE.Mesh(g, mat(c));
-    m.position.set(x, y, z);
-    m.scale.set(sx, sy, sz);
-    m.castShadow = true;
-    body.add(m);
-    return m;
+  // Hips, chest, shoulders, neck, head and hair: one mesh.
+  const hairGeo = new THREE.SphereGeometry(0.106, 18, 14, 0, Math.PI * 2, 0, Math.PI * 0.55);
+  body.add(mesh([
+    part(new THREE.BoxGeometry(0.32, 0.16, 0.2), legs, 0, 0.94, 0),
+    part(new THREE.CylinderGeometry(0.2, 0.16, 0.52, 14), top, 0, 1.2, 0, 1, 1, 0.62),
+    part(capsule(0.075, 0.3), top, 0, 1.43, 0, 1, 1, 0.9, 0, Math.PI / 2),
+    part(new THREE.CylinderGeometry(0.045, 0.05, 0.1, 10), skin, 0, 1.52, 0),
+    part(new THREE.SphereGeometry(0.1, 18, 14), skin, 0, 1.64, 0.005, 0.95, 1.18, 1.05),
+    part(hairGeo, hair, 0, 1.655, -0.012, 0.98, 1.2, 1.08, -0.35),
+  ]));
+  // A joint with a limb hanging from it, and what the limb carries at its end.
+  const joint = (parent, y, x, r, len, color, extra) => {
+    const j = new THREE.Group();
+    j.position.set(x, y, 0);
+    const ps = [part(capsule(r, len), color, 0, -len / 2 - r * 0.3, 0)];
+    if (extra) ps.push(extra);
+    j.add(mesh(ps));
+    parent.add(j);
+    return j;
   };
-  // Hips, chest and shoulders: a flat, tapered body.
-  add(G("hip", () => new THREE.BoxGeometry(0.32, 0.16, 0.2)), legs, 0, 0.94, 0);
-  add(G("chest", () => new THREE.CylinderGeometry(0.2, 0.16, 0.52, 14)), top, 0, 1.2, 0, 1, 1, 0.62);
-  add(G("shoulder", () => new THREE.CapsuleGeometry(0.075, 0.3, 4, 10)), top, 0, 1.43, 0, 1, 1, 0.9).rotation.z = Math.PI / 2;
-  add(G("neck", () => new THREE.CylinderGeometry(0.045, 0.05, 0.1, 10)), skin, 0, 1.52, 0);
-  add(G("head", () => new THREE.SphereGeometry(0.1, 18, 14)), skin, 0, 1.64, 0.005, 0.95, 1.18, 1.05);
-  // Hair covers the top and the back of the head.
-  const h = add(G("hair", () => new THREE.SphereGeometry(0.106, 18, 14, 0, Math.PI * 2, 0, Math.PI * 0.55)), hair, 0, 1.655, -0.012, 0.98, 1.2, 1.08);
-  h.rotation.x = -0.35;
-  // Legs: thigh, shin, shoe. Arms: upper arm, forearm, hand.
   const parts = [];
+  const sleeve = rand() < 0.5 ? skin : top;
   for (const side of [-1, 1]) {
-    const hip = limb(body, 0.075, 0.34, legs, 0.9); hip.position.x = side * 0.09;
-    const knee = limb(hip, 0.062, 0.34, legs, -0.44);
-    const shoe = new THREE.Mesh(G("shoe", () => new THREE.BoxGeometry(0.1, 0.07, 0.25)), mat(0x1b1b1b));
-    shoe.position.set(0, -0.44, 0.05); shoe.castShadow = true; knee.add(shoe);
-    const sh = limb(body, 0.052, 0.24, top, 1.42); sh.position.x = side * 0.23;
-    const el = limb(sh, 0.045, 0.22, rand() < 0.5 ? skin : top, -0.32);
-    const hand = new THREE.Mesh(G("hand", () => new THREE.SphereGeometry(0.048, 10, 8)), mat(skin));
-    hand.position.y = -0.31; hand.castShadow = true; el.add(hand);
+    const hip = joint(body, 0.9, side * 0.09, 0.075, 0.34, legs);
+    const knee = joint(hip, -0.44, 0, 0.062, 0.34, legs, part(new THREE.BoxGeometry(0.1, 0.07, 0.25), 0x1b1b1b, 0, -0.44, 0.05));
+    const sh = joint(body, 1.42, side * 0.23, 0.052, 0.24, top);
+    const el = joint(sh, -0.32, 0, 0.045, 0.22, sleeve, part(new THREE.SphereGeometry(0.048, 10, 8), skin, 0, -0.31, 0));
     sh.rotation.z = side * 0.06;
     parts.push({ side, hip, knee, sh, el });
   }

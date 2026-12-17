@@ -17,16 +17,26 @@ export const languageMb = async () => MODELS[LANGUAGE].mb[dtypeFor(await probe()
 
 export async function loadLanguage(onProgress) {
   const gpu = await probe();
-  const loaded = await loadModel(LANGUAGE, gpu, false, onProgress);
-  return {
+  const make = (loaded) => ({
     name: LANGUAGE_NAME,
+    device: loaded.device,
     async choose(prompt, opts) {
       const chances = await scoreWords(loaded, prompt, opts, TURN_ANSWER);
       // The way it gives the most chance.
       const pick = opts.reduce((a, b) => (chances[b] > chances[a] ? b : a));
       return { pick, chances };
     },
-  };
+  });
+  // The graphics card first, if there is one. A first question checks that it
+  // really answers: on some browsers it loads and then fails. Then the processor.
+  if (gpu.webgpu) {
+    try {
+      const m = make(await loadModel(LANGUAGE, gpu, false, onProgress));
+      await m.choose("Answer with one word: left or right.", ["left", "right"]);
+      return m;
+    } catch (e) { console.warn("The graphics card did not run the model, trying the processor.", e); }
+  }
+  return make(await loadModel(LANGUAGE, gpu, true, onProgress));
 }
 
 // DETR with a ResNet-50 backbone, trained on the COCO photos. Its 8-bit

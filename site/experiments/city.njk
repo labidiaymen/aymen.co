@@ -10,6 +10,7 @@ back: { url: "/experiments/", label: "Experiments" }
 ---
 <div class="ct xp-bleed" data-ct>
   <p class="ct-stat" data-stat aria-live="polite">Loading the city…</p>
+  <p class="ct-note" data-lm-note aria-live="polite" hidden></p>
   <div class="ct-ui">
     <div class="ct-pill" role="group" aria-label="Who picks the way at crossings">
       <button type="button" data-decider="shortest" aria-pressed="true">Shortest route</button>
@@ -19,7 +20,6 @@ back: { url: "/experiments/", label: "Experiments" }
     <button type="button" class="ct-btn" data-fast aria-pressed="false">Faster</button>
   </div>
 </div>
-<p class="ct-note" data-lm-note hidden></p>
 
 <div class="ct-panels">
   <figure class="ct-cam">
@@ -60,7 +60,7 @@ back: { url: "/experiments/", label: "Experiments" }
 .ct-btn:disabled { opacity: .6; cursor: default; }
 .ct.is-failed .ct-ui { display: none; }
 .ct.is-failed .ct-stat { position: static; padding: 2rem; font-size: .95rem; }
-.ct-note { font-size: .85rem; color: var(--text-muted); margin: .6rem 0 0; }
+.ct-note { position: absolute; left: 50%; bottom: 4.4rem; transform: translateX(-50%); max-width: calc(100% - 2rem); margin: 0; padding: .4rem .8rem; border-radius: 12px; font-size: .8rem; text-align: center; color: #e8e2d8; background: rgb(20 22 24 / .72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .ct-panels { display: grid; gap: 1rem; margin: 1rem 0 0; }
 @media (min-width: 900px) { .ct-panels { grid-template-columns: 1fr 1fr; } }
 .ct-panels figure { margin: 0; }
@@ -135,6 +135,12 @@ back: { url: "/experiments/", label: "Experiments" }
       onStat: (t) => { stat.textContent = t; },
       onTally: tally,
       onTurn: turn,
+      onLanguageError: () => {
+        language = null;
+        deciders.forEach((m) => m.setAttribute("aria-pressed", String(m.dataset.decider === "shortest")));
+        lmNote.hidden = false;
+        lmNote.textContent = "The language model failed in this browser. The shortest route took over.";
+      },
       onVision: ({ ms, people, seen }) => {
         camCap.textContent = `The vision model read the last picture in ${(ms / 1000).toFixed(1)} s and found ${people === 0 ? "no person" : people === 1 ? "1 person" : people + " people"}${seen ? ", one near enough to slow down for" : ""}. The picture above is the one it read.`;
       },
@@ -147,22 +153,25 @@ back: { url: "/experiments/", label: "Experiments" }
       deciders.forEach((m) => m.setAttribute("aria-pressed", String(m === b)));
       city.setDecider(b.dataset.decider);
     };
+    const modelBtn = root.querySelector("[data-decider=model]");
+    const say = (t, ms = 0) => { lmNote.hidden = false; lmNote.textContent = t; if (ms) setTimeout(() => { if (lmNote.textContent === t) lmNote.hidden = true; }, ms); };
     deciders.forEach((b) => b.addEventListener("click", async () => {
       if (b.dataset.decider !== "model" || language) return choose(b);
       if (loadingLanguage) return;
       loadingLanguage = true;
-      lmNote.hidden = false;
+      modelBtn.textContent = "Language model…";
       try {
         const M = await loadModels();
-        lmNote.textContent = `Downloading ${M.LANGUAGE_NAME}, about ${await M.languageMb()} MB, once. The browser keeps it.`;
-        language = await M.loadLanguage((a, t) => { lmNote.textContent = `Downloading ${M.LANGUAGE_NAME}:${mb(a, t)}`; });
+        say(`Downloading ${M.LANGUAGE_NAME}, about ${await M.languageMb()} MB, once. The browser keeps it.`);
+        language = await M.loadLanguage((a, t) => { if (t) say(a >= t ? `Starting ${M.LANGUAGE_NAME}. This can take a minute.` : `Downloading ${M.LANGUAGE_NAME}:${mb(a, t)}`); });
         city.setLanguage(language);
-        lmNote.textContent = `${M.LANGUAGE_NAME} picks the way at the next crossing.`;
         choose(b);
+        say(`${M.LANGUAGE_NAME} picks the way from the next crossing, on the ${language.device === "webgpu" ? "graphics card" : "processor"}.`, 5000);
       } catch (e) {
         console.error(e);
-        lmNote.textContent = "The language model did not load in this browser.";
+        say("The language model did not load in this browser.", 6000);
       }
+      modelBtn.textContent = "Language model";
       loadingLanguage = false;
     }));
     fast.addEventListener("click", () => {
