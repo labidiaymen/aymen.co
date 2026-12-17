@@ -860,8 +860,9 @@ export async function start(host, { cam, onStat, onTally, onAnswer, replay = rec
       const dir = Math.cos(R.yaw) > 0 ? 1 : -1;
       if (t.goal === undefined) { t.goal = legs.x + (t.to - torsoWorldX()) * dir; t.time = 0; t.still = 0; }
       think.goal = t.goal;
-      // The network walks it there. Within 2 cm, plain code makes it stand.
-      if (Math.abs(t.goal - legs.x) < 0.02) S.tasks.shift();
+      // The network walks it there, always forward in its own frame. Within
+      // 2 cm, or past the point, plain code makes it stand.
+      if (legs.x > t.goal - 0.02) S.tasks.shift();
     }
   }
   function armTargets() {
@@ -878,8 +879,10 @@ export async function start(host, { cam, onStat, onTally, onAnswer, replay = rec
       think.fallen += dt;
       if (think.fallen === dt) { S.tally.falls++; onTally?.(S.tally); S.fallMsg = S.message; S.message = "It fell. It gets back up."; }
       if (think.fallen > 1.2) {
-        const x = legs.x;
-        newLegs(x);
+        // It gets up where it fell, but never inside a belt: between the two
+        // places where it stands.
+        const c = Math.cos(R.yaw), wx = THREE.MathUtils.clamp(torsoWorldX(), XA, XB);
+        newLegs((wx - root.position.x) / c);
         think.fallen = 0;
         legs.setCarry(!!held);
         S.message = S.fallMsg;
