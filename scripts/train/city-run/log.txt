@@ -196,3 +196,11 @@ Going on from stage 3, generation 240.
 2026-12-17T09:57 careful gen 320 | test score -246 metres 612 lane 1.04 other lane 6.4s fast 34.6 idle 0.1 crashes {"person":18} | 6584 ms a generation
 2026-12-17T09:58 careful gen 330 | test score -282 metres 567 lane 1.02 other lane 4.5s fast 27.0 idle 0.1 crashes {"person":18,"car":5} | 4985 ms a generation
 2026-12-17T09:58 careful gen 340 | test score -327 metres 526 lane 1.01 other lane 5.3s fast 24.9 idle 0.1 crashes {"person":23,"car":2} | 5120 ms a generation
+2026-12-17T09:59 careful gen 350 | test score -237 metres 635 lane 1.03 other lane 6.1s fast 33.8 idle 0.1 crashes {"person":18,"car":1} | 4503 ms a generation
+2026-12-17T10:00 careful gen 360 | test score -296 metres 579 lane 1.00 other lane 5.4s fast 29.4 idle 0.1 crashes {"person":22,"car":1} | 4330 ms a generation
+2026-12-17T10:00 careful gen 370 | test score -341 metres 545 lane 0.98 other lane 4.5s fast 28.3 idle 0.1 crashes {"person":17,"car":8} | 4513 ms a generation
+2026-12-17T10:01 careful gen 380 | test score -263 metres 598 lane 1.01 other lane 5.9s fast 29.0 idle 0.1 crashes {"person":20,"car":2} | 4292 ms a generation
+2026-12-17T10:02 careful gen 390 | test score -304 metres 593 lane 1.03 other lane 5.7s fast 30.8 idle 0.1 crashes {"person":18,"car":5} | 5644 ms a generation
+2026-12-17T10:02 careful gen 400 | test score -332 metres 577 lane 1.08 other lane 4.8s fast 31.7 idle 0.1 crashes {"person":20,"car":3} | 5191 ms a generation
+Stage careful done. Best at generation 240, test score -131.
+The plan is finished.
