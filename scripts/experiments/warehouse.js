@@ -551,7 +551,7 @@ export async function start(host, { cam, onStat, onTally, onAnswer, replay = rec
   function newLegs(x) {
     legs?.remove();
     legs = C.makeLegs(RAPIER, world, walkG, x);
-    for (let s = 0; s < 30; s++) { legs.think(x); world.step(); }
+    for (let s = 0; s < 30; s++) { legs.stand(); world.step(); }
   }
   // The robot's place in the world: root turned by yaw, and placed so that
   // the torso sits at (tx, tz).
@@ -832,11 +832,8 @@ export async function start(host, { cam, onStat, onTally, onAnswer, replay = rec
       const dir = Math.cos(R.yaw) > 0 ? 1 : -1;
       if (t.goal === undefined) { t.goal = legs.x + (t.to - torsoWorldX()) * dir; t.time = 0; t.still = 0; }
       think.goal = t.goal;
-      t.time += dt;
-      const off = Math.abs(t.goal - legs.x);
-      t.still = off < 0.1 && Math.abs(legs.speed) < 0.12 ? t.still + dt : 0;
-      // It keeps walking until it stands at the belt.
-      if (t.still > 0.4 || (t.time > 20 && off < 0.25)) { think.goal = legs.x; S.tasks.shift(); }
+      // The network walks it there. Within 2 cm, plain code makes it stand.
+      if (Math.abs(t.goal - legs.x) < 0.02) S.tasks.shift();
     }
   }
   function armTargets() {
@@ -861,14 +858,10 @@ export async function start(host, { cam, onStat, onTally, onAnswer, replay = rec
       }
     } else {
       stepTasks(dt);
-      const t = S.tasks[0];
-      if (!t || t.kind !== "walk") think.goal = legs.alive ? (think.hold ??= legs.x) : think.goal;
-      if (t?.kind === "walk") think.hold = undefined;
     }
-    legs.think(think.goal);
+    if (S.tasks[0]?.kind === "walk") legs.think(think.goal); else legs.stand();
     world.step();
     legs.check();
-    placeRoot();
     syncBody();
     // The arms: the network turns the joints toward the hands' targets.
     if (thinkStep++ % 2 === 0) {

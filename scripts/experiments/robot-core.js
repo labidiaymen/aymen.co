@@ -173,7 +173,7 @@ export function makeLegs(R, world, g, x0 = 0) {
   const heavy = CARRY.mass * torsoMass / 0.001;
   const input = new Float32Array(WALK.inputs), out = new Float32Array(WALK.outputs);
   const probe = { input: new Float32Array(WALK.inputs), hidden: new Float32Array(WALK.hidden), out: new Float32Array(WALK.outputs) };
-  let steps = 0, carrying = false;
+  let steps = 0, carrying = false, standing = false;
   const body = {
     parts, alive: true, probe,
     get x() { return torso.translation().x; },
@@ -182,6 +182,9 @@ export function makeLegs(R, world, g, x0 = 0) {
     // Before world.step(): the network decides every THINK steps.
     think(goal) {
       if (!body.alive) return;
+      // From standing, the step clock starts again at zero: the walk then
+      // starts on the same step every time. Other starts make it fall.
+      if (standing) { standing = false; steps = 0; torso.setEnabledRotations(false, false, !BODY.holdUpright, true); }
       if (steps++ % THINK) return;
       const t = steps / HZ;
       const q = torso.rotation(), v = torso.linvel(), w = torso.angvel(), p = torso.translation();
@@ -198,6 +201,19 @@ export function makeLegs(R, world, g, x0 = 0) {
       WALK.run(g, input, out, probe.hidden);
       probe.input.set(input); probe.out.set(out);
       joints.forEach((j, k) => { const lim = LIMITS[k % 3]; j.configureMotorPosition(lim.min + (out[k] + 1) / 2 * (lim.max - lim.min), STIFF, DAMP); });
+    },
+    // Standing is plain code, not the network: the torso is held upright and
+    // both legs go straight. The network takes over again at the next think().
+    stand() {
+      if (!body.alive) return;
+      steps++;
+      if (!standing) {
+        standing = true;
+        torso.setRotation({ x: 0, y: 0, z: 0, w: 1 }, true);
+        torso.setAngvel({ x: 0, y: 0, z: 0 }, true);
+        torso.setEnabledRotations(false, false, false, true);
+      }
+      for (const j of joints) j.configureMotorPosition(0, STIFF, DAMP);
     },
     // After world.step().
     check() {
