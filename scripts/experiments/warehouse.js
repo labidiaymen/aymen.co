@@ -517,6 +517,8 @@ export async function start(host, { cam, onStat, onTally, onAnswer, replay = rec
     led.material.color.setHex(S.asking ? 0xff5a1f : 0x3a3f44);
     mark.material.opacity = 0.55 + 0.35 * Math.sin(now / 160);
     controls.update();
+    // Seen from above, the rod would cut across the whole view.
+    rod.visible = controls.getPolarAngle() > 0.75;
     renderer.render(scene, camera);
     onStat?.(status());
   }
