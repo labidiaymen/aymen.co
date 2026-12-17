@@ -246,6 +246,29 @@ for (const file of readDir("site/posts")) {
   made++;
 }
 
+// Explainers: the course's own title and description, nothing written for the
+// card. The index page is explain.png, a course explain-<name>.png, matching
+// site/explain/explain.11tydata.js. Arabic pages reuse the English card of
+// their translation, because these fonts have no Arabic letters.
+const njkFiles = (dir) => (existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".njk")) : []);
+
+for (const file of njkFiles("site/explain")) {
+  const { data } = frontmatter(readFileSync(join("site/explain", file), "utf8"));
+  if (data.og || data.cover || data.thumb) continue;
+
+  const name = basename(file, ".njk");
+  await render(
+    card({
+      kicker: "Explainer",
+      headline: data.title || "",
+      sub: truncate(data.description || "", 190) || undefined,
+      footnote: "",
+    }),
+    join(OUT_DIR, name === "index" ? "explain.png" : `explain-${name}.png`)
+  );
+  made++;
+}
+
 // One card for the reading page, built from the same books.json the page reads.
 const books = JSON.parse(readFileSync("site/_data/books.json", "utf8"));
 const { data: readingData } = frontmatter(readFileSync("site/reading.njk", "utf8"));
