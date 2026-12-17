@@ -25,6 +25,7 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import * as C from "./city-core.js";
 import trained from "./city-trained.json";
 import { makePerson } from "./city-person.js";
+import { makeCarMesh, PAINTS } from "./city-car.js";
 import { makeNetView } from "./net-view.js";
 import recorded from "./city-replay.json";
 
@@ -32,6 +33,8 @@ const WALKERS = 26;
 const CAM_W = 480, CAM_H = 270;     // the windshield camera, in pixels
 const CAM_FOV = 45;                 // vertical, so about 72 degrees across
 const SEEN_HEIGHT = 0.12;           // a person box this tall in the picture, about 16 m away, is near enough to slow for
+const CAR_HEIGHT = 0.055;           // a car box this tall, about 30 m away, is a car ahead
+const CAR_SIDE = 0.75;              // and its middle this near the centre: within about 29 degrees, as in training
 const ASK_AT = 45;                  // metres before the crossing, when the way is asked for
 const HOLD_AT = 12;                 // metres before it, the car waits if there is still no answer
 const MAX_MOVES = 30;               // a trip longer than this is given up
@@ -232,6 +235,12 @@ export async function start(host, { onStat, onTally, onTurn, onVision, onLanguag
     people.push(p);
     return p;
   }
+  // Other cars: stopped in the lane, or coming the other way.
+  function addCar(o) {
+    o.mesh = makeCarMesh(PAINTS[painted++ % PAINTS.length]);
+    o.mesh.castShadow = true;
+    scene.add(o.mesh);
+  }
 
   // ------------------------------------------------------------ the windshield camera
   const eye = new THREE.PerspectiveCamera(CAM_FOV, CAM_W / CAM_H, 0.3, 300);
@@ -269,7 +278,7 @@ export async function start(host, { onStat, onTally, onTurn, onVision, onLanguag
     fast: false,
     vision: null,       // { detect(canvas) -> boxes }, once loaded
     language: null,     // { choose(prompt, options) -> { pick, chances } }, once loaded
-    boxes: [], boxesAt: 0, seen: false, detecting: false, lastDetectMs: 0,
+    boxes: [], boxesAt: 0, seen: { person: false, car: false }, detecting: false, lastDetectMs: 0,
     pending: null, waiting: false,
     crashes: 0, message: "", messageUntil: 0,
     tally: null,
@@ -279,7 +288,9 @@ export async function start(host, { onStat, onTally, onTurn, onVision, onLanguag
   };
   function tallyRow() { return { trips: 0, moves: 0, best: 0, turns: 0, closer: 0, chance: 0, gaveUp: 0 }; }
 
-  let route, car, goal, shownGoal, trip, nextCross;
+  let route, car, goal, shownGoal, trip, traffic;
+  const cars = [];
+  let painted = 0;
   const input = new Float32Array(C.INPUTS), out = new Float32Array(C.OUTPUTS), rays = new Float32Array(C.SCAN.length);
   const probe = { input, hidden: new Float32Array(C.HIDDEN), out };
 
@@ -306,7 +317,10 @@ export async function start(host, { onStat, onTally, onTurn, onVision, onLanguag
     car.v = 4;
     S.pending = null;
     S.waiting = false;
-    nextCross = 6 + rand() * 6;
+    for (const o of cars) scene.remove(o.mesh);
+    cars.length = 0;
+    traffic = C.makeTraffic(rand);
+    traffic.t0 = S.step / C.HZ;
   }
   // A new drive from the top, with its own random numbers.
   function reset(seed) {
@@ -319,7 +333,8 @@ export async function start(host, { onStat, onTally, onTurn, onVision, onLanguag
     shownGoal = goal;
     S.tally = { shortest: tallyRow(), coin: tallyRow(), model: tallyRow() };
     startTrip();
-    Object.assign(S, { step: 0, crashes: 0, boxes: [], boxesAt: 0, seen: false });
+    Object.assign(S, { step: 0, crashes: 0, boxes: [], boxesAt: 0, seen: { person: false, car: false } });
+    traffic.t0 = 0;
     onTally?.(S.tally);
   }
   function play() {
@@ -397,25 +412,31 @@ export async function start(host, { onStat, onTally, onTurn, onVision, onLanguag
     }
     S.waiting = !!S.pending && left < HOLD_AT;
 
-    // Now and then someone steps into the road ahead, without looking.
-    nextCross -= dt;
-    if (nextCross <= 0) {
-      const c = C.crossAhead(route, car, people, rand);
-      if (c) { people.pop(); addPerson(c); nextCross = 8 + rand() * 8; } else nextCross = 0.5;
-    }
+    // Now and then someone steps into the road ahead, without looking, a car
+    // stops in the lane, or one comes the other way. Same timing as in training.
+    const nPeople = people.length, nCars = cars.length;
+    C.spawnTraffic(traffic, S.step / C.HZ - traffic.t0, route, car, people, cars, rand);
+    if (people.length > nPeople) addPerson(people.pop());
+    for (let n = nCars; n < cars.length; n++) addCar(cars[n]);
 
-    C.sense(car, route, people, S.seen, input, rays);
+    C.sense(car, route, people, S.seen, input, rays, cars);
     C.think(genome, input, out, probe.hidden);
     if (S.waiting) out[1] = -1;
     C.drive(car, out, dt);
     for (const p of people) if (p.mode === "cross" && p.left - p.speed * dt <= 0) scene.remove(p.mesh);
     C.movePeople(people, dt, rand, car);
+    const was = cars.slice();
+    C.moveCars(cars, dt, car);
+    for (const o of was) if (!cars.includes(o)) scene.remove(o.mesh);
 
-    const crash = C.hit(car, people) || (Math.hypot(route.pts[car.idx][0] - car.x, route.pts[car.idx][1] - car.y) > C.LOST ? "lost" : null);
+    // Lost means far from both lanes: passing puts it in the other one.
+    const k = car.idx, own = C.lanePointAt(route, k, 0, 0), other = C.lanePointAt(route, k, 0, 2 * C.LANE);
+    const off = Math.min(Math.hypot(own[0] - car.x, own[1] - car.y), Math.hypot(other[0] - car.x, other[1] - car.y));
+    const crash = C.hit(car, people, cars) || (off > C.LOST ? "lost" : null);
     if (crash) {
       S.crashes++;
       trip.crashed = true;
-      say(crash === "person" ? "It hit a person. Starting again." : crash === "curb" ? "It hit the curb. Starting again." : "It left its lane. Starting again.");
+      say(({ person: "It hit a person.", car: "It hit a car.", curb: "It hit the curb." }[crash] ?? "It left its lane.") + " Starting again.");
       for (let n = people.length - 1; n >= 0; n--) if (people[n].mode === "cross") { scene.remove(people[n].mesh); people.splice(n, 1); }
       const keepGoal = goal;
       place();
@@ -467,10 +488,10 @@ export async function start(host, { onStat, onTally, onTurn, onVision, onLanguag
   function seeBoxes(boxes, ms) {
     S.boxes = boxes;
     S.boxesAt = performance.now();
-    S.seen = boxes.some((b) => b.label === "person" && (b.box.ymax - b.box.ymin) / CAM_H >= SEEN_HEIGHT);
+    S.seen = { person: boxes.some(nearPerson), car: boxes.some(carAhead) };
     S.lastDetectMs = ms;
     drawCamera();
-    onVision?.({ ms, people: boxes.filter((b) => b.label === "person").length, seen: S.seen, replay: !!S.replay });
+    onVision?.({ ms, people: boxes.filter((b) => b.label === "person").length, cars: boxes.filter(isCar).length, seen: S.seen, replay: !!S.replay });
   }
 
   async function detectLoop() {
@@ -488,6 +509,10 @@ export async function start(host, { onStat, onTally, onTurn, onVision, onLanguag
     seeBoxes(boxes, performance.now() - t0);
   }
 
+  const isCar = (b) => b.label === "car" || b.label === "truck" || b.label === "bus";
+  const nearPerson = (b) => b.label === "person" && (b.box.ymax - b.box.ymin) / CAM_H >= SEEN_HEIGHT;
+  const carAhead = (b) => isCar(b) && (b.box.ymax - b.box.ymin) / CAM_H >= CAR_HEIGHT && Math.abs((b.box.xmin + b.box.xmax) / CAM_W - 1) <= CAR_SIDE;
+
   function drawCamera() {
     if (!camCtx) return;
     // The last picture the vision model read, with what it found.
@@ -496,15 +521,16 @@ export async function start(host, { onStat, onTally, onTurn, onVision, onLanguag
     camCtx.lineWidth = 2;
     camCtx.font = "600 12px ui-monospace, monospace";
     for (const b of S.boxes) {
-      if (b.label !== "person") continue;
+      const person = b.label === "person";
+      if (!person && !isCar(b)) continue;
       const { xmin, ymin, xmax, ymax } = b.box;
-      const near = (ymax - ymin) / CAM_H >= SEEN_HEIGHT;
-      camCtx.strokeStyle = near ? "#ff5a1f" : "#f4efe6";
+      const near = person ? nearPerson(b) : carAhead(b);
+      camCtx.strokeStyle = near ? (person ? "#ff5a1f" : "#5ab4ff") : "#f4efe6";
       camCtx.strokeRect(xmin, ymin, xmax - xmin, ymax - ymin);
       // Far boxes are small and close together: only the near ones get a label.
       if (!near) continue;
       camCtx.fillStyle = camCtx.strokeStyle;
-      camCtx.fillText(`person ${Math.round(b.score * 100)}%`, xmin + 2, Math.max(12, ymin - 4));
+      camCtx.fillText(`${person ? "person" : "car"} ${Math.round(b.score * 100)}%`, xmin + 2, Math.max(12, ymin - 4));
     }
   }
 
@@ -533,6 +559,7 @@ export async function start(host, { onStat, onTally, onTurn, onVision, onLanguag
       p.mesh.rotation.y = Math.PI / 2 - p.h;
       p.mesh.userData.walk(p.phase, 1);
     }
+    for (const o of cars) { o.mesh.position.set(o.x, 0, o.y); o.mesh.rotation.y = -o.h; }
     const [gx, gy] = C.nodePos(shownGoal);
     goal3.position.set(gx, 0, gy);
     // The windshield camera rides behind the glass.
@@ -584,8 +611,9 @@ export async function start(host, { onStat, onTally, onTurn, onVision, onLanguag
     const parts = [`${kmh} km/h`];
     if (S.replay) parts.unshift("Replay");
     if (S.waiting) parts.push("waiting for the language model");
-    else if (S.vision || S.replay) parts.push(S.seen ? "person in view: slowing" : "no person in view");
+    else if (S.vision || S.replay) parts.push(S.seen.person ? "person in view: slowing" : S.seen.car ? "car ahead" : "road clear");
     else parts.push("camera off");
+    if (car.shift) parts.push("passing");
     parts.push(`${S.crashes} ${S.crashes === 1 ? "crash" : "crashes"}`);
     return parts.join(" · ");
   }
@@ -594,7 +622,7 @@ export async function start(host, { onStat, onTally, onTurn, onVision, onLanguag
   function live() {
     if (!S.replay) return;
     S.replay = null;
-    Object.assign(S, { boxes: [], boxesAt: 0, seen: false });
+    Object.assign(S, { boxes: [], boxesAt: 0, seen: { person: false, car: false } });
     camCtx?.clearRect(0, 0, CAM_W, CAM_H);
   }
 
@@ -639,7 +667,7 @@ export async function start(host, { onStat, onTally, onTurn, onVision, onLanguag
     },
     setDecider(name) { live(); S.decider = name; },
     setFast(on) { S.fast = on; },
-    setVision(v) { S.vision = v; S.boxes = []; S.boxesAt = 0; S.seen = false; },
+    setVision(v) { S.vision = v; S.boxes = []; S.boxesAt = 0; S.seen = { person: false, car: false }; },
     setLanguage(l) { S.language = l; },
     get tally() { return S.tally; },
     get detectMs() { return S.lastDetectMs; },

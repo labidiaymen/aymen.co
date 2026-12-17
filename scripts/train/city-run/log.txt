@@ -185,3 +185,13 @@ Stage traffic done. Best at generation 420, test score -47.
 2026-12-17T08:53 careful gen 220 | test score -187 metres 641 lane 0.99 other lane 6.5s fast 31.8 idle 0.1 crashes {"person":18} | 4737 ms a generation
 2026-12-17T08:54 careful gen 230 | test score -198 metres 619 lane 1.02 other lane 6.9s fast 28.7 idle 0.1 crashes {"person":19} | 5599 ms a generation
 2026-12-17T08:55 careful gen 240 | test score -131 metres 674 lane 0.96 other lane 6.0s fast 35.9 idle 0.1 crashes {"person":14} | 4435 ms a generation
+Going on from stage 3, generation 240.
+2026-12-17T09:51 careful gen 250 | test score -251 metres 620 lane 0.95 other lane 4.9s fast 32.2 idle 0.1 crashes {"person":19,"car":2} | 5438 ms a generation
+2026-12-17T09:52 careful gen 260 | test score -344 metres 550 lane 0.99 other lane 4.8s fast 28.7 idle 0.1 crashes {"car":7,"person":18} | 5141 ms a generation
+2026-12-17T09:53 careful gen 270 | test score -275 metres 580 lane 0.95 other lane 4.3s fast 31.9 idle 0.1 crashes {"person":19,"car":2} | 4931 ms a generation
+2026-12-17T09:54 careful gen 280 | test score -312 metres 565 lane 0.97 other lane 5.3s fast 30.2 idle 0.1 crashes {"person":22,"car":1} | 5459 ms a generation
+2026-12-17T09:54 careful gen 290 | test score -274 metres 588 lane 1.05 other lane 6.0s fast 30.4 idle 0.1 crashes {"car":5,"person":15,"curb":1} | 5836 ms a generation
+2026-12-17T09:55 careful gen 300 | test score -363 metres 541 lane 1.04 other lane 4.9s fast 27.7 idle 0.1 crashes {"car":4,"person":22} | 5227 ms a generation
+2026-12-17T09:56 careful gen 310 | test score -326 metres 556 lane 0.99 other lane 5.5s fast 30.6 idle 0.1 crashes {"car":2,"person":21} | 5431 ms a generation
+2026-12-17T09:57 careful gen 320 | test score -246 metres 612 lane 1.04 other lane 6.4s fast 34.6 idle 0.1 crashes {"person":18} | 6584 ms a generation
+2026-12-17T09:58 careful gen 330 | test score -282 metres 567 lane 1.02 other lane 4.5s fast 27.0 idle 0.1 crashes {"person":18,"car":5} | 4985 ms a generation
