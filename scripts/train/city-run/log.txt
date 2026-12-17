@@ -3,3 +3,12 @@
 2026-12-17T07:08 lane gen 30 | test score -67 metres 60 lane 0.79 other lane 0.0s fast 1.7 idle 0.1 crashes {"lost":21,"curb":19} | 989 ms a generation
 2026-12-17T07:08 lane gen 40 | test score -14 metres 156 lane 0.57 other lane 0.0s fast 5.5 idle 0.1 crashes {"curb":39} | 1790 ms a generation
 2026-12-17T07:09 lane gen 50 | test score 12 metres 178 lane 0.59 other lane 0.0s fast 4.6 idle 0.1 crashes {"curb":40} | 3279 ms a generation
+2026-12-17T07:09 lane gen 60 | test score 2 metres 166 lane 0.79 other lane 0.0s fast 4.1 idle 0.1 crashes {"lost":19,"curb":20} | 2109 ms a generation
+2026-12-17T07:09 lane gen 70 | test score 109 metres 316 lane 0.70 other lane 0.0s fast 8.0 idle 0.1 crashes {"curb":35} | 3619 ms a generation
+2026-12-17T07:10 lane gen 80 | test score 405 metres 749 lane 1.00 other lane 0.0s fast 21.5 idle 0.1 crashes {"curb":7} | 5310 ms a generation
+2026-12-17T07:11 lane gen 90 | test score 438 metres 766 lane 0.87 other lane 0.0s fast 21.5 idle 0.1 crashes {"curb":6} | 5749 ms a generation
+2026-12-17T07:11 lane gen 100 | test score 503 metres 827 lane 0.85 other lane 0.0s fast 22.2 idle 0.1 crashes {} | 3846 ms a generation
+2026-12-17T07:12 lane gen 110 | test score 480 metres 831 lane 0.97 other lane 0.0s fast 23.3 idle 0.1 crashes {} | 3528 ms a generation
+2026-12-17T07:12 lane gen 120 | test score 498 metres 844 lane 0.96 other lane 0.0s fast 23.0 idle 0.1 crashes {} | 3489 ms a generation
+2026-12-17T07:13 lane gen 130 | test score 481 metres 823 lane 0.58 other lane 0.0s fast 27.0 idle 0.1 crashes {"curb":1} | 3973 ms a generation
+2026-12-17T07:13 lane gen 140 | test score 467 metres 828 lane 1.07 other lane 0.0s fast 23.1 idle 0.1 crashes {} | 4018 ms a generation

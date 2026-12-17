@@ -621,9 +621,11 @@ export function episode(g, seed, seconds = 30, opts = {}) {
     t = n / HZ;
     if (r.s[r.s.length - 1] - r.s[car.idx] < 40) { const o = options(r.node, r.d); addTurn(r, o[Math.floor(rand() * o.length)]); }
     // The vision model's answers come once a second, and are sometimes wrong.
+    // In my tests DETR found most people but only about half the cars, so
+    // the car answer misses often here too.
     if (n % HZ === 0) {
       seen.person = personInView(car, people) ? rand() > 0.1 : rand() < 0.03;
-      seen.car = carInView(car, cars) ? rand() > 0.1 : rand() < 0.03;
+      seen.car = carInView(car, cars) ? rand() > 0.45 : rand() < 0.03;
     }
     spawnTraffic(tr, t, r, car, people, cars, rand);
     const k = sense(car, r, people, seen, input, rays, cars);
