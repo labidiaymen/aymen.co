@@ -83,6 +83,29 @@ export async function start(host, { cam, onStat, onTally, onAnswer, replay = rec
   controls.minDistance = 2.5;
   controls.maxDistance = 14;
   controls.maxPolarAngle = Math.PI * 0.48;
+  // The view from the robot's eyes: it moves with the head and looks a little
+  // down, at the hands. The wheel or a pinch zooms it.
+  const eyesCam = new THREE.PerspectiveCamera(60, 1, 0.05, 100);
+  eyesCam.layers.enable(1);
+  const view = { mode: "hall", look: new THREE.Vector3(), ready: false };
+  canvas.addEventListener("wheel", (e) => {
+    if (view.mode !== "eyes") return;
+    e.preventDefault();
+    eyesCam.fov = THREE.MathUtils.clamp(eyesCam.fov + e.deltaY * 0.04, 20, 90);
+    eyesCam.updateProjectionMatrix();
+  }, { passive: false });
+  const touches = new Map();
+  let pinch = 0;
+  canvas.addEventListener("pointerdown", (e) => { touches.set(e.pointerId, e); pinch = 0; });
+  canvas.addEventListener("pointermove", (e) => {
+    if (!touches.has(e.pointerId)) return;
+    touches.set(e.pointerId, e);
+    if (view.mode !== "eyes" || touches.size !== 2) return;
+    const [a, b] = [...touches.values()], d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+    if (pinch) { eyesCam.fov = THREE.MathUtils.clamp(eyesCam.fov * pinch / d, 20, 90); eyesCam.updateProjectionMatrix(); }
+    pinch = d;
+  });
+  for (const ev of ["pointerup", "pointercancel", "pointerleave"]) canvas.addEventListener(ev, (e) => { touches.delete(e.pointerId); pinch = 0; });
   scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8478, 1.0));
   // The sun is behind the first belt, so the robot's shadow falls away from it.
   const sun = new THREE.DirectionalLight(0xfff4e6, 1.8);
@@ -470,6 +493,8 @@ export async function start(host, { cam, onStat, onTally, onAnswer, replay = rec
   };
   const torsoV = new THREE.Group();
   root.add(torsoV);
+  // The head is on layer 2: the view from the robot's eyes leaves it out.
+  const head = [];
   {
     // Chest wide over a narrow black waist, then the pelvis.
     blob(0.135, 0.165, 0.225, shellMat, torsoV, 0.005, 0.12, 0);
@@ -484,12 +509,15 @@ export async function start(host, { cam, onStat, onTally, onAnswer, replay = rec
     // Neck, helmet, visor.
     const neck = add(new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.045, 0.09, 18), jointMat), torsoV);
     neck.position.y = C.TORSO.y + 0.03;
-    blob(0.1, 0.118, 0.092, shellMat, torsoV, -0.005, C.TORSO.y + 0.14, 0);
-    blob(0.082, 0.07, 0.083, visorMat, torsoV, 0.032, C.TORSO.y + 0.135, 0);
+    head.push(neck, blob(0.1, 0.118, 0.092, shellMat, torsoV, -0.005, C.TORSO.y + 0.14, 0),
+      blob(0.082, 0.07, 0.083, visorMat, torsoV, 0.032, C.TORSO.y + 0.135, 0));
   }
   const faceBar = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.006, 0.07), new THREE.MeshBasicMaterial({ color: 0xff5a1f }));
   faceBar.position.set(0.112, C.TORSO.y + 0.14, 0);
   torsoV.add(faceBar);
+  head.push(faceBar);
+  for (const m of head) m.traverse((o) => o.layers.set(2));
+  camera.layers.enable(2);
   const legV = [];
   for (let k = 0; k < 2; k++) {
     const upper = new THREE.Group(), lower = new THREE.Group(), foot = new THREE.Group();
@@ -905,6 +933,8 @@ export async function start(host, { cam, onStat, onTally, onAnswer, replay = rec
     camera.fov = camera.aspect >= keep ? 40
       : Math.min(75, THREE.MathUtils.radToDeg(2 * Math.atan(half * keep / camera.aspect)));
     camera.updateProjectionMatrix();
+    eyesCam.aspect = w / h;
+    eyesCam.updateProjectionMatrix();
   }
   new ResizeObserver(resize).observe(host);
   resize();
@@ -941,8 +971,22 @@ export async function start(host, { cam, onStat, onTally, onAnswer, replay = rec
     lamps[1].material.emissiveIntensity = S.asking ? 1.2 + Math.sin(now / 180) * 0.6 : 0.08;
     lamps[2].material.emissiveIntensity = legs.alive ? 0.08 : 1.8;
     faceBar.material.color.setHex(S.asking ? (Math.sin(now / 180) > 0 ? 0xff5a1f : 0x6b3a26) : 0xff5a1f);
-    controls.update();
-    renderer.render(scene, camera);
+    if (view.mode === "eyes") {
+      // From the visor, in the frame of the body, so the sway of a step is
+      // kept but not the tilt of the torso.
+      const p = torsoV.position;
+      const at = root.localToWorld(new THREE.Vector3(p.x + 0.12, p.y + C.TORSO.y + 0.135, p.z));
+      const look = root.localToWorld(new THREE.Vector3(p.x + 0.6, p.y + C.TORSO.y - 0.5, p.z));
+      const k = view.ready ? 1 - Math.exp(-dt * 10) : 1;
+      eyesCam.position.lerp(at, k);
+      view.look.lerp(look, k);
+      view.ready = true;
+      eyesCam.lookAt(view.look);
+      renderer.render(scene, eyesCam);
+    } else {
+      controls.update();
+      renderer.render(scene, camera);
+    }
     onStat?.(status());
   }
   requestAnimationFrame(loop);
@@ -959,6 +1003,8 @@ export async function start(host, { cam, onStat, onTally, onAnswer, replay = rec
   return {
     get tally() { return S.tally; },
     setSpeed(k) { speed = k; },
+    // "hall": the visitor's camera, turned with a drag. "eyes": the robot's.
+    setView(mode) { view.mode = mode; view.ready = false; controls.enabled = mode === "hall"; },
     get replaying() { return !!S.replay; },
     // For the page's panel: what the legs' network read and answered last.
     get legs() { return legs.probe; },

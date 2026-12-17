@@ -12,6 +12,7 @@ back: { url: "/experiments/", label: "Experiments" }
   <p class="ct-stat" data-stat aria-live="polite">Loading the warehouse…</p>
   <div class="ct-ui">
     <button type="button" class="ct-btn" data-fast aria-pressed="false">Faster</button>
+    <button type="button" class="ct-btn" data-eyes aria-pressed="false">Robot&rsquo;s eyes</button>
   </div>
 </div>
 
@@ -106,6 +107,12 @@ back: { url: "/experiments/", label: "Experiments" }
       fast.setAttribute("aria-pressed", String(on));
       // Four times as fast: the arm, and in the replay the wait for the model too.
       wh.setSpeed(on ? 4 : 1);
+    });
+    const eyes = root.querySelector("[data-eyes]");
+    eyes.addEventListener("click", () => {
+      const on = eyes.getAttribute("aria-pressed") !== "true";
+      eyes.setAttribute("aria-pressed", String(on));
+      wh.setView?.(on ? "eyes" : "hall");
     });
     liveBtn.addEventListener("click", async () => {
       liveBtn.disabled = true;
