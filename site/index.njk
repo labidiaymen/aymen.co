@@ -97,6 +97,28 @@ layout: layouts/base.njk
 </section>
 {%- endif %}
 
+{#- Four experiments, by hand: the order is the point, so it is not a collection. #}
+<section class="container home-section">
+  <h2 class="rule-heading">Experiments</h2>
+  <ul class="home-courses">
+    {%- for x in [
+      { url: "/experiments/maze/", image: "/images/experiments/maze.png", title: "Maze", meta: "A small model, a random walker and a learner" },
+      { url: "/experiments/3d-art/walker/", image: "/images/3d-art/walker.png", title: "Walker", meta: "A small network learns to walk" },
+      { url: "/experiments/3d-art/coupe/", image: "/images/3d-art/coupe.png", title: "Coupe", meta: "Take it apart, or take it drifting" },
+      { url: "/experiments/3d-art/bonsai/", image: "/images/3d-art/bonsai.png", title: "Bonsai", meta: "A new tree from the same rules" }
+    ] %}
+    <li>
+      <a class="home-course" href="{{ x.url }}">
+        <span class="home-course-art home-xp-art"><img src="{{ x.image }}" alt="" width="1200" height="750" loading="lazy"></span>
+        <span class="home-course-title">{{ x.title }}</span>
+        <span class="home-course-meta">{{ x.meta }}</span>
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+  <p class="index-more"><a href="/experiments/">All experiments →</a></p>
+</section>
+
 <section class="container home-section">
   <h2 class="rule-heading">On record</h2>
   <ul class="post-list on-record">
