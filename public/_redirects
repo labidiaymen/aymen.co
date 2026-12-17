@@ -41,7 +41,7 @@
 /models/news /experiments/models/ 301
 /models /experiments/models/ 301
 /models/* /experiments/models/:splat 301
-/3d-art /experiments/3d-art/ 301
+/3d-art /experiments/#3d 301
 /3d-art/* /experiments/3d-art/:splat 301
 /next-token /experiments/next-token/ 301
 /next-token/* /experiments/next-token/:splat 301
@@ -53,3 +53,7 @@
 # The walker is AI and 3D, so it moved out of 3d-art
 /experiments/3d-art/walker/ /experiments/walker/ 301
 /experiments/3d-art/walker /experiments/walker/ 301
+
+# The 3D Art list is now the 3D filter on Experiments
+/experiments/3d-art/ /experiments/#3d 301
+/experiments/3d-art /experiments/#3d 301
