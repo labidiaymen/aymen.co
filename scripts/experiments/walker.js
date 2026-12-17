@@ -21,11 +21,12 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import RAPIER from "@dimforge/rapier3d-compat";
 import * as W from "./walk-core.js";
 import trained from "./walker-trained.json";
+import { makeNetView } from "./walker-net.js";
 
 const PAIRS = 12;            // in the browser: 25 walkers a generation
 const FAST_STEPS = 8;        // physics steps per frame when fast
 
-export async function start(host, { onStat } = {}) {
+export async function start(host, { onStat, net } = {}) {
   await RAPIER.init();
   Object.assign(W.TUNE, trained.tune);
 
@@ -103,6 +104,8 @@ export async function start(host, { onStat } = {}) {
   let mode = "trained", fast = false, gen = null, es = null, eps = null, generation = 0, best = 0;
   const rand = W.seededRandom(1 + Math.floor(Math.random() * 1e6));
   const trainedGenome = Float32Array.from(trained.genome);
+  const netView = net ? makeNetView(net) : null;
+  let netGenome = trainedGenome, frameN = 0;
 
   function begin() {
     gen?.free();
@@ -116,6 +119,7 @@ export async function start(host, { onStat } = {}) {
     }
     // The trained walker gets a minute. Training, and so watching it learn, uses 12 s.
     W.TUNE.seconds = mode === "trained" ? 60 : trained.tune.seconds;
+    netGenome = genomes[0];
     gen = W.makeGeneration(RAPIER, genomes);
     camera.position.x -= controls.target.x;
     controls.target.x = 0;
@@ -161,6 +165,7 @@ export async function start(host, { onStat } = {}) {
       camera.position.x += shift * Math.min(1, dt * 3);
       sun.position.x = controls.target.x + 3; sun.target.position.x = controls.target.x;
       report();
+      if (netView && frameN++ % 2 === 0) netView.draw(netGenome, gen.probe);
     }
     controls.update();
     renderer.render(scene, camera);

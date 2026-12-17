@@ -55,8 +55,9 @@ export function randomGenome(rand) {
   return g;
 }
 
-/** The network: inputs to 16 hidden units to 8 outputs, tanh throughout. */
-export function think(g, input, out) {
+/** The network: inputs to 16 hidden units to 6 outputs, tanh throughout.
+ * hid, if given, receives the hidden units, for drawing. */
+export function think(g, input, out, hid) {
   const h = new Float32Array(HIDDEN);
   let k = 0;
   for (let j = 0; j < HIDDEN; j++) {
@@ -69,6 +70,7 @@ export function think(g, input, out) {
     for (let j = 0; j < HIDDEN; j++) s += g[k++] * h[j];
     out[o] = Math.tanh(s);
   }
+  if (hid) hid.set(h);
   return out;
 }
 
@@ -136,6 +138,8 @@ export function makeGeneration(R, genomes) {
   const creatures = genomes.map(() => makeCreature(R, world));
   const input = new Float32Array(INPUTS), out = new Float32Array(OUTPUTS);
   let steps = 0;
+  // What the first creature's network read, thought and answered last, for drawing.
+  const probe = { input: new Float32Array(INPUTS), hidden: new Float32Array(HIDDEN), out: new Float32Array(OUTPUTS) };
   const total = TUNE.seconds * HZ;
 
   function step() {
@@ -152,7 +156,8 @@ export function makeGeneration(R, genomes) {
         input[i++] = p.y - START_Y;
         for (const [a, b] of c.links) input[i++] = hingeAngle(a, b);
         input[i++] = Math.sin(t * Math.PI * 3); input[i++] = Math.cos(t * Math.PI * 3);
-        think(genomes[n], input, out);
+        think(genomes[n], input, out, n === 0 ? probe.hidden : undefined);
+        if (n === 0) { probe.input.set(input); probe.out.set(out); }
         c.joints.forEach((j, k) => {
           const lim = LIMITS[k % 3];
           j.configureMotorPosition(lim.min + (out[k] + 1) / 2 * (lim.max - lim.min), TUNE.stiff, TUNE.damp);
@@ -174,7 +179,7 @@ export function makeGeneration(R, genomes) {
   }
 
   return {
-    world, creatures, step,
+    world, creatures, step, probe,
     get done() { return steps >= total; },
     get time() { return steps / HZ; },
     // Distance forward, plus a little for every second still standing, so
