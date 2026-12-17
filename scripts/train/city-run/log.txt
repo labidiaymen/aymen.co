@@ -12,3 +12,15 @@
 2026-12-17T07:12 lane gen 120 | test score 498 metres 844 lane 0.96 other lane 0.0s fast 23.0 idle 0.1 crashes {} | 3489 ms a generation
 2026-12-17T07:13 lane gen 130 | test score 481 metres 823 lane 0.58 other lane 0.0s fast 27.0 idle 0.1 crashes {"curb":1} | 3973 ms a generation
 2026-12-17T07:13 lane gen 140 | test score 467 metres 828 lane 1.07 other lane 0.0s fast 23.1 idle 0.1 crashes {} | 4018 ms a generation
+Going on from stage 1, generation 140.
+2026-12-17T07:26 lane gen 150 | test score 473 metres 823 lane 0.60 other lane 0.0s fast 27.7 idle 0.1 crashes {} | 4377 ms a generation
+Stage lane done. Best at generation 100, test score 503.
+2026-12-17T07:26 traffic gen 10 | test score -212 metres 114 lane 0.65 other lane 0.0s fast 5.1 idle 0.1 crashes {"curb":3,"car":4,"lost":27,"person":6} | 973 ms a generation
+2026-12-17T07:26 traffic gen 20 | test score -210 metres 121 lane 0.58 other lane 0.0s fast 5.7 idle 0.1 crashes {"curb":6,"lost":27,"car":1,"person":6} | 1307 ms a generation
+2026-12-17T07:27 traffic gen 30 | test score -202 metres 114 lane 0.57 other lane 0.0s fast 4.4 idle 0.1 crashes {"curb":2,"lost":31,"person":4,"car":3} | 1067 ms a generation
+2026-12-17T07:27 traffic gen 40 | test score -202 metres 80 lane Infinity other lane 0.0s fast 1.5 idle 0.1 crashes {"lost":35,"curb":2,"person":3} | 929 ms a generation
+2026-12-17T07:27 traffic gen 50 | test score -201 metres 83 lane Infinity other lane 0.0s fast 1.8 idle 0.1 crashes {"lost":31,"car":5,"person":4} | 761 ms a generation
+2026-12-17T07:27 traffic gen 60 | test score -202 metres 80 lane Infinity other lane 0.0s fast 1.5 idle 0.1 crashes {"lost":30,"car":6,"person":4} | 1106 ms a generation
+2026-12-17T07:27 traffic gen 70 | test score -202 metres 75 lane Infinity other lane 0.0s fast 1.3 idle 0.1 crashes {"curb":3,"car":3,"lost":32,"person":2} | 849 ms a generation
+2026-12-17T07:27 traffic gen 80 | test score -200 metres 81 lane Infinity other lane 0.0s fast 1.6 idle 0.1 crashes {"lost":35,"car":2,"person":2,"curb":1} | 356 ms a generation
+2026-12-17T07:27 traffic gen 90 | test score -205 metres 71 lane Infinity other lane 0.0s fast 1.3 idle 0.1 crashes {"lost":34,"car":4,"person":2} | 585 ms a generation
