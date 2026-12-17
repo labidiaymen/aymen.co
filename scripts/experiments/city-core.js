@@ -90,28 +90,42 @@ const NET_RAYS = [1, 6, 9, 12, 14, 15, 16, 18, 21, 24, 29]; // -84, -54, -36, -1
 export const RAYS = NET_RAYS.map((k) => SCAN[k]);
 export const RANGE = 35;
 export const PERSON_R = 0.35;
-const CLEAR_SIDE = 4.5; // metres from the lane centre that count as in the way
+
+// The box a car takes on the plan. Cars only stand or drive along a road, so
+// the box lines up with the axes.
+export const OTHER = { len: 4.4, wid: 1.85 };
+export function carBox(c) {
+  const along = Math.abs(Math.cos(c.h)) > 0.5;
+  const hx = (along ? OTHER.len : OTHER.wid) / 2, hy = (along ? OTHER.wid : OTHER.len) / 2;
+  return { x0: c.x - hx, x1: c.x + hx, y0: c.y - hy, y1: c.y + hy };
+}
 
 /** Distances along each of the 31 rays from the front of the car. Writes into out. */
-export function lidar(car, people, out) {
+export function lidar(car, people, out, cars = []) {
   const fx = car.x + Math.cos(car.h) * CAR.len / 2, fy = car.y + Math.sin(car.h) * CAR.len / 2;
   // Only blocks near the car can be hit.
   const near = BLOCKS.filter((b) => b.x1 > fx - RANGE && b.x0 < fx + RANGE && b.y1 > fy - RANGE && b.y0 < fy + RANGE);
   const close = people.filter((p) => Math.abs(p.x - fx) < RANGE && Math.abs(p.y - fy) < RANGE);
+  const boxes = cars.filter((c) => Math.abs(c.x - fx) < RANGE + 3 && Math.abs(c.y - fy) < RANGE + 3).map(carBox);
   SCAN.forEach((a, k) => {
     const dx = Math.cos(car.h + a), dy = Math.sin(car.h + a);
     let t = Math.min(RANGE, rayBorder(fx, fy, dx, dy));
     for (const b of near) t = Math.min(t, rayRect(fx, fy, dx, dy, b));
     for (const p of close) t = Math.min(t, rayCircle(fx, fy, dx, dy, p.x, p.y, PERSON_R));
+    for (const b of boxes) t = Math.min(t, rayRect(fx, fy, dx, dy, b));
     out[k] = t;
   });
   return out;
 }
 
-/** How far along the lane the road is clear, from the lidar returns that are on the road near it. */
-export function clearAhead(car, r, k, scan) {
+/**
+ * How far along the lane the road is clear, in this lane and in the other
+ * one, from the lidar returns that the map says are on the road. Returns
+ * [own, other] in metres.
+ */
+export function clearAhead(car, r, k, scan, out = [0, 0]) {
   const fx = car.x + Math.cos(car.h) * CAR.len / 2, fy = car.y + Math.sin(car.h) * CAR.len / 2;
-  let clear = RANGE;
+  out[0] = out[1] = RANGE;
   SCAN.forEach((a, n) => {
     const t = scan[n];
     if (t >= RANGE) return;
@@ -119,15 +133,23 @@ export function clearAhead(car, r, k, scan) {
     const x = fx + dx * t, y = fy + dy * t;
     // A step past the return: inside a block means it was the curb.
     if (insideBlock(x + dx * 0.05, y + dy * 0.05)) return;
-    let best = -1, bd = CLEAR_SIDE * CLEAR_SIDE;
-    for (let j = k; j < Math.min(r.pts.length, k + 50); j++) {
+    let best = -1, bd = Infinity;
+    for (let j = k; j < Math.min(r.pts.length - 1, k + 50); j++) {
       const d = (r.pts[j][0] - x) ** 2 + (r.pts[j][1] - y) ** 2;
       if (d < bd) { bd = d; best = j; }
     }
-    if (best >= 0) clear = Math.min(clear, Math.max(0, r.s[best] - r.s[k] - CAR.len / 2));
+    if (best < 0 || bd > 64) return;
+    // Which side of the lane centre the return is on: right is positive.
+    const p = r.pts[best], q = r.pts[best + 1], th = Math.atan2(q[1] - p[1], q[0] - p[0]);
+    const side = -(x - p[0]) * Math.sin(th) + (y - p[1]) * Math.cos(th);
+    const along = Math.max(0, r.s[best] - r.s[k] - CAR.len / 2);
+    // The two overlap: someone walking across shows in this lane before they reach it.
+    if (side > -3.4 && side < CLEAR_RIGHT) out[0] = Math.min(out[0], along);
+    if (side < -1.0 && side > -2 * LANE - 2.8) out[1] = Math.min(out[1], along);
   });
-  return clear;
+  return out;
 }
+const CLEAR_RIGHT = RW - LANE - 0.3;
 
 // ---------------------------------------------------------------- routes
 //
@@ -206,26 +228,46 @@ export function track(r, car) {
   return best;
 }
 
-// A point of the lane some metres ahead of index k, in the car's frame: [ahead, right].
-function ahead(r, k, metres, car) {
+// A point of the lane some metres ahead of index k, in the car's frame:
+// [ahead, right]. shift moves it that many metres to the left, into the
+// other lane.
+export function lanePointAt(r, k, metres, shift = 0) {
   const target = r.s[k] + metres;
   let j = k;
-  while (j < r.pts.length - 1 && r.s[j] < target) j++;
-  const p = r.pts[j], dx = p[0] - car.x, dy = p[1] - car.y, c = Math.cos(car.h), s = Math.sin(car.h);
+  while (j < r.pts.length - 2 && r.s[j] < target) j++;
+  const p = r.pts[j], q = r.pts[j + 1], th = Math.atan2(q[1] - p[1], q[0] - p[0]);
+  return [p[0] + Math.sin(th) * shift, p[1] - Math.cos(th) * shift];
+}
+function ahead(r, k, metres, car) {
+  const p = lanePointAt(r, k, metres, car.shift ? 2 * LANE : 0);
+  const dx = p[0] - car.x, dy = p[1] - car.y, c = Math.cos(car.h), s = Math.sin(car.h);
   return [dx * c + dy * s, -dx * s + dy * c];
+}
+// True when the lane runs straight from index k for `metres`: the only
+// place the car may move to the other lane.
+function straightFor(r, k, metres) {
+  let j = k;
+  while (j < r.pts.length - 2 && r.s[j] - r.s[k] < metres) j++;
+  if (r.s[j] - r.s[k] < metres) return false;
+  const a = Math.atan2(r.pts[k + 1][1] - r.pts[k][1], r.pts[k + 1][0] - r.pts[k][0]);
+  const b = Math.atan2(r.pts[j + 1][1] - r.pts[j][1], r.pts[j + 1][0] - r.pts[j][0]);
+  return Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b))) < 0.02;
 }
 
 // ---------------------------------------------------------------- the network
 //
-// 19 inputs: 11 lidar rays, the speed, where the lane is 4, 8, 14 and 20
-// metres ahead (to the side, in the car's frame), the angle to the lane,
-// how far the road ahead is clear, and the camera's "person in view". 16 hidden units. 2 outputs: steering,
-// and speed (above zero speeds up, below brakes).
+// 22 inputs: 11 lidar rays, the speed, where the lane it is aiming for is
+// 4, 8, 14 and 20 metres ahead (to the side, in the car's frame), the angle
+// to the lane, how far the road is clear in this lane and in the other one,
+// the vision model's two answers (a person in view, a car in view), and
+// whether it is in the other lane. 16 hidden units. 3 outputs: steering,
+// speed (above zero speeds up, below brakes), and the lane (above zero, the
+// other lane, to pass).
 
-export const INPUTS = 19, HIDDEN = 16, OUTPUTS = 2;
+export const INPUTS = 22, HIDDEN = 16, OUTPUTS = 3;
 export const WEIGHTS = HIDDEN * (INPUTS + 1) + OUTPUTS * (HIDDEN + 1);
-export const IN_LABELS = [...RAYS.map((a) => `lidar ${Math.round((a * 180) / Math.PI)}°`), "speed", "lane at 4 m", "lane at 8 m", "lane at 14 m", "lane at 20 m", "lane angle", "road clear", "person seen"];
-export const OUT_LABELS = ["steer", "speed"];
+export const IN_LABELS = [...RAYS.map((a) => `lidar ${Math.round((a * 180) / Math.PI)}°`), "speed", "lane at 4 m", "lane at 8 m", "lane at 14 m", "lane at 20 m", "lane angle", "lane clear", "other lane clear", "person seen", "car seen", "in other lane"];
+export const OUT_LABELS = ["steer", "speed", "pass"];
 export const PREVIEW = [4, 8, 14, 20];
 
 export function think(g, input, out, hid) {
@@ -244,9 +286,12 @@ export function think(g, input, out, hid) {
   return out;
 }
 
-export function sense(car, r, people, personSeen, input, scan) {
-  lidar(car, people, scan);
+const clear2 = [0, 0];
+export function sense(car, r, people, seen, input, scan, cars = []) {
+  lidar(car, people, scan, cars);
   const k = track(r, car);
+  car.canShift = straightFor(r, k, 18);
+  if (!car.canShift) car.shift = 0;
   let i = 0;
   for (const n of NET_RAYS) input[i++] = 1 - scan[n] / RANGE;
   input[i++] = car.v / MAX_V;
@@ -257,8 +302,12 @@ export function sense(car, r, people, personSeen, input, scan) {
   while (e > Math.PI) e -= 2 * Math.PI;
   while (e < -Math.PI) e += 2 * Math.PI;
   input[i++] = e;
-  input[i++] = 1 - clearAhead(car, r, k, scan) / RANGE;
-  input[i++] = personSeen ? 1 : 0;
+  clearAhead(car, r, k, scan, clear2);
+  input[i++] = 1 - clear2[0] / RANGE;
+  input[i++] = 1 - clear2[1] / RANGE;
+  input[i++] = seen.person ? 1 : 0;
+  input[i++] = seen.car ? 1 : 0;
+  input[i++] = car.shift ? 1 : 0;
   return k;
 }
 
@@ -266,11 +315,13 @@ export function sense(car, r, people, personSeen, input, scan) {
 
 export function makeCar(r) {
   const [x, y] = r.pts[0], [x2, y2] = r.pts[2];
-  return { x, y, h: Math.atan2(y2 - y, x2 - x), v: 6, steer: 0, idx: 0, crashed: null };
+  return { x, y, h: Math.atan2(y2 - y, x2 - x), v: 6, steer: 0, idx: 0, shift: 0, canShift: false, crashed: null };
 }
 
-/** One step of the car, given the network's two outputs. */
+/** One step of the car, given the network's outputs. */
 export function drive(car, out, dt = 1 / HZ) {
+  // The lane: a clear yes or no, so it does not flicker between the two.
+  if (car.canShift) { if (out[2] > 0.3) car.shift = 1; else if (out[2] < -0.3) car.shift = 0; }
   const target = out[0] * 0.55;
   car.steer += Math.max(-2 * dt, Math.min(2 * dt, target - car.steer));
   const a = out[1] > 0 ? out[1] * 3.5 : out[1] * 8;
@@ -280,8 +331,8 @@ export function drive(car, out, dt = 1 / HZ) {
   car.y += Math.sin(car.h) * car.v * dt;
 }
 
-/** What the car hit, if anything: "curb" or "person". */
-export function hit(car, people) {
+/** What the car hit, if anything: "curb", "person" or "car". */
+export function hit(car, people, cars = []) {
   const c = Math.cos(car.h), s = Math.sin(car.h);
   for (const [a, b] of [[1, 1], [1, -1], [-1, 1], [-1, -1], [1, 0]]) {
     const px = car.x + c * a * CAR.len / 2 - s * b * CAR.wid / 2, py = car.y + s * a * CAR.len / 2 + c * b * CAR.wid / 2;
@@ -291,6 +342,14 @@ export function hit(car, people) {
     const dx = p.x - car.x, dy = p.y - car.y;
     const along = dx * c + dy * s, side = -dx * s + dy * c;
     if (Math.abs(along) < CAR.len / 2 + PERSON_R && Math.abs(side) < CAR.wid / 2 + PERSON_R) return "person";
+  }
+  for (const o of cars) {
+    if (Math.abs(o.x - car.x) > 6 || Math.abs(o.y - car.y) > 6) continue;
+    const b = carBox(o);
+    for (const [a, w] of [[1, 1], [1, -1], [-1, 1], [-1, -1], [1, 0], [0, 1], [0, -1]]) {
+      const px = car.x + c * a * CAR.len / 2 - s * w * CAR.wid / 2, py = car.y + s * a * CAR.len / 2 + c * w * CAR.wid / 2;
+      if (px > b.x0 && px < b.x1 && py > b.y0 && py < b.y1) return "car";
+    }
   }
   return null;
 }
@@ -381,6 +440,70 @@ export function crossAhead(r, car, people, rand, near = 35, far = 55) {
   return c;
 }
 
+// ---------------------------------------------------------------- other cars
+//
+// Two kinds. A stopped car stands in the lane ahead, and stays: the way on
+// is to pass it in the other lane. An oncoming car drives the other lane
+// toward this one, and brakes only when this car is right in front of it.
+
+/** A car in the camera's view, close enough to matter. The vision model's second question. */
+export function carInView(car, cars, range = 30, half = 0.5) {
+  for (const o of cars) {
+    const dx = o.x - car.x, dy = o.y - car.y, d = Math.hypot(dx, dy);
+    if (d > range || d < 2) continue;
+    const a = Math.atan2(Math.sin(Math.atan2(dy, dx) - car.h), Math.cos(Math.atan2(dy, dx) - car.h));
+    if (Math.abs(a) < half) return true;
+  }
+  return false;
+}
+
+const headingAt = (r, j) => Math.atan2(r.pts[j + 1][1] - r.pts[j][1], r.pts[j + 1][0] - r.pts[j][0]);
+
+/** Stops a car in the lane ahead, between near and far metres, where the lane is straight around it. */
+export function parkAhead(r, car, cars, rand, near = 45, far = 70) {
+  const k = car.idx, want = r.s[k] + near + rand() * (far - near);
+  let j = k;
+  while (j < r.pts.length - 2 && r.s[j] < want) j++;
+  if (j < 14 || j >= r.pts.length - 2 || !straightFor(r, j - 14, 30)) return null;
+  const c = { x: r.pts[j][0], y: r.pts[j][1], h: headingAt(r, j), v: 0, mode: "stopped" };
+  cars.push(c);
+  return c;
+}
+
+/** Sends a car toward this one in the other lane, from the far end of the straight it is on. */
+export function oncomingAhead(r, car, cars, rand) {
+  const k = car.idx, h0 = headingAt(r, Math.min(k, r.pts.length - 2));
+  let j = k;
+  while (j < r.pts.length - 2 && Math.abs(Math.sin(headingAt(r, j) - h0)) < 0.02) j++;
+  const dist = r.s[j] - r.s[k];
+  if (dist < 40) return null;
+  const p = lanePointAt(r, j - 1, 0, 2 * LANE);
+  const c = { x: p[0], y: p[1], h: h0 + Math.PI, v: 8 + rand() * 3, mode: "oncoming", left: dist + 30 };
+  cars.push(c);
+  return c;
+}
+
+/** Moves the oncoming cars, and drops the cars this one has left behind. */
+export function moveCars(cars, dt, car) {
+  for (let n = cars.length - 1; n >= 0; n--) {
+    const o = cars[n];
+    if (o.mode === "oncoming") {
+      // Brakes when this car is in front of it, in its lane.
+      const dx = car.x - o.x, dy = car.y - o.y, c = Math.cos(o.h), sn = Math.sin(o.h);
+      const along = dx * c + dy * sn, side = -dx * sn + dy * c;
+      const target = along > 0 && along < 16 && Math.abs(side) < 2 ? 0 : o.cruise ?? (o.cruise = o.v);
+      o.v += Math.max(-8 * dt, Math.min(3 * dt, target - o.v));
+      o.x += c * o.v * dt;
+      o.y += sn * o.v * dt;
+      o.left -= o.v * dt;
+      if (o.left <= 0) cars.splice(n, 1);
+    } else {
+      const behind = (o.x - car.x) * Math.cos(car.h) + (o.y - car.y) * Math.sin(car.h);
+      if (behind < -40) cars.splice(n, 1);
+    }
+  }
+}
+
 // ---------------------------------------------------------------- deciders
 
 /** The goal, from the car's view at a crossing: blocks ahead, and blocks to the left. */
@@ -447,16 +570,37 @@ export const closer = (rel, o) => (o === "straight" ? rel.ahead > 0 : o === "lef
 // ---------------------------------------------------------------- one drive, for training
 
 /**
- * Drives one network for a while on a random route with people, and scores
- * it: metres along the lane, less for drifting off the lane centre, less for
- * going fast while a person is in view, less for standing still with the
- * road clear, and a large loss for hitting anything, which also ends the
- * drive.
+ * Drives one network for a while on a random route with people and cars,
+ * and scores it: metres along the lane, less for drifting off the lane it
+ * aims for, less for time in the other lane, less for going fast while a
+ * person is in view, less for standing still with nothing to wait for, and
+ * a large loss for hitting anything, which also ends the drive.
  */
 export const LOST = 3;          // metres off the lane centre that count as lost
-// The weights of the score. Training starts with a mild crash cost, so it
-// first learns to follow the lane, then goes on with the full one.
-export const WEIGHTS_SCORE = { lane: 4, fast: 10, idle: 20, crash: 400, crossers: true };
+// The weights of the score. Training starts with a mild crash cost and an
+// empty road, so it first learns to follow the lane, then goes on with
+// people and cars.
+export const WEIGHTS_SCORE = { lane: 4, fast: 10, idle: 20, other: 1, crash: 400, crossers: true, stopped: true, oncoming: true };
+
+/** The things on the road that come and go, on the same timing in training and on the page. */
+export function makeTraffic(rand, w = WEIGHTS_SCORE) {
+  return { w, nextCross: 2 + rand() * 4, nextStop: 4 + rand() * 8, nextOn: 3 + rand() * 6 };
+}
+export function spawnTraffic(tr, t, r, car, people, cars, rand) {
+  if (tr.w.crossers && t > tr.nextCross) tr.nextCross = crossAhead(r, car, people, rand) ? t + 6 + rand() * 8 : t + 0.5;
+  if (tr.w.stopped && t > tr.nextStop) tr.nextStop = parkAhead(r, car, cars, rand) ? t + 10 + rand() * 10 : t + 0.5;
+  if (tr.w.oncoming && t > tr.nextOn) tr.nextOn = oncomingAhead(r, car, cars, rand) ? t + 5 + rand() * 8 : t + 0.5;
+}
+
+// A stopped car in this lane, close in front: waiting behind it gets nowhere.
+function stuckBehind(car, cars) {
+  const c = Math.cos(car.h), s = Math.sin(car.h);
+  return cars.some((o) => {
+    if (o.mode !== "stopped") return false;
+    const dx = o.x - car.x, dy = o.y - car.y, along = dx * c + dy * s, side = -dx * s + dy * c;
+    return along > 0 && along < 14 && Math.abs(side) < 1.5;
+  });
+}
 
 export function episode(g, seed, seconds = 30, opts = {}) {
   const w = { ...WEIGHTS_SCORE, ...opts.weights };
@@ -467,31 +611,38 @@ export function episode(g, seed, seconds = 30, opts = {}) {
   const r = makeRoute(node, d);
   const car = makeCar(r);
   car.v = rand() * 10;
-  const people = [];
+  const people = [], cars = [];
   for (let k = 0; k < 24; k++) people.push(makeWalker(rand));
+  const tr = makeTraffic(rand, w);
   const input = new Float32Array(INPUTS), out = new Float32Array(OUTPUTS), rays = new Float32Array(SCAN.length);
-  let lane = 0, fast = 0, idle = 0, seen = false, nextCross = 2 + rand() * 4, steps = seconds * HZ, crash = null, t = 0;
+  const seen = { person: false, car: false };
+  let lane = 0, fast = 0, idle = 0, other = 0, steps = seconds * HZ, crash = null, t = 0;
   for (let n = 0; n < steps; n++) {
     t = n / HZ;
     if (r.s[r.s.length - 1] - r.s[car.idx] < 40) { const o = options(r.node, r.d); addTurn(r, o[Math.floor(rand() * o.length)]); }
-    // The camera's answer comes once a second, and is sometimes wrong.
-    if (n % HZ === 0) seen = personInView(car, people) ? rand() > 0.1 : rand() < 0.03;
-    if (w.crossers && t > nextCross) { if (crossAhead(r, car, people, rand)) nextCross = t + 6 + rand() * 8; else nextCross = t + 0.5; }
-    const k = sense(car, r, people, seen, input, rays);
+    // The vision model's answers come once a second, and are sometimes wrong.
+    if (n % HZ === 0) {
+      seen.person = personInView(car, people) ? rand() > 0.1 : rand() < 0.03;
+      seen.car = carInView(car, cars) ? rand() > 0.1 : rand() < 0.03;
+    }
+    spawnTraffic(tr, t, r, car, people, cars, rand);
+    const k = sense(car, r, people, seen, input, rays, cars);
     think(g, input, out);
     drive(car, out);
     movePeople(people, 1 / HZ, rand, car);
-    const p = r.pts[k], dist = Math.hypot(p[0] - car.x, p[1] - car.y);
+    moveCars(cars, 1 / HZ, car);
+    const p = lanePointAt(r, k, 0, car.shift ? 2 * LANE : 0), dist = Math.hypot(p[0] - car.x, p[1] - car.y);
     lane += dist / HZ;
-    if (seen && car.v > SLOW_V) fast += (car.v - SLOW_V) / HZ;
-    // Stopped with the road ahead clear: that is not caution, it is not driving.
-    if (car.v < 2 && input[17] < 0.5) idle += 1 / HZ;
-    crash = hit(car, people) || (dist > LOST ? "lost" : null);
+    other += car.shift / HZ;
+    if (seen.person && car.v > SLOW_V) fast += (car.v - SLOW_V) / HZ;
+    // Stopped with the lane clear, or stopped behind a car that will not move.
+    if (car.v < 2 && (input[17] < 0.5 || stuckBehind(car, cars))) idle += 1 / HZ;
+    crash = hit(car, people, cars) || (dist > LOST ? "lost" : null);
     if (crash) break;
   }
   const progress = r.s[car.idx];
-  const score = progress - w.lane * lane - w.fast * fast - w.idle * idle - (crash ? w.crash : 0);
-  return opts.detail ? { score, progress, lane, fast, idle, crash, time: t } : score;
+  const score = progress - w.lane * lane - w.fast * fast - w.idle * idle - w.other * other - (crash ? w.crash : 0);
+  return opts.detail ? { score, progress, lane, fast, idle, other, crash, time: t } : score;
 }
 
 // ------------------------------------------------- evolution strategies

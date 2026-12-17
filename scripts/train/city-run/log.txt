@@ -1,0 +1,5 @@
+2026-12-17T07:08 lane gen 10 | test score -99 metres 6 lane 1.08 other lane 0.0s fast 0.1 idle 0.1 crashes {"lost":40} | 366 ms a generation
+2026-12-17T07:08 lane gen 20 | test score -93 metres 20 lane 0.66 other lane 0.0s fast 0.8 idle 0.1 crashes {"curb":39,"lost":1} | 655 ms a generation
+2026-12-17T07:08 lane gen 30 | test score -67 metres 60 lane 0.79 other lane 0.0s fast 1.7 idle 0.1 crashes {"lost":21,"curb":19} | 989 ms a generation
+2026-12-17T07:08 lane gen 40 | test score -14 metres 156 lane 0.57 other lane 0.0s fast 5.5 idle 0.1 crashes {"curb":39} | 1790 ms a generation
+2026-12-17T07:09 lane gen 50 | test score 12 metres 178 lane 0.59 other lane 0.0s fast 4.6 idle 0.1 crashes {"curb":40} | 3279 ms a generation
