@@ -195,3 +195,4 @@ Going on from stage 3, generation 240.
 2026-12-17T09:56 careful gen 310 | test score -326 metres 556 lane 0.99 other lane 5.5s fast 30.6 idle 0.1 crashes {"car":2,"person":21} | 5431 ms a generation
 2026-12-17T09:57 careful gen 320 | test score -246 metres 612 lane 1.04 other lane 6.4s fast 34.6 idle 0.1 crashes {"person":18} | 6584 ms a generation
 2026-12-17T09:58 careful gen 330 | test score -282 metres 567 lane 1.02 other lane 4.5s fast 27.0 idle 0.1 crashes {"person":18,"car":5} | 4985 ms a generation
+2026-12-17T09:58 careful gen 340 | test score -327 metres 526 lane 1.01 other lane 5.3s fast 24.9 idle 0.1 crashes {"person":23,"car":2} | 5120 ms a generation
