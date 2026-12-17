@@ -1,0 +1,116 @@
+---
+layout: layouts/experiment.njk
+title: "Warehouse"
+lede: "An arm sorts boxes by colour, on your device. Its only eyes are a vision-language model."
+explain: "<div class=\"wk-col\"><p>The arm has a camera over the table and nothing else. Each time the arm is clear, the model gets the picture and one question: where are a red box, a blue box, a green box and a yellow box. It answers with a box drawn around each one it finds. The arm takes the first one to the bin of the colour the model said.</p><p>Everything else is plain code. A few lines of geometry turn a point on the table into the angles of the joints. The camera&rsquo;s own projection turns a point in the picture into a point on the table. The cup feels a box when it touches it. Nothing checks the colour: a box the model names wrong goes to the wrong bin.</p><h3>Its limits</h3><ul class=\"wk-tech\"><li><b>Speed</b><span>The model reads each picture on the processor. The time it took is under the camera.</span></li><li><b>One box at a time</b><span>When two boxes share a colour, it often names only one of them. The arm takes that one and asks again.</span></li><li><b>The table</b><span>When it cannot find a colour, it often names the whole table as that box. The page drops any box wider or taller than a third of the picture.</span></li></ul></div><div class=\"wk-col\"><h3>Built with</h3><ul class=\"wk-tech\"><li><b>Drawing</b><span><a href=\"https://threejs.org\">three.js</a>.</span></li><li><b>Vision and language</b><span><a href=\"https://huggingface.co/microsoft/Florence-2-base-ft\">Florence-2 base</a>, 275 MB, asked to find phrases in the picture.</span></li><li><b>In the browser</b><span><a href=\"https://huggingface.co/docs/transformers.js\">transformers.js</a>, on the processor.</span></li><li><b>The replay</b><span>The page starts on a run I recorded with the model on: its answers, and how long each took. The button under the camera runs it live.</span></li><li><b>The code</b><span><a href=\"https://github.com/labidiaymen/aymen.co/blob/master/scripts/experiments/warehouse.js\">The arm and the table</a> and <a href=\"https://github.com/labidiaymen/aymen.co/blob/master/scripts/experiments/warehouse-model.js\">the model</a>.</span></li></ul></div>"
+description: "A robot arm in 3D sorts boxes by colour, guided only by a vision-language model running in your browser."
+permalink: /experiments/warehouse/
+unlisted: true
+back: { url: "/experiments/", label: "Experiments" }
+---
+<div class="ct xp-bleed" data-wh>
+  <p class="ct-stat" data-stat aria-live="polite">Loading the warehouse…</p>
+</div>
+
+<div class="ct-panels">
+  <figure class="ct-cam">
+    <div class="ct-cam-box wh-cam">
+      <canvas data-cam aria-label="The camera over the table, with the boxes the model found"></canvas>
+      <button type="button" class="ct-btn ct-cam-on" data-live>Run the model live, 275 MB</button>
+    </div>
+    <figcaption data-cam-cap>The camera over the table. This is a replay of a run recorded with the model on. The box it picks is orange.</figcaption>
+  </figure>
+  <div class="wh-side">
+    <div class="ct-turn">
+      <p class="ct-turn-q">What the model is asked, with each picture</p>
+      <p class="wh-ask">Locate the phrases in the caption: a red box. a blue box. a green box. a yellow box.</p>
+      <p class="ct-turn-q">What it answered last</p>
+      <ul class="wh-found" data-found><li>Nothing yet.</li></ul>
+    </div>
+    <table class="ct-tally">
+      <caption>So far</caption>
+      <tbody data-tally></tbody>
+    </table>
+  </div>
+</div>
+
+<style>
+.ct { position: relative; height: clamp(360px, calc(100svh - 260px), 720px); overflow: hidden; background: #d9d6cf; border: 1px solid var(--hairline); -webkit-user-select: none; user-select: none; }
+.ct canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.ct-stat { position: absolute; top: .8rem; left: 1rem; max-width: calc(100% - 2rem); margin: 0; padding: .35rem .7rem; border-radius: 999px; font: 500 .78rem var(--mono); color: #e8e2d8; background: rgb(20 22 24 / .72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); pointer-events: none; }
+.ct.is-failed .ct-stat { position: static; padding: 2rem; font-size: .95rem; }
+.ct-btn { font: inherit; font-size: .82rem; color: #d6d0c5; border-radius: 999px; padding: .55rem 1rem; cursor: pointer; background: rgb(20 22 24 / .72); border: 1px solid rgb(255 255 255 / .12); }
+.ct-btn:hover { color: #fff; }
+.ct-btn:disabled { opacity: .6; cursor: default; }
+.ct-panels { display: grid; gap: 1rem; margin: 1rem 0 0; }
+@media (min-width: 900px) { .ct-panels { grid-template-columns: 1fr 1fr; } }
+.ct-panels figure { margin: 0; }
+.ct-panels figcaption { font-size: .8rem; color: var(--text-muted); margin: .5rem 0 0; }
+.ct-cam-box { position: relative; border-radius: 18px; overflow: hidden; background: #141618; border: 1px solid var(--hairline); aspect-ratio: 3 / 2; }
+.ct-cam-box canvas { display: block; width: 100%; height: 100%; }
+.ct-cam-on { position: absolute; left: 50%; bottom: 1rem; transform: translateX(-50%); white-space: nowrap; }
+.ct-turn { padding: 1rem 1.1rem; border-radius: 14px; border: 1px solid var(--hairline); background: var(--bg-elevated); }
+.ct-turn-q { font-size: .78rem; margin: 0 0 .4rem; color: var(--text-muted); }
+.wh-ask { font: .82rem/1.5 var(--mono); margin: 0 0 .9rem; }
+.wh-found { font: .82rem/1.6 var(--mono); margin: 0; padding: 0; list-style: none; }
+.wh-found b { font-weight: 600; }
+.ct-tally { width: 100%; border-collapse: collapse; margin: 1rem 0 0; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.ct-tally caption { text-align: left; font-weight: 600; margin: 0 0 .5rem; }
+.ct-tally th, .ct-tally td { padding: .4rem .5rem; border-bottom: 1px solid var(--hairline); text-align: right; }
+.ct-tally th { text-align: left; font-weight: 400; color: var(--text-muted); }
+@media (min-width: 900px) {
+  .xp:has(.ct) .xp-explain { max-width: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; align-items: start; }
+  .xp:has(.ct) .wk-col > h3:first-child { margin-top: 0; }
+}
+.xp-explain .wk-col h3 { margin-bottom: .8rem; }
+.xp-explain .wk-tech { padding: 0; list-style: none; }
+.xp-explain .wk-tech li { display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; margin: 0 0 .6rem; }
+.xp-explain .wk-tech b { font-weight: 600; }
+@media (max-width: 560px) { .xp-explain .wk-tech li { display: block; } .xp-explain .wk-tech b { display: block; } }
+</style>
+<script type="module">
+  import { start } from "/js/experiments/warehouse.js";
+  const root = document.querySelector("[data-wh]");
+  const stat = root.querySelector("[data-stat]");
+  const liveBtn = document.querySelector("[data-live]");
+  const cap = document.querySelector("[data-cam-cap]");
+  const foundList = document.querySelector("[data-found]");
+  const mb = (a, b) => b ? ` ${Math.round(a / 1e6)} of ${Math.round(b / 1e6)} MB` : "";
+  const ROWS = [["pictures", "Pictures read"], ["picks", "Boxes put in a bin"], ["right", "In the right bin"], ["wrong", "In the wrong bin"], ["empty", "Nothing where it pointed"], ["none", "Pictures with no box found"]];
+  function tally(t) {
+    const avg = t.answered ? (t.ms / 1000 / t.answered).toFixed(1) + " s" : "–";
+    document.querySelector("[data-tally]").innerHTML = ROWS.map(([k, label]) => `<tr><th scope="row">${label}</th><td>${t[k]}</td></tr>`).join("") + `<tr><th scope="row">Time per picture</th><td>${avg}</td></tr>`;
+  }
+  try {
+    if (new URLSearchParams(location.search).has("record")) window.loadModel = () => import("/js/experiments/warehouse-model.js");
+    const wh = await start(root, {
+      cam: document.querySelector("[data-cam]"),
+      onStat: (t) => { stat.textContent = t; },
+      onTally: tally,
+      onAnswer: ({ ms, found, replay }) => {
+        cap.textContent = `${replay ? "Replay. " : ""}The model read this picture in ${(ms / 1000).toFixed(1)} s and found ${found.length === 0 ? "no box" : found.length === 1 ? "1 box" : found.length + " boxes"}. The arm takes the orange one.`;
+        foundList.innerHTML = found.length ? found.map((f, i) => `<li>${i === 0 ? "<b>" : ""}${f.name} at ${f.x}, ${f.y}${i === 0 ? "</b>" : ""}</li>`).join("") : "<li>No box.</li>";
+      },
+    });
+    if (window.loadModel) window.wh = wh;
+    tally(wh.tally);
+    liveBtn.addEventListener("click", async () => {
+      liveBtn.disabled = true;
+      liveBtn.textContent = "Downloading…";
+      try {
+        const M = await import("/js/experiments/warehouse-model.js");
+        const model = await M.load((a, t) => { liveBtn.textContent = a >= t ? "Starting the model…" : `Downloading${mb(a, t)}`; });
+        wh.live(model);
+        liveBtn.hidden = true;
+        cap.textContent = "Live. The model reads the first picture now.";
+      } catch (e) {
+        console.error(e);
+        liveBtn.textContent = "The model did not load";
+      }
+    });
+  } catch (e) {
+    console.error(e);
+    root.classList.add("is-failed");
+    stat.textContent = "This piece needs WebGL, and this browser did not start it.";
+  }
+</script>
