@@ -49,3 +49,7 @@
 /experiments/murmuration /experiments/3d-art/murmuration/ 301
 /experiments/next-token-test/ /experiments/next-token/test/ 301
 /experiments/next-token-test /experiments/next-token/test/ 301
+
+# The walker is AI and 3D, so it moved out of 3d-art
+/experiments/3d-art/walker/ /experiments/walker/ 301
+/experiments/3d-art/walker /experiments/walker/ 301

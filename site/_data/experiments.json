@@ -1,6 +1,6 @@
 [
   {"title": "Coupe", "url": "/experiments/3d-art/coupe/", "image": "/images/3d-art/coupe.png", "tags": ["ai", "3d"], "text": "An original 1980s coupe. Take it apart, or take it drifting, with a small model or a learned driver at the wheel."},
-  {"title": "Walker", "url": "/experiments/3d-art/walker/", "image": "/images/3d-art/walker.png", "tags": ["ai", "3d"], "text": "A body on two legs, a physics engine and a small neural network. Nobody told it how to walk."},
+  {"title": "Walker", "url": "/experiments/walker/", "image": "/images/3d-art/walker.png", "tags": ["ai", "3d"], "text": "A body on two legs, a physics engine and a small neural network. Nobody told it how to walk."},
   {"title": "Models", "url": "/experiments/models/", "image": "/images/experiments/models.png", "tags": ["data"], "text": "Prices, features and benchmark scores for the main labs, side by side, with a page per model and its history. Refreshed every day."},
   {"title": "Maze", "url": "/experiments/maze/", "image": "/images/experiments/maze.png", "tags": ["ai"], "text": "A small language model, a random walker and a learner race out of the same maze, on your device."},
   {"title": "Next token", "url": "/experiments/next-token/", "image": "/images/next-token.png", "tags": ["ai"], "text": "A small language model writes on your device, one word at a time, with the words it nearly wrote under each one."},
