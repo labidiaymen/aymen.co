@@ -60,14 +60,14 @@ export async function start(host, { onStat, net } = {}) {
   scene.add(sun, sun.target);
 
   // The floor, with a line every metre and a number every five, so distance reads.
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(400, 40), new THREE.MeshStandardMaterial({ color: 0x3a3d41, roughness: 0.95 }));
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(400, 120), new THREE.MeshStandardMaterial({ color: 0x3a3d41, roughness: 0.95 }));
   floor.rotation.x = -Math.PI / 2;
   floor.position.x = 150;
   floor.receiveShadow = true;
   scene.add(floor);
   const lineM = new THREE.MeshBasicMaterial({ color: 0x5b6066 }), mainM = new THREE.MeshBasicMaterial({ color: 0x8a9096 });
   for (let m = -5; m <= 200; m++) {
-    const l = new THREE.Mesh(new THREE.PlaneGeometry(m % 5 === 0 ? 0.035 : 0.015, 6), m % 5 === 0 ? mainM : lineM);
+    const l = new THREE.Mesh(new THREE.PlaneGeometry(m % 5 === 0 ? 0.035 : 0.015, 80), m % 5 === 0 ? mainM : lineM);
     l.rotation.x = -Math.PI / 2;
     l.position.set(m, 0.002, 0);
     scene.add(l);
@@ -121,8 +121,8 @@ export async function start(host, { onStat, net } = {}) {
     W.TUNE.seconds = mode === "trained" ? 60 : trained.tune.seconds;
     netGenome = genomes[0];
     gen = W.makeGeneration(RAPIER, genomes);
-    camera.position.x -= controls.target.x;
-    controls.target.x = 0;
+    camera.position.x -= controls.target.x; camera.position.z -= controls.target.z;
+    controls.target.x = 0; controls.target.z = 0;
     meshes = genomes.map((_, i) => bodyMeshes(i === 0));
   }
 
@@ -142,7 +142,7 @@ export async function start(host, { onStat, net } = {}) {
     else onStat?.("Generation " + generation + " · " + d + " in " + t + " s · best " + best.toFixed(1) + " m");
   }
 
-  const q = new THREE.Quaternion(), look = new THREE.Vector3();
+  const q = new THREE.Quaternion();
   let last = performance.now(), acc = 0;
   function frame() {
     const now = performance.now();
@@ -159,11 +159,11 @@ export async function start(host, { onStat, net } = {}) {
         meshes[n][i].quaternion.copy(q.set(r.x, r.y, r.z, r.w));
       }));
       const p = gen.creatures[0].torso.translation();
-      look.set(p.x, 0.6, 0);
-      const shift = look.x - controls.target.x;
-      controls.target.x += shift * Math.min(1, dt * 3);
-      camera.position.x += shift * Math.min(1, dt * 3);
-      sun.position.x = controls.target.x + 3; sun.target.position.x = controls.target.x;
+      // The camera follows the walker forward and sideways, as it drifts.
+      const k = Math.min(1, dt * 3), sx = (p.x - controls.target.x) * k, sz = (p.z - controls.target.z) * k;
+      controls.target.x += sx; camera.position.x += sx;
+      controls.target.z += sz; camera.position.z += sz;
+      sun.position.set(controls.target.x + 3, 7, controls.target.z + 4); sun.target.position.set(controls.target.x, 0, controls.target.z);
       report();
       if (netView && frameN++ % 2 === 0) netView.draw(netGenome, gen.probe);
     }
