@@ -13,6 +13,11 @@
 //
 // The simulation is in city-core.js, shared with the training. The language
 // model and the vision model are in city-models.js, loaded only when asked.
+//
+// The page starts on a replay: a drive recorded with the vision model on,
+// so its boxes show without the download. The simulation is the same code
+// and the same random numbers, so only what the vision model found, and when,
+// is stored. "record" below makes the recording.
 
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
@@ -21,6 +26,7 @@ import * as C from "./city-core.js";
 import trained from "./city-trained.json";
 import { makePerson } from "./city-person.js";
 import { makeNetView } from "./net-view.js";
+import recorded from "./city-replay.json";
 
 const WALKERS = 26;
 const CAM_W = 480, CAM_H = 270;     // the windshield camera, in pixels
@@ -32,9 +38,14 @@ const MAX_MOVES = 30;               // a trip longer than this is given up
 
 export const NET = { INPUTS: C.INPUTS, HIDDEN: C.HIDDEN, OUTPUTS: C.OUTPUTS, IN_LABELS: C.IN_LABELS, OUT_LABELS: C.OUT_LABELS, verb: "drives" };
 
-export async function start(host, { onStat, onTally, onTurn, onVision, onLanguageError, net, cam } = {}) {
+export async function start(host, { onStat, onTally, onTurn, onVision, onLanguageError, onReplay, net, cam, replay = recorded } = {}) {
   const genome = Float32Array.from(trained.genome);
-  const rand = C.seededRandom((Date.now() % 100000) + 7);
+  if (!replay?.events?.length) replay = null;
+  // One sequence of random numbers builds the city and dresses the people.
+  // The drive has its own, so a replay can start it again from the top.
+  const citySeed = replay ? replay.city : (Date.now() % 100000) + 7;
+  let rand = C.seededRandom(citySeed);
+  const looks = C.seededRandom(citySeed + 1);
 
   // ------------------------------------------------------------ renderer
   const canvas = document.createElement("canvas");
@@ -214,14 +225,13 @@ export async function start(host, { onStat, onTally, onTurn, onVision, onLanguag
   // ------------------------------------------------------------ people
   const people = [];
   function addPerson(p) {
-    p.mesh = makePerson(rand);
+    p.mesh = makePerson(looks);
     // Too small to see their shadows from above, and each one is a draw call.
     p.mesh.traverse((o) => { o.castShadow = false; });
     scene.add(p.mesh);
     people.push(p);
     return p;
   }
-  for (let k = 0; k < WALKERS; k++) addPerson(C.makeWalker(rand));
 
   // ------------------------------------------------------------ the windshield camera
   const eye = new THREE.PerspectiveCamera(CAM_FOV, CAM_W / CAM_H, 0.3, 300);
@@ -262,7 +272,10 @@ export async function start(host, { onStat, onTally, onTurn, onVision, onLanguag
     boxes: [], boxesAt: 0, seen: false, detecting: false, lastDetectMs: 0,
     pending: null, waiting: false,
     crashes: 0, message: "", messageUntil: 0,
-    tally: { shortest: tallyRow(), coin: tallyRow(), model: tallyRow() },
+    tally: null,
+    step: 0,            // steps since the drive started
+    replay: null,       // { events, checks, steps, i }, while a recording plays
+    manual: false,      // true while recording: the steps are taken by record(), not by the frames
   };
   function tallyRow() { return { trips: 0, moves: 0, best: 0, turns: 0, closer: 0, chance: 0, gaveUp: 0 }; }
 
@@ -295,15 +308,33 @@ export async function start(host, { onStat, onTally, onTurn, onVision, onLanguag
     S.waiting = false;
     nextCross = 6 + rand() * 6;
   }
-  place();
-  goal = newGoal(route.node);
-  shownGoal = goal;
-  startTrip();
+  // A new drive from the top, with its own random numbers.
+  function reset(seed) {
+    rand = C.seededRandom(seed);
+    for (const p of people) scene.remove(p.mesh);
+    people.length = 0;
+    for (let k = 0; k < WALKERS; k++) addPerson(C.makeWalker(rand));
+    place();
+    goal = newGoal(route.node);
+    shownGoal = goal;
+    S.tally = { shortest: tallyRow(), coin: tallyRow(), model: tallyRow() };
+    startTrip();
+    Object.assign(S, { step: 0, crashes: 0, boxes: [], boxesAt: 0, seen: false });
+    onTally?.(S.tally);
+  }
+  function play() {
+    S.replay = { ...replay, i: 0 };
+    S.decider = "shortest";
+    reset(replay.seed);
+  }
+  if (replay) play();
+  else reset(Math.floor(rand() * 1e9));
   camera.position.set(car.x - 28, 80, car.y + 38);
   controls.target.set(car.x, 0, car.y);
 
   // ------------------------------------------------------------ deciding a way
-  async function decide() {
+  // The pick, or for the language model a promise of it.
+  function decide() {
     const { node, d } = C.pendingCrossing(route);
     // Arrived: the crossing ahead is the goal. Close the trip and set a new one from here.
     if (node[0] === goal[0] && node[1] === goal[1]) {
@@ -318,17 +349,12 @@ export async function start(host, { onStat, onTally, onTurn, onVision, onLanguag
     const opts = C.options(node, d);
     const rel = C.relative(node, d, goal);
     const who = trip.decider;
-    let pick, chances = null;
-    if (who === "shortest") pick = C.shortestTurn(node, d, goal);
-    else if (who === "coin" || !S.language) pick = opts[Math.floor(rand() * opts.length)];
-    else {
+    if (who === "model" && S.language) {
       const prompt = C.describeTurn(rel, opts);
-      try {
-        const r = await S.language.choose(prompt, opts);
-        pick = r.pick;
-        chances = r.chances;
+      return S.language.choose(prompt, opts).then(({ pick, chances }) => {
         onTurn?.({ prompt, opts, chances, pick, closer: C.closer(rel, pick) });
-      } catch (e) {
+        return count(who, rel, opts, pick);
+      }, (e) => {
         // The model failed: the shortest route takes over, and this trip is not counted.
         console.error(e);
         S.language = null;
@@ -336,8 +362,12 @@ export async function start(host, { onStat, onTally, onTurn, onVision, onLanguag
         trip.crashed = true;
         onLanguageError?.(e);
         return C.shortestTurn(node, d, goal);
-      }
+      });
     }
+    const pick = who === "shortest" ? C.shortestTurn(node, d, goal) : opts[Math.floor(rand() * opts.length)];
+    return count(who, rel, opts, pick);
+  }
+  function count(who, rel, opts, pick) {
     const row = S.tally[who];
     row.turns++;
     if (C.closer(rel, pick)) row.closer++;
@@ -355,13 +385,15 @@ export async function start(host, { onStat, onTally, onTurn, onVision, onLanguag
 
   // ------------------------------------------------------------ one step of the world
   function step(dt) {
+    if (S.replay) playback();
     const left = route.s[route.s.length - 1] - route.s[car.idx];
     if (!S.pending && left < ASK_AT) {
+      const r = route, p = decide();
       // A crash can replace the route while the model thinks: the answer is then dropped.
-      const r = route;
-      S.pending = decide()
+      if (p instanceof Promise) S.pending = p
         .catch((e) => { console.error(e); const o = C.options(route.node, route.d); return o[Math.floor(rand() * o.length)]; })
         .then((pick) => { if (r !== route) return; C.addTurn(route, pick); S.pending = null; S.waiting = false; });
+      else C.addTurn(route, p);
     }
     S.waiting = !!S.pending && left < HOLD_AT;
 
@@ -396,36 +428,70 @@ export async function start(host, { onStat, onTally, onTurn, onVision, onLanguag
       const [gx, gy] = C.nodePos(shownGoal);
       if (Math.hypot(gx - car.x, gy - car.y) < 9 || !routeHas(shownGoal)) shownGoal = goal;
     }
+    S.step++;
   }
   const routeHas = (n) => route.nodes.some((m) => m[0] === n[0] && m[1] === n[1]);
   function say(t) { S.message = t; S.messageUntil = performance.now() + 2500; }
 
+  // ------------------------------------------------------------ the replay
+  // At the start of each step: what the vision model answered by then, and
+  // when it took the next picture. Once a second the car is put back where
+  // it was, in case this browser rounds a number differently and the drive
+  // drifts from the recording.
+  function playback() {
+    const R = S.replay;
+    if (S.step >= R.steps) { reset(R.seed); R.i = 0; onReplay?.(); }
+    const c = R.checks[S.step / 30];
+    if (c && S.step % 30 === 0) {
+      const [, x, y, h, v] = c;
+      if (Math.abs(car.x - x) + Math.abs(car.y - y) + Math.abs(car.h - h) + Math.abs(car.v - v) > 1e-3) { Object.assign(car, { x, y, h, v }); R.snaps = (R.snaps || 0) + 1; }
+    }
+    let e = R.events[R.i];
+    while (e && e.s === S.step) {
+      read.getContext("2d").drawImage(reading, 0, 0);
+      seeBoxes(unpack(e.b), e.ms);
+      e = R.events[++R.i];
+    }
+    if (e && e.g === S.step) shoot();
+  }
+
+  const unpack = (list) => list.map(([label, score, xmin, ymin, xmax, ymax]) => ({ label, score, box: { xmin, ymin, xmax, ymax } }));
+
   // ------------------------------------------------------------ vision
-  async function detectLoop() {
-    if (!S.vision || S.detecting) return;
-    S.detecting = true;
-    const t0 = performance.now();
-    // The windshield is drawn only when the model is free to read it.
+  function shoot() {
+    sync();
     grabCamera();
     // Keep the picture being read, so its boxes are drawn on it and not on a later one.
     reading.getContext("2d").drawImage(shot, 0, 0);
-    try {
-      const boxes = await S.vision.detect(reading);
-      read.getContext("2d").drawImage(reading, 0, 0);
-      S.boxes = boxes;
-      S.boxesAt = performance.now();
-      S.seen = boxes.some((b) => b.label === "person" && (b.box.ymax - b.box.ymin) / CAM_H >= SEEN_HEIGHT);
-    } catch (e) { console.error(e); }
-    S.lastDetectMs = performance.now() - t0;
-    S.detecting = false;
+  }
+  function seeBoxes(boxes, ms) {
+    S.boxes = boxes;
+    S.boxesAt = performance.now();
+    S.seen = boxes.some((b) => b.label === "person" && (b.box.ymax - b.box.ymin) / CAM_H >= SEEN_HEIGHT);
+    S.lastDetectMs = ms;
     drawCamera();
-    onVision?.({ ms: S.lastDetectMs, people: S.boxes.filter((b) => b.label === "person").length, seen: S.seen });
+    onVision?.({ ms, people: boxes.filter((b) => b.label === "person").length, seen: S.seen, replay: !!S.replay });
+  }
+
+  async function detectLoop() {
+    if (!S.vision || S.detecting || S.replay || S.manual) return;
+    S.detecting = true;
+    const t0 = performance.now();
+    // The windshield is drawn only when the model is free to read it.
+    shoot();
+    let boxes = S.boxes;
+    try { boxes = await S.vision.detect(reading); } catch (e) { console.error(e); }
+    S.detecting = false;
+    // Switched back to the replay while it read: the answer is dropped.
+    if (S.replay) return;
+    read.getContext("2d").drawImage(reading, 0, 0);
+    seeBoxes(boxes, performance.now() - t0);
   }
 
   function drawCamera() {
     if (!camCtx) return;
     // The last picture the vision model read, with what it found.
-    if (!S.vision || !S.boxesAt) return;
+    if (!S.boxesAt) return;
     camCtx.drawImage(read, 0, 0);
     camCtx.lineWidth = 2;
     camCtx.font = "600 12px ui-monospace, monospace";
@@ -492,6 +558,7 @@ export async function start(host, { onStat, onTally, onTurn, onVision, onLanguag
     acc += dt * (S.fast ? 4 : 1);
     const before = [car.x, car.y];
     let n = 0;
+    if (S.manual) acc = 0;
     while (acc >= 1 / C.HZ && n < 16) { step(1 / C.HZ); acc -= 1 / C.HZ; n++; }
     sync();
     // The view follows the car, and keeps the angle the visitor chose.
@@ -515,15 +582,62 @@ export async function start(host, { onStat, onTally, onTurn, onVision, onLanguag
     if (performance.now() < S.messageUntil) return S.message;
     const kmh = Math.round(car.v * 3.6);
     const parts = [`${kmh} km/h`];
+    if (S.replay) parts.unshift("Replay");
     if (S.waiting) parts.push("waiting for the language model");
-    else if (S.vision) parts.push(S.seen ? "person in view: slowing" : "no person in view");
+    else if (S.vision || S.replay) parts.push(S.seen ? "person in view: slowing" : "no person in view");
     else parts.push("camera off");
     parts.push(`${S.crashes} ${S.crashes === 1 ? "crash" : "crashes"}`);
     return parts.join(" · ");
   }
 
+  // Leave the replay and drive on from here, live.
+  function live() {
+    if (!S.replay) return;
+    S.replay = null;
+    Object.assign(S, { boxes: [], boxesAt: 0, seen: false });
+    camCtx?.clearRect(0, 0, CAM_W, CAM_H);
+  }
+
   return {
-    setDecider(name) { S.decider = name; },
+    live,
+    replay() { if (replay) { play(); onVision?.(null); } },
+    get replaying() { return !!S.replay; },
+    get state() { return { step: S.step, x: car.x, y: car.y, h: car.h, v: car.v, crashes: S.crashes, seen: S.seen, snaps: S.replay?.snaps || 0, pictures: S.replay?.i }; },
+    // Drives for this many seconds with the vision model on and returns what
+    // it found, and when, in steps of the simulation. The drive pauses while
+    // the model reads, and its answer lands as many steps later as the
+    // reading took, so the recording keeps the real delay of this processor.
+    async record(seconds, seed) {
+      S.replay = null;
+      S.manual = true;
+      S.decider = "shortest";
+      reset(seed);
+      const events = [], checks = [], total = Math.round(seconds * C.HZ);
+      const r4 = (x) => Math.round(x * 1e4) / 1e4;
+      let job = null;
+      while (S.step < total) {
+        if (S.step % 30 === 0) checks.push([S.step, car.x, car.y, car.h, car.v].map(r4));
+        if (job && S.step >= job.s) {
+          // Rounded as stored, so the replay sees exactly the same boxes.
+          const e = { g: job.g, s: job.s, ms: Math.round(job.ms), b: job.boxes.map((b) => [b.label, Math.round(b.score * 100) / 100, ...["xmin", "ymin", "xmax", "ymax"].map((k) => Math.round(b.box[k]))]) };
+          events.push(e);
+          read.getContext("2d").drawImage(reading, 0, 0);
+          seeBoxes(unpack(e.b), e.ms);
+          job = null;
+        }
+        if (!job) {
+          shoot();
+          const t0 = performance.now();
+          const boxes = (await S.vision.detect(reading)).filter((b) => ["person", "car", "truck", "bus"].includes(b.label));
+          const ms = performance.now() - t0;
+          job = { g: S.step, s: S.step + Math.max(1, Math.round(ms / 1000 * C.HZ)), ms, boxes };
+        }
+        step(1 / C.HZ);
+      }
+      S.manual = false;
+      return { city: citySeed, seed, steps: total, crashes: S.crashes, events, checks };
+    },
+    setDecider(name) { live(); S.decider = name; },
     setFast(on) { S.fast = on; },
     setVision(v) { S.vision = v; S.boxes = []; S.boxesAt = 0; S.seen = false; },
     setLanguage(l) { S.language = l; },
