@@ -114,7 +114,11 @@ export async function start(host, { onStat } = {}) {
       ({ genomes, eps } = W.esPropose(es, rand, PAIRS));
       generation++;
     }
+    // The trained walker gets a minute. Training, and so watching it learn, uses 12 s.
+    W.TUNE.seconds = mode === "trained" ? 60 : trained.tune.seconds;
     gen = W.makeGeneration(RAPIER, genomes);
+    camera.position.x -= controls.target.x;
+    controls.target.x = 0;
     meshes = genomes.map((_, i) => bodyMeshes(i === 0));
   }
 
@@ -136,7 +140,8 @@ export async function start(host, { onStat } = {}) {
 
   const q = new THREE.Quaternion(), look = new THREE.Vector3();
   let last = performance.now(), acc = 0;
-  function frame(now) {
+  function frame() {
+    const now = performance.now();
     const dt = Math.min(0.1, (now - last) / 1000); last = now;
     if (gen) {
       if (fast) { for (let i = 0; i < FAST_STEPS && !gen.done; i++) gen.step(); }
