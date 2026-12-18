@@ -5,6 +5,7 @@ date: 2026-12-18
 categories: ["ai"]
 description: "Producing the thing is now the cheap half, and the checking is the job."
 permalink: "/ai/agent-native-delivery/"
+unlisted: true
 ---
 The first ticket that our agent platform turned into a merge request looked good. The pipeline was green, and the agent had fixed some broken tests by itself.
 
