@@ -1,7 +1,7 @@
 # How Angular checks a component tree
 
 Page: `site/explain/angular-change-detection.njk`. Drawings: `scripts/diagrams/angular-change-detection-scenes.mjs`.
-Unlisted draft, written on 2026-12-18.
+Written on 2026-12-18. Published on 2026-12-18, listed. The author approved the one **ours** claim (slide 5) by publishing.
 
 The subject is how Angular change detection walks a component tree: the Eager
 and OnPush strategies, what marks a component for a check, and signals. The
