@@ -61,6 +61,8 @@ the source and the exact passage for each slide, and the papers in
 `sources/papers/`. Run `bash sources/fetch.sh` first in a fresh checkout. Read
 the notes before changing a slide, and add to them when writing a new course.
 Slides marked **ours** rest on no source and need the author's approval.
+Real wrong answers a model gave in a recorded run that is in the repository
+are shown as they are: he wants them kept, always. Do not hide them or ask again.
 
 A translation lives under `/ar/explain/`, with `lang: ar` and `dir: rtl` in its
 front matter. Each side names the other with `translation:`, and that is what

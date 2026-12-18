@@ -23,3 +23,15 @@ get sentence-bert             https://arxiv.org/pdf/1908.10084
 get react                     https://arxiv.org/pdf/2210.03629
 get swe-agent                 https://arxiv.org/pdf/2405.15793
 get graphrag                  https://arxiv.org/pdf/2404.16130v2
+get evolution-strategies      https://arxiv.org/pdf/1703.03864
+get adam                      https://arxiv.org/pdf/1412.6980
+get nucleus-sampling          https://arxiv.org/pdf/1904.09751
+# CC BY 4.0, but 56 MB: fetched here, not committed.
+get florence-2                https://arxiv.org/pdf/2311.06242v1
+get artificial-life-of-plants https://web.cs.swarthmore.edu/~adanner/cs40/docs/l-sys.sig95.pdf
+# Rapier user guide pages, for physics-engine.md, not committed.
+for p in integration_parameters simulation_structures getting_started_js rigid_bodies colliders joints common_mistakes determinism; do f="rapier-$p.html"; [ -s "$f" ] || curl -sSL -o "$f" "https://rapier.rs/docs/user_guides/javascript/$p"; echo "ok  $f"; done
+# Web pages, cited by angular-change-detection.md and read online, not downloaded:
+#   https://angular.dev/best-practices/runtime-performance  https://angular.dev/best-practices/skipping-subtrees
+#   https://angular.dev/best-practices/zone-pollution  https://angular.dev/guide/zoneless  https://angular.dev/guide/signals
+#   https://angular.dev/api/core/ChangeDetectionStrategy  https://angular.dev/api/core/ChangeDetectorRef

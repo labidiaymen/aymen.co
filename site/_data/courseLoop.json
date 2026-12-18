@@ -13,5 +13,6 @@
   "/explain/inference/",
   "/explain/quantization/",
   "/explain/compilers/",
-  "/explain/lumen/"
+  "/explain/lumen/",
+  "/explain/angular-change-detection/"
 ]
