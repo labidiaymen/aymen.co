@@ -14,7 +14,7 @@
 // it shows is what that code does with those answers.
 
 import recorded from "./web-os-replay.json";
-import { freshDesktop, handle, isoDay, addDays, dayName, systemPrompt } from "./web-os-tools.js";
+import { freshDesktop, handle, isoDay, dayName, systemPrompt } from "./web-os-tools.js";
 
 const APPS = { files: "Files", notes: "Notes", calendar: "Calendar" };
 // How long the replay waits for each answer, at most. The time it really took is shown.
@@ -43,82 +43,215 @@ export function start(root, { onStatus } = {}) {
   // -------------------------------------------------------------------------
   // Drawing the desktop
   // -------------------------------------------------------------------------
+  //
+  // The tools' state says which apps are open and in what order: the last
+  // one is in front. The page adds what only the screen needs: where each
+  // window sits, and which ones are minimised.
 
-  function draw() {
-    desk.querySelectorAll("[data-app]").forEach((b) => b.setAttribute("aria-pressed", String(s.open.includes(b.dataset.app))));
-    const area = desk.querySelector("[data-windows]");
-    area.textContent = "";
-    if (!s.open.length) { area.appendChild(el("p", "wo-empty", "No app is open.")); return; }
-    const top = s.open[s.open.length - 1];
-    for (const app of s.open) {
-      const w = el("section", "wo-win" + (app === top ? " is-top" : ""));
-      w.setAttribute("aria-label", APPS[app]);
-      const bar = el("header", "wo-bar");
-      bar.append(el("span", "wo-glyph wo-g-" + app), el("b", null, APPS[app]));
-      const close = el("button", "wo-close", "Close");
-      close.type = "button";
-      close.setAttribute("aria-label", "Close " + APPS[app]);
-      close.addEventListener("click", () => { s.open = s.open.filter((a) => a !== app); draw(); });
-      bar.appendChild(close);
-      w.append(bar, body(app));
-      area.appendChild(w);
-    }
+  const screen = desk.querySelector("[data-screen]");
+  const layer = desk.querySelector("[data-windows]");
+  const focusName = desk.querySelector("[data-focus]");
+  const wins = new Map();
+  const minimised = new Set();
+  let place = {};
+  let noteSel = null;
+  let lastDrawnOpen = [];
+
+  const phone = matchMedia("(max-width: 760px)");
+  const narrow = () => phone.matches;
+  // The dock takes the bottom of the screen.
+  const RESERVE = 76;
+  // Where each window opens, as parts of the screen, so a wide and a narrow screen both work.
+  // A cascade down and to the left: whichever window is in front, the
+  // left end of every title bar, with the app's name, stays in view.
+  const HOME = { files: [0.48, 0.03, 0.47, 0.6], notes: [0.31, 0.13, 0.47, 0.6], calendar: [0.135, 0.23, 0.53, 0.76] };
+  function homeOf(app) {
+    const W = screen.clientWidth, H = screen.clientHeight - RESERVE;
+    const [x, y, w, h] = HOME[app];
+    const ww = Math.min(Math.max(w * W, 300), W - 16), hh = Math.min(Math.max(h * H, 260), H - 16);
+    return clamp({ x: x * W, y: y * H, w: ww, h: hh });
   }
+  function clamp(p) {
+    const W = screen.clientWidth, H = screen.clientHeight - RESERVE;
+    p.w = Math.min(p.w, W - 8); p.h = Math.min(p.h, H - 8);
+    p.x = Math.max(4, Math.min(p.x, W - p.w - 4));
+    p.y = Math.max(4, Math.min(p.y, H - p.h - 4));
+    return p;
+  }
+  function position(app, w) {
+    if (narrow()) { w.style.cssText = ""; return; }
+    const p = (place[app] ||= homeOf(app));
+    w.style.left = p.x + "px"; w.style.top = p.y + "px"; w.style.width = p.w + "px"; w.style.height = p.h + "px";
+  }
+  addEventListener("resize", () => { for (const k in place) clamp(place[k]); for (const [app, w] of wins) position(app, w); });
 
-  function body(app) {
-    const b = el("div", "wo-body");
-    if (app === "files") {
-      const ul = el("ul", "wo-files");
-      for (const f of s.files) {
-        const li = el("li", f.name === s.viewing ? "is-open" : "");
-        const btn = el("button", null, f.name);
-        btn.type = "button";
-        btn.addEventListener("click", () => { s.viewing = s.viewing === f.name ? null : f.name; draw(); });
-        li.appendChild(btn);
-        ul.appendChild(li);
-      }
-      b.appendChild(ul);
-      const f = s.files.find((x) => x.name === s.viewing);
-      if (f) b.appendChild(el("pre", "wo-file", f.text));
-    } else if (app === "notes") {
-      const ul = el("ul", "wo-notes");
-      for (const n of [...s.notes].reverse()) {
-        const li = el("li", n.fresh ? "is-new" : "");
-        li.append(el("b", null, n.title), el("span", null, n.text));
-        ul.appendChild(li);
-      }
-      b.appendChild(ul);
-    } else {
-      const ol = el("ol", "wo-days");
-      for (let i = 0; i < 7; i++) {
-        const day = addDays(s.today, i);
-        const li = el("li", i === 0 ? "is-today" : "");
-        const head = el("span", "wo-day");
-        head.append(el("b", null, i === 0 ? "Today" : i === 1 ? "Tomorrow" : dayName(day)), el("i", null, day.slice(5).replace("-", "/")));
-        li.appendChild(head);
-        const evs = s.events.filter((e) => e.date === day).sort((a, b) => (a.time || "").localeCompare(b.time || ""));
-        const box = el("span", "wo-evs");
-        for (const e of evs) box.appendChild(el("span", "wo-ev" + (e.fresh ? " is-new" : ""), (e.time ? e.time + " " : "") + e.title));
-        li.appendChild(box);
-        ol.appendChild(li);
-      }
-      const later = s.events.filter((e) => e.date < s.today || e.date > addDays(s.today, 6));
-      b.appendChild(ol);
-      if (later.length) {
-        const p = el("ul", "wo-later");
-        for (const e of later) p.appendChild(el("li", e.fresh ? "is-new" : "", `${e.date}${e.time ? " " + e.time : ""} ${e.title}`));
-        b.append(el("p", "wo-sub", "Other days"), p);
-      }
-    }
+  function focus(app) {
+    minimised.delete(app);
+    s.open = s.open.filter((a) => a !== app);
+    s.open.push(app);
+    draw();
+  }
+  function close(app) { s.open = s.open.filter((a) => a !== app); minimised.delete(app); draw(); }
+  function minimise(app) { minimised.add(app); draw(); }
+
+  function control(kind, label, onClick) {
+    const b = el("button", "wo-ctl wo-ctl-" + kind);
+    b.type = "button";
+    b.setAttribute("aria-label", label);
+    b.innerHTML = kind === "min" ? '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7"/></svg>' : '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6"/></svg>';
+    b.addEventListener("click", (e) => { e.stopPropagation(); onClick(); });
     return b;
   }
 
-  desk.querySelectorAll("[data-app]").forEach((b) => b.addEventListener("click", () => {
-    const app = b.dataset.app;
-    if (s.open.includes(app) && s.open[s.open.length - 1] === app) s.open = s.open.filter((a) => a !== app);
-    else { s.open = s.open.filter((a) => a !== app); s.open.push(app); }
-    draw();
+  function makeWindow(app) {
+    const w = el("section", "wo-win");
+    w.dataset.win = app;
+    w.setAttribute("aria-label", APPS[app] + " window");
+    const bar = el("header", "wo-title");
+    const name = el("span", "wo-title-name");
+    name.append(icon(app), el("b", null, APPS[app]));
+    const ctl = el("span", "wo-ctls");
+    ctl.append(control("min", "Minimise " + APPS[app], () => minimise(app)), control("close", "Close " + APPS[app], () => close(app)));
+    bar.append(name, ctl);
+    const body = el("div", "wo-wbody");
+    w.append(bar, body);
+    w.addEventListener("pointerdown", () => { if (s.open[s.open.length - 1] !== app) focus(app); });
+    // Dragging by the title bar, with the mouse or a finger, kept inside the screen.
+    bar.addEventListener("pointerdown", (e) => {
+      if (narrow() || e.target.closest("button")) return;
+      const p = place[app], sx = e.clientX, sy = e.clientY, ox = p.x, oy = p.y;
+      bar.setPointerCapture(e.pointerId);
+      w.classList.add("is-dragging");
+      const move = (m) => { p.x = ox + m.clientX - sx; p.y = oy + m.clientY - sy; clamp(p); w.style.left = p.x + "px"; w.style.top = p.y + "px"; };
+      const up = () => { w.classList.remove("is-dragging"); bar.removeEventListener("pointermove", move); bar.removeEventListener("pointerup", up); bar.removeEventListener("pointercancel", up); };
+      bar.addEventListener("pointermove", move); bar.addEventListener("pointerup", up); bar.addEventListener("pointercancel", up);
+    });
+    return w;
+  }
+
+  function draw() {
+    const shown = s.open.filter((a) => !minimised.has(a));
+    const top = shown[shown.length - 1] ?? null;
+    for (const [app, w] of wins) if (!s.open.includes(app)) { w.remove(); wins.delete(app); }
+    s.open.forEach((app, i) => {
+      let w = wins.get(app);
+      if (!w) {
+        w = makeWindow(app);
+        wins.set(app, w);
+        layer.appendChild(w);
+        if (!reduce) { w.classList.add("is-opening"); w.addEventListener("animationend", () => w.classList.remove("is-opening"), { once: true }); }
+      } else if (app === top && lastDrawnOpen[lastDrawnOpen.length - 1] !== app && !reduce) {
+        w.classList.remove("is-raised"); void w.offsetWidth; w.classList.add("is-raised");
+      }
+      position(app, w);
+      w.style.zIndex = String(10 + i);
+      w.hidden = minimised.has(app);
+      w.classList.toggle("is-top", app === top);
+      const body = w.querySelector(".wo-wbody");
+      body.replaceChildren(...content(app));
+    });
+    lastDrawnOpen = shown;
+    focusName.textContent = top ? APPS[top] : "Desktop";
+    desk.querySelectorAll("[data-dock]").forEach((b) => {
+      const app = b.dataset.dock;
+      b.classList.toggle("is-open", s.open.includes(app));
+      b.classList.toggle("is-top", app === top);
+      b.setAttribute("aria-label", APPS[app] + (s.open.includes(app) ? (minimised.has(app) ? ", minimised" : ", open") : ""));
+    });
+  }
+
+  // Original line icons, drawn here so they need no image files.
+  const ICONS = {
+    files: '<path d="M4 7.5a1.5 1.5 0 0 1 1.5-1.5h4.2l1.8 2h7a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><path d="M4 11h16"/>',
+    notes: '<rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/>',
+    calendar: '<rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><circle cx="12" cy="14.5" r="1.3"/>',
+    doc: '<path d="M7 3.5h6.5L18 8v12.5H7z"/><path d="M13.5 3.5V8H18M9.5 12h6M9.5 15h6M9.5 18h4"/>',
+  };
+  function icon(kind, cls = "wo-ico") {
+    const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    s.setAttribute("viewBox", "0 0 24 24");
+    s.setAttribute("class", cls + " wo-ico-" + kind);
+    s.setAttribute("aria-hidden", "true");
+    s.innerHTML = ICONS[kind];
+    return s;
+  }
+
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  function content(app) {
+    if (app === "files") {
+      const grid = el("ul", "wo-fgrid");
+      for (const f of s.files) {
+        const li = el("li");
+        const b = el("button", f.name === s.viewing ? "is-sel" : "");
+        b.type = "button";
+        b.append(icon("doc", "wo-fico"), el("span", null, f.name));
+        b.addEventListener("click", () => { s.viewing = s.viewing === f.name ? null : f.name; draw(); });
+        li.appendChild(b);
+        grid.appendChild(li);
+      }
+      const f = s.files.find((x) => x.name === s.viewing);
+      return f ? [grid, el("pre", "wo-fview", f.text)] : [grid];
+    }
+    if (app === "notes") {
+      const fresh = s.notes.find((n) => n.fresh);
+      if (fresh) noteSel = fresh;
+      if (!s.notes.includes(noteSel)) noteSel = s.notes[s.notes.length - 1];
+      const list = el("ul", "wo-nlist");
+      for (const n of [...s.notes].reverse()) {
+        const b = el("button", (n === noteSel ? "is-sel" : "") + (n.fresh ? " is-new" : ""));
+        b.type = "button";
+        b.append(el("b", null, n.title), el("span", null, n.text.split("\n")[0]));
+        b.addEventListener("click", () => { noteSel = n; draw(); });
+        const li = el("li"); li.appendChild(b); list.appendChild(li);
+      }
+      const page = el("article", "wo-npage");
+      if (noteSel) page.append(el("h4", null, noteSel.title), el("p", null, noteSel.text));
+      const wrap = el("div", "wo-notes");
+      wrap.append(list, page);
+      return [wrap];
+    }
+    // The calendar shows the month of the event just added, else this month.
+    const fresh = s.events.find((e) => e.fresh);
+    const [y, m] = (fresh ? fresh.date : s.today).split("-").map(Number);
+    const head = el("p", "wo-cal-h");
+    head.append(el("b", null, MONTHS[m - 1] + " " + y));
+    const grid = el("div", "wo-cal");
+    for (const d of ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]) grid.appendChild(el("span", "wo-cal-dow", d));
+    const first = new Date(y, m - 1, 1);
+    const lead = (first.getDay() + 6) % 7;
+    const days = new Date(y, m, 0).getDate();
+    for (let i = 0; i < lead; i++) grid.appendChild(el("span", "wo-cal-pad"));
+    for (let d = 1; d <= days; d++) {
+      const iso = isoDay(new Date(y, m - 1, d));
+      const cell = el("div", "wo-cal-day" + (iso === s.today ? " is-today" : ""));
+      cell.appendChild(el("i", null, String(d)));
+      for (const e of s.events.filter((x) => x.date === iso).sort((a, b) => (a.time || "").localeCompare(b.time || ""))) {
+        const chip = el("span", "wo-chip-ev" + (e.fresh ? " is-new" : ""), (e.time ? e.time + " " : "") + e.title);
+        chip.title = chip.textContent;
+        cell.appendChild(chip);
+      }
+      grid.appendChild(cell);
+    }
+    return [head, grid];
+  }
+
+  desk.querySelectorAll("[data-dock], [data-icon]").forEach((b) => b.addEventListener("click", () => {
+    const app = b.dataset.dock || b.dataset.icon;
+    const top = s.open.filter((a) => !minimised.has(a)).at(-1);
+    if (b.dataset.dock && app === top) minimise(app);
+    else focus(app);
   }));
+
+  // The clock in the top bar: the desktop's own date, and the time here.
+  const clock = desk.querySelector("[data-clock]");
+  function tick() {
+    const now = new Date();
+    const [y, m, d] = s.today.split("-").map(Number);
+    clock.textContent = `${dayName(s.today).slice(0, 3)} ${d} ${MONTHS[m - 1].slice(0, 3)} ${y}  ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+  }
+  tick();
+  setInterval(tick, 10000);
+  function resetScreen() { minimised.clear(); place = {}; noteSel = null; for (const w of wins.values()) w.remove(); wins.clear(); tick(); }
 
   // -------------------------------------------------------------------------
   // The log of tool calls
@@ -142,7 +275,12 @@ export function start(root, { onStatus } = {}) {
     return block;
   }
 
+  // The agent's state, in the top bar.
+  const agentEl = root.querySelector("[data-agent]");
+  function agent(t) { if (agentEl) agentEl.textContent = t; root.classList.toggle("is-working", t !== "Idle"); }
+
   function pendingTurn(block, i) {
+    agent(i === 0 ? "Writing tool calls" : "Reading the results");
     const t = el("div", "wo-turn is-writing");
     const head = el("p", "wo-turn-h", i === 0 ? "The model is writing its answer" : "The model is writing again, with the results");
     const raw = el("pre", "wo-raw");
@@ -152,6 +290,7 @@ export function start(root, { onStatus } = {}) {
   }
 
   function showTurn(view, turn, i, replay) {
+    agent("Idle");
     view.t.classList.remove("is-writing");
     const secs = (turn.ms / 1000).toFixed(1) + " s";
     view.head.textContent = (i === 0 ? "Answer" : "Answer " + (i + 1)) + ", written in " + secs + (replay ? " when it was recorded" : "");
@@ -206,6 +345,7 @@ export function start(root, { onStatus } = {}) {
     const mine = ++token;
     mode = "replay";
     s = freshDesktop(recorded.today);
+    resetScreen();
     log.textContent = "";
     draw();
     for (let r = 0; r < recorded.runs.length; r++) {
@@ -244,7 +384,11 @@ export function start(root, { onStatus } = {}) {
     ++token;
     mode = "starting";
     s = freshDesktop(isoDay(new Date()));
+    resetScreen();
+    draw();
+    agent("Reading the tools");
     await m.warm?.(systemPrompt(s.today));
+    agent("Idle");
     model = m;
     mode = "live";
     log.textContent = "";
@@ -279,6 +423,7 @@ export function start(root, { onStatus } = {}) {
       ++token;
       mode = "record";
       s = freshDesktop(today);
+      resetScreen();
       await m.warm?.(systemPrompt(today));
       log.textContent = "";
       const runs = [];
