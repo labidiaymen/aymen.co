@@ -1,0 +1,25 @@
+{#- The tag filter of a list of explainers, as on /experiments/. Include it after the grid.
+    The chips are in course-chips.njk, which reads `chips` (tag -> name, "all" first).
+    Each card's <li> carries data-tags. The chosen tag comes first, the rest
+    follow under the data-more heading, and the address keeps the filter (/explain/#ai).
+    Without JavaScript every card shows in its order. #}
+<script>
+  (() => {
+    const chips = document.querySelector("[data-chips]"), more = document.querySelector("[data-more]"), items = [...document.querySelectorAll(".course-grid li[data-tags]")];
+    const keys = [...chips.querySelectorAll("button")].map((b) => b.dataset.f);
+    chips.hidden = false;
+    const show = (f) => {
+      if (!keys.includes(f)) f = "all";
+      chips.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.f === f)));
+      items.forEach((li) => { li.classList.toggle("is-other", f !== "all" && !li.dataset.tags.split(" ").includes(f)); });
+      more.hidden = f === "all" || !items.some((li) => li.classList.contains("is-other"));
+    };
+    chips.addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      history.replaceState(null, "", b.dataset.f === "all" ? location.pathname : "#" + b.dataset.f);
+      show(b.dataset.f);
+    });
+    addEventListener("hashchange", () => show(location.hash.slice(1)));
+    show(location.hash.slice(1));
+  })();
+</script>
