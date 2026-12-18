@@ -16,7 +16,7 @@ eleventyComputed:
   <p class="mp-back"><a href="/experiments/models/">← All models</a></p>
 
   <header class="mp-head">
-    <span class="mp-badge" aria-hidden="true">{{ m.lab | labInitials }}</span>
+    <span class="mp-badge lab-tile" data-lab="{{ m.lab | labSlug }}" aria-hidden="true">{{ m.lab | labInitials }}</span>
     <div>
       <h1>{{ m.name }}</h1>
       <p class="mp-by">by {{ m.lab }}{% if m.released %}, released {{ m.released | monthYear }}{% endif %}{% if m.beta %} <span class="mp-tag">beta</span>{% endif %}{% if m.open %} <span class="mp-tag">open weights</span>{% endif %}</p>
@@ -41,7 +41,14 @@ eleventyComputed:
         <div><dt>Context</dt><dd>{{ m.context | tokensShort }}</dd></div>
         <div><dt>Max output</dt><dd>{{ m.output | tokensShort }}</dd></div>
         <div><dt>Knowledge to</dt><dd>{{ m.knowledge | monthYear if m.knowledge else "–" }}</dd></div>
-        <div><dt>Reads</dt><dd>{{ m.modalities | join(", ") }}</dd></div>
+        {%- set readIcons = {
+  text: '<path d="M4 5h16v11H9l-5 4z"/>',
+  image: '<rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M20 16l-5-5-9 8"/>',
+  audio: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  video: '<rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 11l6-3v8l-6-3"/>',
+  pdf: '<path d="M6 3h9l4 4v14H6zM14 3v5h5"/>'
+} %}
+        <div><dt>Reads</dt><dd class="mp-reads">{% for k in m.modalities %}<span>{% if readIcons[k] %}<svg viewBox="0 0 24 24" aria-hidden="true">{{ readIcons[k] | safe }}</svg>{% endif %}{{ k }}</span>{% endfor %}</dd></div>
         <div><dt>Tool calling</dt><dd>{{ "Yes" if m.tools else "No" }}</dd></div>
         <div><dt>Reasoning</dt><dd>{{ "Yes" if m.reasoning else "No" }}</dd></div>
         <div><dt>Structured output</dt><dd>{{ "Yes" if m.structured else "No" }}</dd></div>
@@ -136,6 +143,9 @@ eleventyComputed:
 .mp-badge { width: 3.25rem; height: 3.25rem; border-radius: 12px; background: var(--code-bg); border: 1px solid var(--hairline); display: grid; place-items: center; font-weight: 600; }
 .mp h1 { font-family: var(--serif); font-weight: 500; font-size: 2.3rem; line-height: 1.1; margin: 0; }
 .mp-by { margin: .3rem 0 0; color: var(--text-muted); font-size: .9rem; }
+.mp-reads { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .35rem .9rem; }
+.mp-reads span { display: inline-flex; align-items: center; gap: .3rem; }
+.mp-reads svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .mp-tag { font-size: .72rem; border: 1px solid var(--hairline); border-radius: 4px; padding: 0 .35rem; margin-left: .25rem; }
 .mp-desc { font-size: 1.05rem; line-height: 1.55; margin: 1.25rem 0 0; max-width: 40rem; }
 .mp-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 1rem; margin-top: 2rem; }

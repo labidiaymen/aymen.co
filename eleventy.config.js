@@ -344,6 +344,8 @@ module.exports = function (eleventyConfig) {
     const s = n % 100 >= 11 && n % 100 <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" })[n % 10] || "th";
     return `${n}${s}`;
   });
+  // "Moonshot AI" -> "moonshot-ai", "MiniMax (minimax.io)" -> "minimax": picks the lab's tile in main.css.
+  eleventyConfig.addFilter("labSlug", (lab) => String(lab).replace(/\(.*\)/, "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""));
   eleventyConfig.addFilter("labInitials", (lab) => {
     const w = String(lab).replace(/\(.*\)/, "").trim().split(/[\s.]+/).filter(Boolean);
     return (w.length > 1 ? w[0][0] + w[1][0] : w[0].slice(0, 2)).toUpperCase();

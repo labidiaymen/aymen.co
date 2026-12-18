@@ -623,6 +623,7 @@ permalink: /experiments/models/
     var i = ICONS[k], label = (on ? "" : "No ") + (on ? i[0] : i[0].toLowerCase());
     return '<span class="mx-ic' + (on ? "" : " off") + '" role="img" aria-label="' + label + '" title="' + label + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + i[1] + "</svg></span>";
   }
+  function labSlug(lab) { return lab.replace(/\(.*\)/, "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
   function initials(lab) {
     var w = lab.replace(/\(.*\)/, "").trim().split(/[\s.]+/).filter(Boolean);
     return (w.length > 1 ? w[0][0] + w[1][0] : w[0].slice(0, 2)).toUpperCase();
@@ -639,7 +640,7 @@ permalink: /experiments/models/
       var reads = ["text", "image", "audio", "video", "pdf"].map(function (k) { return icon(k, m.modalities.indexOf(k) >= 0); }).join("");
       var can = ["tools", "reasoning", "structured", "open"].map(function (k) { return icon(k, m[k]); }).join("");
       return '<article class="mx-card' + (s ? " is-picked" : "") + '"' + (s ? ' style="--pick:var(--c' + s + ')"' : "") + ">" +
-        '<header class="mx-card-head"><span class="mx-badge" aria-hidden="true">' + esc(initials(m.lab)) + "</span>" +
+        '<header class="mx-card-head"><span class="mx-badge lab-tile" data-lab="' + esc(labSlug(m.lab)) + '" aria-hidden="true">' + esc(initials(m.lab)) + "</span>" +
         "<div><div class=\"mx-title\" role=\"heading\" aria-level=\"3\"><a href=\"" + esc(m.url) + "\">" + esc(m.name) + '</a></div><p class="mx-by">by ' + esc(m.lab) + (m.beta ? '<span class="mx-tag">beta</span>' : "") + "</p></div>" +
         '<span class="mx-scorepill">' + (v == null ? "No " + esc(def.short || "score") : "<b>" + fmtScore(v) + "</b>" + esc(def.short || def.name)) + "</span></header>" +
         '<div class="mx-prices"><div><span class="mx-k">Input</span><b>' + price(m.input) + '</b> <small>/M</small></div><div><span class="mx-k">Output</span><b>' + price(m.out) + "</b> <small>/M</small></div></div>" +
