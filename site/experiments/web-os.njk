@@ -1,0 +1,218 @@
+---
+layout: layouts/experiment.njk
+title: "Web OS"
+lede: "A small desktop in the page, driven by a language model on your device. It answers each request with tool calls, and plain code checks every call before it runs."
+explain: "<div class=\"wk-col\"><p>The desktop has three apps: Files, Notes and Calendar. They are plain code, and what they hold lives in the page&rsquo;s memory. Reloading the page starts them again.</p><p>The model gets the request, today&rsquo;s date and a list of six tools. Each tool has a name, a sentence on what it does and a schema for its arguments. The instructions also show one example call for each tool. The model answers with each call written as JSON between two markers. It never touches the apps.</p><p>Plain code reads each call and checks it against the schema. The tool must exist, every required argument must be there, and every argument must have the right type and form. A date must be a real day. A call that fails the check is shown as refused and does not run. A call that passes runs, and its result is shown under it.</p><p>When the model reads something, such as a file, it gets the result and writes a second answer. It also gets a second answer when a call was refused. It gets at most three answers for one request.</p><h3>Its limits</h3><ul class=\"wk-tech\"><li><b>Speed</b><span>On the processor each answer takes many seconds. The time it took is shown over each answer.</span></li><li><b>Its own words</b><span>The text it writes after a call is not checked. After it read a file, it said it had made a note it never made. Asked when the dentist was, it read the wrong day and gave the time of another event. Only the calls in the list ran.</span></li><li><b>Dates</b><span>It turned tomorrow into the right date. It put an event asked for on Monday on the wrong day.</span></li><li><b>Missing tools</b><span>Asked to delete files, it called a tool that does not exist. The check refused it.</span></li></ul></div><div class=\"wk-col\"><h3>Built with</h3><ul class=\"wk-tech\"><li><b>Language model</b><span><a href=\"https://huggingface.co/Qwen/Qwen3-0.6B\">Qwen3 0.6B</a>, which was trained to call tools, with its thinking mode off. It always takes its most likely next token.</span></li><li><b>In the browser</b><span><a href=\"https://huggingface.co/docs/transformers.js\">transformers.js</a>, on the graphics card when the browser has WebGPU, else on the processor.</span></li><li><b>The replay</b><span>The page starts on a run I recorded with the model on: its answers, and how long each took. The replay waits at most two seconds for each answer, and sends it through the same checks as a live run. The button above the desktop runs the model live.</span></li><li><b>The code</b><span><a href=\"https://github.com/labidiaymen/aymen.co/blob/master/scripts/experiments/web-os.js\">The desktop</a>, <a href=\"https://github.com/labidiaymen/aymen.co/blob/master/scripts/experiments/web-os-tools.js\">the tools and the checks</a> and <a href=\"https://github.com/labidiaymen/aymen.co/blob/master/scripts/experiments/web-os-model.js\">the model</a>.</span></li></ul></div>"
+description: "A small desktop in the browser with files, notes and a calendar, driven by a language model on your device through tool calls that plain code checks."
+permalink: /experiments/web-os/
+unlisted: true
+back: { url: "/experiments/", label: "Experiments" }
+---
+<div class="wo" data-wo>
+  <div class="wo-top">
+    <p class="wo-status" data-status role="status">Loading the replay of a recorded run…</p>
+    <button type="button" class="xp-btn wo-live" data-live>Run the model live</button>
+  </div>
+  <form class="wo-ask" data-form>
+    <input type="text" data-request aria-label="Request for the model" placeholder="Make a note called Plans that says paint the door." readonly>
+    <button type="submit" class="xp-btn wo-go" data-go disabled>Send</button>
+  </form>
+  <div class="wo-try" data-try hidden>
+    <span>Try</span>
+    <button type="button" class="wo-chip">Open the calendar.</button>
+    <button type="button" class="wo-chip">What is in shopping.txt?</button>
+    <button type="button" class="wo-chip">Add a meeting with Sam tomorrow at 10:00.</button>
+  </div>
+  <div class="wo-grid">
+    <div class="wo-desk" data-desk>
+      <div class="wo-windows" data-windows aria-live="polite"></div>
+      <nav class="wo-dock" aria-label="Apps">
+        <button type="button" data-app="files" aria-pressed="false"><span class="wo-glyph wo-g-files"></span>Files</button>
+        <button type="button" data-app="notes" aria-pressed="false"><span class="wo-glyph wo-g-notes"></span>Notes</button>
+        <button type="button" data-app="calendar" aria-pressed="false"><span class="wo-glyph wo-g-calendar"></span>Calendar</button>
+      </nav>
+    </div>
+    <div class="wo-side">
+      <p class="wo-side-h">Tool calls, newest first</p>
+      <ol class="wo-log" data-log></ol>
+    </div>
+  </div>
+  <p class="wo-err" data-err hidden></p>
+</div>
+
+<style>
+.wo-top { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: 0 0 .7rem; }
+.wo-status { margin: 0; font-size: .85rem; color: var(--text-muted); flex: 1 1 16rem; }
+.wo-status b { color: var(--accent-strong); font-weight: 600; }
+.wo-again { margin-left: .3rem; padding: .2rem .7rem; }
+.wo-live { background: var(--text) !important; color: var(--bg) !important; border-color: var(--text) !important; font-weight: 600; white-space: nowrap; }
+.wo-live:disabled { opacity: .6; cursor: default; }
+.wo-ask { display: flex; gap: .6rem; margin: 0 0 .6rem; }
+.wo-ask input { flex: 1; min-width: 0; font: inherit; font-size: 1rem; color: var(--text); background: var(--bg-elevated); border: 1px solid var(--hairline); border-radius: 999px; padding: .55rem 1rem; }
+.wo-ask input[readonly] { color: var(--text-muted); }
+.wo-go { padding: .55rem 1.1rem; }
+.wo-go:disabled { opacity: .4; cursor: default; }
+.wo-try { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: 0 0 .8rem; font-size: .8rem; color: var(--text-muted); }
+.wo-try[hidden] { display: none; }
+.wo-chip { font: inherit; font-size: .8rem; color: var(--text); background: none; border: 1px dashed var(--dots); border-radius: 999px; padding: .25rem .7rem; cursor: pointer; }
+.wo-chip:hover { border-color: var(--accent); }
+
+.wo-grid { display: grid; gap: 1rem; }
+@media (min-width: 860px) { .wo-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; } }
+
+/* The desktop: a dotted surface, the open apps side by side, the apps in a rail under them. */
+.wo-desk { display: flex; flex-direction: column; min-height: 26rem; border: 1px solid var(--hairline); border-radius: 18px; overflow: hidden;
+  background-color: var(--bg); background-image: radial-gradient(var(--dots) 1px, transparent 1.2px); background-size: 18px 18px; }
+.wo-windows { flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); gap: .7rem; padding: .8rem; align-content: start; }
+.wo-empty { margin: auto; padding: 3rem 1rem; color: var(--text-muted); font-size: .9rem; text-align: center; grid-column: 1 / -1; }
+.wo-win { background: var(--bg-elevated); border: 1px solid var(--hairline); border-radius: 12px; min-width: 0; animation: wo-in .25s ease-out; }
+.wo-win.is-top { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+@keyframes wo-in { from { opacity: 0; transform: translateY(4px); } }
+.wo-bar { display: flex; align-items: center; gap: .5rem; padding: .45rem .55rem .45rem .7rem; border-bottom: 1px solid var(--hairline); font-size: .85rem; }
+.wo-bar b { font-weight: 600; flex: 1; }
+.wo-close { font: inherit; font-size: .72rem; color: var(--text-muted); background: none; border: 1px solid var(--hairline); border-radius: 999px; padding: .1rem .55rem; cursor: pointer; }
+.wo-close:hover { color: var(--text); }
+.wo-body { padding: .6rem .7rem .7rem; font-size: .85rem; }
+.wo-body ul, .wo-body ol { list-style: none; margin: 0; padding: 0; }
+
+/* Small drawn marks for the apps, made of borders, no images. */
+.wo-glyph { display: inline-block; width: .9rem; height: .9rem; flex: none; border: 1.5px solid currentColor; border-radius: 3px; position: relative; color: var(--accent-strong); }
+.wo-g-files { border-radius: 2px 6px 2px 2px; }
+.wo-g-notes::after { content: ""; position: absolute; left: 2px; right: 2px; top: 3px; height: 4px; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; }
+.wo-g-calendar { border-top-width: 4px; }
+
+.wo-files li + li { border-top: 1px solid var(--hairline); }
+.wo-files button { font: .8rem var(--mono); color: var(--text); background: none; border: 0; padding: .35rem 0; cursor: pointer; width: 100%; text-align: left; }
+.wo-files li.is-open button { color: var(--accent-strong); font-weight: 600; }
+.wo-file { font: .78rem/1.55 var(--mono); white-space: pre-wrap; margin: .5rem 0 0; padding: .5rem .6rem; background: color-mix(in srgb, var(--text) 6%, transparent); border-radius: 8px; }
+.wo-notes li { padding: .4rem .5rem; border-radius: 8px; border: 1px solid var(--hairline); }
+.wo-notes li + li { margin-top: .4rem; }
+.wo-notes b { display: block; font-weight: 600; }
+.wo-notes span { color: var(--text-muted); white-space: pre-wrap; }
+.wo-notes li.is-new, .wo-ev.is-new, .wo-later li.is-new { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.wo-days li { display: grid; grid-template-columns: 6.6rem 1fr; gap: .5rem; align-items: baseline; padding: .25rem 0; border-top: 1px solid var(--hairline); }
+.wo-days li:first-child { border-top: 0; }
+.wo-day { display: flex; align-items: baseline; gap: .35rem; white-space: nowrap; }
+.wo-day b { font-weight: 500; font-size: .8rem; }
+.wo-day i { font-style: normal; font-size: .7rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.wo-days li.is-today .wo-day b { color: var(--accent-strong); font-weight: 600; }
+.wo-evs { display: flex; flex-direction: column; gap: .25rem; min-width: 0; }
+.wo-ev { font-size: .78rem; padding: .15rem .45rem; border-radius: 6px; border: 1px solid var(--hairline); overflow-wrap: anywhere; }
+.wo-sub { font-size: .72rem; color: var(--text-muted); margin: .6rem 0 .2rem; }
+.wo-later li { font-size: .78rem; padding: .15rem .45rem; border-radius: 6px; border: 1px solid transparent; }
+
+.wo-dock { display: flex; justify-content: center; gap: .4rem; padding: .55rem; border-top: 1px solid var(--hairline); background: var(--bg-elevated); }
+.wo-dock button { display: inline-flex; align-items: center; gap: .45rem; font: inherit; font-size: .82rem; color: var(--text); background: none; border: 1px solid transparent; border-radius: 10px; padding: .4rem .75rem; cursor: pointer; }
+.wo-dock button:hover { border-color: var(--hairline); }
+.wo-dock button[aria-pressed=true] { border-color: var(--accent); }
+
+/* The log. */
+.wo-side { min-width: 0; }
+.wo-side-h { font-size: .78rem; color: var(--text-muted); margin: 0 0 .5rem; }
+.wo-log { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .7rem; max-height: 34rem; overflow-y: auto; }
+.wo-log-empty { font-size: .85rem; color: var(--text-muted); padding: 1rem; border: 1px dashed var(--hairline); border-radius: 12px; }
+.wo-req { border: 1px solid var(--hairline); border-radius: 12px; background: var(--bg-elevated); padding: .7rem .8rem; animation: wo-in .25s ease-out; }
+.wo-q { margin: 0 0 .5rem; font-size: .92rem; line-height: 1.4; }
+.wo-tag { display: block; font-size: .7rem; color: var(--text-muted); margin-bottom: .1rem; }
+.wo-turn { border-top: 1px solid var(--hairline); padding-top: .5rem; margin-top: .5rem; }
+.wo-turn-h { font-size: .72rem; color: var(--text-muted); margin: 0 0 .3rem; }
+.wo-turn.is-writing .wo-turn-h::after { content: ""; display: inline-block; width: .45rem; height: .8rem; margin-left: .3rem; vertical-align: -1px; background: var(--text-muted); animation: wo-blink 1s steps(2) infinite; }
+@keyframes wo-blink { 50% { opacity: 0; } }
+.wo-raw { font: .72rem/1.5 var(--mono); color: var(--text-muted); white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 .4rem; max-height: 7rem; overflow-y: auto; }
+.wo-raw:empty { display: none; }
+.wo-calls { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .35rem; }
+.wo-call { border-left: 3px solid var(--hairline); padding: .2rem 0 .2rem .55rem; }
+.wo-call.is-done { border-left-color: var(--accent); }
+.wo-call.is-refused, .wo-call.is-failed { border-left-color: var(--fail); }
+.wo-call.is-none { font-size: .8rem; color: var(--text-muted); }
+.wo-call-h { display: flex; align-items: baseline; gap: .45rem; margin: 0; min-width: 0; }
+.wo-call-h code { font: .78rem var(--mono); color: var(--text); overflow-wrap: anywhere; min-width: 0; }
+.wo-st { flex: none; font-size: .66rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; padding: .05rem .4rem; border-radius: 4px; color: var(--bg); background: var(--accent); }
+.wo-call.is-refused .wo-st, .wo-call.is-failed .wo-st { background: var(--fail); }
+.wo-res { margin: .15rem 0 0; font-size: .8rem; color: var(--text-muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+.wo-said { font-size: .8rem; color: var(--text-muted); margin: .4rem 0 0; }
+.wo-err { color: var(--fail); font-size: .9rem; }
+
+@media (max-width: 640px) {
+  .wo-ask input { font-size: .95rem; }
+  .wo-desk { min-height: 20rem; }
+  .wo-windows { grid-template-columns: 1fr; padding: .6rem; }
+  /* On a phone only the app in front shows its contents, so the calls stay close. */
+  .wo-win:not(.is-top) .wo-body { display: none; }
+  .wo-win:not(.is-top) .wo-bar { border-bottom: 0; }
+  .wo-dock button { padding: .4rem .55rem; }
+  .wo-log { max-height: none; }
+}
+@media (prefers-reduced-motion: reduce) { .wo-win, .wo-req { animation: none; } .wo-turn.is-writing .wo-turn-h::after { animation: none; } }
+
+@media (min-width: 900px) {
+  .xp:has(.wo) .xp-explain { max-width: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; align-items: start; }
+  .xp:has(.wo) .wk-col > h3:first-child { margin-top: 0; }
+}
+.xp-explain .wk-col h3 { margin-bottom: .8rem; }
+.xp-explain .wk-tech { padding: 0; list-style: none; }
+.xp-explain .wk-tech li { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; margin: 0 0 .6rem; }
+.xp-explain .wk-tech b { font-weight: 600; }
+@media (max-width: 560px) { .xp-explain .wk-tech li { display: block; } .xp-explain .wk-tech b { display: block; } }
+</style>
+<script type="module">
+  import { start } from "/js/experiments/web-os.js";
+  const $ = (q) => document.querySelector(q);
+  const status = $("[data-status]"), liveBtn = $("[data-live]"), input = $("[data-request]"), go = $("[data-go]");
+  const mb = (a, b) => (b ? ` ${Math.round(a / 1e6)} of ${Math.round(b / 1e6)} MB` : "");
+  const fail = (e) => { const p = $("[data-err]"); p.hidden = false; p.textContent = "Something failed: " + (e && e.message ? e.message : e); console.error(e); };
+  const os = start($("[data-wo]"), {
+    onStatus: (t, end) => {
+      if (end === "missing") { status.textContent = t + " The button runs the model live on your device."; return; }
+      const b = document.createElement("b");
+      b.textContent = "Replay of a recorded run.";
+      status.replaceChildren(b, " " + t + " ");
+      if (end) {
+        const again = document.createElement("button");
+        again.type = "button"; again.className = "xp-btn wo-again"; again.textContent = "Play it again";
+        again.addEventListener("click", () => os.replay());
+        status.append(again);
+      }
+    },
+  });
+  const params = new URLSearchParams(location.search);
+  if (params.has("record")) { window.os = os; window.loadModel = () => import("/js/experiments/web-os-model.js"); }
+
+  let gpu = { webgpu: false };
+  import("/js/experiments/web-os-model.js").then(async (M) => {
+    gpu = await M.probe();
+    liveBtn.textContent = `Run the model live, ${M.sizeMB(gpu)} MB`;
+  }).catch(() => {});
+
+  liveBtn.addEventListener("click", async () => {
+    liveBtn.disabled = true;
+    liveBtn.textContent = "Downloading…";
+    try {
+      const M = await import("/js/experiments/web-os-model.js");
+      const progress = (a, t) => { liveBtn.textContent = a >= t ? "Starting the model…" : `Downloading${mb(a, t)}`; };
+      let model;
+      try { model = await M.load(gpu, progress); }
+      catch (e) { if (!gpu.webgpu) throw e; console.warn("WebGPU failed, trying WebAssembly", e); model = await M.load(gpu, progress, true); }
+      liveBtn.textContent = "The model is reading the tools…";
+      await os.live(model);
+      liveBtn.hidden = true;
+      input.readOnly = false;
+      go.disabled = false;
+      $("[data-try]").hidden = false;
+      status.textContent = `Live. ${M.NAME} runs on ${model.device === "webgpu" ? "your graphics card" : "your processor"}. The desktop starts fresh.`;
+      input.focus();
+    } catch (e) {
+      fail(e);
+      liveBtn.disabled = false;
+      liveBtn.textContent = "The model did not load. Try again";
+    }
+  });
+  $("[data-form]").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (os.mode !== "live" || os.busy) return;
+    go.disabled = true;
+    try { await os.ask(input.value); } catch (err) { fail(err); }
+    go.disabled = false;
+  });
+  document.querySelectorAll(".wo-chip").forEach((c) => c.addEventListener("click", () => { input.value = c.textContent; input.focus(); }));
+</script>

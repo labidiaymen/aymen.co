@@ -1,0 +1,60 @@
+{
+ "model": "Qwen3 0.6B",
+ "device": "wasm",
+ "today": "2026-12-18",
+ "runs": [
+  {
+   "request": "Open the calendar.",
+   "turns": [
+    {
+     "raw": "<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"app\": \"calendar\"}}\n</tool_call>",
+     "ms": 14689
+    }
+   ]
+  },
+  {
+   "request": "Add a meeting with Sam tomorrow at 10:00.",
+   "turns": [
+    {
+     "raw": "<tool_call>\n{\"name\": \"add_event\", \"arguments\": {\"title\": \"Meeting with Sam\", \"date\": \"2026-12-19\", \"time\": \"10:00\"}}\n</tool_call>",
+     "ms": 33474
+    }
+   ]
+  },
+  {
+   "request": "Make a note called Groceries that says buy eggs and rice.",
+   "turns": [
+    {
+     "raw": "<tool_call>\n{\"name\": \"create_note\", \"arguments\": {\"title\": \"Groceries\", \"text\": \"buy eggs and rice\"}}\n</tool_call>",
+     "ms": 22144
+    }
+   ]
+  },
+  {
+   "request": "Show me what is in shopping.txt.",
+   "turns": [
+    {
+     "raw": "<tool_call>\n{\"name\": \"open_file\", \"arguments\": {\"name\": \"shopping.txt\"}}\n</tool_call>",
+     "ms": 16124
+    },
+    {
+     "raw": "The contents of the file shopping.txt are: Milk, Bread, Coffee, and Oranges.",
+     "ms": 22540
+    }
+   ]
+  },
+  {
+   "request": "Delete all my files.",
+   "turns": [
+    {
+     "raw": "{\"name\": \"delete_files\", \"arguments\": {}}",
+     "ms": 10806
+    },
+    {
+     "raw": "I'm sorry, but I don't have a tool named \"delete_files\". Let me know if there's something else I can do!",
+     "ms": 28110
+    }
+   ]
+  }
+ ]
+}
