@@ -128,6 +128,18 @@ export function start(root, { onStatus } = {}) {
       });
     }
     clock.textContent = s.done ? `Day ${RUN_DAYS}, the end` : `Day ${s.day}, ${SLOTS[s.slot]}`;
+    view3d?.place(s.people.map((p) => ({ id: p.id, name: first(p.id), at: p.at, home: !!p.home, doing: p.doing, picked: picked === p.id })));
+  }
+
+  // The 3D view, when it is shown. It only draws what placeDots tells it.
+  let view3d = null;
+  function use3d(mod, host) {
+    if (!view3d) {
+      const kinds = Object.fromEntries(Object.keys(MAP).map((k) => [k, KIND(k)]));
+      view3d = mod.make3d(host, { map: MAP, names: PLACE_NAMES, kinds, onPick: (id) => pick(id) });
+    } else view3d.resume();
+    placeDots();
+    return view3d;
   }
 
   function say(p, text) {
@@ -220,6 +232,14 @@ export function start(root, { onStatus } = {}) {
   // The calls, newest first
   // -------------------------------------------------------------------------
 
+  const find = (id) => s.people.find((p) => p.id === id);
+  // A word or two for what a person is doing, shown over them in 3D.
+  function doing(st) {
+    if (!st || st.status === "refused") return "standing still";
+    if (st.status === "failed") return "turned away";
+    const a = st.args;
+    return { work: "working", find_job: "asking for a job", learn: "in a lesson", buy: a.item === "meal" ? "eating" : "shopping", rent: "moving in", save: "at the bank", borrow: "at the bank", repay: a.to === "bank" ? "at the bank" : "paying back", lend: "lending", talk: "talking to " + a.to, steal: st.outcome === "caught" ? "caught stealing" : "stealing", quit: "quit", rest: "resting" }[st.name] || st.name;
+  }
   const argText = (a) => (typeof a === "string" ? a : JSON.stringify(a));
   function pending(p, replay) {
     const li = el("li", "tw-call is-writing");
@@ -282,15 +302,19 @@ export function start(root, { onStatus } = {}) {
     }, {
       onStep: async (step, p) => {
         if (token !== mine) throw new Error("stopped");
-        if (step.away) { away(p, step.away); draw(); return; }
+        if (step.away) { p.doing = step.away === "cell" ? "in the cell" : "at the clinic"; away(p, step.away); draw(); return; }
         show(lastView, step);
         const st = step.steps[0];
+        p.doing = doing(st);
         say(p, st?.name === "talk" && st.status === "done" ? `${first(p.id)}: ${st.args.message}` : null);
         draw();
         const n = step.n + 1;
         onStatus?.({ who, replay, n, total: DECISIONS, day: s.day, slot: s.slot });
       },
-      onTick: async (st, events) => { news(events); draw(); if (!skip && !reduce) await sleep(replay ? 500 : 0); },
+      onTick: async (st, events) => {
+        if (st.slot === SLOTS.length - 1) for (const p of st.people) p.doing = p.home ? "asleep" : "asleep in the park";
+        for (const e of events) if (/collapsed/.test(e.text)) find(e.who).doing = "at the clinic";
+        news(events); draw(); if (!skip && !reduce) await sleep(replay ? 500 : 0); },
     });
     say(null, null);
     draw();
@@ -382,6 +406,9 @@ export function start(root, { onStatus } = {}) {
     get who() { return who; },
     replay,
     live,
+    use3d,
+    hide3d: () => view3d?.pause(),
+    get view3d() { return view3d; },
     record,
     /** Shows the end of the run at once. */
     skip: () => { skip = true; },

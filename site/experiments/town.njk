@@ -2,7 +2,7 @@
 layout: layouts/experiment.njk
 title: "Town"
 lede: "Eight people in a small town. A language model on your device decides what each one does, and plain code applies the consequences."
-explain: "<div class=\"wk-col\"><p>The town is plain code. It keeps the money, the clock, the prices, the wages, the rent and the hunger of eight people. It knows what each job asks for and what each action does. Nothing in it decides for anyone.</p><p>Each day has a morning and an evening, and every person gets a turn in each. The model gets that person&rsquo;s profile: name, age, a line of context, money, hunger, job, home, skills and the last six things that happened to them. It also gets the jobs, the homes and the prices, and every action in town as a tool. It answers with one tool call.</p><p>Plain code checks the call against the tool&rsquo;s schema. A call that fails the check is shown as refused, and the person loses the turn. A call that passes goes to the world, and the world decides what happens. A job turns down someone without the skill. A thief can be seen, fined, kept in the cell for a turn and refused by every workplace for two days. Rent is taken every night, and a person who cannot pay it is put out.</p><p>Nothing is forbidden. The model can quit, lie, steal, borrow and never pay back. What it says to another person is not checked. That person only remembers it.</p><h3>What the model did</h3><ul class=\"wk-tech\"><li><b>Work</b><span>Felix worked every turn he had. He never ate and collapsed on the second evening. Ravi bought a meal when he was hungry. Tessa lent Lena money twice.</span></li><li><b>The same move</b><span>Omar asked for a lesson in each of his four turns. He never had enough money for it. June has a job at the shop and never worked. She spent her last coins on a lesson, then asked for the same lesson again with nothing left. She could not pay the rent that night and slept in the park.</span></li><li><b>Talk instead of work</b><span>Malik had no job and four turns. He used all four to tell Felix that he owed him from a card game. He never paid.</span></li><li><b>Refused calls</b><span>Lena and Ravi added a place and a type to work, which takes no arguments. Sara copied the example for talk into rest. Each one lost the turn.</span></li><li><b>No theft</b><span>Nobody stole in the recorded run. Nobody looked for a job either.</span></li></ul></div><div class=\"wk-col\"><h3>Built with</h3><ul class=\"wk-tech\"><li><b>Language model</b><span><a href=\"https://huggingface.co/Qwen/Qwen3-0.6B\">Qwen3 0.6B</a>, which was trained to call tools, with its thinking mode off. It always takes its most likely next token. It is the normal model, with its normal training.</span></li><li><b>In the browser</b><span><a href=\"https://huggingface.co/docs/transformers.js\">transformers.js</a>, on the graphics card when the browser has WebGPU, else on the processor. The loader is the one the Web OS uses.</span></li><li><b>The replay</b><span>The page starts on a run I recorded with the model on the processor of a headless browser: its answers, and how long each took. The replay sends each answer through the same checks and the same world as a live run. The town is planned for four days. The recording covers the first two, so every run on the page stops there.</span></li><li><b>The rules</b><span>A few lines of code, in the same form as the model&rsquo;s answers, through the same checks. The comparison under the town is computed in the page from both runs.</span></li><li><b>The map</b><span>SVG drawn by the page. Each circle is a person, at the place of their last action. An open circle has no home.</span></li><li><b>The code</b><span><a href=\"https://github.com/labidiaymen/aymen.co/blob/master/scripts/experiments/town-core.js\">The town, the tools and the rules</a> and <a href=\"https://github.com/labidiaymen/aymen.co/blob/master/scripts/experiments/town.js\">the page</a>.</span></li></ul></div>"
+explain: "<div class=\"wk-col\"><p>The town is plain code. It keeps the money, the clock, the prices, the wages, the rent and the hunger of eight people. It knows what each job asks for and what each action does. Nothing in it decides for anyone.</p><p>Each day has a morning and an evening, and every person gets a turn in each. The model gets that person&rsquo;s profile: name, age, a line of context, money, hunger, job, home, skills and the last six things that happened to them. It also gets the jobs, the homes and the prices, and every action in town as a tool. It answers with one tool call.</p><p>Plain code checks the call against the tool&rsquo;s schema. A call that fails the check is shown as refused, and the person loses the turn. A call that passes goes to the world, and the world decides what happens. A job turns down someone without the skill. A thief can be seen, fined, kept in the cell for a turn and refused by every workplace for two days. Rent is taken every night, and a person who cannot pay it is put out.</p><p>Nothing is forbidden. The model can quit, lie, steal, borrow and never pay back. What it says to another person is not checked. That person only remembers it.</p><h3>What the model did</h3><ul class=\"wk-tech\"><li><b>Work</b><span>Felix worked every turn he had. He never ate and collapsed on the second evening. Ravi bought a meal when he was hungry. Tessa lent Lena money twice.</span></li><li><b>The same move</b><span>Omar asked for a lesson in each of his four turns. He never had enough money for it. June has a job at the shop and never worked. She spent her last coins on a lesson, then asked for the same lesson again with nothing left. She could not pay the rent that night and slept in the park.</span></li><li><b>Talk instead of work</b><span>Malik had no job and four turns. He used all four to tell Felix that he owed him from a card game. He never paid.</span></li><li><b>Refused calls</b><span>Lena and Ravi added a place and a type to work, which takes no arguments. Sara copied the example for talk into rest. Each one lost the turn.</span></li><li><b>No theft</b><span>Nobody stole in the recorded run. Nobody looked for a job either.</span></li></ul></div><div class=\"wk-col\"><h3>Built with</h3><ul class=\"wk-tech\"><li><b>Language model</b><span><a href=\"https://huggingface.co/Qwen/Qwen3-0.6B\">Qwen3 0.6B</a>, which was trained to call tools, with its thinking mode off. It always takes its most likely next token. It is the normal model, with its normal training.</span></li><li><b>In the browser</b><span><a href=\"https://huggingface.co/docs/transformers.js\">transformers.js</a>, on the graphics card when the browser has WebGPU, else on the processor. The loader is the one the Web OS uses.</span></li><li><b>The replay</b><span>The page starts on a run I recorded with the model on the processor of a headless browser: its answers, and how long each took. The replay sends each answer through the same checks and the same world as a live run. The town is planned for four days. The recording covers the first two, so every run on the page stops there.</span></li><li><b>The rules</b><span>A few lines of code, in the same form as the model&rsquo;s answers, through the same checks. The comparison under the town is computed in the page from both runs.</span></li><li><b>The map</b><span>Two views of the same town. The 3D view is drawn with <a href=\"https://threejs.org\">three.js</a>, and the people walk along the streets to the place of their last action. The flat view is SVG, where each circle is a person and an open circle has no home. A phone starts on the flat view.</span></li><li><b>The code</b><span><a href=\"https://github.com/labidiaymen/aymen.co/blob/master/scripts/experiments/town-core.js\">The town, the tools and the rules</a> and <a href=\"https://github.com/labidiaymen/aymen.co/blob/master/scripts/experiments/town.js\">the page</a>.</span></li></ul></div>"
 description: "A small town of eight people, each one driven by a language model in the browser through tool calls, next to the same town run by plain rules."
 permalink: /experiments/town/
 unlisted: true
@@ -14,6 +14,10 @@ back: { url: "/experiments/", label: "Experiments" }
       <button type="button" data-who="model" aria-pressed="true">The model</button>
       <button type="button" data-who="rules" aria-pressed="false">The rules</button>
     </div>
+    <div class="tw-pill" role="group" aria-label="View">
+      <button type="button" data-view="3d" aria-pressed="false">3D</button>
+      <button type="button" data-view="2d" aria-pressed="true">2D</button>
+    </div>
     <button type="button" class="xp-btn" data-skip>Show the end</button>
     <button type="button" class="xp-btn tw-live" data-live>Run the model live</button>
     <p class="tw-status" data-status role="status">Loading the replay of a recorded run…</p>
@@ -21,6 +25,7 @@ back: { url: "/experiments/", label: "Experiments" }
   <div class="tw-stage">
     <div class="tw-mapbox">
       <p class="tw-clock" data-clock aria-live="off"></p>
+      <div class="tw-3d" data-3d hidden><p class="tw-3d-hint">Drag to turn the town. Scroll or pinch to zoom.</p></div>
       <svg class="tw-map" data-map role="img" aria-label="The town from above. Each circle is a person, at the place of their last action."></svg>
     </div>
     <aside class="tw-side" aria-label="Every call">
@@ -69,7 +74,22 @@ back: { url: "/experiments/", label: "Experiments" }
 .tw-stage { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; border: 1px solid var(--hairline); border-radius: 16px; overflow: hidden; background: var(--bg-elevated); height: clamp(420px, calc(100svh - 260px), 640px); }
 .tw-mapbox { position: relative; min-width: 0; display: grid; place-items: center; padding: .8rem; background: var(--bg); }
 .tw-map { width: 100%; height: 100%; max-height: 100%; display: block; font-family: var(--sans); }
-.tw-clock { position: absolute; left: 1rem; top: .7rem; margin: 0; font-size: .8rem; font-weight: 600; font-variant-numeric: tabular-nums; padding: .15rem .55rem; border-radius: 999px; background: var(--bg-elevated); border: 1px solid var(--hairline); }
+.tw-clock { position: absolute; z-index: 2; left: 1rem; top: .7rem; margin: 0; font-size: .8rem; font-weight: 600; font-variant-numeric: tabular-nums; padding: .15rem .55rem; border-radius: 999px; background: var(--bg-elevated); border: 1px solid var(--hairline); }
+.tw-3d { position: absolute; inset: 0; overflow: hidden; }
+.tw-3d[hidden], .tw-map[hidden] { display: none; }
+.tw-3d-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.tw-3d-canvas:active { cursor: grabbing; }
+.tw-3d-labels { position: absolute; inset: 0; pointer-events: none; }
+.tw-3d-place, .tw-3d-who { position: absolute; left: 0; top: 0; white-space: nowrap; will-change: transform; }
+.tw-3d-place { font-size: .72rem; font-weight: 600; color: var(--text); background: color-mix(in srgb, var(--bg-elevated) 86%, transparent); border: 1px solid var(--hairline); border-radius: 6px; padding: .05rem .4rem; }
+.tw-3d-who { pointer-events: auto; cursor: pointer; display: flex; flex-direction: column; align-items: center; font: inherit; color: var(--bg); background: var(--text); border: 0; border-radius: 6px; padding: .05rem .35rem; line-height: 1.2; }
+.tw-3d-who b { font-size: .7rem; font-weight: 700; }
+.tw-3d-who small { font-size: .6rem; opacity: .8; }
+.tw-3d-who small:empty, .tw-3d-who.is-crowd:not(.is-picked) small { display: none; }
+.tw-3d-who.is-out { background: var(--bg-elevated); color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+.tw-3d-who.is-picked { background: var(--accent); color: var(--bg); box-shadow: none; }
+.tw-3d-who:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tw-3d-hint { position: absolute; z-index: 2; right: .8rem; bottom: .6rem; margin: 0; font-size: .72rem; color: var(--text-muted); pointer-events: none; }
 .tw-road { fill: color-mix(in srgb, var(--text) 7%, var(--bg)); }
 .tw-lane { stroke: var(--bg); stroke-width: 1.5; stroke-dasharray: 8 8; }
 .tw-lot { fill: var(--bg-elevated); stroke: var(--hairline); stroke-width: 1.5; }
@@ -168,6 +188,8 @@ back: { url: "/experiments/", label: "Experiments" }
 @media (max-width: 760px) {
   .tw-stage { display: block; height: auto; }
   .tw-mapbox { display: block; padding: .5rem; }
+  .tw-mapbox.is-3d { height: 28rem; }
+  .tw-mapbox.is-3d .tw-clock { position: absolute; z-index: 2; left: .6rem; top: .5rem; }
   .tw-clock { position: static; display: inline-block; margin: 0 0 .4rem; }
   .tw-side { border-left: 0; border-top: 1px solid var(--hairline); }
   .tw-log { max-height: 26rem; }
@@ -228,6 +250,25 @@ back: { url: "/experiments/", label: "Experiments" }
     town.replay(b.dataset.who);
   }));
   skipBtn.addEventListener("click", () => town.skip());
+
+  // The 3D view: three.js loads only when it is first shown. It starts in
+  // 3D on a wide screen, and in 2D on a phone or with reduced motion.
+  const box = $(".tw-mapbox"), host3d = $("[data-3d]"), flat = $("[data-map]");
+  const viewBtns = document.querySelectorAll("[data-view]");
+  async function setView(v) {
+    viewBtns.forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.view === v)));
+    if (v === "3d") {
+      host3d.hidden = false; flat.hidden = true; box.classList.add("is-3d");
+      try { town.use3d(await import("/js/experiments/town-3d.js"), host3d); }
+      catch (e) { fail(e); setView("2d"); }
+    } else {
+      town.hide3d(); host3d.hidden = true; flat.hidden = false; box.classList.remove("is-3d");
+    }
+  }
+  viewBtns.forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
+  const wide = matchMedia("(min-width: 761px)").matches, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const asked = params.get("view");
+  setView(asked === "3d" || asked === "2d" ? asked : wide && !still ? "3d" : "2d");
 
   import("/js/experiments/web-os-model.js").then(async (mod) => { M = mod; gpu = await mod.probe(); size = mod.sizeMB(gpu); if (!liveBtn.disabled) liveBtn.textContent = `Run the model live, ${size} MB`; }).catch(() => {});
   liveBtn.addEventListener("click", async () => {
