@@ -24,6 +24,8 @@ import { check, dayName, addDays } from "./web-os-tools.js";
 
 /** At most this many actions for one request. */
 export const MAX_STEPS = 8;
+/** The request ends when this many steps in a row change nothing on the screen. */
+export const MAX_STUCK = 2;
 
 export const ACTIONS = [
   { name: "click", description: "Click a text on the screen. Give the text as it is in the list.", parameters: { type: "object", properties: { text: { type: "string", description: "The text to click." } }, required: ["text"] } },
@@ -34,42 +36,76 @@ export const ACTIONS = [
 ];
 export const chatActions = () => ACTIONS.map((t) => ({ type: "function", function: t }));
 
-const ex = (q, did, screen, name, args) => [
-  "Screen:", ...screen, `Done so far: ${did}`, `Request: ${q}`,
+const ex = (q, did, view, name, args) => [
+  ...screenView(view), `Done so far: ${did}`, `Request: ${q}`,
   `<tool_call>\n${JSON.stringify({ name, arguments: args })}\n</tool_call>`, "",
 ];
+const DESK = [["Files", 48, 60], ["Notes", 48, 160], ["Calendar", 48, 258]];
+const at = (list) => list.map(([t, x, y]) => [t, x - 20, y - 8, 40, 16]);
 
 /** The system message for Screen mode. It is the same for every step, so the model reads it once. */
 export function screenSystem(today) {
   return [
     "You use a computer only by looking at its screen. The screen shows a desktop with the apps Files, Notes and Calendar.",
     `Today is ${dayName(today)} ${today}. Tomorrow is ${dayName(addDays(today, 1))} ${addDays(today, 1)}.`,
-    "Each turn you get the texts read from a picture of the screen, each with the point at its centre, the actions you took so far and what each one changed, and the request.",
+    "Each turn you get the names read on the desktop, the window at the front with the texts read in it, the actions you took so far and what each one changed, and the request. Each text comes with the point at its centre.",
     "How the apps work:",
-    "- Double-click the name of an app on the desktop to open its window. The window shows the name at its top.",
+    "- Double-click the name of an app on the desktop to open its window, or to bring it to the front.",
+    "- First make sure the window at the front is the app the request needs: Files for files, Notes for notes, Calendar for events. If it is not, double-click that app's name on the desktop.",
     "- Files shows the files. Click the name of a file to read it.",
     "- Notes has the button New note. It opens a form with the fields Title and Text, and the button Save. Fill the form once, then click Save.",
-    "- Calendar shows the month with its events. It has the button Add event. It opens a form with the fields Title, Date as YYYY-MM-DD and Time as HH:MM, and the button Add. Fill the form once, then click Add.",
+    "- Calendar lists the coming events with their days under the name of the month, then shows the month. It has the button Add event. It opens a form with the fields Title, Date as YYYY-MM-DD and Time as HH:MM, and the button Add. Fill the form once, then click Add.",
     "Answer with exactly one action. Never repeat an action that changed nothing. Call done when the request is carried out, or when the screen offers no way to do it.",
     "",
     "Examples of turns follow. They only show the form. None of them has happened.",
-    ...ex("Bring up Files.", "nothing", ['"Files" at 60,95', '"Notes" at 60,180', '"Calendar" at 60,270'], "double_click", { text: "Files" }),
-    ...ex("Bring up Files.", '1. double-click "Files": the Files window is at the front', ['"Files" at 330,40', '"ideas.txt" at 420,120', '"Files" at 60,95', '"Notes" at 60,180'], "done", {}),
-    ...ex("Jot down Plants: water them on Sunday.", '1. double-click "Notes": the Notes window is at the front', ['"Notes" at 380,40', '"New note" at 330,80', '"Welcome" at 330,120', '"Files" at 60,95'], "click", { text: "New note" }),
-    ...ex("Jot down Plants: water them on Sunday.", '1. double-click "Notes": the Notes window is at the front 2. click "New note": a form opened with the fields Title, Text', ['"Notes" at 380,40', '"Title" at 360,120', '"Text" at 360,170', '"Save" at 360,300', '"Cancel" at 430,300'], "fill", { fields: { Title: "Plants", Text: "Water them on Sunday." } }),
-    ...ex("Jot down Plants: water them on Sunday.", '1. double-click "Notes": the Notes window is at the front 2. click "New note": a form opened with the fields Title, Text 3. fill Title "Plants", Text "Water them on Sunday.": filled the fields', ['"Notes" at 380,40', '"Title" at 360,120', '"Plants" at 450,120', '"Text" at 360,170', '"Water them on Sunday." at 470,170', '"Save" at 360,300'], "click", { text: "Save" }),
-    ...ex("How many files are there?", '1. double-click "Files": the Files window is at the front', ['"Files" at 330,40', '"a.txt" at 420,120', '"b.txt" at 520,120', '"Files" at 60,95'], "done", { answer: "There are two files, a.txt and b.txt." }),
+    ...ex("Bring up Files.", "nothing", { icons: at(DESK), front: null, items: [], others: [] }, "double_click", { text: "Files" }),
+    ...ex("Bring up Files.", '1. double-click "Files": the Files window is at the front', { icons: at(DESK), front: "Files", items: at([["Files", 330, 40], ["ideas.txt", 420, 120]]), others: [] }, "done", {}),
+    ...ex("Jot down Plants: water them on Sunday.", "nothing", { icons: at(DESK), front: "Files", items: at([["Files", 330, 40], ["ideas.txt", 420, 120]]), others: [] }, "double_click", { text: "Notes" }),
+    ...ex("Jot down Plants: water them on Sunday.", '1. double-click "Notes": the Notes window is at the front', { icons: at(DESK), front: "Notes", items: at([["Notes", 380, 40], ["New note", 330, 80], ["Welcome", 330, 120]]), others: ["Files"] }, "click", { text: "New note" }),
+    ...ex("Jot down Plants: water them on Sunday.", '1. double-click "Notes": the Notes window is at the front 2. click "New note": a form opened with the fields Title, Text', { icons: at(DESK), front: "Notes", items: at([["Notes", 380, 40], ["Title", 360, 120], ["Text", 360, 170], ["Save", 360, 300], ["Cancel", 430, 300]]), others: ["Files"] }, "fill", { fields: { Title: "Plants", Text: "Water them on Sunday." } }),
+    ...ex("Jot down Plants: water them on Sunday.", '1. double-click "Notes": the Notes window is at the front 2. click "New note": a form opened with the fields Title, Text 3. fill Title "Plants", Text "Water them on Sunday.": filled the fields', { icons: at(DESK), front: "Notes", items: at([["Notes", 380, 40], ["Title", 360, 120], ["Plants", 450, 120], ["Text", 360, 170], ["Water them on Sunday.", 470, 170], ["Save", 360, 300]]), others: ["Files"] }, "click", { text: "Save" }),
+    ...ex("How many files are there?", '1. double-click "Files": the Files window is at the front', { icons: at(DESK), front: "Files", items: at([["Files", 330, 40], ["a.txt", 420, 120], ["b.txt", 520, 120]]), others: [] }, "done", { answer: "There are two files, a.txt and b.txt." }),
   ].join("\n");
 }
 
-/** The user message for one step. */
-export function screenUser(request, items, history) {
+/**
+ * The texts the model is given. A text of one or two signs with fewer than
+ * two letters, such as a day's number in the month or a window's button, is
+ * left out: on a full calendar there are dozens, and each one makes the
+ * model slower without telling it anything it acts on.
+ */
+export const worth = (t) => String(t).trim().length > 2 || (String(t).match(/\p{L}/gu) ?? []).length >= 2;
+
+const point = ([t, x, y, w, h]) => `"${t}" at ${Math.round(x + w / 2)},${Math.round(y + h / 2)}`;
+/**
+ * What the model is told it sees: the names on the desktop, the window at
+ * the front and the texts in it, and the other open windows.
+ */
+function screenView({ icons, front, items, others }) {
+  const shown = items.filter(([t]) => worth(t));
   return [
-    "Screen:",
-    ...items.map(([t, x, y, w, h]) => `"${t}" at ${Math.round(x + w / 2)},${Math.round(y + h / 2)}`),
+    `Desktop: ${icons.length ? icons.filter(([t]) => worth(t)).map(point).join(" ") : "covered by the window"}`,
+    `Window at the front: ${front ?? "none"}`,
+    ...(front ? [`In the window: ${shown.length ? shown.map(point).join(" ") : "no text"}`] : []),
+    `Other open windows: ${others.length ? others.join(", ") : "none"}`,
+  ];
+}
+
+/** The user message for one step. */
+export function screenUser(request, view, history) {
+  return [
+    ...screenView(view),
     `Done so far: ${history.length ? history.map((h, i) => `${i + 1}. ${h}`).join(" ") : "nothing"}`,
     `Request: ${request}`,
   ].join("\n");
+}
+
+/** A part of a picture, as its own canvas. */
+export function crop(canvas, r) {
+  const c = document.createElement("canvas");
+  c.width = Math.max(1, Math.round(r.w)); c.height = Math.max(1, Math.round(r.h));
+  c.getContext("2d").drawImage(canvas, Math.round(r.x), Math.round(r.y), c.width, c.height, 0, 0, c.width, c.height);
+  return c;
 }
 
 const plain = (t) => String(t).toLowerCase().replace(/[^a-z0-9]+/g, "");
@@ -212,6 +248,8 @@ export async function shoot(screen) {
     }
     if (el !== screen) paintBox(el, cs, r);
     if (el.tagName === "INPUT" || el.tagName === "TEXTAREA") { paintField(el, cs, r); return; }
+    // A canvas, such as the video editor's preview, is copied as it is.
+    if (el.tagName === "CANVAS") { if (el.width && el.height) ctx.drawImage(el, r.x, r.y, r.width, r.height); return; }
     const clip = cs.overflow !== "visible" && el !== screen;
     if (clip) { ctx.save(); rr(r.x, r.y, r.width, r.height, parseFloat(cs.borderTopLeftRadius) || 0); ctx.clip(); }
     let kids = [...el.childNodes];
@@ -228,6 +266,14 @@ export async function shoot(screen) {
 }
 
 /** A small copy of a canvas, as a JPEG data URL, for the activity column and the recording. */
+/** A short fingerprint of a picture, to tell when the screen has not changed. */
+export function print(canvas) {
+  const d = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data;
+  let h = 2166136261;
+  for (let i = 0; i < d.length; i += 7) h = Math.imul(h ^ d[i], 16777619);
+  return `${canvas.width}x${canvas.height}:${h >>> 0}`;
+}
+
 export function thumb(canvas, width = 320) {
   const t = document.createElement("canvas");
   t.width = width; t.height = Math.round((canvas.height * width) / canvas.width);
@@ -266,12 +312,13 @@ export function hand(screen, reduce) {
    * Clicks at a point of the screen, once or twice. Returns the element it
    * landed on. The events are the ones a mouse sends, in the same order, so
    * a button, a label or a desktop icon does what it does for a person.
+   * With on, the events go to that element, wherever the point is.
    */
-  async function clickAt(x, y, times = 1) {
+  async function clickAt(x, y, times = 1, on = null) {
     await moveTo(x, y);
     const b = screen.getBoundingClientRect();
     cursor.hidden = true;
-    const target = document.elementFromPoint(b.left + x, b.top + y);
+    const target = on ?? document.elementFromPoint(b.left + x, b.top + y);
     cursor.hidden = false;
     if (!target || !screen.contains(target)) return null;
     for (let n = 1; n <= times; n++) {

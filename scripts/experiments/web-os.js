@@ -14,10 +14,11 @@
 // it shows is what that code does with those answers.
 
 import recorded from "./web-os-replay.json";
-import { freshDesktop, handle, isoDay, dayName, systemPrompt, check, run, parse } from "./web-os-tools.js";
-import { MAX_STEPS, chatActions, screenSystem, screenUser, checkAction, describe, matches, shoot, thumb, hand, focusedField } from "./web-os-screen.js";
+import { makeEditor } from "./web-os-editor.js";
+import { freshDesktop, handle, isoDay, dayName, systemPrompt, check, run, parse, toolsFor, chatTools } from "./web-os-tools.js";
+import { MAX_STEPS, MAX_STUCK, print, worth, crop, chatActions, screenSystem, screenUser, checkAction, describe, matches, shoot, thumb, hand, focusedField } from "./web-os-screen.js";
 
-const APPS = { files: "Files", notes: "Notes", calendar: "Calendar" };
+const APPS = { files: "Files", notes: "Notes", calendar: "Calendar", video: "Video" };
 // How long the replay waits for each answer, at most. The time it really took is shown.
 const REPLAY_WAIT = 2000;
 // The model sometimes ends a sentence with an emoji. The site uses none, so
@@ -67,7 +68,7 @@ export function start(root, { onStatus } = {}) {
   // Where each window opens, as parts of the screen, so a wide and a narrow screen both work.
   // A cascade down and to the left: whichever window is in front, the
   // left end of every title bar, with the app's name, stays in view.
-  const HOME = { files: [0.48, 0.03, 0.47, 0.6], notes: [0.31, 0.13, 0.47, 0.6], calendar: [0.135, 0.23, 0.53, 0.76] };
+  const HOME = { files: [0.48, 0.03, 0.47, 0.6], notes: [0.31, 0.13, 0.47, 0.6], calendar: [0.135, 0.23, 0.53, 0.76], video: [0.2, 0.02, 0.66, 0.97] };
   function homeOf(app) {
     const W = screen.clientWidth, H = screen.clientHeight - RESERVE;
     const [x, y, w, h] = HOME[app];
@@ -321,6 +322,7 @@ export function start(root, { onStatus } = {}) {
     files: '<path d="M4 7.5a1.5 1.5 0 0 1 1.5-1.5h4.2l1.8 2h7a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><path d="M4 11h16"/>',
     notes: '<rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/>',
     calendar: '<rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><circle cx="12" cy="14.5" r="1.3"/>',
+    video: '<rect x="3.5" y="5" width="17" height="12" rx="2"/><path d="M10.5 8.5v5l4-2.5z"/><path d="M5 20h14M8.5 18.5v3"/>',
     doc: '<path d="M7 3.5h6.5L18 8v12.5H7z"/><path d="M13.5 3.5V8H18M9.5 12h6M9.5 15h6M9.5 18h4"/>',
   };
   function icon(kind, cls = "wo-ico") {
@@ -334,6 +336,7 @@ export function start(root, { onStatus } = {}) {
 
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   function content(app) {
+    if (app === "video") return [editor.render(wins.get("video"))];
     if (app === "files") {
       const grid = el("ul", "wo-fgrid");
       for (const f of s.files) {
@@ -406,6 +409,15 @@ export function start(root, { onStatus } = {}) {
         draw();
       }, () => { eventDraft = null; draw(); });
     }
+    // What comes next, each with its day written out, under the month's name.
+    const soon = s.events.filter((e) => e.date >= s.today).sort((a, b) => (a.date + (a.time || "")).localeCompare(b.date + (b.time || ""))).slice(0, 3);
+    const agenda = el("ul", "wo-agenda");
+    agenda.setAttribute("aria-label", "Coming up");
+    for (const e of soon) {
+      const [, mm, dd] = e.date.split("-").map(Number);
+      agenda.appendChild(el("li", e.fresh ? "is-new" : null, `${dayName(e.date).slice(0, 3)} ${dd} ${MONTHS[mm - 1].slice(0, 3)}${e.time ? ", " + e.time : ""}, ${e.title}`));
+    }
+    if (!soon.length) agenda.appendChild(el("li", "is-none", "Nothing coming up"));
     const grid = el("div", "wo-cal");
     for (const d of ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]) grid.appendChild(el("span", "wo-cal-dow", d));
     const first = new Date(y, m - 1, 1);
@@ -423,7 +435,7 @@ export function start(root, { onStatus } = {}) {
       }
       grid.appendChild(cell);
     }
-    return formEl ? [head, formEl, grid] : [head, grid];
+    return formEl ? [head, formEl, agenda, grid] : [head, agenda, grid];
   }
 
   // The parts the apps' own forms are made of. Every control a person or
@@ -465,6 +477,22 @@ export function start(root, { onStatus } = {}) {
     return f;
   }
   function focusKey(key) { layer.querySelector(`[data-key="${CSS.escape(key)}"]`)?.focus({ preventScroll: true }); }
+
+  // The video editor. A person's edits are tool calls, checked and run like
+  // the model's, so both meet the same rules.
+  const editor = makeEditor({
+    state: () => s,
+    redraw: () => draw(),
+    focusKey,
+    el, button, field, form,
+    tool(name, args) {
+      const call = { name, arguments: args };
+      const reason = check(call);
+      if (reason) return reason;
+      const out = run(s, name, args);
+      return out.ok ? null : out.error;
+    },
+  });
 
   // The dock opens an app with one click, and puts the window in front away.
   desk.querySelectorAll("[data-dock]").forEach((b) => b.addEventListener("click", () => {
@@ -516,7 +544,7 @@ export function start(root, { onStatus } = {}) {
   }
   tick();
   setInterval(tick, 10000);
-  function resetScreen() { minimised.clear(); place = {}; noteSel = null; noteDraft = null; eventDraft = null; for (const w of wins.values()) w.remove(); wins.clear(); tick(); }
+  function resetScreen() { editor.reset(); minimised.clear(); place = {}; noteSel = null; noteDraft = null; eventDraft = null; for (const w of wins.values()) w.remove(); wins.clear(); tick(); }
 
   // -------------------------------------------------------------------------
   // The log of tool calls
@@ -525,6 +553,8 @@ export function start(root, { onStatus } = {}) {
   function clearFresh() {
     s.notes.forEach((n) => delete n.fresh);
     s.events.forEach((e) => delete e.fresh);
+    s.video.clips.forEach((c) => delete c.fresh);
+    s.video.titles.forEach((x) => delete x.fresh);
   }
 
   const argText = (a) => (typeof a === "string" ? a : JSON.stringify(a));
@@ -582,9 +612,9 @@ export function start(root, { onStatus } = {}) {
     clearFresh();
     const block = requestBlock(request, replay);
     let view = null;
-    await handle(s, request, async (messages, i) => {
+    await handle(s, request, async (messages, i, tools) => {
       view = pendingTurn(block, i);
-      return ask(messages, i, view);
+      return ask(messages, i, view, tools);
     }, (turn, i) => {
       if (token !== mine) return;
       showTurn(view, turn, i, replay);
@@ -664,14 +694,16 @@ export function start(root, { onStatus } = {}) {
   function showSeen(view, i, ocr, url, replay) {
     view.shot.src = url; view.shot.hidden = false;
     view.seen.hidden = false;
-    const sum = el("summary", null, `Florence-2 read ${ocr.items.length} ${ocr.items.length === 1 ? "text" : "texts"} in ${(ocr.ms / 1000).toFixed(1)} s${replay ? " when it was recorded" : ""}`);
-    const ol = el("ol", "wo-seen-list");
-    ol.start = 0;
-    for (const [t, x, y, w, h] of ocr.items) ol.appendChild(el("li", null, `"${t}" at ${Math.round(x + w / 2)},${Math.round(y + h / 2)}`));
+    const list = [...ocr.icons, ...ocr.items];
+    const n = `${list.length} ${list.length === 1 ? "text" : "texts"}`;
+    const sum = el("summary", null, ocr.again ? `The screen had not changed: the same ${n} as the last step` : `Florence-2 read ${n} in ${(ocr.ms / 1000).toFixed(1)} s${replay ? " when it was recorded" : ""}`);
+    const ol = el("ul", "wo-seen-list");
+    // Struck through: the short texts the model is not given.
+    for (const [t, x, y, w, h] of list) ol.appendChild(el("li", worth(t) ? null : "is-left", `"${t}" at ${Math.round(x + w / 2)},${Math.round(y + h / 2)}`));
     view.seen.replaceChildren(sum, ol);
     view.head.textContent = `Step ${i + 1}: Qwen3 is choosing an action`;
   }
-  function showAction(view, i, t, call, status, text, replay) {
+  function showStep(view, i, t, call, status, text, replay) {
     view.t.classList.remove("is-writing");
     view.head.textContent = `Step ${i + 1}, action written in ${(t.ms / 1000).toFixed(1)} s${replay ? " when it was recorded" : ""}`;
     view.raw.textContent = clean(t.raw);
@@ -725,6 +757,16 @@ export function start(root, { onStatus } = {}) {
     return all.find((p) => { const c = on(p); return c && !c.dataset.key?.startsWith("title-"); }) ?? all[0];
   }
 
+  /** The field a name on the screen stands for: the one in the same label. */
+  function fieldAt(items, name, W, H) {
+    const p = spot(items, name, W, H);
+    if (!p) return null;
+    const b = screen.getBoundingClientRect();
+    const hit = document.elementFromPoint(b.left + p.x, b.top + p.y);
+    return hit?.closest("input, textarea") ?? hit?.closest("label")?.control ?? null;
+  }
+  const sameText = (a, b) => a != null && String(a).trim().replace(/\.$/, "").toLowerCase() === String(b).trim().replace(/\.$/, "").toLowerCase();
+
   /**
    * One request in Screen mode. see(canvas, i) returns what the agent read:
    * {ms, items, W, H, shot}. decide(messages, i, view) returns its answer:
@@ -735,30 +777,49 @@ export function start(root, { onStatus } = {}) {
     const block = requestBlock(request, replay);
     const history = [];
     const steps = [];
-    let last = null;
+    let last = null, stuck = 0, seenBefore = null;
+    // A step that changes nothing: no action, a refused one, or one that left the screen as it was.
+    const still = () => {
+      if (++stuck < MAX_STUCK) return false;
+      block.appendChild(el("p", "wo-said", `The agent stopped: ${MAX_STUCK} steps in a row changed nothing.`));
+      agent("Idle");
+      return true;
+    };
     for (let i = 0; i < MAX_STEPS; i++) {
       if (token !== mine) return steps;
       const view = screenStep(block, i);
       agent("Taking a picture");
       const canvas = await shoot(screen);
       agent("Reading the screen");
-      const seenNow = await see(canvas, i);
+      // The same picture as last time is not read again.
+      const fp = print(canvas);
+      const seenNow = !replay && seenBefore?.fp === fp ? { ...seenBefore.seen, ms: 0, again: true } : await see(canvas, i);
+      if (!seenNow) { block.appendChild(el("p", "wo-said", "The recording of this request ends here.")); agent("Idle"); return steps; }
+      seenBefore = { fp, seen: seenNow };
       if (token !== mine) return steps;
       showSeen(view, i, seenNow, seenNow.shot, replay);
+      const all = [...seenNow.icons, ...seenNow.items];
       agent("Choosing an action");
-      const messages = [{ role: "system", content: screenSystem(s.today) }, { role: "user", content: screenUser(request, seenNow.items, history) }];
+      const messages = [{ role: "system", content: screenSystem(s.today) }, { role: "user", content: screenUser(request, seenNow, history) }];
       const t = await decide(messages, i, view);
       if (token !== mine) return steps;
-      const step = { shot: seenNow.shot, W: seenNow.W, H: seenNow.H, ocr: { ms: seenNow.ms, items: seenNow.items }, raw: clean(t.raw), ms: t.ms };
+      const step = { shot: seenNow.shot, W: seenNow.W, H: seenNow.H, ocr: { ms: seenNow.ms, icons: seenNow.icons, items: seenNow.items, front: seenNow.front, others: seenNow.others, ...(seenNow.again ? { again: true } : {}) }, raw: clean(t.raw), ms: t.ms };
       steps.push(step);
       const { calls } = parse(t.raw);
       const call = calls[0]?.call ?? null;
-      if (!calls.length) { showAction(view, i, t, null, "none", "No action in this answer.", replay); history.push("wrote no action"); last = null; continue; }
-      if (!call) { showAction(view, i, t, null, "refused", "The action is not valid JSON.", replay); history.push("refused: not valid JSON"); last = null; continue; }
-      let reason = checkAction(call, seenNow.items);
+      // A replay shows what each step did when it was recorded, and goes on
+      // or stops as the recorded run did. The cursor and the windows still
+      // move on this screen, which can differ a little from that one.
+      const was = replay ? t.out ?? null : null;
+      const showAction = (view, i, t, call, status, text, replay) => { const o = was ?? { status, text }; step.out = { status: o.status, text: o.text }; showStep(view, i, t, call, o.status, o.text, replay); };
+      if (!calls.length) { showAction(view, i, t, null, "none", "No action in this answer.", replay); history.push("wrote no action"); last = null; if (still()) return steps; continue; }
+      if (!call) { showAction(view, i, t, null, "refused", "The action is not valid JSON.", replay); history.push("refused: not valid JSON"); last = null; if (still()) return steps; continue; }
+      let reason = checkAction(call, all);
       const same = JSON.stringify([call.name, call.arguments ?? {}]);
       if (!reason && last?.same === same && last.changed === "nothing changed") reason = "The same action changed nothing the last time.";
-      if (reason) { showAction(view, i, t, call, "refused", reason, replay); history.push(`${describe(call)}: refused, ${reason}`); last = null; continue; }
+      if (!reason && call.name === "fill" && Object.entries(call.arguments.fields).every(([k, v]) => sameText(fieldAt(all, k, seenNow.W, seenNow.H)?.value, v))) reason = "The fields already hold this text. The form is sent by its button.";
+      if (was) reason = was.status === "refused" ? was.text : null;
+      if (reason) { showAction(view, i, t, call, "refused", reason, replay); history.push(`${describe(call)}: refused, ${reason}`); last = null; if (still()) return steps; continue; }
       const extra = calls.length > 1 ? " Only the first action ran." : "";
       if (call.name === "done") {
         showAction(view, i, t, call, "done", "The agent stopped." + extra, replay);
@@ -769,19 +830,26 @@ export function start(root, { onStatus } = {}) {
       const before = snap();
       const keys = t.keys ? [...t.keys] : null;
       step.keys = [];
-      // A recorded click goes to the control it landed on when it was
-      // recorded, wherever that control is on this screen.
+      // A recorded click goes to what it landed on when it was recorded: the
+      // same control, the same window or the bare desktop, wherever that is
+      // on this screen. The screen of the recording had another size.
       const press = async (p, times = 1) => {
         const k = keys?.shift();
-        const known = k && screen.querySelector(`[data-key="${CSS.escape(k)}"]`);
-        if (known && known.getClientRects().length) p = theHand.centreOf(known);
-        const target = await theHand.clickAt(Math.round(p.x), Math.round(p.y), times);
-        step.keys.push(target?.closest("[data-key]")?.dataset.key ?? target?.closest("label")?.control?.dataset.key ?? null);
+        let on = null;
+        if (k === "desk") on = desk.querySelector("[data-windows]");
+        else if (k?.startsWith("win:")) on = wins.get(k.slice(4))?.querySelector(".wo-title-name") ?? null;
+        else if (k) on = screen.querySelector(`[data-key="${CSS.escape(k)}"]`);
+        if (on && !on.getClientRects().length) on = null;
+        if (on && k !== "desk") p = theHand.centreOf(on);
+        const target = keys && k === null ? (await theHand.moveTo(Math.round(p.x), Math.round(p.y)), null) : await theHand.clickAt(Math.round(p.x), Math.round(p.y), times, on);
+        const win = target?.closest("[data-win]")?.dataset.win;
+        const field = target?.closest("input, textarea") ?? target?.closest("label")?.control;
+        step.keys.push(field?.dataset.key ?? target?.closest("[data-key]")?.dataset.key ?? (win ? "win:" + win : target ? "desk" : null));
         return target;
       };
       let result = "";
       if (call.name === "click" || call.name === "double_click") {
-        const p = spot(seenNow.items, call.arguments.text, seenNow.W, seenNow.H);
+        const p = spot(all, call.arguments.text, seenNow.W, seenNow.H);
         const target = await press(p, call.name === "double_click" ? 2 : 1);
         const what = target?.closest("label")?.textContent.trim() || target?.closest("button")?.getAttribute("aria-label") || target?.closest("button")?.textContent.trim();
         const verb = call.name === "double_click" ? "Double-clicked" : "Clicked";
@@ -789,7 +857,7 @@ export function start(root, { onStatus } = {}) {
       } else if (call.name === "fill") {
         const done = [];
         for (const [name, value] of Object.entries(call.arguments.fields)) {
-          const target = await press(spot(seenNow.items, name, seenNow.W, seenNow.H));
+          const target = await press(spot(all, name, seenNow.W, seenNow.H));
           if (target && focusedField(screen)) { await theHand.type(value); done.push(name); }
         }
         result = done.length ? `Typed into ${done.join(", ")}.` : "No field took the text.";
@@ -798,10 +866,13 @@ export function start(root, { onStatus } = {}) {
         result = `Pressed ${call.arguments.key}: ${r}.`;
       }
       await sleep(reduce ? 0 : 300);
-      const changed = outcome(before, snap());
+      const changed = was?.changed ?? outcome(before, snap());
       showAction(view, i, t, call, "done", `${result} ${changed[0].toUpperCase() + changed.slice(1)}.${extra}`, replay);
+      step.out.changed = changed;
       history.push(`${describe(call)}: ${changed}`);
       last = { same, changed };
+      if (changed !== "nothing changed") stuck = 0;
+      else if (still()) return steps;
     }
     agent("Idle");
     const end = el("p", "wo-said", `The agent used all ${MAX_STEPS} steps it gets for one request.`);
@@ -836,7 +907,7 @@ export function start(root, { onStatus } = {}) {
       const wait = async (ms) => { const t0 = performance.now(), w = reduce ? 0 : Math.min(ms, REPLAY_WAIT); while (performance.now() - t0 < w && token === mine) await sleep(40); };
       await carryScreen(run.request, async (canvas, i) => {
         const st = run.steps[i];
-        if (!st) throw new Error("The recording has no step " + (i + 1) + " for this request.");
+        if (!st) return null;
         await wait(st.ocr.ms);
         return { ...st.ocr, W: st.W, H: st.H, shot: st.shot };
       }, async (messages, i, view) => {
@@ -851,8 +922,31 @@ export function start(root, { onStatus } = {}) {
     if (token === mine) onStatus?.("The run has ended.", true);
   }
 
-  const liveSee = (m) => async (canvas) => { const r = await m.read(canvas); return { ...r, W: canvas.width, H: canvas.height, shot: thumb(canvas) }; };
-  const liveDecide = (m) => (messages, i, view) => m.ask(messages, (x) => { view.raw.textContent = clean(x); }, chatActions());
+  // The agent reads two parts of the picture, not all of it: the names on
+  // the desktop, and the window at the front. The page knows where its
+  // windows are, as a desktop does.
+  const liveSee = (m) => async (canvas) => {
+    const sb = screen.getBoundingClientRect();
+    const rel = (e) => { const r = e.getBoundingClientRect(); return { x: Math.max(0, r.left - sb.left), y: Math.max(0, r.top - sb.top), w: Math.min(r.width, canvas.width), h: Math.min(r.height, canvas.height) }; };
+    const meets = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+    const shown = s.open.filter((a) => !minimised.has(a));
+    const top = shown.at(-1) ?? null;
+    const iconsBox = rel(desk.querySelector(".wo-icons"));
+    let ms = 0;
+    const read = async (r, max) => {
+      const o = await m.read(crop(canvas, r), max);
+      ms += o.ms;
+      return o.items.map(([t, x, y, w, h]) => [t, x + Math.round(r.x), y + Math.round(r.y), w, h]);
+    };
+    const covered = shown.some((a) => meets(iconsBox, rel(wins.get(a))));
+    const icons = covered ? [] : await read(iconsBox, 64);
+    // Florence-2 reads from the top: the cap keeps the title, the buttons and
+    // the forms, and cuts the long run of a month's day numbers.
+    const items = top ? await read(rel(wins.get(top)), 160) : [];
+    return { ms, icons, items, front: top ? APPS[top] : null, others: shown.slice(0, -1).reverse().map((a) => APPS[a]), W: canvas.width, H: canvas.height, shot: thumb(canvas) };
+  };
+  // One action is short: a longer answer is cut, and is refused if it holds no whole action.
+  const liveDecide = (m) => (messages, i, view) => m.ask(messages, (x) => { view.raw.textContent = clean(x); }, chatActions(), 72);
 
   // -------------------------------------------------------------------------
   // Live
@@ -869,7 +963,7 @@ export function start(root, { onStatus } = {}) {
     draw();
     agent("Reading the tools");
     if (agentMode === "screen") await m.warm?.(screenSystem(s.today), chatActions());
-    else await m.warm?.(systemPrompt(s.today));
+    else await m.warm?.(systemPrompt(s.today, false), chatTools(toolsFor(s)));
     agent("Idle");
     model = m;
     mode = "live";
@@ -890,7 +984,10 @@ export function start(root, { onStatus } = {}) {
         agent("Reading the actions");
         await model.warm?.(screenSystem(s.today), chatActions());
         await carryScreen(request.trim(), liveSee(eyes), liveDecide(model), false, mine);
-      } else await carry(request.trim(), (messages, i, view) => model.ask(messages, (text) => { view.raw.textContent = clean(text); }), false, mine);
+      } else {
+        await model.warm?.(systemPrompt(s.today, s.open.includes("video")), chatTools(toolsFor(s)));
+        await carry(request.trim(), (messages, i, view, tools) => model.ask(messages, (text) => { view.raw.textContent = clean(text); }, tools), false, mine);
+      }
     } finally { busy = false; agent("Idle"); }
   }
 
@@ -903,6 +1000,8 @@ export function start(root, { onStatus } = {}) {
 
   return {
     live, ask,
+    /** The picture the screen agent gets, as a data URL, for the tests. */
+    snapshot: async () => (await shoot(screen)).toDataURL("image/png"),
     /** Stops a replay and leaves a fresh desktop for a person, for the tests. */
     stop() { ++token; mode = "idle"; s = freshDesktop(s.today); resetScreen(); draw(); log.textContent = ""; input.value = ""; },
     replay: () => (agentMode === "screen" ? replayScreen() : replay()),
@@ -942,12 +1041,13 @@ export function start(root, { onStatus } = {}) {
       mode = "record";
       s = freshDesktop(today);
       resetScreen();
-      await m.warm?.(systemPrompt(today));
+      await m.warm?.(systemPrompt(today, false), chatTools(toolsFor(s)));
       log.textContent = "";
       const runs = [];
       for (const request of requests) {
         const turns = [];
-        await carry(request, async (messages, i, view) => { const t = await m.ask(messages, (x) => { view.raw.textContent = clean(x); }); turns.push({ raw: clean(t.raw), ms: t.ms }); return t; }, false, token);
+        await m.warm?.(systemPrompt(today, s.open.includes("video")), chatTools(toolsFor(s)));
+        await carry(request, async (messages, i, view, tools) => { const t = await m.ask(messages, (x) => { view.raw.textContent = clean(x); }, tools); turns.push({ raw: clean(t.raw), ms: t.ms }); return t; }, false, token);
         runs.push({ request, turns });
       }
       return { today, runs };
