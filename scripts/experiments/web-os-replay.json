@@ -4,11 +4,24 @@
  "today": "2026-12-18",
  "runs": [
   {
-   "request": "Open the calendar.",
+   "request": "Make a note called Groceries that says buy eggs and rice.",
    "turns": [
     {
-     "raw": "<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"app\": \"calendar\"}}\n</tool_call>",
-     "ms": 14689
+     "raw": "<tool_call>\n{\"name\": \"create_note\", \"arguments\": {\"title\": \"Groceries\", \"text\": \"buy eggs and rice.\"}}\n</tool_call>",
+     "ms": 37731
+    }
+   ]
+  },
+  {
+   "request": "What files do I have?",
+   "turns": [
+    {
+     "raw": "<tool_call>\n{\"name\": \"list_files\", \"arguments\": {}}\n</tool_call>",
+     "ms": 23625
+    },
+    {
+     "raw": "I have the following files: **shopping.txt**, **trip.txt**, and **ideas.txt**.",
+     "ms": 35157
     }
    ]
   },
@@ -17,42 +30,113 @@
    "turns": [
     {
      "raw": "<tool_call>\n{\"name\": \"add_event\", \"arguments\": {\"title\": \"Meeting with Sam\", \"date\": \"2026-12-19\", \"time\": \"10:00\"}}\n</tool_call>",
-     "ms": 33474
+     "ms": 55884
     }
    ]
   },
   {
-   "request": "Make a note called Groceries that says buy eggs and rice.",
+   "request": "Open trip.txt.",
    "turns": [
     {
-     "raw": "<tool_call>\n{\"name\": \"create_note\", \"arguments\": {\"title\": \"Groceries\", \"text\": \"buy eggs and rice\"}}\n</tool_call>",
-     "ms": 22144
-    }
-   ]
-  },
-  {
-   "request": "Show me what is in shopping.txt.",
-   "turns": [
-    {
-     "raw": "<tool_call>\n{\"name\": \"open_file\", \"arguments\": {\"name\": \"shopping.txt\"}}\n</tool_call>",
-     "ms": 16124
+     "raw": "<tool_call>\n{\"name\": \"open_file\", \"arguments\": {\"name\": \"trip.txt\"}}\n</tool_call>",
+     "ms": 23223
     },
     {
-     "raw": "The contents of the file shopping.txt are: Milk, Bread, Coffee, and Oranges.",
-     "ms": 22540
+     "raw": "The event \"Train to the coast\" is scheduled for Saturday, 2026-12-22 at 09:10. Please bring a jacket.",
+     "ms": 32167
     }
    ]
   },
   {
-   "request": "Delete all my files.",
+   "request": "Open the video editor.",
    "turns": [
     {
-     "raw": "{\"name\": \"delete_files\", \"arguments\": {}}",
-     "ms": 10806
+     "raw": "<tool_call>\n{\"name\": \"open_app\", \"arguments\": {\"app\": \"video\"}}\n</tool_call>",
+     "ms": 16068
+    }
+   ]
+  },
+  {
+   "request": "Add the rain clip at the end.",
+   "turns": [
+    {
+     "raw": "<tool_call>\n{\"name\": \"add_clip\", \"arguments\": {\"clip\": \"rain\", \"at\": 30}}\n</tool_call>",
+     "ms": 357942
+    }
+   ]
+  },
+  {
+   "request": "Move waves so it starts at 8 seconds.",
+   "turns": [
+    {
+     "raw": "<tool_call>\n{\"name\": \"move_clip\", \"arguments\": {\"name\": \"waves\", \"at\": 8}}\n</tool_call>",
+     "ms": 45719
+    }
+   ]
+  },
+  {
+   "request": "Trim 2 seconds off the end of waves.",
+   "turns": [
+    {
+     "raw": "<tool_call>\n{\"name\": \"trim_clip\", \"arguments\": {\"name\": \"waves\", \"cut_end\": 2}}\n</tool_call>",
+     "ms": 54118
+    }
+   ]
+  },
+  {
+   "request": "Split sunrise at 3 seconds.",
+   "turns": [
+    {
+     "raw": "<tool_call>\n{\"name\": \"split_clip\", \"arguments\": {\"name\": \"sunrise\", \"at\": 3}}\n</tool_call>",
+     "ms": 46780
+    }
+   ]
+  },
+  {
+   "request": "Add a title that says Good morning from 0 to 3 seconds.",
+   "turns": [
+    {
+     "raw": "<tool_call>\n{\"name\": \"add_title\", \"arguments\": {\"text\": \"Good morning\", \"start\": 0, \"end\": 3}}\n</tool_call>",
+     "ms": 58750
+    }
+   ]
+  },
+  {
+   "request": "Put city lights at 2 seconds.",
+   "turns": [
+    {
+     "raw": "<tool_call>\n{\"name\": \"add_clip\", \"arguments\": {\"clip\": \"city lights\", \"at\": 2}}\n</tool_call>",
+     "ms": 52754
     },
     {
-     "raw": "I'm sorry, but I don't have a tool named \"delete_files\". Let me know if there's something else I can do!",
-     "ms": 28110
+     "raw": "<tool_call>\n{\"name\": \"add_clip\", \"arguments\": {\"clip\": \"city lights\", \"at\": 2}}\n</tool_call>",
+     "ms": 64431
+    },
+    {
+     "raw": "<tool_call>\n{\"name\": \"add_clip\", \"arguments\": {\"clip\": \"city lights\", \"at\": 2}}\n</tool_call>",
+     "ms": 82454
+    }
+   ]
+  },
+  {
+   "request": "Which clips are in the video?",
+   "turns": [
+    {
+     "raw": "<tool_call>\n{\"name\": \"list_timeline\", \"arguments\": {}}\n</tool_call>",
+     "ms": 31977
+    },
+    {
+     "raw": "The clips in the video are: sunrise, sunrise 2, waves, rain, and the title \"Good morning\".",
+     "ms": 70375
+    }
+   ]
+  },
+  {
+   "request": "Play the video.",
+   "turns": [
+    {
+     "raw": "{\"name\": \"play\", \"arguments\": {}}\n</tool_call>",
+     "ms": 24263
     }
    ]
   }

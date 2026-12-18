@@ -17,6 +17,8 @@ import { chatTools } from "./web-os-tools.js";
 
 env.allowLocalModels = false;
 env.backends.onnx.wasm.proxy = true;
+// All the processor's cores, in place of the default of half of them.
+env.backends.onnx.wasm.numThreads = Math.min(navigator.hardwareConcurrency || 4, 8);
 
 export const MODEL = "onnx-community/Qwen3-0.6B-ONNX";
 export const NAME = "Qwen3 0.6B";
@@ -80,7 +82,7 @@ export async function load(gpu, progress, wasm = false) {
      * prompt. onText(textSoFar) is called as it writes. Always the most
      * likely token, so the same conversation gets the same answer.
      */
-    async ask(messages, onText, tools = chatTools()) {
+    async ask(messages, onText, tools = chatTools(), max = 160) {
       const t0 = performance.now();
       const inputs = tokenizer.apply_chat_template(messages, { tools, add_generation_prompt: true, return_dict: true, enable_thinking: false });
       const all = ids(inputs.input_ids);
@@ -91,7 +93,7 @@ export async function load(gpu, progress, wasm = false) {
       if (pre && pre.ids.length < all.length && pre.ids.every((v, i) => v === all[i])) extra.past_key_values = new DynamicCache({ ...pre.cache });
       let text = "";
       const streamer = new TextStreamer(tokenizer, { skip_prompt: true, skip_special_tokens: true, callback_function: (t) => { text += t; onText?.(text); } });
-      const out = await model.generate({ ...inputs, ...extra, max_new_tokens: 160, do_sample: false, streamer });
+      const out = await model.generate({ ...inputs, ...extra, max_new_tokens: max, do_sample: false, streamer });
       const n = all.length;
       const raw = tokenizer.decode(out.slice(null, [n, null]).tolist()[0].map(Number), { skip_special_tokens: true });
       return { raw, ms: Math.round(performance.now() - t0) };

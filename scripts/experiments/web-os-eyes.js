@@ -1,7 +1,9 @@
 // The screen reader for the Web OS's Screen mode: Florence-2 base, in the
 // browser. The same model, files and loading as the Warehouse
 // (warehouse-model.js), asked for another task: <OCR_WITH_REGION>, which
-// reads every piece of text in a picture with the box around it.
+// reads every piece of text in a picture with the box around it. The
+// agent gives it two parts of the screen: the desktop's names and the window
+// at the front.
 //
 // Loaded only when the visitor runs Screen mode live. The browser keeps the
 // files, so a visitor who ran the Warehouse already has them.
@@ -10,6 +12,8 @@ import { Florence2ForConditionalGeneration, AutoProcessor, RawImage, env } from 
 
 env.allowLocalModels = false;
 env.backends.onnx.wasm.proxy = true;
+// All the processor's cores: the two models never run at the same time.
+env.backends.onnx.wasm.numThreads = Math.min(navigator.hardwareConcurrency || 4, 8);
 
 export const MODEL = "onnx-community/Florence-2-base-ft";
 export const NAME = "Florence-2 base";
@@ -30,15 +34,15 @@ export async function load(progress) {
   const processor = await AutoProcessor.from_pretrained(MODEL);
   return {
     /**
-     * Reads the canvas. Returns {ms, items: [[text, x, y, w, h], ...]}, each
+     * Reads the canvas, writing at most max tokens. Returns {ms, items: [[text, x, y, w, h], ...]}, each
      * box in the canvas's pixels, x and y its top left corner.
      */
-    async read(canvas) {
+    async read(canvas, max = 512) {
       const t0 = performance.now();
       const image = await RawImage.fromCanvas(canvas);
       const vision = await processor(image);
       const text = processor.tokenizer(processor.construct_prompts(TASK));
-      const ids = await model.generate({ ...text, ...vision, max_new_tokens: 512 });
+      const ids = await model.generate({ ...text, ...vision, max_new_tokens: max });
       const raw = processor.batch_decode(ids, { skip_special_tokens: false })[0];
       const res = processor.post_process_generation(raw, TASK, image.size)[TASK] ?? { quad_boxes: [], labels: [] };
       const items = [];

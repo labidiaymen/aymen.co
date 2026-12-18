@@ -2,7 +2,7 @@
 layout: layouts/experiment.njk
 title: "Web OS"
 lede: "A small desktop in the page, driven by a language model on your device. It answers each request with tool calls, and plain code checks every call before it runs."
-explain: "<div class=\"wk-col\"><p>The desktop has three apps: Files, Notes and Calendar. They are plain code, and what they hold lives in the page&rsquo;s memory. Reloading the page starts them again.</p><p>The model gets the request, today&rsquo;s date and a list of six tools. Each tool has a name, a sentence on what it does and a schema for its arguments. The instructions also show one example call for each tool. The model answers with each call written as JSON between two markers. It never touches the apps.</p><p>Plain code reads each call and checks it against the schema. The tool must exist, every required argument must be there, and every argument must have the right type and form. A date must be a real day. A call that fails the check is shown as refused and does not run. A call that passes runs, and its result is shown under it.</p><p>When the model reads something, such as a file, it gets the result and writes a second answer. It also gets a second answer when a call was refused. It gets at most three answers for one request.</p><h3>Its limits</h3><ul class=\"wk-tech\"><li><b>Speed</b><span>On the processor each answer takes many seconds. The time it took is shown over each answer.</span></li><li><b>Its own words</b><span>The text it writes after a call is not checked. After it read a file, it said it had made a note it never made. Asked when the dentist was, it read the wrong day and gave the time of another event. Only the calls in the list ran.</span></li><li><b>Dates</b><span>It turned tomorrow into the right date. It put an event asked for on Monday on the wrong day.</span></li><li><b>Missing tools</b><span>Asked to delete files, it called a tool that does not exist. The check refused it.</span></li></ul></div><div class=\"wk-col\"><h3>Built with</h3><ul class=\"wk-tech\"><li><b>Language model</b><span><a href=\"https://huggingface.co/Qwen/Qwen3-0.6B\">Qwen3 0.6B</a>, which was trained to call tools, with its thinking mode off. It always takes its most likely next token.</span></li><li><b>In the browser</b><span><a href=\"https://huggingface.co/docs/transformers.js\">transformers.js</a>, on the graphics card when the browser has WebGPU, else on the processor.</span></li><li><b>The replay</b><span>The page starts on a run I recorded with the model on: its answers, and how long each took. The replay waits at most two seconds for each answer, and sends it through the same checks as a live run. The button above the desktop runs the model live.</span></li><li><b>The code</b><span><a href=\"https://github.com/labidiaymen/aymen.co/blob/master/scripts/experiments/web-os.js\">The desktop</a>, <a href=\"https://github.com/labidiaymen/aymen.co/blob/master/scripts/experiments/web-os-tools.js\">the tools and the checks</a> and <a href=\"https://github.com/labidiaymen/aymen.co/blob/master/scripts/experiments/web-os-model.js\">the model</a>.</span></li></ul></div>"
+explain: "<div class=\"wk-col\"><p>The desktop has four apps: Files, Notes, Calendar and Video. They are plain code, and what they hold lives in the page&rsquo;s memory. Reloading the page starts them again.</p><p>Video is a small editor. Its six clips, such as sunrise, waves and rain, are drawn by code in the page. You can put a clip on the timeline, drag it, pull its edges to trim it, split it at the red line and lay titles over it. Play shows the cut in the preview. Nothing is exported.</p><p>The model gets the request, today&rsquo;s date and a list of six tools. While the video app is open, the list also has the editor&rsquo;s seven tools. Each tool has a name, a sentence on what it does and a schema for its arguments. The instructions also show one example call for each tool. The model answers with each call written as JSON between two markers. It never touches the apps.</p><p>Plain code reads each call and checks it against the schema. The tool must exist, every required argument must be there, and every argument must have the right type and form. A date must be a real day. A clip may not overlap another clip, and a cut must fall inside the clip. A call that fails the check is shown as refused and does not run. A call that passes runs, and its result is shown under it.</p><p>When the model reads something, such as a file, it gets the result and writes a second answer. It also gets a second answer when a call was refused. It gets at most three answers for one request.</p><h3>Its limits</h3><ul class=\"wk-tech\"><li><b>Speed</b><span>On the processor an answer took between 16 seconds and six minutes in the recorded run. The time it took is shown over each answer.</span></li><li><b>Its own words</b><span>The text it writes after a call is not checked. After it opened trip.txt, it called the train an event and gave Saturday the date of a Tuesday. Only the calls in the list ran.</span></li><li><b>The timeline</b><span>Asked to add the rain clip at the end, it put it at 30 seconds, while the cut ended at 14. Asked to put city lights where sunrise was, it wrote the same call three times, and the check refused each one.</span></li><li><b>The form of a call</b><span>Asked to play the video, it left out the marker before the call. The page still read the JSON and ran it.</span></li><li><b>Too many tools</b><span>With all thirteen tools in the prompt, it got 7 of the 14 desktop requests right, against 10 with six tools. So the editor&rsquo;s tools are in the prompt only while Video is open.</span></li><li><b>Missing tools</b><span>In an earlier run, asked to delete files, it called a tool that does not exist. The check refused it.</span></li></ul></div><div class=\"wk-col\"><h3>Built with</h3><ul class=\"wk-tech\"><li><b>Language model</b><span><a href=\"https://huggingface.co/Qwen/Qwen3-0.6B\">Qwen3 0.6B</a>, which was trained to call tools, with its thinking mode off. It always takes its most likely next token.</span></li><li><b>In the browser</b><span><a href=\"https://huggingface.co/docs/transformers.js\">transformers.js</a>, on the graphics card when the browser has WebGPU, else on the processor.</span></li><li><b>The replay</b><span>The page starts on a run I recorded with the model on: its answers, and how long each took. The replay waits at most two seconds for each answer, and sends it through the same checks as a live run. The button above the desktop runs the model live.</span></li><li><b>The code</b><span><a href=\"https://github.com/labidiaymen/aymen.co/blob/master/scripts/experiments/web-os.js\">The desktop</a>, <a href=\"https://github.com/labidiaymen/aymen.co/blob/master/scripts/experiments/web-os-tools.js\">the tools and the checks</a> and <a href=\"https://github.com/labidiaymen/aymen.co/blob/master/scripts/experiments/web-os-model.js\">the model</a>.</span></li></ul></div>"
 description: "A small desktop in the browser with files, notes and a calendar, driven by a language model on your device through tool calls that plain code checks."
 permalink: /experiments/web-os/
 unlisted: true
@@ -35,6 +35,7 @@ back: { url: "/experiments/", label: "Experiments" }
           <li><button type="button" data-icon="files" data-key="icon-files"><span class="wo-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5a1.5 1.5 0 0 1 1.5-1.5h4.2l1.8 2h7a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><path d="M4 11h16"/></svg></span>Files</button></li>
           <li><button type="button" data-icon="notes" data-key="icon-notes"><span class="wo-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/></svg></span>Notes</button></li>
           <li><button type="button" data-icon="calendar" data-key="icon-calendar"><span class="wo-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><circle cx="12" cy="14.5" r="1.3"/></svg></span>Calendar</button></li>
+          <li><button type="button" data-icon="video" data-key="icon-video"><span class="wo-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="12" rx="2"/><path d="M10.5 8.5v5l4-2.5z"/><path d="M5 20h14M8.5 18.5v3"/></svg></span>Video</button></li>
         </ul>
         <div class="wo-layer" data-windows aria-live="polite"></div>
         <svg class="wo-cursor" data-cursor data-noshot hidden viewBox="0 0 20 24" aria-hidden="true"><path d="M2 2v17.5l4.8-4.6 3.2 7.1 3.1-1.4-3.1-7h6.7z"/></svg>
@@ -42,6 +43,7 @@ back: { url: "/experiments/", label: "Experiments" }
           <button type="button" data-dock="files" data-key="dock-files" aria-label="Files"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5a1.5 1.5 0 0 1 1.5-1.5h4.2l1.8 2h7a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><path d="M4 11h16"/></svg><span>Files</span></button>
           <button type="button" data-dock="notes" data-key="dock-notes" aria-label="Notes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/></svg><span>Notes</span></button>
           <button type="button" data-dock="calendar" data-key="dock-calendar" aria-label="Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><circle cx="12" cy="14.5" r="1.3"/></svg><span>Calendar</span></button>
+          <button type="button" data-dock="video" data-key="dock-video" aria-label="Video"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="12" rx="2"/><path d="M10.5 8.5v5l4-2.5z"/><path d="M5 20h14M8.5 18.5v3"/></svg><span>Video</span></button>
         </nav>
       </div>
       <aside class="wo-side" aria-label="Agent activity">
@@ -67,7 +69,6 @@ back: { url: "/experiments/", label: "Experiments" }
 .wo-mode button:disabled { cursor: default; }
 .wo-mode[hidden], .wo-mode-hint[hidden] { display: none; }
 .wo-mode-hint { margin: 0; font-size: .82rem; color: var(--text-muted); flex: 0 1 22rem; }
-.wo-top .wo-status { flex-basis: 100%; order: 5; }
 .wo-top .wo-live { margin-left: auto; }
 .wo-status { margin: 0; font-size: .85rem; color: var(--text-muted); flex: 1 1 16rem; }
 .wo-status b { color: var(--accent-strong); font-weight: 600; }
@@ -214,6 +215,10 @@ textarea.wo-in { min-height: 4.5rem; resize: vertical; }
 .wo-lab > span { padding-top: .45rem; }
 .wo-form-err { margin: 0; font-size: .76rem; color: var(--fail); }
 .wo-cal-h b { font-weight: 600; }
+.wo-agenda { list-style: none; margin: 0; padding: 0 .8rem .45rem; display: flex; flex-wrap: wrap; gap: .3rem .9rem; font-size: .76rem; color: var(--text-muted); }
+.wo-agenda li::before { content: ""; display: inline-block; width: .4rem; height: .4rem; border-radius: 50%; background: var(--accent); margin-right: .4rem; vertical-align: .08rem; }
+.wo-agenda li.is-none::before { background: var(--hairline); }
+.wo-agenda li.is-new { color: var(--text); }
 .wo-cal { flex: 1; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: auto; grid-auto-rows: minmax(2.3rem, 1fr); gap: 1px; padding: 0 .6rem .6rem; }
 .wo-cal-dow { font-size: .68rem; color: var(--text-muted); padding: 0 .25rem .2rem; align-self: end; }
 .wo-cal-day { min-width: 0; padding: .2rem .25rem; border-top: 1px solid var(--hairline); display: flex; flex-direction: column; gap: .15rem; overflow: hidden; }
@@ -277,7 +282,58 @@ textarea.wo-in { min-height: 4.5rem; resize: vertical; }
 .wo-shot[hidden], .wo-seen[hidden] { display: none; }
 .wo-seen { font-size: .72rem; color: var(--text-muted); margin: 0 0 .35rem; }
 .wo-seen summary { cursor: pointer; }
-.wo-seen-list { margin: .25rem 0 0; padding-left: 1.6rem; font: .68rem/1.45 var(--mono); max-height: 8rem; overflow-y: auto; }
+.wo-seen-list .is-left { text-decoration: line-through; opacity: .6; }
+.wo-seen-list { margin: .25rem 0 0; padding-left: 1.1rem; font: .68rem/1.45 var(--mono); max-height: 8rem; overflow-y: auto; }
+
+
+/* The video editor: the preview, its buttons, and the timeline under them. */
+.wo-ed { display: flex; flex-direction: column; min-height: 100%; }
+.wo-ed-view { flex: 1 1 auto; min-height: 7rem; display: grid; place-items: center; padding: .6rem .7rem .3rem; background: color-mix(in srgb, var(--text) 4%, var(--bg-elevated)); }
+.wo-ed-prev { display: block; max-width: 100%; max-height: 100%; width: auto; height: 100%; min-height: 0; aspect-ratio: 16 / 9; border-radius: 6px; background: #000; box-shadow: 0 4px 14px -8px rgb(0 0 0 / .5); }
+.wo-ed-bar { flex: none; display: flex; align-items: center; gap: .5rem; padding: .45rem .7rem; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); flex-wrap: wrap; }
+.wo-ed-play { display: inline-flex; align-items: center; gap: .35rem; }
+.wo-ed-play svg { width: .8rem; height: .8rem; fill: currentColor; stroke: none !important; }
+.wo-ed-time { font: .76rem var(--mono); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.wo-ed-tools { margin-left: auto; display: flex; gap: .35rem; }
+.wo-btn.is-on { background: color-mix(in srgb, var(--accent) 14%, transparent); border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
+.wo-ed-pick { flex: none; display: flex; gap: .4rem; padding: .5rem .7rem; overflow-x: auto; border-bottom: 1px solid var(--hairline); }
+.wo-ed-scene { flex: none; display: grid; grid-template-columns: auto; justify-items: start; gap: .15rem; font: inherit; font-size: .74rem; color: var(--text); background: none; border: 1px solid var(--hairline); border-radius: 8px; padding: .3rem; cursor: pointer; }
+.wo-ed-scene:hover { border-color: var(--accent); }
+.wo-ed-scene canvas { width: 56px; height: 32px; border-radius: 4px; display: block; }
+.wo-ed-scene small { color: var(--text-muted); font-size: .66rem; }
+.wo-ed > .wo-form { padding: .5rem .8rem; border-bottom: 1px solid var(--hairline); }
+.wo-ed-err { padding: .3rem .8rem 0; }
+.wo-tl { flex: none; overflow-x: auto; overflow-y: hidden; padding: 0 .7rem .6rem; touch-action: pan-x; }
+.wo-tl-in { position: relative; min-width: 100%; }
+.wo-tl-ruler { position: relative; height: 1.4rem; cursor: text; touch-action: none; border-bottom: 1px solid var(--hairline); }
+.wo-tl-ruler i { position: absolute; bottom: 0; width: 1px; height: .3rem; background: var(--hairline); pointer-events: none; }
+.wo-tl-ruler i.is-major { height: .55rem; background: var(--text-muted); }
+.wo-tl-lab { position: absolute; top: .15rem; font: .62rem var(--mono); color: var(--text-muted); padding-left: .25rem; white-space: nowrap; pointer-events: none; }
+.wo-tl-track { position: relative; height: 3.1rem; margin-top: .35rem; border-radius: 6px; background: color-mix(in srgb, var(--text) 4%, transparent); }
+.wo-tl-track.is-titles { height: 1.7rem; }
+.wo-tl-empty { position: absolute; left: .5rem; top: 50%; translate: 0 -50%; font-size: .7rem; color: var(--text-muted); }
+.wo-clip, .wo-tblock { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; gap: .35rem; padding: 0 .55rem; min-width: 0; overflow: hidden; border-radius: 6px; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; }
+.wo-clip { align-items: flex-end; padding: 0 .4rem .25rem; background: #000; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
+.wo-clip-strip { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .92; pointer-events: none; }
+.wo-clip b, .wo-clip small { position: relative; color: #fff; text-shadow: 0 1px 2px rgb(0 0 0 / .8); }
+.wo-clip.is-sel { border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+.wo-clip.is-new, .wo-tblock.is-new { animation: wo-new 1.2s ease-out; }
+@keyframes wo-new { 0% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 55%, transparent); } }
+.wo-clip.is-moving { cursor: grabbing; z-index: 3; box-shadow: 0 6px 16px -8px rgb(0 0 0 / .5); will-change: transform; }
+.wo-clip-th { flex: none; width: 48px; height: 27px; border-radius: 3px; }
+.wo-clip b { font-size: .74rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.wo-clip small { font-size: .66rem; font-variant-numeric: tabular-nums; white-space: nowrap; opacity: .85; }
+.wo-clip.is-narrow small { display: none; }
+.wo-tblock { background: color-mix(in srgb, var(--text) 78%, var(--bg)); color: var(--bg); font-size: .72rem; font-weight: 600; }
+.wo-tblock span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wo-clip-h { position: absolute; top: 0; bottom: 0; width: 8px; cursor: ew-resize; touch-action: none; z-index: 2; }
+.wo-clip-h.is-l { left: 0; } .wo-clip-h.is-r { right: 0; }
+.wo-clip-h::after { content: ""; position: absolute; top: 25%; bottom: 25%; left: 3px; width: 2px; border-radius: 1px; background: rgb(255 255 255 / .55); }
+.wo-tblock .wo-clip-h::after { background: color-mix(in srgb, var(--bg) 55%, transparent); }
+.wo-clip:hover .wo-clip-h::after, .wo-clip.is-sel .wo-clip-h::after { background: #fff; }
+@media (pointer: coarse) { .wo-clip-h { width: 16px; } .wo-clip-h::after { left: 7px; } }
+.wo-tl-head { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; margin-left: -1px; background: var(--fail); pointer-events: none; z-index: 4; }
+.wo-tl-head::before { content: ""; position: absolute; top: 0; left: -5px; border: 6px solid transparent; border-top: 7px solid var(--fail); }
 
 /* A phone: the request bar gets its own row, one window fills the screen, and the agent's column goes under it. */
 @media (max-width: 760px) {
@@ -298,6 +354,10 @@ textarea.wo-in { min-height: 4.5rem; resize: vertical; }
   .wo-cal { grid-auto-rows: minmax(3.1rem, auto); }
   .wo-chip-ev { font-size: .6rem; padding: 0 .2rem; }
   .wo-fgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: .6rem; }
+  .wo-ed-view { flex: none; }
+  .wo-ed-prev { width: 100%; height: auto; }
+  .wo-ed-tools { margin-left: 0; width: 100%; }
+  .wo-ed-tools .wo-btn { flex: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   .wo-cursor { transition: none; }
