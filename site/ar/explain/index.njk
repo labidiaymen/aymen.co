@@ -11,9 +11,12 @@ translation: { url: "/explain/", lang: "en", label: "English" }
     course that names an Arabic translation, as a card. The slide count is the
     English one, since the slides are the same. #}
 <section class="container page learn-page">
+  {%- set chips = { all: "الكل", ai: "الذكاء الاصطناعي", software: "البرمجيات" } %}
+  {%- set chipsLabel = "اعرض" %}
   <header class="page-head">
     <h1>الشروح</h1>
     <p class="page-lead">ما أشرحه مرة بعد مرة، في شرائح يمكنني مشاركتها.</p>
+    {% include "course-chips.njk" %}
     <p class="page-more"><a href="/ar/glossary/">مسرد المصطلحات <span aria-hidden="true">←</span></a></p>
   </header>
   <ul class="course-grid">
@@ -21,11 +24,11 @@ translation: { url: "/explain/", lang: "en", label: "English" }
     {%- for url in courseLoop %}{% for en in collections.all %}
     {%- if en.url == url and en.data.course and en.data.translation and not en.data.unlisted %}
     {%- for item in collections.all %}{% if item.url == en.data.translation.url %}
-    <li>
+    <li data-tags="{{ en.data.courseTags | join(' ') }}">
       <a class="course-card" href="{{ item.url }}">
         <span class="course-art">{% if item.data.courseArt %}{% include item.data.courseArt %}{% endif %}</span>
         <span class="course-body">
-          <span class="course-kicker">شرح تفاعلي{% if en.data.courseSlides %} · {{ en.data.courseSlides }} شرائح{% endif %}</span>
+          <span class="course-kicker">شرح تفاعلي{% if en.data.courseSlides %} · {{ en.data.courseSlides }} شرائح{% endif %}{% for t in en.data.courseTags %} · {{ chips[t] }}{% endfor %}</span>
           <span class="course-title">{{ item.data.title }}</span>
           <span class="course-desc">{{ item.data.description }}</span>
           <span class="course-start">افتح الشرح <span aria-hidden="true">←</span></span>
@@ -35,5 +38,7 @@ translation: { url: "/explain/", lang: "en", label: "English" }
     {%- endif %}{% endfor %}
     {%- endif %}
     {%- endfor %}{% endfor %}
+    <li class="course-more" data-more hidden><h2>شروح أخرى</h2></li>
   </ul>
+  {% include "course-filter.njk" %}
 </section>

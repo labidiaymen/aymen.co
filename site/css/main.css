@@ -2272,6 +2272,24 @@ which is a hard yellow that
 .course-start { margin-top: auto; padding-top: 0.6rem; font-weight: 600; font-size: 0.92rem; color: var(--accent-strong); }
 :root[data-theme="dark"] .course-start { color: var(--accent); }
 .course-card:hover .course-start span { margin-left: 0.2rem; }
+/* The explainers list: title, line and glossary link in one row, the filter under it. */
+.page.learn-page { padding-top: 2rem; }
+.learn-page .page-head { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; margin-bottom: 1.5rem; }
+.learn-page .page-head h1 { margin: 0; }
+.learn-page .page-lead { flex: 0 1 auto; }
+.learn-page .page-more { margin: 0 0 0 auto; }
+:lang(ar) .learn-page .page-more { margin: 0 auto 0 0; }
+/* The tag filter over the explainers, as on /experiments/. */
+.course-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; }
+.course-chips button { font: inherit; font-size: .85rem; color: var(--text); background: var(--bg-elevated); border: 1px solid var(--hairline); border-radius: 999px; padding: .35rem .9rem; cursor: pointer; }
+.course-chips button:hover { border-color: var(--dots); }
+.course-chips button[aria-pressed=true] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.course-grid li.is-other { order: 2; }
+.course-more { order: 1; grid-column: 1 / -1; margin: 1rem 0 -.25rem; }
+.course-more[hidden] { display: none; }
+.course-more h2 { font: 500 .75rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); margin: 0; }
+/* Arabic letters join, so no spacing between them. */
+:lang(ar) .course-more h2 { font-family: inherit; font-size: .85rem; letter-spacing: 0; }
 .lesson-sources { margin: 0.25rem 0 0; padding-left: 1.1rem; }
 .lesson-sources li { margin: 0.3rem 0; }
 

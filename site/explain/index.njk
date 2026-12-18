@@ -9,20 +9,24 @@ translation: { url: "/ar/explain/", lang: "ar", label: "عربي" }
 {#- Every page with `course: true` in its front matter, newest first, as a card:
     the drawing from its first slide, its title, what it covers and its parts. #}
 <section class="container page learn-page">
+  {%- set chips = { all: "All", ai: "AI", software: "Software" } %}
+  {%- set chipsLabel = "Show" %}
+  {%- set tagNames = chips %}
   <header class="page-head">
     <h1>Explainers</h1>
     <p class="page-lead">What I explain over and over, as slides I can share.</p>
+    {% include "course-chips.njk" %}
     <p class="page-more"><a href="/glossary/">Glossary of the terms <span aria-hidden="true">→</span></a></p>
   </header>
   <ul class="course-grid">
     {#- In the order of _data/courseLoop.json. A draft (unlisted) stays out. #}
     {%- for url in courseLoop %}{% for item in collections.all %}
     {%- if item.url == url and item.data.course and not item.data.unlisted %}
-    <li>
+    <li data-tags="{{ item.data.courseTags | join(' ') }}">
       <a class="course-card" href="{{ item.url }}">
         <span class="course-art">{% if item.data.courseArt %}{% include item.data.courseArt %}{% endif %}</span>
         <span class="course-body">
-          <span class="course-kicker">Interactive explainer{% if item.data.courseSlides %} · {{ item.data.courseSlides }} slides{% endif %}</span>
+          <span class="course-kicker">Interactive explainer{% if item.data.courseSlides %} · {{ item.data.courseSlides }} slides{% endif %}{% for t in item.data.courseTags %} · {{ tagNames[t] }}{% endfor %}</span>
           <span class="course-title">{{ item.data.title }}</span>
           <span class="course-desc">{{ item.data.description }}</span>
           {%- if item.data.courseParts %}
@@ -36,5 +40,7 @@ translation: { url: "/ar/explain/", lang: "ar", label: "عربي" }
     </li>
     {%- endif %}
     {%- endfor %}{% endfor %}
+    <li class="course-more" data-more hidden><h2>More explainers</h2></li>
   </ul>
+  {% include "course-filter.njk" %}
 </section>

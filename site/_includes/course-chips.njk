@@ -1,0 +1,5 @@
+<div class="course-chips" role="group" aria-label="{{ chipsLabel }}" data-chips hidden>
+  {%- for key, name in chips %}
+  <button type="button" data-f="{{ key }}" aria-pressed="{{ 'true' if key == 'all' else 'false' }}">{{ name }}</button>
+  {%- endfor %}
+</div>
