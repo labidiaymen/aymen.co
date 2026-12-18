@@ -98,6 +98,12 @@
     }
    },
    "similar": [
+    "deepseek/deepseek-flash",
+    "minimax/MiniMax-M3.1-Flash",
+    "cohere/command-r-08-2024",
+    "zai/glm-5.3-flash"
+   ],
+   "sameLab": [
     "mistral/mistral-5-nano",
     "mistral/mistral-large-4",
     "mistral/mistral-small-2603",
@@ -131,6 +137,12 @@
    ],
    "scores": {},
    "similar": [
+    "meta/muse-ember-1.1",
+    "alibaba/qwen4-35b-a3b",
+    "xiaomi/mimo-v2.6-flash",
+    "alibaba/qwen-flash-character"
+   ],
+   "sameLab": [
     "mistral/mistral-5-flash",
     "mistral/mistral-large-4",
     "mistral/mistral-small-2603",
@@ -163,6 +175,12 @@
    ],
    "scores": {},
    "similar": [
+    "minimax/MiniMax-M3.1-Flash",
+    "mistral/mistral-small-2603",
+    "cohere/command-r-08-2024",
+    "mistral/mistral-5-flash"
+   ],
+   "sameLab": [
     "deepseek/deepseek-v4-pro"
    ]
   },
@@ -193,6 +211,12 @@
    ],
    "scores": {},
    "similar": [
+    "xai/grok-4.7",
+    "xai/grok-4.6",
+    "alibaba/qwen3.8-max",
+    "xai/grok-4.5"
+   ],
+   "sameLab": [
     "minimax/MiniMax-M4",
     "minimax/MiniMax-M3.1-Flash",
     "minimax/MiniMax-M3"
@@ -225,6 +249,12 @@
    ],
    "scores": {},
    "similar": [
+    "meta/muse-ember-1.0",
+    "anthropic/claude-haiku-5-5",
+    "alibaba/qwen3.8-omni-flash",
+    "zai/glm-5.3-flash"
+   ],
+   "sameLab": [
     "openai/gpt-6.1-terra-healthcare",
     "openai/gpt-6.3-astra",
     "openai/gpt-6.3-astra-healthcare",
@@ -258,6 +288,12 @@
    ],
    "scores": {},
    "similar": [
+    "anthropic/claude-haiku-4-5-20251001",
+    "anthropic/claude-haiku-4-5",
+    "zai/glm-5.4",
+    "zai/glm-5.3"
+   ],
+   "sameLab": [
     "openai/gpt-6-luna-healthcare",
     "openai/gpt-6.3-astra",
     "openai/gpt-6.3-astra-healthcare",
@@ -329,9 +365,15 @@
    },
    "similar": [
     "anthropic/claude-fable-5-2",
-    "openai/gpt-6.2-astra",
     "google/gemini-4-neon",
-    "openai/gpt-6-astra"
+    "google/gemini-4-carbon",
+    "anthropic/claude-opus-5-5"
+   ],
+   "sameLab": [
+    "openai/gpt-6-luna-healthcare",
+    "openai/gpt-6.1-terra-healthcare",
+    "openai/gpt-6.3-astra-healthcare",
+    "openai/gpt-6-astra-healthcare"
    ]
   },
   {
@@ -362,6 +404,12 @@
    ],
    "scores": {},
    "similar": [
+    "anthropic/claude-fable-5-2",
+    "anthropic/claude-fable-5-1",
+    "anthropic/claude-fable-5",
+    "anthropic/claude-opus-5"
+   ],
+   "sameLab": [
     "openai/gpt-6-luna-healthcare",
     "openai/gpt-6.1-terra-healthcare",
     "openai/gpt-6.3-astra",
@@ -437,6 +485,12 @@
     "anthropic/claude-haiku-5-5",
     "openai/gpt-5.5",
     "openai/gpt-5.6-terra"
+   ],
+   "sameLab": [
+    "meta/muse-ember-1.0",
+    "meta/muse-wonder-1.0",
+    "meta/muse-spark-1.3",
+    "meta/muse-spark-1.2"
    ]
   },
   {
@@ -506,6 +560,12 @@
     "xai/grok-4.20-0309-reasoning",
     "deepseek/deepseek-v4-pro",
     "google/gemini-3-flash-preview"
+   ],
+   "sameLab": [
+    "alibaba/qwen4-max",
+    "alibaba/qwen3.8-omni-flash",
+    "alibaba/qwen3.8-flash",
+    "alibaba/qwen3.8-max"
    ]
   },
   {
@@ -535,6 +595,12 @@
    ],
    "scores": {},
    "similar": [
+    "xai/grok-4.3",
+    "xai/grok-4.20-0309-non-reasoning",
+    "xai/grok-4.20-0309-reasoning",
+    "xai/grok-4.20-multi-agent-0309"
+   ],
+   "sameLab": [
     "minimax/MiniMax-M4-Highspeed",
     "minimax/MiniMax-M3.1-Flash",
     "minimax/MiniMax-M3"
@@ -567,6 +633,12 @@
    ],
    "scores": {},
    "similar": [
+    "anthropic/claude-fable-5-1",
+    "anthropic/claude-fable-5",
+    "anthropic/claude-fable-5-2",
+    "anthropic/claude-opus-5"
+   ],
+   "sameLab": [
     "openai/gpt-6-luna-healthcare",
     "openai/gpt-6.1-terra-healthcare",
     "openai/gpt-6.3-astra",
@@ -600,6 +672,12 @@
    ],
    "scores": {},
    "similar": [
+    "moonshotai/kimi-k3.1-pro",
+    "anthropic/claude-sonnet-5-5",
+    "anthropic/claude-sonnet-5",
+    "cohere/command-a-translate-08-2025"
+   ],
+   "sameLab": [
     "openai/gpt-6-luna-healthcare",
     "openai/gpt-6.1-terra-healthcare",
     "openai/gpt-6.3-astra",
@@ -633,6 +711,12 @@
    ],
    "scores": {},
    "similar": [
+    "anthropic/claude-fable-5-2",
+    "anthropic/claude-fable-5-1",
+    "anthropic/claude-fable-5",
+    "anthropic/claude-opus-5"
+   ],
+   "sameLab": [
     "openai/gpt-6-luna-healthcare",
     "openai/gpt-6.1-terra-healthcare",
     "openai/gpt-6.3-astra",
@@ -666,6 +750,12 @@
    ],
    "scores": {},
    "similar": [
+    "moonshotai/kimi-k3.1-pro",
+    "anthropic/claude-sonnet-5-5",
+    "anthropic/claude-sonnet-5",
+    "cohere/command-a-translate-08-2025"
+   ],
+   "sameLab": [
     "openai/gpt-6-luna-healthcare",
     "openai/gpt-6.1-terra-healthcare",
     "openai/gpt-6.3-astra",
@@ -740,6 +830,12 @@
     "anthropic/claude-sonnet-5",
     "openai/gpt-5.6-luna",
     "xai/grok-4.7"
+   ],
+   "sameLab": [
+    "zai/glm-5.3-flashx-legal",
+    "zai/glm-5.3-flashx",
+    "zai/glm-5.3-flash",
+    "zai/glm-5.3"
    ]
   },
   {
@@ -810,7 +906,13 @@
     "openai/gpt-6.2-astra",
     "anthropic/claude-fable-5-2",
     "openai/gpt-6-astra",
-    "google/gemini-4-carbon"
+    "openai/gpt-6.2-sol"
+   ],
+   "sameLab": [
+    "google/gemini-4-hydrogen",
+    "google/gemini-4-carbon",
+    "google/gemini-3.8-flash",
+    "google/gemini-3.5-flash-lite"
    ]
   },
   {
@@ -878,8 +980,14 @@
    "similar": [
     "google/gemini-4-neon",
     "anthropic/claude-fable-5-2",
-    "openai/gpt-6-astra",
-    "google/gemini-4-carbon"
+    "google/gemini-4-carbon",
+    "anthropic/claude-opus-5-5"
+   ],
+   "sameLab": [
+    "openai/gpt-6-luna-healthcare",
+    "openai/gpt-6.1-terra-healthcare",
+    "openai/gpt-6.3-astra",
+    "openai/gpt-6.3-astra-healthcare"
    ]
   },
   {
@@ -945,10 +1053,16 @@
     "of": 73
    },
    "similar": [
-    "openai/gpt-6.1-sol",
     "anthropic/claude-opus-5-5",
     "google/gemini-4-carbon",
-    "openai/gpt-6-astra"
+    "anthropic/claude-fable-5-1",
+    "google/gemini-4-neon"
+   ],
+   "sameLab": [
+    "openai/gpt-6-luna-healthcare",
+    "openai/gpt-6.1-terra-healthcare",
+    "openai/gpt-6.3-astra",
+    "openai/gpt-6.3-astra-healthcare"
    ]
   },
   {
@@ -1019,6 +1133,12 @@
     "openai/gpt-5.5",
     "anthropic/claude-haiku-5-5",
     "openai/gpt-5.4-pro"
+   ],
+   "sameLab": [
+    "alibaba/qwen4-35b-a3b",
+    "alibaba/qwen3.8-omni-flash",
+    "alibaba/qwen3.8-flash",
+    "alibaba/qwen3.8-max"
    ]
   },
   {
@@ -1090,6 +1210,12 @@
     "anthropic/claude-fable-5-1",
     "openai/gpt-6.1-terra",
     "anthropic/claude-opus-5"
+   ],
+   "sameLab": [
+    "google/gemini-4-neon",
+    "google/gemini-4-carbon",
+    "google/gemini-3.8-flash",
+    "google/gemini-3.5-flash-lite"
    ]
   },
   {
@@ -1161,6 +1287,12 @@
     "openai/gpt-6.2-sol",
     "openai/gpt-6.1-sol",
     "anthropic/claude-opus-5-5"
+   ],
+   "sameLab": [
+    "google/gemini-4-neon",
+    "google/gemini-4-hydrogen",
+    "google/gemini-3.8-flash",
+    "google/gemini-3.5-flash-lite"
    ]
   },
   {
@@ -1230,6 +1362,12 @@
     "google/gemini-4-neon",
     "openai/gpt-6.3-astra",
     "openai/gpt-6-astra"
+   ],
+   "sameLab": [
+    "anthropic/claude-haiku-5-5",
+    "anthropic/claude-sonnet-5-5",
+    "anthropic/claude-opus-5-5",
+    "anthropic/claude-fable-5-1"
    ]
   },
   {
@@ -1283,10 +1421,16 @@
     "of": 73
    },
    "similar": [
-    "meta/muse-spark-1.3",
     "moonshotai/kimi-k3",
     "google/gemini-3.8-flash",
-    "openai/gpt-5.4"
+    "openai/gpt-5.4",
+    "xai/grok-4.6"
+   ],
+   "sameLab": [
+    "meta/muse-ember-1.1",
+    "meta/muse-wonder-1.0",
+    "meta/muse-spark-1.3",
+    "meta/muse-spark-1.2"
    ]
   },
   {
@@ -1317,6 +1461,12 @@
    ],
    "scores": {},
    "similar": [
+    "minimax/MiniMax-M3",
+    "alibaba/qwen3.6-flash",
+    "openai/gpt-5.6-luna",
+    "alibaba/qwen-plus-character"
+   ],
+   "sameLab": [
     "zai/glm-5.4",
     "zai/glm-5.3-flashx",
     "zai/glm-5.3-flash",
@@ -1389,7 +1539,13 @@
     "anthropic/claude-fable-5-1",
     "anthropic/claude-opus-5-5",
     "anthropic/claude-sonnet-5-5",
-    "openai/gpt-6.1-sol"
+    "google/gemini-4-hydrogen"
+   ],
+   "sameLab": [
+    "openai/gpt-6-luna-healthcare",
+    "openai/gpt-6.1-terra-healthcare",
+    "openai/gpt-6.3-astra",
+    "openai/gpt-6.3-astra-healthcare"
    ]
   },
   {
@@ -1430,6 +1586,10 @@
     "meta/muse-wonder-1.0",
     "meta/muse-ember-1.1",
     "openai/gpt-5.4-pro"
+   ],
+   "sameLab": [
+    "moonshotai/kimi-k3.1-pro-highspeed",
+    "moonshotai/kimi-k3"
    ]
   },
   {
@@ -1459,6 +1619,12 @@
    ],
    "scores": {},
    "similar": [
+    "google/gemini-4-carbon",
+    "meta/muse-wonder-1.0",
+    "anthropic/claude-opus-5-5",
+    "anthropic/claude-opus-5"
+   ],
+   "sameLab": [
     "moonshotai/kimi-k3.1-pro",
     "moonshotai/kimi-k3"
    ]
@@ -1490,6 +1656,12 @@
    ],
    "scores": {},
    "similar": [
+    "deepseek/deepseek-flash",
+    "mistral/mistral-small-2603",
+    "cohere/command-r-08-2024",
+    "mistral/mistral-5-flash"
+   ],
+   "sameLab": [
     "minimax/MiniMax-M4-Highspeed",
     "minimax/MiniMax-M4",
     "minimax/MiniMax-M3"
@@ -1548,8 +1720,14 @@
    "similar": [
     "moonshotai/kimi-k3.1-pro",
     "openai/gpt-5.6-terra",
+    "openai/gpt-5.4-pro",
+    "anthropic/claude-haiku-5-5"
+   ],
+   "sameLab": [
     "meta/muse-ember-1.1",
-    "openai/gpt-5.4-pro"
+    "meta/muse-ember-1.0",
+    "meta/muse-spark-1.3",
+    "meta/muse-spark-1.2"
    ]
   },
   {
@@ -1619,6 +1797,12 @@
     "meta/muse-ember-1.1",
     "openai/gpt-5.5",
     "alibaba/qwen4-max"
+   ],
+   "sameLab": [
+    "anthropic/claude-fable-5-2",
+    "anthropic/claude-sonnet-5-5",
+    "anthropic/claude-opus-5-5",
+    "anthropic/claude-fable-5-1"
    ]
   },
   {
@@ -1681,6 +1865,12 @@
     "xai/grok-4.5",
     "meta/muse-spark-1.1",
     "google/gemini-3.6-flash"
+   ],
+   "sameLab": [
+    "mistral/mistral-5-flash",
+    "mistral/mistral-5-nano",
+    "mistral/mistral-small-2603",
+    "mistral/ministral-14b-2512"
    ]
   },
   {
@@ -1747,9 +1937,15 @@
    },
    "similar": [
     "anthropic/claude-opus-5-5",
-    "openai/gpt-6.2-sol",
     "google/gemini-4-carbon",
-    "openai/gpt-6-astra"
+    "anthropic/claude-fable-5-1",
+    "anthropic/claude-sonnet-5-5"
+   ],
+   "sameLab": [
+    "openai/gpt-6-luna-healthcare",
+    "openai/gpt-6.1-terra-healthcare",
+    "openai/gpt-6.3-astra",
+    "openai/gpt-6.3-astra-healthcare"
    ]
   },
   {
@@ -1816,9 +2012,15 @@
    },
    "similar": [
     "google/gemini-4-hydrogen",
-    "anthropic/claude-fable-5-1",
     "openai/gpt-6.1-terra",
-    "anthropic/claude-opus-5"
+    "openai/gpt-6.1-sol",
+    "openai/gpt-6-sol"
+   ],
+   "sameLab": [
+    "anthropic/claude-fable-5-2",
+    "anthropic/claude-haiku-5-5",
+    "anthropic/claude-opus-5-5",
+    "anthropic/claude-fable-5-1"
    ]
   },
   {
@@ -1888,6 +2090,12 @@
     "openai/gpt-6.2-sol",
     "google/gemini-4-carbon",
     "openai/gpt-6-astra"
+   ],
+   "sameLab": [
+    "anthropic/claude-fable-5-2",
+    "anthropic/claude-haiku-5-5",
+    "anthropic/claude-sonnet-5-5",
+    "anthropic/claude-fable-5-1"
    ]
   },
   {
@@ -1955,8 +2163,14 @@
    "similar": [
     "zai/glm-5.4",
     "anthropic/claude-sonnet-5",
-    "openai/gpt-5.6-luna",
-    "xai/grok-4.7"
+    "xai/grok-4.7",
+    "zai/glm-5.3"
+   ],
+   "sameLab": [
+    "openai/gpt-6-luna-healthcare",
+    "openai/gpt-6.1-terra-healthcare",
+    "openai/gpt-6.3-astra",
+    "openai/gpt-6.3-astra-healthcare"
    ]
   },
   {
@@ -2023,9 +2237,15 @@
    },
    "similar": [
     "anthropic/claude-fable-5",
-    "openai/gpt-5.6-sol",
-    "openai/gpt-5.5-pro",
-    "anthropic/claude-opus-5"
+    "anthropic/claude-opus-5",
+    "meta/muse-wonder-1.0",
+    "google/gemini-4-hydrogen"
+   ],
+   "sameLab": [
+    "openai/gpt-6-luna-healthcare",
+    "openai/gpt-6.1-terra-healthcare",
+    "openai/gpt-6.3-astra",
+    "openai/gpt-6.3-astra-healthcare"
    ]
   },
   {
@@ -2056,6 +2276,12 @@
    ],
    "scores": {},
    "similar": [
+    "meta/muse-ember-1.1",
+    "alibaba/qwen4-35b-a3b",
+    "mistral/mistral-5-nano",
+    "mistral/ministral-14b-2512"
+   ],
+   "sameLab": [
     "xiaomi/mimo-v2.6-pro",
     "xiaomi/mimo-v2.6-pro-ultraspeed"
    ]
@@ -2088,6 +2314,12 @@
    ],
    "scores": {},
    "similar": [
+    "zai/glm-4.5-air",
+    "alibaba/qwen3.7-plus",
+    "openai/gpt-5.6-luna",
+    "zai/glm-4.6v"
+   ],
+   "sameLab": [
     "xiaomi/mimo-v2.6-flash",
     "xiaomi/mimo-v2.6-pro-ultraspeed"
    ]
@@ -2120,6 +2352,12 @@
    ],
    "scores": {},
    "similar": [
+    "cohere/command-a-translate-08-2025",
+    "cohere/command-a-reasoning-08-2025",
+    "cohere/command-a-vision-07-2025",
+    "cohere/command-a-03-2025"
+   ],
+   "sameLab": [
     "xiaomi/mimo-v2.6-flash",
     "xiaomi/mimo-v2.6-pro"
    ]
@@ -2191,6 +2429,12 @@
     "zai/glm-5.4",
     "anthropic/claude-sonnet-5",
     "openai/gpt-5.6-luna"
+   ],
+   "sameLab": [
+    "xai/grok-4.6",
+    "xai/grok-4.5",
+    "xai/grok-4.3",
+    "xai/grok-4.20-0309-non-reasoning"
    ]
   },
   {
@@ -2221,6 +2465,12 @@
    ],
    "scores": {},
    "similar": [
+    "minimax/MiniMax-M3",
+    "alibaba/qwen3.6-flash",
+    "openai/gpt-5.6-luna",
+    "alibaba/qwen-plus-character"
+   ],
+   "sameLab": [
     "zai/glm-5.4",
     "zai/glm-5.3-flashx-legal",
     "zai/glm-5.3-flash",
@@ -2255,6 +2505,12 @@
    ],
    "scores": {},
    "similar": [
+    "openai/gpt-6-luna-healthcare",
+    "meta/muse-ember-1.0",
+    "anthropic/claude-haiku-5-5",
+    "openai/gpt-6-luna"
+   ],
+   "sameLab": [
     "alibaba/qwen4-35b-a3b",
     "alibaba/qwen4-max",
     "alibaba/qwen3.8-flash",
@@ -2286,6 +2542,12 @@
    ],
    "scores": {},
    "similar": [
+    "google/gemma-4-26b-a4b-it",
+    "google/gemma-4-31b-it",
+    "zai/glm-4.7-flash",
+    "zai/glm-4.6v-flash"
+   ],
+   "sameLab": [
     "cohere/north-small-translate-09-2026",
     "cohere/north-mini-code-1-0",
     "cohere/north-mini-code-1.0",
@@ -2317,6 +2579,12 @@
    ],
    "scores": {},
    "similar": [
+    "google/gemma-4-26b-a4b-it",
+    "google/gemma-4-31b-it",
+    "zai/glm-4.7-flash",
+    "zai/glm-4.6v-flash"
+   ],
+   "sameLab": [
     "cohere/north-small-translate-1.0",
     "cohere/north-mini-code-1-0",
     "cohere/north-mini-code-1.0",
@@ -2387,9 +2655,15 @@
    },
    "similar": [
     "google/gemini-4-carbon",
-    "openai/gpt-6.2-sol",
-    "openai/gpt-6.1-sol",
-    "anthropic/claude-opus-5-5"
+    "anthropic/claude-opus-5-5",
+    "google/gemini-4-neon",
+    "anthropic/claude-fable-5-1"
+   ],
+   "sameLab": [
+    "openai/gpt-6-luna-healthcare",
+    "openai/gpt-6.1-terra-healthcare",
+    "openai/gpt-6.3-astra",
+    "openai/gpt-6.3-astra-healthcare"
    ]
   },
   {
@@ -2461,6 +2735,12 @@
     "meta/muse-spark-1.3",
     "meta/muse-ember-1.0",
     "openai/gpt-5.4"
+   ],
+   "sameLab": [
+    "google/gemini-4-neon",
+    "google/gemini-4-hydrogen",
+    "google/gemini-4-carbon",
+    "google/gemini-3.5-flash-lite"
    ]
   },
   {
@@ -2514,10 +2794,16 @@
     "of": 73
    },
    "similar": [
-    "meta/muse-ember-1.0",
     "moonshotai/kimi-k3",
     "google/gemini-3.8-flash",
-    "openai/gpt-5.4"
+    "openai/gpt-5.4",
+    "xai/grok-4.6"
+   ],
+   "sameLab": [
+    "meta/muse-ember-1.1",
+    "meta/muse-ember-1.0",
+    "meta/muse-wonder-1.0",
+    "meta/muse-spark-1.2"
    ]
   },
   {
@@ -2576,9 +2862,15 @@
     "of": 73
    },
    "similar": [
-    "anthropic/claude-sonnet-5-5",
     "google/gemini-4-hydrogen",
     "openai/gpt-6.1-terra",
+    "openai/gpt-6.1-sol",
+    "openai/gpt-6.2-sol"
+   ],
+   "sameLab": [
+    "anthropic/claude-fable-5-2",
+    "anthropic/claude-haiku-5-5",
+    "anthropic/claude-sonnet-5-5",
     "anthropic/claude-opus-5-5"
    ]
   },
@@ -2639,10 +2931,16 @@
     "of": 73
    },
    "similar": [
-    "zai/glm-5.2",
     "alibaba/qwen3.7-max",
     "openai/gpt-5.2",
-    "anthropic/claude-sonnet-4-6"
+    "anthropic/claude-sonnet-4-6",
+    "meta/muse-spark-1.1"
+   ],
+   "sameLab": [
+    "zai/glm-5.4",
+    "zai/glm-5.3-flashx-legal",
+    "zai/glm-5.3-flashx",
+    "zai/glm-5.3"
    ]
   },
   {
@@ -2672,6 +2970,12 @@
    ],
    "scores": {},
    "similar": [
+    "google/gemini-2.5-flash-lite",
+    "zai/glm-4.7-flashx",
+    "xiaomi/mimo-v2.6-flash",
+    "meta/muse-ember-1.1"
+   ],
+   "sameLab": [
     "alibaba/qwen4-35b-a3b",
     "alibaba/qwen4-max",
     "alibaba/qwen3.8-omni-flash",
@@ -2742,7 +3046,13 @@
     "openai/gpt-5.6-luna",
     "anthropic/claude-sonnet-5",
     "openai/gpt-5.2-pro",
-    "zai/glm-5.4"
+    "anthropic/claude-opus-4-7"
+   ],
+   "sameLab": [
+    "zai/glm-5.4",
+    "zai/glm-5.3-flashx-legal",
+    "zai/glm-5.3-flashx",
+    "zai/glm-5.3-flash"
    ]
   },
   {
@@ -2817,6 +3127,9 @@
     "zai/glm-5.1",
     "openai/gpt-5.4-mini",
     "alibaba/qwen4-35b-a3b"
+   ],
+   "sameLab": [
+    "deepseek/deepseek-flash"
    ]
   },
   {
@@ -2886,6 +3199,12 @@
     "alibaba/qwen3.8-max",
     "anthropic/claude-opus-4-7",
     "openai/gpt-5.2-pro"
+   ],
+   "sameLab": [
+    "xai/grok-4.7",
+    "xai/grok-4.5",
+    "xai/grok-4.3",
+    "xai/grok-4.20-0309-non-reasoning"
    ]
   },
   {
@@ -2935,7 +3254,13 @@
     "mistral/mistral-large-4",
     "xai/grok-4.5",
     "google/gemini-3.6-flash",
-    "meta/muse-spark-1.1"
+    "openai/gpt-5.2"
+   ],
+   "sameLab": [
+    "meta/muse-ember-1.1",
+    "meta/muse-ember-1.0",
+    "meta/muse-wonder-1.0",
+    "meta/muse-spark-1.3"
    ]
   },
   {
@@ -3006,6 +3331,12 @@
     "openai/gpt-5.2-pro",
     "xai/grok-4.6",
     "openai/gpt-5.4"
+   ],
+   "sameLab": [
+    "alibaba/qwen4-35b-a3b",
+    "alibaba/qwen4-max",
+    "alibaba/qwen3.8-omni-flash",
+    "alibaba/qwen3.8-flash"
    ]
   },
   {
@@ -3071,10 +3402,16 @@
     "of": 73
    },
    "similar": [
-    "anthropic/claude-fable-5",
     "openai/gpt-6-sol",
     "openai/gpt-5.6-sol",
-    "google/gemini-4-hydrogen"
+    "google/gemini-4-hydrogen",
+    "openai/gpt-5.5-pro"
+   ],
+   "sameLab": [
+    "anthropic/claude-fable-5-2",
+    "anthropic/claude-haiku-5-5",
+    "anthropic/claude-sonnet-5-5",
+    "anthropic/claude-opus-5-5"
    ]
   },
   {
@@ -3135,10 +3472,16 @@
     "of": 73
    },
    "similar": [
-    "google/gemma-4-31b-it",
     "zai/glm-5",
     "alibaba/qwen3.6-35b-a3b",
-    "alibaba/qwen3.6-27b"
+    "alibaba/qwen3.6-27b",
+    "alibaba/qwen3.6-flash"
+   ],
+   "sameLab": [
+    "google/gemini-4-neon",
+    "google/gemini-4-hydrogen",
+    "google/gemini-4-carbon",
+    "google/gemini-3.8-flash"
    ]
   },
   {
@@ -3210,6 +3553,12 @@
     "mistral/mistral-large-4",
     "xai/grok-4.5",
     "meta/muse-spark-1.1"
+   ],
+   "sameLab": [
+    "google/gemini-4-neon",
+    "google/gemini-4-hydrogen",
+    "google/gemini-4-carbon",
+    "google/gemini-3.8-flash"
    ]
   },
   {
@@ -3279,6 +3628,10 @@
     "meta/muse-spark-1.3",
     "meta/muse-ember-1.0",
     "openai/gpt-5.4"
+   ],
+   "sameLab": [
+    "moonshotai/kimi-k3.1-pro",
+    "moonshotai/kimi-k3.1-pro-highspeed"
    ]
   },
   {
@@ -3330,6 +3683,12 @@
     }
    },
    "similar": [
+    "cohere/command-r7b-arabic-02-2025",
+    "cohere/command-r7b-12-2024",
+    "mistral/ministral-3b-2512",
+    "zai/glm-4-32b-0414-128k"
+   ],
+   "sameLab": [
     "alibaba/qwen4-35b-a3b",
     "alibaba/qwen4-max",
     "alibaba/qwen3.8-omni-flash",
@@ -3363,6 +3722,12 @@
    ],
    "scores": {},
    "similar": [
+    "anthropic/claude-opus-5",
+    "anthropic/claude-opus-4-8",
+    "anthropic/claude-opus-4-7",
+    "anthropic/claude-opus-4-6"
+   ],
+   "sameLab": [
     "openai/gpt-6-luna-healthcare",
     "openai/gpt-6.1-terra-healthcare",
     "openai/gpt-6.3-astra",
@@ -3434,8 +3799,14 @@
    "similar": [
     "anthropic/claude-sonnet-5",
     "zai/glm-5.4",
-    "openai/gpt-6-luna",
-    "zai/glm-5.3"
+    "zai/glm-5.3",
+    "xai/grok-4.7"
+   ],
+   "sameLab": [
+    "openai/gpt-6-luna-healthcare",
+    "openai/gpt-6.1-terra-healthcare",
+    "openai/gpt-6.3-astra",
+    "openai/gpt-6.3-astra-healthcare"
    ]
   },
   {
@@ -3501,10 +3872,16 @@
     "of": 73
    },
    "similar": [
-    "openai/gpt-5.5-pro",
-    "openai/gpt-6-sol",
     "anthropic/claude-fable-5",
-    "anthropic/claude-opus-5"
+    "anthropic/claude-opus-5",
+    "meta/muse-wonder-1.0",
+    "moonshotai/kimi-k3.1-pro"
+   ],
+   "sameLab": [
+    "openai/gpt-6-luna-healthcare",
+    "openai/gpt-6.1-terra-healthcare",
+    "openai/gpt-6.3-astra",
+    "openai/gpt-6.3-astra-healthcare"
    ]
   },
   {
@@ -3572,8 +3949,14 @@
    "similar": [
     "moonshotai/kimi-k3.1-pro",
     "meta/muse-ember-1.1",
-    "openai/gpt-5.4-pro",
-    "anthropic/claude-haiku-5-5"
+    "anthropic/claude-haiku-5-5",
+    "meta/muse-wonder-1.0"
+   ],
+   "sameLab": [
+    "openai/gpt-6-luna-healthcare",
+    "openai/gpt-6.1-terra-healthcare",
+    "openai/gpt-6.3-astra",
+    "openai/gpt-6.3-astra-healthcare"
    ]
   },
   {
@@ -3643,6 +4026,12 @@
     "meta/muse-spark-1.2",
     "meta/muse-spark-1.1",
     "google/gemini-3.6-flash"
+   ],
+   "sameLab": [
+    "xai/grok-4.7",
+    "xai/grok-4.6",
+    "xai/grok-4.3",
+    "xai/grok-4.20-0309-non-reasoning"
    ]
   },
   {
@@ -3712,6 +4101,12 @@
     "zai/glm-5.4",
     "openai/gpt-6-luna",
     "zai/glm-5.3"
+   ],
+   "sameLab": [
+    "anthropic/claude-fable-5-2",
+    "anthropic/claude-haiku-5-5",
+    "anthropic/claude-sonnet-5-5",
+    "anthropic/claude-opus-5-5"
    ]
   },
   {
@@ -3783,9 +4178,15 @@
    },
    "similar": [
     "anthropic/claude-sonnet-4-6",
-    "zai/glm-5.3-flash",
     "google/gemini-3-flash-preview",
-    "xai/grok-4.20-0309-reasoning"
+    "xai/grok-4.20-0309-reasoning",
+    "alibaba/qwen3.7-max"
+   ],
+   "sameLab": [
+    "zai/glm-5.4",
+    "zai/glm-5.3-flashx-legal",
+    "zai/glm-5.3-flashx",
+    "zai/glm-5.3-flash"
    ]
   },
   {
@@ -3813,6 +4214,12 @@
    ],
    "scores": {},
    "similar": [
+    "google/gemma-4-26b-a4b-it",
+    "google/gemma-4-31b-it",
+    "zai/glm-4.7-flash",
+    "zai/glm-4.6v-flash"
+   ],
+   "sameLab": [
     "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
     "cohere/north-mini-code-1.0",
@@ -3844,6 +4251,12 @@
    ],
    "scores": {},
    "similar": [
+    "google/gemma-4-26b-a4b-it",
+    "google/gemma-4-31b-it",
+    "zai/glm-4.7-flash",
+    "zai/glm-4.6v-flash"
+   ],
+   "sameLab": [
     "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
     "cohere/north-mini-code-1-0",
@@ -3914,9 +4327,15 @@
    },
    "similar": [
     "openai/gpt-6-sol",
-    "anthropic/claude-opus-5",
     "openai/gpt-5.6-sol",
-    "openai/gpt-5.5-pro"
+    "openai/gpt-5.5-pro",
+    "google/gemini-4-hydrogen"
+   ],
+   "sameLab": [
+    "anthropic/claude-fable-5-2",
+    "anthropic/claude-haiku-5-5",
+    "anthropic/claude-sonnet-5-5",
+    "anthropic/claude-opus-5-5"
    ]
   },
   {
@@ -3976,9 +4395,15 @@
    },
    "similar": [
     "minimax/MiniMax-M3",
-    "alibaba/qwen3.6-plus",
-    "alibaba/qwen3.6-27b",
-    "openai/gpt-5.4-mini"
+    "openai/gpt-5.4-mini",
+    "zai/glm-5",
+    "google/gemma-4-31b-it"
+   ],
+   "sameLab": [
+    "alibaba/qwen4-35b-a3b",
+    "alibaba/qwen4-max",
+    "alibaba/qwen3.8-omni-flash",
+    "alibaba/qwen3.8-flash"
    ]
   },
   {
@@ -4034,6 +4459,11 @@
     "openai/gpt-5.4-mini",
     "alibaba/qwen3.7-plus",
     "xai/grok-4.3"
+   ],
+   "sameLab": [
+    "minimax/MiniMax-M4-Highspeed",
+    "minimax/MiniMax-M4",
+    "minimax/MiniMax-M3.1-Flash"
    ]
   },
   {
@@ -4101,8 +4531,14 @@
    "similar": [
     "alibaba/qwen4-max",
     "openai/gpt-5.5",
+    "openai/gpt-5.4-pro",
+    "meta/muse-ember-1.1"
+   ],
+   "sameLab": [
+    "anthropic/claude-fable-5-2",
     "anthropic/claude-haiku-5-5",
-    "openai/gpt-5.4-pro"
+    "anthropic/claude-sonnet-5-5",
+    "anthropic/claude-opus-5-5"
    ]
   },
   {
@@ -4177,6 +4613,12 @@
     "meta/muse-spark-1.1",
     "xai/grok-4.5",
     "mistral/mistral-large-4"
+   ],
+   "sameLab": [
+    "alibaba/qwen4-35b-a3b",
+    "alibaba/qwen4-max",
+    "alibaba/qwen3.8-omni-flash",
+    "alibaba/qwen3.8-flash"
    ]
   },
   {
@@ -4205,6 +4647,12 @@
    ],
    "scores": {},
    "similar": [
+    "google/gemma-4-26b-a4b-it",
+    "google/gemma-4-31b-it",
+    "zai/glm-4.7-flash",
+    "zai/glm-4.6v-flash"
+   ],
+   "sameLab": [
     "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
     "cohere/north-mini-code-1-0",
@@ -4274,10 +4722,16 @@
     "of": 73
    },
    "similar": [
-    "alibaba/qwen3.6-35b-a3b",
     "zai/glm-4.7",
     "google/gemini-3.5-flash-lite",
-    "anthropic/claude-haiku-4-5-20251001"
+    "anthropic/claude-haiku-4-5-20251001",
+    "google/gemma-4-26b-a4b-it"
+   ],
+   "sameLab": [
+    "alibaba/qwen4-35b-a3b",
+    "alibaba/qwen4-max",
+    "alibaba/qwen3.8-omni-flash",
+    "alibaba/qwen3.8-flash"
    ]
   },
   {
@@ -4345,8 +4799,14 @@
    "similar": [
     "anthropic/claude-haiku-5-5",
     "alibaba/qwen4-max",
-    "openai/gpt-5.4-pro",
-    "anthropic/claude-opus-4-8"
+    "anthropic/claude-opus-4-8",
+    "meta/muse-ember-1.1"
+   ],
+   "sameLab": [
+    "openai/gpt-6-luna-healthcare",
+    "openai/gpt-6.1-terra-healthcare",
+    "openai/gpt-6.3-astra",
+    "openai/gpt-6.3-astra-healthcare"
    ]
   },
   {
@@ -4391,10 +4851,16 @@
     "of": 73
    },
    "similar": [
-    "openai/gpt-5.6-sol",
-    "openai/gpt-6-sol",
     "anthropic/claude-fable-5",
-    "meta/muse-wonder-1.0"
+    "meta/muse-wonder-1.0",
+    "anthropic/claude-opus-5",
+    "moonshotai/kimi-k3.1-pro"
+   ],
+   "sameLab": [
+    "openai/gpt-6-luna-healthcare",
+    "openai/gpt-6.1-terra-healthcare",
+    "openai/gpt-6.3-astra",
+    "openai/gpt-6.3-astra-healthcare"
    ]
   },
   {
@@ -4455,8 +4921,14 @@
    "similar": [
     "zai/glm-5",
     "google/gemma-4-31b-it",
-    "alibaba/qwen3.7-plus",
-    "google/gemini-3.5-flash-lite"
+    "google/gemini-3.5-flash-lite",
+    "minimax/MiniMax-M3"
+   ],
+   "sameLab": [
+    "alibaba/qwen4-35b-a3b",
+    "alibaba/qwen4-max",
+    "alibaba/qwen3.8-omni-flash",
+    "alibaba/qwen3.8-flash"
    ]
   },
   {
@@ -4488,6 +4960,12 @@
    ],
    "scores": {},
    "similar": [
+    "openai/gpt-5.6-terra",
+    "xiaomi/mimo-v2.6-pro-ultraspeed",
+    "cohere/command-a-translate-08-2025",
+    "cohere/command-a-reasoning-08-2025"
+   ],
+   "sameLab": [
     "google/gemini-4-neon",
     "google/gemini-4-hydrogen",
     "google/gemini-4-carbon",
@@ -4523,6 +5001,12 @@
    ],
    "scores": {},
    "similar": [
+    "openai/gpt-5.6-terra",
+    "xiaomi/mimo-v2.6-pro-ultraspeed",
+    "cohere/command-a-translate-08-2025",
+    "cohere/command-a-reasoning-08-2025"
+   ],
+   "sameLab": [
     "google/gemini-4-neon",
     "google/gemini-4-hydrogen",
     "google/gemini-4-carbon",
@@ -4596,6 +5080,12 @@
     "openai/gpt-5.4-mini",
     "zai/glm-5.1",
     "alibaba/qwen3.6-plus"
+   ],
+   "sameLab": [
+    "xai/grok-4.7",
+    "xai/grok-4.6",
+    "xai/grok-4.5",
+    "xai/grok-4.20-0309-non-reasoning"
    ]
   },
   {
@@ -4654,10 +5144,16 @@
     "of": 73
    },
    "similar": [
-    "alibaba/qwen3.6-flash",
     "zai/glm-4.7",
     "google/gemini-3.5-flash-lite",
-    "anthropic/claude-haiku-4-5-20251001"
+    "anthropic/claude-haiku-4-5-20251001",
+    "google/gemma-4-31b-it"
+   ],
+   "sameLab": [
+    "alibaba/qwen4-35b-a3b",
+    "alibaba/qwen4-max",
+    "alibaba/qwen3.8-omni-flash",
+    "alibaba/qwen3.8-flash"
    ]
   },
   {
@@ -4734,6 +5230,12 @@
     "alibaba/qwen3.8-max",
     "zai/glm-5.3",
     "xai/grok-4.6"
+   ],
+   "sameLab": [
+    "anthropic/claude-fable-5-2",
+    "anthropic/claude-haiku-5-5",
+    "anthropic/claude-sonnet-5-5",
+    "anthropic/claude-opus-5-5"
    ]
   },
   {
@@ -4782,8 +5284,14 @@
    "similar": [
     "xai/grok-4.5",
     "mistral/mistral-large-4",
-    "meta/muse-spark-1.2",
-    "openai/gpt-5.2"
+    "openai/gpt-5.2",
+    "google/gemini-3.6-flash"
+   ],
+   "sameLab": [
+    "meta/muse-ember-1.1",
+    "meta/muse-ember-1.0",
+    "meta/muse-wonder-1.0",
+    "meta/muse-spark-1.3"
    ]
   },
   {
@@ -4858,6 +5366,12 @@
     "alibaba/qwen4-35b-a3b",
     "xai/grok-4.3",
     "openai/gpt-5.4-mini"
+   ],
+   "sameLab": [
+    "zai/glm-5.4",
+    "zai/glm-5.3-flashx-legal",
+    "zai/glm-5.3-flashx",
+    "zai/glm-5.3-flash"
    ]
   },
   {
@@ -4912,6 +5426,12 @@
     "zai/glm-4.7",
     "alibaba/qwen3.6-flash",
     "alibaba/qwen3.6-35b-a3b"
+   ],
+   "sameLab": [
+    "google/gemini-4-neon",
+    "google/gemini-4-hydrogen",
+    "google/gemini-4-carbon",
+    "google/gemini-3.8-flash"
    ]
   },
   {
@@ -4964,8 +5484,14 @@
    "similar": [
     "zai/glm-5",
     "alibaba/qwen3.6-27b",
-    "google/gemini-3.5-flash-lite",
-    "alibaba/qwen3.7-plus"
+    "alibaba/qwen3.7-plus",
+    "alibaba/qwen3.6-35b-a3b"
+   ],
+   "sameLab": [
+    "google/gemini-4-neon",
+    "google/gemini-4-hydrogen",
+    "google/gemini-4-carbon",
+    "google/gemini-3.8-flash"
    ]
   },
   {
@@ -4996,6 +5522,12 @@
    ],
    "scores": {},
    "similar": [
+    "openai/gpt-5.4-mini",
+    "meta/muse-spark-1.3",
+    "meta/muse-spark-1.2",
+    "meta/muse-spark-1.1"
+   ],
+   "sameLab": [
     "zai/glm-5.4",
     "zai/glm-5.3-flashx-legal",
     "zai/glm-5.3-flashx",
@@ -5074,8 +5606,14 @@
    "similar": [
     "minimax/MiniMax-M3",
     "openai/gpt-5.4-mini",
-    "alibaba/qwen3.7-plus",
-    "xai/grok-4.3"
+    "xai/grok-4.3",
+    "deepseek/deepseek-v4-pro"
+   ],
+   "sameLab": [
+    "alibaba/qwen4-35b-a3b",
+    "alibaba/qwen4-max",
+    "alibaba/qwen3.8-omni-flash",
+    "alibaba/qwen3.8-flash"
    ]
   },
   {
@@ -5106,6 +5644,12 @@
    ],
    "scores": {},
    "similar": [
+    "deepseek/deepseek-v4-pro",
+    "mistral/mistral-large-4",
+    "google/gemini-3.5-flash-lite",
+    "zai/glm-4.7"
+   ],
+   "sameLab": [
     "alibaba/qwen4-35b-a3b",
     "alibaba/qwen4-max",
     "alibaba/qwen3.8-omni-flash",
@@ -5140,6 +5684,12 @@
    ],
    "scores": {},
    "similar": [
+    "google/gemini-4-hydrogen",
+    "xai/grok-4.7",
+    "xai/grok-4.6",
+    "xai/grok-4.5"
+   ],
+   "sameLab": [
     "alibaba/qwen4-35b-a3b",
     "alibaba/qwen4-max",
     "alibaba/qwen3.8-omni-flash",
@@ -5212,6 +5762,12 @@
     "xai/grok-4.3",
     "minimax/MiniMax-M3",
     "deepseek/deepseek-v4-pro"
+   ],
+   "sameLab": [
+    "openai/gpt-6-luna-healthcare",
+    "openai/gpt-6.1-terra-healthcare",
+    "openai/gpt-6.3-astra",
+    "openai/gpt-6.3-astra-healthcare"
    ]
   },
   {
@@ -5241,6 +5797,12 @@
    ],
    "scores": {},
    "similar": [
+    "deepseek/deepseek-flash",
+    "minimax/MiniMax-M3.1-Flash",
+    "cohere/command-r-08-2024",
+    "zai/glm-5.3-flash"
+   ],
+   "sameLab": [
     "mistral/mistral-5-flash",
     "mistral/mistral-5-nano",
     "mistral/mistral-large-4",
@@ -5272,6 +5834,12 @@
    ],
    "scores": {},
    "similar": [
+    "openai/gpt-5.4-mini",
+    "meta/muse-spark-1.3",
+    "meta/muse-spark-1.2",
+    "meta/muse-spark-1.1"
+   ],
+   "sameLab": [
     "zai/glm-5.4",
     "zai/glm-5.3-flashx-legal",
     "zai/glm-5.3-flashx",
@@ -5305,6 +5873,12 @@
    ],
    "scores": {},
    "similar": [
+    "minimax/MiniMax-M4",
+    "alibaba/qwen3.6-plus",
+    "google/gemini-3-flash-preview",
+    "alibaba/qwen3.6-27b"
+   ],
+   "sameLab": [
     "xai/grok-4.7",
     "xai/grok-4.6",
     "xai/grok-4.5",
@@ -5378,6 +5952,12 @@
     "anthropic/claude-sonnet-4-6",
     "zai/glm-5.2",
     "alibaba/qwen4-35b-a3b"
+   ],
+   "sameLab": [
+    "xai/grok-4.7",
+    "xai/grok-4.6",
+    "xai/grok-4.5",
+    "xai/grok-4.3"
    ]
   },
   {
@@ -5407,6 +5987,12 @@
    ],
    "scores": {},
    "similar": [
+    "minimax/MiniMax-M4",
+    "alibaba/qwen3.6-plus",
+    "google/gemini-3-flash-preview",
+    "alibaba/qwen3.6-27b"
+   ],
+   "sameLab": [
     "xai/grok-4.7",
     "xai/grok-4.6",
     "xai/grok-4.5",
@@ -5486,7 +6072,13 @@
     "xai/grok-4.6",
     "alibaba/qwen3.8-max",
     "anthropic/claude-opus-4-7",
-    "openai/gpt-5.2-pro"
+    "meta/muse-ember-1.0"
+   ],
+   "sameLab": [
+    "openai/gpt-6-luna-healthcare",
+    "openai/gpt-6.1-terra-healthcare",
+    "openai/gpt-6.3-astra",
+    "openai/gpt-6.3-astra-healthcare"
    ]
   },
   {
@@ -5546,8 +6138,14 @@
    "similar": [
     "anthropic/claude-haiku-5-5",
     "meta/muse-ember-1.1",
-    "openai/gpt-5.5",
-    "alibaba/qwen4-max"
+    "alibaba/qwen4-max",
+    "anthropic/claude-opus-4-8"
+   ],
+   "sameLab": [
+    "openai/gpt-6-luna-healthcare",
+    "openai/gpt-6.1-terra-healthcare",
+    "openai/gpt-6.3-astra",
+    "openai/gpt-6.3-astra-healthcare"
    ]
   },
   {
@@ -5619,6 +6217,12 @@
     "xai/grok-4.7",
     "openai/gpt-6-luna",
     "zai/glm-5.4"
+   ],
+   "sameLab": [
+    "google/gemini-4-neon",
+    "google/gemini-4-hydrogen",
+    "google/gemini-4-carbon",
+    "google/gemini-3.8-flash"
    ]
   },
   {
@@ -5658,6 +6262,12 @@
     }
    },
    "similar": [
+    "openai/gpt-5.6-terra",
+    "xiaomi/mimo-v2.6-pro-ultraspeed",
+    "cohere/command-a-translate-08-2025",
+    "cohere/command-a-reasoning-08-2025"
+   ],
+   "sameLab": [
     "google/gemini-4-neon",
     "google/gemini-4-hydrogen",
     "google/gemini-4-carbon",
@@ -5731,6 +6341,12 @@
     "google/gemini-3-flash-preview",
     "xai/grok-4.20-0309-reasoning",
     "zai/glm-5.3-flash"
+   ],
+   "sameLab": [
+    "anthropic/claude-fable-5-2",
+    "anthropic/claude-haiku-5-5",
+    "anthropic/claude-sonnet-5-5",
+    "anthropic/claude-opus-5-5"
    ]
   },
   {
@@ -5791,6 +6407,12 @@
     "alibaba/qwen3.6-27b",
     "google/gemini-3.5-flash-lite",
     "alibaba/qwen3.7-plus"
+   ],
+   "sameLab": [
+    "zai/glm-5.4",
+    "zai/glm-5.3-flashx-legal",
+    "zai/glm-5.3-flashx",
+    "zai/glm-5.3-flash"
    ]
   },
   {
@@ -5867,6 +6489,12 @@
     "xai/grok-4.7",
     "openai/gpt-6-luna",
     "zai/glm-5.4"
+   ],
+   "sameLab": [
+    "anthropic/claude-fable-5-2",
+    "anthropic/claude-haiku-5-5",
+    "anthropic/claude-sonnet-5-5",
+    "anthropic/claude-opus-5-5"
    ]
   },
   {
@@ -5894,6 +6522,12 @@
    ],
    "scores": {},
    "similar": [
+    "cohere/c4ai-aya-expanse-32b",
+    "zai/glm-5.3-flashx-legal",
+    "zai/glm-5.3-flashx",
+    "zai/glm-4.5v"
+   ],
+   "sameLab": [
     "alibaba/qwen4-35b-a3b",
     "alibaba/qwen4-max",
     "alibaba/qwen3.8-omni-flash",
@@ -5940,6 +6574,12 @@
     }
    },
    "similar": [
+    "cohere/north-small-translate-1.0",
+    "cohere/north-small-translate-09-2026",
+    "cohere/north-mini-code-1-0",
+    "cohere/north-mini-code-1.0"
+   ],
+   "sameLab": [
     "zai/glm-5.4",
     "zai/glm-5.3-flashx-legal",
     "zai/glm-5.3-flashx",
@@ -5971,6 +6611,12 @@
    ],
    "scores": {},
    "similar": [
+    "alibaba/qwen-mt-lite",
+    "alibaba/qwen-flash-character",
+    "alibaba/qwen3.8-flash",
+    "google/gemini-2.5-flash-lite"
+   ],
+   "sameLab": [
     "zai/glm-5.4",
     "zai/glm-5.3-flashx-legal",
     "zai/glm-5.3-flashx",
@@ -6002,6 +6648,12 @@
    ],
    "scores": {},
    "similar": [
+    "zai/glm-4.7-flashx",
+    "xiaomi/mimo-v2.6-flash",
+    "meta/muse-ember-1.1",
+    "mistral/mistral-5-nano"
+   ],
+   "sameLab": [
     "alibaba/qwen4-35b-a3b",
     "alibaba/qwen4-max",
     "alibaba/qwen3.8-omni-flash",
@@ -6066,6 +6718,12 @@
     "alibaba/qwen3.6-35b-a3b",
     "anthropic/claude-haiku-4-5-20251001",
     "google/gemma-4-26b-a4b-it"
+   ],
+   "sameLab": [
+    "zai/glm-5.4",
+    "zai/glm-5.3-flashx-legal",
+    "zai/glm-5.3-flashx",
+    "zai/glm-5.3-flash"
    ]
   },
   {
@@ -6144,6 +6802,12 @@
     "anthropic/claude-sonnet-4-6",
     "zai/glm-5.2",
     "alibaba/qwen4-35b-a3b"
+   ],
+   "sameLab": [
+    "google/gemini-4-neon",
+    "google/gemini-4-hydrogen",
+    "google/gemini-4-carbon",
+    "google/gemini-3.8-flash"
    ]
   },
   {
@@ -6219,6 +6883,12 @@
     "meta/muse-spark-1.1",
     "xai/grok-4.5",
     "mistral/mistral-large-4"
+   ],
+   "sameLab": [
+    "openai/gpt-6-luna-healthcare",
+    "openai/gpt-6.1-terra-healthcare",
+    "openai/gpt-6.3-astra",
+    "openai/gpt-6.3-astra-healthcare"
    ]
   },
   {
@@ -6266,6 +6936,12 @@
     "alibaba/qwen3.8-max",
     "zai/glm-5.3",
     "xai/grok-4.6"
+   ],
+   "sameLab": [
+    "openai/gpt-6-luna-healthcare",
+    "openai/gpt-6.1-terra-healthcare",
+    "openai/gpt-6.3-astra",
+    "openai/gpt-6.3-astra-healthcare"
    ]
   },
   {
@@ -6295,6 +6971,12 @@
    ],
    "scores": {},
    "similar": [
+    "xiaomi/mimo-v2.6-pro",
+    "alibaba/qwen3.7-plus",
+    "openai/gpt-5.6-luna",
+    "minimax/MiniMax-M3"
+   ],
+   "sameLab": [
     "zai/glm-5.4",
     "zai/glm-5.3-flashx-legal",
     "zai/glm-5.3-flashx",
@@ -6328,6 +7010,12 @@
    ],
    "scores": {},
    "similar": [
+    "cohere/north-small-translate-1.0",
+    "cohere/north-small-translate-09-2026",
+    "cohere/north-mini-code-1-0",
+    "cohere/north-mini-code-1.0"
+   ],
+   "sameLab": [
     "zai/glm-5.4",
     "zai/glm-5.3-flashx-legal",
     "zai/glm-5.3-flashx",
@@ -6361,6 +7049,12 @@
    ],
    "scores": {},
    "similar": [
+    "meta/muse-ember-1.1",
+    "alibaba/qwen4-35b-a3b",
+    "xiaomi/mimo-v2.6-flash",
+    "alibaba/qwen-flash-character"
+   ],
+   "sameLab": [
     "mistral/mistral-5-flash",
     "mistral/mistral-5-nano",
     "mistral/mistral-large-4",
@@ -6394,6 +7088,12 @@
    ],
    "scores": {},
    "similar": [
+    "zai/glm-4-32b-0414-128k",
+    "cohere/command-r7b-arabic-02-2025",
+    "cohere/command-r7b-12-2024",
+    "alibaba/qwen-vl-ocr"
+   ],
+   "sameLab": [
     "mistral/mistral-5-flash",
     "mistral/mistral-5-nano",
     "mistral/mistral-large-4",
@@ -6427,6 +7127,12 @@
    ],
    "scores": {},
    "similar": [
+    "alibaba/qwen-vl-ocr",
+    "meta/muse-ember-1.1",
+    "alibaba/qwen4-35b-a3b",
+    "xiaomi/mimo-v2.6-flash"
+   ],
+   "sameLab": [
     "mistral/mistral-5-flash",
     "mistral/mistral-5-nano",
     "mistral/mistral-large-4",
@@ -6458,6 +7164,12 @@
    ],
    "scores": {},
    "similar": [
+    "zai/glm-4.7-flashx",
+    "google/gemini-2.5-flash-lite",
+    "xiaomi/mimo-v2.6-flash",
+    "meta/muse-ember-1.1"
+   ],
+   "sameLab": [
     "alibaba/qwen4-35b-a3b",
     "alibaba/qwen4-max",
     "alibaba/qwen3.8-omni-flash",
@@ -6489,6 +7201,12 @@
    ],
    "scores": {},
    "similar": [
+    "zai/glm-5.3-flash",
+    "openai/gpt-6-luna-healthcare",
+    "meta/muse-ember-1.0",
+    "anthropic/claude-haiku-5-5"
+   ],
+   "sameLab": [
     "alibaba/qwen4-35b-a3b",
     "alibaba/qwen4-max",
     "alibaba/qwen3.8-omni-flash",
@@ -6555,6 +7273,12 @@
     "zai/glm-4.7",
     "alibaba/qwen3.6-flash",
     "alibaba/qwen3.6-35b-a3b"
+   ],
+   "sameLab": [
+    "anthropic/claude-fable-5-2",
+    "anthropic/claude-haiku-5-5",
+    "anthropic/claude-sonnet-5-5",
+    "anthropic/claude-opus-5-5"
    ]
   },
   {
@@ -6584,6 +7308,12 @@
    ],
    "scores": {},
    "similar": [
+    "openai/gpt-6.1-terra-healthcare",
+    "openai/gpt-6.1-terra",
+    "zai/glm-5.4",
+    "zai/glm-5.3"
+   ],
+   "sameLab": [
     "anthropic/claude-fable-5-2",
     "anthropic/claude-haiku-5-5",
     "anthropic/claude-sonnet-5-5",
@@ -6615,6 +7345,12 @@
    ],
    "scores": {},
    "similar": [
+    "mistral/mistral-large-4",
+    "google/gemini-3.5-flash-lite",
+    "deepseek/deepseek-v4-pro",
+    "alibaba/qwen3.6-35b-a3b"
+   ],
+   "sameLab": [
     "zai/glm-5.4",
     "zai/glm-5.3-flashx-legal",
     "zai/glm-5.3-flashx",
@@ -6646,6 +7382,12 @@
    ],
    "scores": {},
    "similar": [
+    "openai/gpt-6.1-sol-healthcare",
+    "openai/gpt-6.2-sol-healthcare",
+    "openai/gpt-6.2-sol",
+    "moonshotai/kimi-k3.1-pro"
+   ],
+   "sameLab": [
     "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
     "cohere/north-mini-code-1-0",
@@ -6677,6 +7419,12 @@
    ],
    "scores": {},
    "similar": [
+    "openai/gpt-6.1-sol-healthcare",
+    "openai/gpt-6.2-sol-healthcare",
+    "openai/gpt-6.2-sol",
+    "moonshotai/kimi-k3.1-pro"
+   ],
+   "sameLab": [
     "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
     "cohere/north-mini-code-1-0",
@@ -6710,6 +7458,12 @@
    ],
    "scores": {},
    "similar": [
+    "alibaba/qwen3.5-omni-flash",
+    "alibaba/qwen3.6-35b-a3b",
+    "deepseek/deepseek-v4-pro",
+    "mistral/mistral-large-4"
+   ],
+   "sameLab": [
     "zai/glm-5.4",
     "zai/glm-5.3-flashx-legal",
     "zai/glm-5.3-flashx",
@@ -6742,6 +7496,12 @@
    ],
    "scores": {},
    "similar": [
+    "openai/gpt-6.1-sol-healthcare",
+    "openai/gpt-6.2-sol-healthcare",
+    "openai/gpt-6.2-sol",
+    "moonshotai/kimi-k3.1-pro"
+   ],
+   "sameLab": [
     "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
     "cohere/north-mini-code-1-0",
@@ -6773,6 +7533,12 @@
    ],
    "scores": {},
    "similar": [
+    "mistral/mistral-large-4",
+    "google/gemini-3.5-flash-lite",
+    "deepseek/deepseek-v4-pro",
+    "alibaba/qwen3.6-35b-a3b"
+   ],
+   "sameLab": [
     "zai/glm-5.4",
     "zai/glm-5.3-flashx-legal",
     "zai/glm-5.3-flashx",
@@ -6804,6 +7570,12 @@
    ],
    "scores": {},
    "similar": [
+    "xiaomi/mimo-v2.6-pro",
+    "alibaba/qwen3.7-plus",
+    "openai/gpt-5.6-luna",
+    "minimax/MiniMax-M3"
+   ],
+   "sameLab": [
     "zai/glm-5.4",
     "zai/glm-5.3-flashx-legal",
     "zai/glm-5.3-flashx",
@@ -6835,6 +7607,12 @@
    ],
    "scores": {},
    "similar": [
+    "cohere/north-small-translate-1.0",
+    "cohere/north-small-translate-09-2026",
+    "cohere/north-mini-code-1-0",
+    "cohere/north-mini-code-1.0"
+   ],
+   "sameLab": [
     "zai/glm-5.4",
     "zai/glm-5.3-flashx-legal",
     "zai/glm-5.3-flashx",
@@ -6870,6 +7648,12 @@
    ],
    "scores": {},
    "similar": [
+    "alibaba/qwen3.8-flash",
+    "alibaba/qwen-mt-lite",
+    "zai/glm-4.7-flashx",
+    "alibaba/qwen-flash-character"
+   ],
+   "sameLab": [
     "google/gemini-4-neon",
     "google/gemini-4-hydrogen",
     "google/gemini-4-carbon",
@@ -6903,6 +7687,12 @@
    ],
    "scores": {},
    "similar": [
+    "meta/muse-ember-1.1",
+    "alibaba/qwen4-35b-a3b",
+    "xiaomi/mimo-v2.6-flash",
+    "alibaba/qwen-flash-character"
+   ],
+   "sameLab": [
     "mistral/mistral-5-flash",
     "mistral/mistral-5-nano",
     "mistral/mistral-large-4",
@@ -6934,6 +7724,12 @@
    ],
    "scores": {},
    "similar": [
+    "mistral/ministral-3b-2512",
+    "cohere/command-r7b-arabic-02-2025",
+    "cohere/command-r7b-12-2024",
+    "alibaba/qwen-vl-ocr"
+   ],
+   "sameLab": [
     "zai/glm-5.4",
     "zai/glm-5.3-flashx-legal",
     "zai/glm-5.3-flashx",
@@ -6965,6 +7761,12 @@
    ],
    "scores": {},
    "similar": [
+    "openai/gpt-6.1-sol-healthcare",
+    "openai/gpt-6.2-sol-healthcare",
+    "openai/gpt-6.2-sol",
+    "moonshotai/kimi-k3.1-pro"
+   ],
+   "sameLab": [
     "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
     "cohere/north-mini-code-1-0",
@@ -6996,6 +7798,12 @@
    ],
    "scores": {},
    "similar": [
+    "mistral/ministral-3b-2512",
+    "zai/glm-4-32b-0414-128k",
+    "alibaba/qwen3.7-flash",
+    "alibaba/qwen-vl-ocr"
+   ],
+   "sameLab": [
     "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
     "cohere/north-mini-code-1-0",
@@ -7027,6 +7835,12 @@
    ],
    "scores": {},
    "similar": [
+    "google/gemini-4-hydrogen",
+    "openai/gpt-6.1-sol-healthcare",
+    "openai/gpt-6.2-sol-healthcare",
+    "openai/gpt-6.2-sol"
+   ],
+   "sameLab": [
     "alibaba/qwen4-35b-a3b",
     "alibaba/qwen4-max",
     "alibaba/qwen3.8-omni-flash",
@@ -7058,6 +7872,12 @@
    ],
    "scores": {},
    "similar": [
+    "mistral/ministral-3b-2512",
+    "zai/glm-4-32b-0414-128k",
+    "alibaba/qwen3.7-flash",
+    "alibaba/qwen-vl-ocr"
+   ],
+   "sameLab": [
     "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
     "cohere/north-mini-code-1-0",
@@ -7090,6 +7910,12 @@
    ],
    "scores": {},
    "similar": [
+    "mistral/ministral-3b-2512",
+    "zai/glm-4-32b-0414-128k",
+    "cohere/command-r7b-arabic-02-2025",
+    "cohere/command-r7b-12-2024"
+   ],
+   "sameLab": [
     "alibaba/qwen4-35b-a3b",
     "alibaba/qwen4-max",
     "alibaba/qwen3.8-omni-flash",
@@ -7121,6 +7947,12 @@
    ],
    "scores": {},
    "similar": [
+    "alibaba/qwen-plus-character",
+    "alibaba/qwen-plus-character-ja",
+    "alibaba/qwen3.6-flash",
+    "zai/glm-4.5v"
+   ],
+   "sameLab": [
     "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
     "cohere/north-mini-code-1-0",
@@ -7152,6 +7984,12 @@
    ],
    "scores": {},
    "similar": [
+    "deepseek/deepseek-flash",
+    "minimax/MiniMax-M3.1-Flash",
+    "mistral/mistral-small-2603",
+    "mistral/mistral-5-flash"
+   ],
+   "sameLab": [
     "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
     "cohere/north-mini-code-1-0",
@@ -7183,6 +8021,12 @@
    ],
    "scores": {},
    "similar": [
+    "openai/gpt-6.1-sol-healthcare",
+    "openai/gpt-6.2-sol-healthcare",
+    "openai/gpt-6.2-sol",
+    "moonshotai/kimi-k3.1-pro"
+   ],
+   "sameLab": [
     "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
     "cohere/north-mini-code-1-0",
@@ -7214,6 +8058,12 @@
    ],
    "scores": {},
    "similar": [
+    "cohere/c4ai-aya-expanse-32b",
+    "zai/glm-5.3-flashx-legal",
+    "zai/glm-5.3-flashx",
+    "zai/glm-4.5v"
+   ],
+   "sameLab": [
     "alibaba/qwen4-35b-a3b",
     "alibaba/qwen4-max",
     "alibaba/qwen3.8-omni-flash",

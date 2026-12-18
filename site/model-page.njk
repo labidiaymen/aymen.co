@@ -120,16 +120,21 @@ eleventyComputed:
     {%- if m.doc %}<a class="mp-link" href="{{ m.doc }}">{{ m.lab }}'s model page ↗</a>{% endif %}
   </p>
 
-  {%- if m.similar.length %}
-  <section aria-labelledby="mp-sim-h">
-    <h2 class="mp-h2" id="mp-sim-h">{{ "Close on the Epoch index" if m.eci else "More from " + m.lab }}</h2>
+  {%- for list in [
+    { ids: m.sameLab, title: "More from " + m.lab, key: "lab" },
+    { ids: m.similar, title: ("Other labs, close on the Epoch index" if m.eci else "Other labs, close on price"), key: "sim" }
+  ] %}
+  {%- if list.ids.length %}
+  <section aria-labelledby="mp-{{ list.key }}-h">
+    <h2 class="mp-h2" id="mp-{{ list.key }}-h">{{ list.title }}</h2>
     <ul class="mp-sim">
-      {%- for id in m.similar %}{% set x = models.models | modelById(id) %}
+      {%- for id in list.ids %}{% set x = models.models | modelById(id) %}
       <li><a href="{{ x.url }}"><b>{{ x.name }}</b><span>{{ x.lab }}</span><span class="mp-sim-n">{{ x.input | usd }} in, {{ x.out | usd }} out{% if x.eci %}, ECI {{ x.eci.v | round(1) }}{% endif %}</span></a></li>
       {%- endfor %}
     </ul>
   </section>
   {%- endif %}
+  {%- endfor %}
 
   <p class="mp-src">Prices and specs from <a href="https://models.dev">models.dev</a> (MIT), scores from <a href="https://epoch.ai/benchmarks">Epoch AI</a> (CC BY 4.0). Data pulled {{ models.pulled }}.</p>
 </article>

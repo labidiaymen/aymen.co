@@ -16,6 +16,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { relate } from "./related.mjs";
 
 const OUT = path.join(import.meta.dirname, "..", "..", "site", "_data", "models.json");
 // What changed between two refreshes: models added or removed, list prices
@@ -170,14 +171,7 @@ for (const k of ["eci", ...BENCH.map((b) => b.key)]) {
   });
 }
 
-// Similar: the closest on the Epoch index, or the lab's newest without one.
-for (const m of models) {
-  const pool = models.filter((x) => x !== m);
-  const near = m.eci
-    ? pool.filter((x) => x.eci).sort((a, b) => Math.abs(a.eci.v - m.eci.v) - Math.abs(b.eci.v - m.eci.v))
-    : pool.filter((x) => x.labId === m.labId);
-  m.similar = near.slice(0, 4).map((x) => x.id);
-}
+relate(models);
 
 const urls = new Set(models.map((m) => m.url));
 if (urls.size !== models.length) throw new Error("two models share a page address");
