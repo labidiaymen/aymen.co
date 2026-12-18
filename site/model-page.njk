@@ -16,7 +16,7 @@ eleventyComputed:
   <p class="mp-back"><a href="/experiments/models/">← All models</a></p>
 
   <header class="mp-head">
-    <span class="mp-badge lab-tile" data-lab="{{ m.lab | labSlug }}" aria-hidden="true">{{ m.lab | labInitials }}</span>
+    {% if m.labId | hasLabLogo %}<span class="mp-badge lab-tile has-logo" data-lab="{{ m.lab | labSlug }}" aria-hidden="true"><span class="lab-logo" style="--logo:url(/images/labs/{{ m.labId }}.svg)"></span></span>{% else %}<span class="mp-badge lab-tile" data-lab="{{ m.lab | labSlug }}" aria-hidden="true">{{ m.lab | labInitials }}</span>{% endif %}
     <div>
       <h1>{{ m.name }}</h1>
       <p class="mp-by">by {{ m.lab }}{% if m.released %}, released {{ m.released | monthYear }}{% endif %}{% if m.beta %} <span class="mp-tag">beta</span>{% endif %}{% if m.open %} <span class="mp-tag">open weights</span>{% endif %}</p>

@@ -346,6 +346,10 @@ module.exports = function (eleventyConfig) {
   });
   // "Moonshot AI" -> "moonshot-ai", "MiniMax (minimax.io)" -> "minimax": picks the lab's tile in main.css.
   eleventyConfig.addFilter("labSlug", (lab) => String(lab).replace(/\(.*\)/, "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""));
+  // Lab logos from models.dev (public/images/labs/<labId>.svg). A lab with no file keeps its initials.
+  const labLogos = fs.readdirSync("public/images/labs").filter((f) => f.endsWith(".svg")).map((f) => f.slice(0, -4));
+  eleventyConfig.addGlobalData("labLogos", labLogos);
+  eleventyConfig.addFilter("hasLabLogo", (id) => labLogos.includes(id));
   eleventyConfig.addFilter("labInitials", (lab) => {
     const w = String(lab).replace(/\(.*\)/, "").trim().split(/[\s.]+/).filter(Boolean);
     return (w.length > 1 ? w[0][0] + w[1][0] : w[0].slice(0, 2)).toUpperCase();
