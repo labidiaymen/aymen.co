@@ -1,0 +1,290 @@
+---
+layout: layouts/base.njk
+title: "Home, layout preview"
+permalink: /preview/home/
+bodyClass: is-home
+unlisted: true
+eleventyExcludeFromCollections: true
+---
+{#- A preview of a wider home page layout (D, magazine), for review only.
+    Unlisted and noindex. The real home page is site/index.njk. -#}
+<section class="container home-intro">
+  <h1 class="intro-name">Aymen Labidi</h1>
+  <p class="intro-role">Architect &amp; Engineering Manager <a href="https://www.inetum.com/" rel="noopener" target="_blank">@Inetum</a> · Founder of Nuraly · Tunisia</p>
+  <div class="intro-prose">
+    <p>
+      Building for the web since 2010. I lead a team of 20 at <a href="https://www.inetum.com/" rel="noopener" target="_blank">Inetum</a> and write
+      here about running <a href="/ai/">AI&nbsp;agents in production</a>,
+      beyond the demo.
+    </p>
+  </div>
+  <div class="intro-side">
+  <p class="intro-currently">
+    Currently: building <a href="https://joule.sh/" rel="noopener" target="_blank">Joule</a>, an agent AI platform
+    <span class="nw">· <a href="https://lumen-lang.org/" rel="noopener" target="_blank">Lumen</a>,</span> a TypeScript-syntax language
+    that compiles to a native binary
+    · shipping code with AI agents at <span class="nw"><a href="/ai/nuraly-how-we-ship-code-with-ai-agents/">Nuraly</a></span>
+  </p>
+  {#- Open letters: every listed post with `format: letter`, newest first. -#}
+  {%- set letters = [] %}
+  {%- for post in collections.posts %}{% if post.data.format == "letter" %}{% set letters = (letters.push(post), letters) %}{% endif %}{% endfor %}
+  {%- if letters.length %}
+  <p class="intro-currently intro-letters">{{ "Open letter" if letters.length == 1 else "Open letters" }}:
+    {%- for post in letters %} <a href="{{ post.url }}">{{ post.data.title }}</a>{% if not loop.last %} ·{% endif %}{% endfor %}
+  </p>
+  {%- endif %}
+  </div>
+</section>
+
+{#- Hand-picked posts live in _data/picks.json, shared with the About page.
+    Listed posts only: an unlisted post must never be linked from here. -#}
+{%- set startHere = picks.startHere %}
+{%- set inPractice = picks.inPractice %}
+
+<section class="container home-section home-start">
+  <h2 class="rule-heading">Start here</h2>
+  {%- for url in startHere %}{% for item in collections.posts %}{% if item.url == url %}
+  <a class="featured-item" href="{{ item.url }}">
+    <span class="featured-body">
+      <span class="featured-title">{{ item.data.title }}</span>
+      {%- if item.data.description %}
+      <span class="featured-lede">{{ item.data.description }}</span>
+      {%- endif %}
+      <span class="featured-meta">
+        {%- if item.data.categories.length %}<span class="post-row-cat">{{ item.data.categories[0] | categoryLabel }}</span> · {% endif -%}
+        {{ item.date | readableDate }} · {{ item.templateContent | readingTime }} min read
+      </span>
+    </span>
+    {%- set featuredImage = item.data.cover or item.data.thumb %}
+    {%- if featuredImage %}
+    <img class="featured-cover-img" src="{{ featuredImage }}" alt="{{ item.data.title }}" loading="eager" decoding="async">
+    {%- endif %}
+  </a>
+  {%- endif %}{% endfor %}{% endfor %}
+</section>
+
+<section class="container home-section hs-practice">
+  <h2 class="rule-heading">In practice</h2>
+  <ul class="post-list in-practice">
+    {%- for url in inPractice %}{% for post in collections.posts %}{% if post.url == url %}
+    <li class="post-row">
+      <a class="note-compact" href="{{ post.url }}">
+        <span class="note-compact-row">
+          <span class="post-row-title">{{ post.data.title }}</span>
+          <span class="post-row-leader" aria-hidden="true"></span>
+          <span class="post-row-meta">{{ post.date | readableDate }}</span>
+        </span>
+        {%- if post.data.description %}
+        <span class="note-snippet">{{ post.data.description }}</span>
+        {%- endif %}
+      </a>
+    </li>
+    {%- endif %}{% endfor %}{% endfor %}
+  </ul>
+</section>
+
+{#- Lines quoted verbatim from the posts. Each must exist word for word in
+    the post it links to; nothing here is written for this page. #}
+{#- Explainers in the order of _data/courseLoop.json. -#}
+{%- set liveCourses = [] %}
+{%- for url in courseLoop %}{% for item in collections.all %}{% if item.url == url and not item.data.unlisted %}{% set liveCourses = (liveCourses.push(item), liveCourses) %}{% endif %}{% endfor %}{% endfor %}
+{%- if liveCourses.length %}
+<section class="container home-section hs-wide hs-explain">
+  <h2 class="rule-heading">Explainers</h2>
+  <ul class="home-courses home-row">
+    {#- Six on a wide screen, where the row holds six; the last two are hidden below 1100px. -#}
+    {%- for item in liveCourses | limit(6) %}
+    <li{% if loop.index > 4 %} class="wide-only"{% endif %}>
+      <a class="home-course" href="{{ item.url }}">
+        <span class="home-course-art">{% include item.data.courseArt %}</span>
+        <span class="home-course-title">{{ item.data.title }}</span>
+        <span class="home-course-meta">{{ item.data.courseSlides }} slides</span>
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+  <p class="index-more"><a href="/explain/">All explainers →</a></p>
+</section>
+{%- endif %}
+
+{#- Four experiments, by hand: the order is the point, so it is not a collection. #}
+<section class="container home-section hs-wide hs-xp">
+  <h2 class="rule-heading">Experiments</h2>
+  <ul class="home-courses home-row">
+    {%- for x in [
+      { url: "/experiments/next-token/", image: "/images/experiments/next-token.png", title: "Next token", meta: "A small model writes one word at a time" },
+      { url: "/experiments/walker/", image: "/images/3d-art/walker.png", title: "Walker", meta: "A small network learns to walk" },
+      { url: "/experiments/3d-art/coupe/", image: "/images/3d-art/coupe.png", title: "Coupe", meta: "Take it apart, or take it drifting" },
+      { url: "/experiments/3d-art/bonsai/", image: "/images/3d-art/bonsai.png", title: "Bonsai", meta: "A new tree from the same rules" }
+    ] %}
+    <li>
+      <a class="home-course" href="{{ x.url }}">
+        <span class="home-course-art home-xp-art"><img src="{{ x.image }}" alt="" width="1200" height="750" loading="lazy"></span>
+        <span class="home-course-title">{{ x.title }}</span>
+        <span class="home-course-meta">{{ x.meta }}</span>
+      </a>
+    </li>
+    {%- endfor %}
+    {#- A wide screen holds six: two more from _data/experiments.json, with the
+        first sentence of their own text. Hidden below 1100px. -#}
+    {%- for x in experiments %}{% if x.title == "City" or x.title == "Warehouse" %}
+    <li class="wide-only">
+      <a class="home-course" href="{{ x.url }}">
+        <span class="home-course-art home-xp-art"><img src="{{ x.image }}" alt="" width="1200" height="750" loading="lazy"></span>
+        <span class="home-course-title">{{ x.title }}</span>
+        <span class="home-course-meta">{{ x.text | firstSentence | replace(".", "") }}</span>
+      </a>
+    </li>
+    {%- endif %}{% endfor %}
+  </ul>
+  <p class="index-more"><a href="/experiments/">All experiments →</a></p>
+</section>
+
+<section class="container home-section hs-record">
+  <h2 class="rule-heading">On record</h2>
+  <ul class="post-list on-record">
+    {%- for entry in onRecord %}{% for post in collections.posts %}{% if post.url == entry.url %}
+    <li class="post-row">
+      <a class="note-compact" href="{{ post.url }}">
+        <span class="on-record-quote">{{ entry.quote }}</span>
+        <span class="on-record-source">{{ post.data.title }} · {{ post.date | readableDate }}</span>
+      </a>
+    </li>
+    {%- endif %}{% endfor %}{% endfor %}
+  </ul>
+</section>
+
+<section class="container home-section hs-more">
+  <h2 class="rule-heading">More writing</h2>
+  {%- set shown = startHere.concat(inPractice) %}
+  {%- for post in letters %}{% set shown = (shown.push(post.url), shown) %}{% endfor %}
+  {%- set rest = [] %}
+  {%- for post in collections.posts | pinnedFirst %}{% if post.url not in shown %}{% set rest = (rest.push(post), rest) %}{% endif %}{% endfor %}
+  {#- The six newest posts not already shown above, listed newest first. -#}
+  {%- set posts = rest | limit(6) | byDateDesc %}
+  {% include "post-list.njk" %}
+  <p class="index-more"><a href="/blog/">Full index, {{ collections.posts.length }} posts →</a></p>
+</section>
+
+<section class="container home-section hs-projects">
+  <h2 class="rule-heading">Projects</h2>
+  <ul class="project-index">
+    {%- for item in building %}
+    <li>
+      <a href="{{ item.url }}" rel="noopener" target="_blank">{{ item.name }} <span class="ext" aria-hidden="true">↗︎</span></a>
+      <span class="project-desc">{{ item.desc | firstSentence }}</span>
+    </li>
+    {%- endfor %}
+  </ul>
+  <p class="index-more project-earlier">Earlier:
+    {%- for post in collections.categoryMap | categoryPosts("projects") %} <a href="{{ post.url }}">{{ post.data.title | replace(" - Augmented Reality Books", "") }}</a>{% if not loop.last %},{% endif %}{% endfor %}.
+    <a href="/projects/">All projects →</a></p>
+</section>
+
+{#- The newest notes, so they can be found from the home page. -#}
+{%- if collections.notes.length %}
+<section class="container home-section hs-notes">
+  <h2 class="rule-heading">Notes</h2>
+  <ul class="post-list home-notes">
+    {%- for note in collections.notes | limit(3) %}
+    <li class="post-row">
+      <a class="note-compact" href="{{ note.url }}">
+        <span class="note-compact-row">
+          <span class="post-row-title">{{ note.data.title or (note.templateContent | excerpt) }}</span>
+          <span class="post-row-leader" aria-hidden="true"></span>
+          <span class="post-row-meta">{{ note.date | readableDate }}</span>
+        </span>
+        {%- if note.data.title %}
+        <span class="note-snippet">{{ note.templateContent | excerpt }}</span>
+        {%- endif %}
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+  <p class="index-more"><a href="/notes/">All notes →</a></p>
+</section>
+{%- endif %}
+
+<style>
+/* ---------- Home, wide screens: shared by the layout mock-ups ----------
+   Below 1100px the page is unchanged: .wide-only pieces stay hidden and the
+   hs-* section classes carry no style. */
+.wide-only { display: none; }
+@media (min-width: 1100px) {
+  .is-home .wide-only { display: revert; }
+  .is-home .site-header .container,
+  .is-home .site-footer .container { max-width: 76rem; }
+  /* Explainers and experiments: six to a row across the wide measure. */
+  .is-home .hs-wide { max-width: 76rem; }
+  .is-home .home-row { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; }
+  .is-home .home-row .home-course-title { font-size: 0.95rem; }
+}
+
+/* ---------- Home, wide screens: D, magazine ----------
+   The page becomes a grid of two equal columns between flexible margins. The
+   first "Start here" post is a large feature on the left with the other two
+   stacked beside it; below, sections pair up two by two. Pairs are placed
+   with `order`, so the source order, and the page below 1100px, stay as
+   they are. */
+@media (min-width: 1100px) {
+  .is-home main {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 35.25rem) 3rem minmax(0, 35.25rem) 1fr;
+    padding: 0 1.25rem;
+    align-items: start;
+  }
+  .is-home main > .container { grid-column: 2 / 5; width: auto; max-width: none; margin: 0; padding-left: 0; padding-right: 0; }
+  .is-home .intro-currently { max-width: 46rem; }
+
+  .is-home main > .home-intro { order: 1; }
+  .is-home main > .home-start { order: 2; }
+  .is-home main > .hs-practice { order: 3; grid-column: 2 / 3; }
+  .is-home main > .hs-more { order: 4; grid-column: 4 / 5; }
+  .is-home main > .hs-explain { order: 5; }
+  .is-home main > .hs-xp { order: 6; }
+  .is-home main > .hs-record { order: 7; grid-column: 2 / 3; }
+  .is-home main > .hs-notes { order: 8; grid-column: 4 / 5; }
+  .is-home main > .hs-projects { order: 9; }
+
+  /* The intro: who on the left, what now and the open letters on the right,
+     in the same two columns as the feature below. */
+  .is-home .home-intro { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); column-gap: 3rem; align-items: start; }
+  .is-home .home-intro > * { grid-column: 1; }
+  .is-home .home-intro > .intro-side { grid-column: 2; grid-row: 1 / span 3; align-self: end; border-left: 1px solid var(--hairline); padding-left: 1.5rem; }
+  .is-home .home-intro > .intro-side .intro-currently { max-width: none; }
+  .is-home .home-intro > .intro-side > :first-child { margin-top: 0; }
+
+  /* Start here: the feature, and the other two stacked to its right. */
+  .home-start { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); column-gap: 3rem; align-content: start; }
+  .home-start > .rule-heading { grid-column: 1 / -1; }
+  .home-start > .featured-item { grid-column: 2; }
+  .home-start > .featured-item:has(.featured-cover-img) { grid-template-columns: 1fr 11rem; gap: 1.25rem; align-items: start; }
+  .home-start > .featured-item:has(.featured-cover-img) .featured-cover-img { margin-top: 0.3rem; }
+  /* The two beside the feature share its height, each centred in its half. */
+  .home-start > .featured-item:not(:first-of-type) { align-self: stretch; align-content: center; }
+  .home-start > .featured-item:last-of-type { border-bottom: 0; }
+  .home-start > .featured-item .featured-title { font-size: 1.3rem; }
+  .home-start > .featured-item .featured-lede { font-size: 0.98rem; }
+  .home-start > .featured-item:first-of-type,
+  .home-start > .featured-item:first-of-type:has(.featured-cover-img) {
+    grid-column: 1;
+    grid-row: 2 / span 2;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+    border-bottom: 0;
+  }
+  .home-start > .featured-item:first-of-type > picture,
+  .home-start > .featured-item:first-of-type > .featured-cover-img { order: -1; display: block; margin: 0 0 1.3rem; }
+  .home-start > .featured-item:first-of-type .featured-cover-img { width: 100%; }
+  .home-start > .featured-item:first-of-type .featured-title { font-size: 2.3rem; line-height: 1.12; }
+  .home-start > .featured-item:first-of-type .featured-lede { font-size: 1.2rem; margin-top: 0.6rem; max-width: 40rem; }
+  .home-start > .featured-item:first-of-type .featured-meta { margin-top: 0.8rem; }
+
+  /* Paired sections keep their own rows; the projects, alone, take two columns. */
+  .hs-practice .note-snippet { max-width: none; }
+  .project-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 3rem; }
+}
+</style>
