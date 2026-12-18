@@ -400,6 +400,8 @@ export function start(root, { onStatus } = {}) {
     if (!model || busy || !request.trim()) return;
     busy = true;
     const mine = token;
+    // The request is in the activity column now: the field is ready for the next one.
+    input.value = "";
     try {
       await carry(request.trim(), (messages, i, view) => model.ask(messages, (text) => { view.raw.textContent = clean(text); }), false, mine);
     } finally { busy = false; }
