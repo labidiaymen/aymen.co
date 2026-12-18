@@ -37,6 +37,7 @@ const CAM_W = 768, CAM_H = 512;
 const HZ = C.HZ;
 const BELT_Y = 1.0;            // the top of both belts
 const BELT_W = 0.52;
+const REPLAY_WAIT = 3;            // seconds the replay waits for each answer
 const XA = 0.42;               // where the robot stands at the first belt
 const XB = 2.32;               // and at the second
 const XBL = XB + 0.42;         // the line on the second belt where it puts a box down
@@ -799,7 +800,8 @@ export async function start(host, { cam, onStat, onTally, onAnswer, replay = rec
     S.asking = true;
     S.tally.pictures++;
     S.looked = boxesA.find((b) => !b.pass && Math.abs(b.z) < 0.01);
-    if (S.replay) { const a = S.replay.answers[S.ri++]; S.pending = { a, wait: a.ms / 1000 }; return; }
+    // The replay waits at most REPLAY_WAIT seconds, not the model's real time.
+    if (S.replay) { const a = S.replay.answers[S.ri++]; S.pending = { a, wait: Math.min(a.ms / 1000, REPLAY_WAIT) }; return; }
     const t0 = performance.now();
     const p = { a: null, wait: Infinity };
     S.pending = p;
@@ -998,7 +1000,7 @@ export async function start(host, { cam, onStat, onTally, onAnswer, replay = rec
     const parts = [];
     if (S.replay) parts.push("Replay");
     if (S.message) parts.push(S.message);
-    if (S.asking) parts.push(S.replay && S.pending?.a ? `the model is reading the picture (it took ${(S.pending.a.ms / 1000).toFixed(1)} s)` : "the model is reading the picture");
+    if (S.asking) parts.push(S.replay && S.pending?.a ? `the model is reading the picture (it took ${(S.pending.a.ms / 1000).toFixed(1)} s, the replay waits ${REPLAY_WAIT} s)` : "the model is reading the picture");
     else if (!S.message && !S.replay && !S.model) parts.push("waiting for the model");
     return parts.join(" · ");
   }

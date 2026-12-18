@@ -26,7 +26,8 @@ back: { url: "/experiments/", label: "Experiments" }
   <div class="wh-side">
     <div class="ct-turn">
       <p class="ct-turn-q">What the model is asked, with each picture</p>
-      <p class="wh-ask">Locate the phrases in the caption: a red box. a blue box. a green box. a yellow box.</p>
+      <p class="wh-q">Where are the red, blue, green and yellow boxes in this picture?</p>
+      <p class="wh-ask-note">The exact words it gets: <code>a red box. a blue box. a green box. a yellow box.</code> It answers with a frame around each one it finds.</p>
       <p class="ct-turn-q">What it answered last</p>
       <ul class="wh-found" data-found><li>Nothing yet.</li></ul>
     </div>
@@ -57,7 +58,9 @@ back: { url: "/experiments/", label: "Experiments" }
 .ct-cam-on { position: absolute; left: 50%; bottom: 1rem; transform: translateX(-50%); white-space: nowrap; }
 .ct-turn { padding: 1rem 1.1rem; border-radius: 14px; border: 1px solid var(--hairline); background: var(--bg-elevated); }
 .ct-turn-q { font-size: .78rem; margin: 0 0 .4rem; color: var(--text-muted); }
-.wh-ask { font: .82rem/1.5 var(--mono); margin: 0 0 .9rem; }
+.wh-q { font-size: 1rem; line-height: 1.45; margin: 0 0 .4rem; }
+.wh-ask-note { font-size: .78rem; line-height: 1.5; color: var(--text-muted); margin: 0 0 .9rem; }
+.wh-ask-note code { font: .76rem var(--mono); color: var(--text); }
 .wh-found { font: .82rem/1.6 var(--mono); margin: 0; padding: 0; list-style: none; }
 .wh-found b { font-weight: 600; }
 .ct-tally { width: 100%; border-collapse: collapse; margin: 1rem 0 0; font-size: .85rem; font-variant-numeric: tabular-nums; }
