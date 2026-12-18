@@ -177,10 +177,10 @@ export function run(s, name, args) {
 // Checking a call against its schema
 // ---------------------------------------------------------------------------
 
-/** Returns the reason a call is refused, or null if it passes. */
-export function check(call) {
+/** Returns the reason a call is refused, or null if it passes. tools is the list it is checked against. */
+export function check(call, tools = TOOLS) {
   if (!call || typeof call !== "object") return "The call is not a JSON object.";
-  const tool = TOOLS.find((t) => t.name === call.name);
+  const tool = tools.find((t) => t.name === call.name);
   if (!tool) return `There is no tool named ${JSON.stringify(call.name ?? "")}.`;
   const args = call.arguments ?? {};
   if (typeof args !== "object" || Array.isArray(args)) return "The arguments are not a JSON object.";
@@ -189,7 +189,7 @@ export function check(call) {
   for (const [k, v] of Object.entries(args)) {
     const p = properties[k];
     if (!p) return `${tool.name} has no argument named ${k}.`;
-    if (typeof v !== p.type) return `The argument ${k} must be a ${p.type}.`;
+    if (p.type === "integer" ? !Number.isInteger(v) : typeof v !== p.type) return `The argument ${k} must be ${p.type === "integer" ? "a whole number" : "a " + p.type}.`;
     if (p.enum && !p.enum.includes(v)) return `The argument ${k} must be one of ${p.enum.join(", ")}.`;
     if (p.pattern && !new RegExp(p.pattern).test(v)) return `The argument ${k} does not match the form ${p.description.replace(/^.*as /, "").replace(/\.$/, "")}.`;
   }

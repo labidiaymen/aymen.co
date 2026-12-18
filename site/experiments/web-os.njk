@@ -10,6 +10,11 @@ back: { url: "/experiments/", label: "Experiments" }
 ---
 <div class="wo" data-wo>
   <div class="wo-top">
+    <div class="wo-mode" role="group" aria-label="How the agent works">
+      <button type="button" data-mode="tools" aria-pressed="true">Tools</button>
+      <button type="button" data-mode="screen" aria-pressed="false">Screen</button>
+    </div>
+    <p class="wo-mode-hint" data-mode-hint>The agent calls the apps' functions with checked arguments.</p>
     <p class="wo-status" data-status role="status">Loading the replay of a recorded run…</p>
     <button type="button" class="xp-btn wo-live" data-live>Run the model live</button>
   </div>
@@ -17,24 +22,26 @@ back: { url: "/experiments/", label: "Experiments" }
     <header class="wo-bar">
       <span class="wo-bar-l"><span class="wo-mark" aria-hidden="true"><i></i><i></i><i></i></span><b data-focus>Desktop</b></span>
       <form class="wo-cmd" data-form>
-        <svg class="wo-cmd-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5 20 20"/></svg>
-        <input type="text" data-request aria-label="Request for the agent" placeholder="Ask the agent" readonly autocomplete="off">
+        <svg class="wo-cmd-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7.5 9.5 12 5 16.5"/><path class="wo-cmd-bar" d="M12.5 16.5h6.5"/></svg>
+        <input type="text" data-request aria-label="Send a request to the agent" placeholder="Ask the agent to do something" readonly autocomplete="off" aria-keyshortcuts="/ Control+K">
+        <kbd class="wo-kbd" title="Press / to type a request" aria-hidden="true">/</kbd>
         <button type="submit" data-go disabled>Send</button>
       </form>
-      <span class="wo-bar-r"><span class="wo-agent-state"><i aria-hidden="true"></i><span data-agent>Idle</span></span><time data-clock></time></span>
+      <span class="wo-bar-r"><span class="wo-agent-state"><span data-agent>Idle</span></span><time data-clock></time></span>
     </header>
     <div class="wo-main">
       <div class="wo-screen" data-screen>
         <ul class="wo-icons" aria-label="Desktop">
-          <li><button type="button" data-icon="files"><span class="wo-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5a1.5 1.5 0 0 1 1.5-1.5h4.2l1.8 2h7a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><path d="M4 11h16"/></svg></span>Files</button></li>
-          <li><button type="button" data-icon="notes"><span class="wo-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/></svg></span>Notes</button></li>
-          <li><button type="button" data-icon="calendar"><span class="wo-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><circle cx="12" cy="14.5" r="1.3"/></svg></span>Calendar</button></li>
+          <li><button type="button" data-icon="files" data-key="icon-files"><span class="wo-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5a1.5 1.5 0 0 1 1.5-1.5h4.2l1.8 2h7a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><path d="M4 11h16"/></svg></span>Files</button></li>
+          <li><button type="button" data-icon="notes" data-key="icon-notes"><span class="wo-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/></svg></span>Notes</button></li>
+          <li><button type="button" data-icon="calendar" data-key="icon-calendar"><span class="wo-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><circle cx="12" cy="14.5" r="1.3"/></svg></span>Calendar</button></li>
         </ul>
         <div class="wo-layer" data-windows aria-live="polite"></div>
+        <svg class="wo-cursor" data-cursor data-noshot hidden viewBox="0 0 20 24" aria-hidden="true"><path d="M2 2v17.5l4.8-4.6 3.2 7.1 3.1-1.4-3.1-7h6.7z"/></svg>
         <nav class="wo-dock" aria-label="Open apps">
-          <button type="button" data-dock="files" aria-label="Files"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5a1.5 1.5 0 0 1 1.5-1.5h4.2l1.8 2h7a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><path d="M4 11h16"/></svg><span>Files</span></button>
-          <button type="button" data-dock="notes" aria-label="Notes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/></svg><span>Notes</span></button>
-          <button type="button" data-dock="calendar" aria-label="Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><circle cx="12" cy="14.5" r="1.3"/></svg><span>Calendar</span></button>
+          <button type="button" data-dock="files" data-key="dock-files" aria-label="Files"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5a1.5 1.5 0 0 1 1.5-1.5h4.2l1.8 2h7a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><path d="M4 11h16"/></svg><span>Files</span></button>
+          <button type="button" data-dock="notes" data-key="dock-notes" aria-label="Notes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/></svg><span>Notes</span></button>
+          <button type="button" data-dock="calendar" data-key="dock-calendar" aria-label="Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><circle cx="12" cy="14.5" r="1.3"/></svg><span>Calendar</span></button>
         </nav>
       </div>
       <aside class="wo-side" aria-label="Agent activity">
@@ -54,6 +61,13 @@ back: { url: "/experiments/", label: "Experiments" }
 <style>
 .xp:has(.wo-os) { max-width: 92rem; }
 .wo-top { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: 0 0 .8rem; }
+.wo-mode { display: inline-flex; padding: 3px; border-radius: 999px; background: color-mix(in srgb, var(--text) 7%, transparent); }
+.wo-mode button { font: inherit; font-size: .82rem; font-weight: 500; color: var(--text-muted); background: none; border: 0; border-radius: 999px; padding: .3rem .9rem; cursor: pointer; }
+.wo-mode button[aria-pressed=true] { background: var(--bg-elevated); color: var(--text); box-shadow: 0 1px 3px rgb(0 0 0 / .15); }
+.wo-mode button:disabled { cursor: default; }
+.wo-mode-hint { margin: 0; font-size: .82rem; color: var(--text-muted); flex: 0 1 22rem; }
+.wo-top .wo-status { flex-basis: 100%; order: 5; }
+.wo-top .wo-live { margin-left: auto; }
 .wo-status { margin: 0; font-size: .85rem; color: var(--text-muted); flex: 1 1 16rem; }
 .wo-status b { color: var(--accent-strong); font-weight: 600; }
 .wo-again { margin-left: .3rem; padding: .2rem .7rem; }
@@ -74,18 +88,20 @@ back: { url: "/experiments/", label: "Experiments" }
 .wo-bar-r { display: flex; align-items: center; justify-content: flex-end; gap: .9rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .wo-bar-r time { color: var(--text); }
 .wo-agent-state { display: inline-flex; align-items: center; gap: .4rem; color: var(--text-muted); }
-.wo-agent-state i { width: .5rem; height: .5rem; border-radius: 50%; background: var(--dots); }
 [data-wo].is-working .wo-agent-state { color: var(--accent-strong); }
-[data-wo].is-working .wo-agent-state i { background: var(--accent); animation: wo-pulse 1s ease-in-out infinite; }
 @keyframes wo-pulse { 50% { opacity: .25; } }
 
 .wo-cmd { display: flex; align-items: center; gap: .4rem; height: 1.9rem; padding: 0 .25rem 0 .65rem; border-radius: 8px; background: color-mix(in srgb, var(--text) 6%, transparent); border: 1px solid transparent; }
 .wo-cmd:focus-within { border-color: var(--accent); background: var(--bg-elevated); }
-.wo-cmd-ico { width: 1rem; height: 1rem; color: var(--text-muted); flex: none; }
+.wo-cmd-ico { width: 1.05rem; height: 1.05rem; color: var(--text-muted); flex: none; }
+.wo-cmd:focus-within .wo-cmd-ico, [data-wo].is-working .wo-cmd-ico { color: var(--accent-strong); }
+[data-wo].is-working .wo-cmd-bar { animation: wo-pulse 1s ease-in-out infinite; }
 .wo-cmd input { flex: 1; min-width: 0; font: inherit; color: var(--text); background: none; border: 0; outline: none; padding: 0; }
 .wo-cmd input::placeholder { color: var(--text-muted); }
 .wo-cmd button { font: inherit; font-size: .78rem; font-weight: 600; color: var(--bg); background: var(--accent-strong); border: 0; border-radius: 6px; padding: .25rem .65rem; cursor: pointer; }
-.wo-cmd button:disabled { opacity: 0; pointer-events: none; }
+.wo-cmd button:disabled { display: none; }
+.wo-kbd { flex: none; font: .7rem var(--mono); color: var(--text-muted); border: 1px solid var(--hairline); border-radius: 4px; padding: 0 .35rem; line-height: 1.25rem; margin-right: .3rem; }
+.wo-cmd:focus-within .wo-kbd, .wo-cmd:has(button:not(:disabled)) .wo-kbd { display: none; }
 
 .wo-main { display: grid; grid-template-columns: minmax(0, 1fr) 23rem; height: clamp(500px, calc(100svh - 270px), 760px); }
 
@@ -100,24 +116,53 @@ back: { url: "/experiments/", label: "Experiments" }
 
 .wo-icons { list-style: none; margin: 0; padding: 1rem .7rem; display: flex; flex-direction: column; gap: .5rem; width: 6rem; }
 .wo-icons button { display: flex; flex-direction: column; align-items: center; gap: .35rem; width: 100%; font: inherit; font-size: .78rem; color: var(--text); background: none; border: 1px solid transparent; border-radius: 10px; padding: .45rem .2rem; cursor: pointer; }
-.wo-icons button:hover, .wo-icons button:focus-visible { background: color-mix(in srgb, var(--bg-elevated) 55%, transparent); border-color: var(--hairline); outline: none; }
+.wo-icons button:hover { background: color-mix(in srgb, var(--bg-elevated) 45%, transparent); }
+.wo-icons button.is-sel { background: color-mix(in srgb, var(--accent) 16%, transparent); border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
 .wo-tile { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 12px; background: var(--glass); border: 1px solid var(--hairline); color: var(--accent-strong); box-shadow: 0 6px 16px -10px rgb(0 0 0 / .35); }
 .wo-tile svg { width: 1.6rem; height: 1.6rem; }
 
 .wo-layer { position: absolute; inset: 0; pointer-events: none; }
 .wo-layer > * { pointer-events: auto; }
 
+/* Focus rings for the keyboard, on every control of the desktop. */
+.wo-os :focus { outline: none; }
+.wo-os :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wo-os .wo-cmd input:focus-visible { outline: none; }
+
 /* Windows. */
 .wo-win { position: absolute; display: flex; flex-direction: column; min-width: 0; background: var(--bg-elevated); border: 1px solid var(--hairline); border-radius: 12px; overflow: hidden;
-  box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 18px 44px -16px rgb(0 0 0 / .32); }
+  box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 22px 50px -16px rgb(0 0 0 / .42); }
 .wo-win[hidden] { display: none; }
-.wo-win:not(.is-top) { box-shadow: 0 1px 2px rgb(0 0 0 / .05), 0 10px 26px -16px rgb(0 0 0 / .25); }
-.wo-win:not(.is-top) .wo-title { color: var(--text-muted); }
+.wo-win:not(.is-top) { box-shadow: 0 1px 2px rgb(0 0 0 / .05), 0 8px 22px -14px rgb(0 0 0 / .24); }
+.wo-win:not(.is-top) .wo-title { color: var(--text-muted); background: var(--bg-elevated); }
+.wo-win:not(.is-top) .wo-title .wo-ico { color: var(--text-muted); }
+.wo-win:not(.is-top) .wo-wbody { opacity: .82; }
+.wo-win.is-top .wo-title { background: color-mix(in srgb, var(--accent) 7%, var(--bg-elevated)); }
+.wo-win[data-mode="max"], .wo-win[data-mode="left"], .wo-win[data-mode="right"] { border-radius: 0; }
 .wo-win.is-opening { animation: wo-open .28s cubic-bezier(.2, .8, .3, 1); transform-origin: 50% 100%; }
-.wo-win.is-raised { animation: wo-raise .5s ease-out; }
-.wo-win.is-dragging { box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 26px 60px -18px rgb(0 0 0 / .4); }
+.wo-win.is-dragging { will-change: transform; box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 30px 64px -18px rgb(0 0 0 / .48); }
+.wo-win.is-settling { transition: left .2s cubic-bezier(.2, .8, .3, 1), top .2s cubic-bezier(.2, .8, .3, 1), width .2s cubic-bezier(.2, .8, .3, 1), height .2s cubic-bezier(.2, .8, .3, 1); }
 @keyframes wo-open { from { opacity: 0; transform: translateY(18px) scale(.94); } }
-@keyframes wo-raise { 0% { outline: 2px solid var(--accent); outline-offset: 0; } 100% { outline: 2px solid transparent; outline-offset: 6px; } }
+[data-wo].is-moving, [data-wo].is-moving * { -webkit-user-select: none; user-select: none; }
+[data-wo].is-moving iframe { pointer-events: none; }
+/* Where a dragged window will land when it is let go at an edge. */
+.wo-snap { position: absolute; z-index: 40; pointer-events: none !important; border-radius: 10px; border: 2px solid color-mix(in srgb, var(--accent) 70%, transparent); background: color-mix(in srgb, var(--accent) 12%, transparent); transition: left .12s, top .12s, width .12s, height .12s; }
+.wo-snap[hidden] { display: none; }
+/* The edges and corners a window is resized by. */
+.wo-rz { position: absolute; z-index: 2; touch-action: none; }
+.wo-rz-n, .wo-rz-s { left: 12px; right: 12px; height: 6px; cursor: ns-resize; }
+.wo-rz-n { top: 0; } .wo-rz-s { bottom: 0; }
+.wo-rz-e, .wo-rz-w { top: 12px; bottom: 12px; width: 6px; cursor: ew-resize; }
+.wo-rz-e { right: 0; } .wo-rz-w { left: 0; }
+.wo-rz-ne, .wo-rz-se, .wo-rz-sw, .wo-rz-nw { width: 12px; height: 12px; }
+.wo-rz-ne { top: 0; right: 0; cursor: nesw-resize; } .wo-rz-sw { bottom: 0; left: 0; cursor: nesw-resize; }
+.wo-rz-nw { top: 0; left: 0; cursor: nwse-resize; } .wo-rz-se { bottom: 0; right: 0; cursor: nwse-resize; }
+@media (pointer: coarse) {
+  .wo-rz-n, .wo-rz-s { height: 12px; } .wo-rz-e, .wo-rz-w { width: 12px; }
+  .wo-rz-ne, .wo-rz-se, .wo-rz-sw, .wo-rz-nw { width: 22px; height: 22px; }
+}
+.wo-win[data-mode="max"] .wo-rz { display: none; }
+.wo-win.is-resizing .wo-wbody { pointer-events: none; }
 .wo-title { flex: none; display: flex; align-items: center; justify-content: space-between; height: 2.4rem; padding: 0 .4rem 0 .75rem; border-bottom: 1px solid var(--hairline); background: color-mix(in srgb, var(--text) 3%, var(--bg-elevated)); cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; }
 .wo-win.is-dragging .wo-title { cursor: grabbing; }
 .wo-title-name { display: flex; align-items: center; gap: .5rem; font-weight: 600; min-width: 0; }
@@ -151,7 +196,22 @@ back: { url: "/experiments/", label: "Experiments" }
 .wo-npage p { margin: 0; white-space: pre-wrap; line-height: 1.55; }
 
 /* Calendar. */
-.wo-cal-h { margin: 0; padding: .6rem .8rem .3rem; font-size: .95rem; }
+.wo-cal-h { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin: 0; padding: .55rem .7rem .3rem .8rem; font-size: .95rem; }
+
+/* The apps' own buttons and forms, for a person and for the screen agent. */
+.wo-wtools { display: flex; gap: .4rem; padding: .45rem .6rem; border-bottom: 1px solid var(--hairline); }
+.wo-btn { font: inherit; font-size: .78rem; color: var(--text); background: var(--bg-elevated); border: 1px solid var(--hairline); border-radius: 7px; padding: .25rem .65rem; cursor: pointer; white-space: nowrap; }
+.wo-btn:hover { border-color: var(--dots); }
+.wo-btn-main { background: var(--accent-strong); border-color: var(--accent-strong); color: var(--bg); font-weight: 600; }
+.wo-form { display: flex; flex-direction: column; gap: .45rem; padding: .2rem 0; }
+.wo-cal-h + .wo-form { padding: .3rem .8rem .5rem; border-bottom: 1px solid var(--hairline); }
+.wo-in { font: inherit; font-size: .85rem; color: var(--text); background: var(--bg); border: 1px solid var(--hairline); border-radius: 7px; padding: .4rem .55rem; width: 100%; }
+.wo-in:focus { outline: 2px solid color-mix(in srgb, var(--accent) 60%, transparent); outline-offset: 0; border-color: var(--accent); }
+textarea.wo-in { min-height: 4.5rem; resize: vertical; }
+.wo-form-row { display: flex; gap: .4rem; }
+.wo-lab { display: grid; grid-template-columns: 3.2rem 1fr; align-items: start; gap: .5rem; font-size: .8rem; color: var(--text-muted); }
+.wo-lab > span { padding-top: .45rem; }
+.wo-form-err { margin: 0; font-size: .76rem; color: var(--fail); }
 .wo-cal-h b { font-weight: 600; }
 .wo-cal { flex: 1; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: auto; grid-auto-rows: minmax(2.3rem, 1fr); gap: 1px; padding: 0 .6rem .6rem; }
 .wo-cal-dow { font-size: .68rem; color: var(--text-muted); padding: 0 .25rem .2rem; align-self: end; }
@@ -206,17 +266,32 @@ back: { url: "/experiments/", label: "Experiments" }
 .wo-said { font-size: .76rem; color: var(--text-muted); margin: .35rem 0 0; }
 .wo-err { color: var(--fail); font-size: .9rem; }
 
+/* Screen mode: the cursor, and what the agent saw. */
+.wo-os .wo-cursor { position: absolute; z-index: 45; left: 0; top: 0; width: 20px; height: 24px; margin: -2px 0 0 -2px; pointer-events: none; transition: transform 400ms cubic-bezier(.3, .7, .2, 1); fill: var(--text); stroke: var(--bg-elevated) !important; stroke-width: 1.5 !important; filter: drop-shadow(0 2px 3px rgb(0 0 0 / .3)); }
+.wo-cursor[hidden] { display: none; }
+.wo-cursor.is-clicking::after { content: none; }
+.wo-cursor.is-clicking { animation: wo-tap .35s ease-out; }
+@keyframes wo-tap { 40% { scale: .82; } }
+.wo-shot { display: block; width: 100%; max-width: 15rem; border: 1px solid var(--hairline); border-radius: 6px; margin: .2rem 0 .35rem; }
+.wo-shot[hidden], .wo-seen[hidden] { display: none; }
+.wo-seen { font-size: .72rem; color: var(--text-muted); margin: 0 0 .35rem; }
+.wo-seen summary { cursor: pointer; }
+.wo-seen-list { margin: .25rem 0 0; padding-left: 1.6rem; font: .68rem/1.45 var(--mono); max-height: 8rem; overflow-y: auto; }
+
 /* A phone: the request bar gets its own row, one window fills the screen, and the agent's column goes under it. */
 @media (max-width: 760px) {
   .wo-bar { grid-template-columns: 1fr auto; height: auto; row-gap: .4rem; padding: .45rem .7rem .55rem; }
   .wo-cmd { grid-column: 1 / -1; grid-row: 2; height: 2.3rem; }
   .wo-cmd input { font-size: 16px; }
+  .wo-kbd { display: none; }
   .wo-agent-state span { display: none; }
   .wo-main { display: block; height: auto; }
   .wo-screen { height: 34rem; }
   .wo-win { inset: .5rem .5rem 4.6rem .5rem; }
   .wo-win:not(.is-top) { display: none; }
   .wo-title { cursor: default; }
+  .wo-rz, .wo-ctl-max { display: none; }
+  .wo-win, .wo-win[data-mode] { border-radius: 12px; }
   .wo-side { border-left: 0; border-top: 1px solid var(--hairline); }
   .wo-log { overflow: visible; }
   .wo-cal { grid-auto-rows: minmax(3.1rem, auto); }
@@ -224,8 +299,11 @@ back: { url: "/experiments/", label: "Experiments" }
   .wo-fgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: .6rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .wo-win.is-opening, .wo-win.is-raised, .wo-req { animation: none; }
-  [data-wo].is-working .wo-agent-state i, .wo-turn.is-writing .wo-turn-h::after { animation: none; }
+  .wo-cursor { transition: none; }
+  .wo-cursor.is-clicking { animation: none; }
+  .wo-win.is-opening, .wo-req { animation: none; }
+  .wo-win.is-settling, .wo-snap { transition: none; }
+  [data-wo].is-working .wo-cmd-bar, .wo-turn.is-writing .wo-turn-h::after { animation: none; }
 }
 
 @media (min-width: 900px) {
@@ -246,11 +324,11 @@ back: { url: "/experiments/", label: "Experiments" }
   const fail = (e) => { const p = $("[data-err]"); p.hidden = false; p.textContent = "Something failed: " + (e && e.message ? e.message : e); console.error(e); };
   const os = start($("[data-wo]"), {
     onStatus: (t, end) => {
-      if (end === "missing") { status.textContent = t + " The button runs the model live on your device."; return; }
+      if (end === "missing") { status.textContent = t + " The button runs it live on your device."; return; }
       const b = document.createElement("b");
       b.textContent = "Replay of a recorded run.";
       status.replaceChildren(b, " " + t + " ");
-      if (end) {
+      if (end === true) {
         const again = document.createElement("button");
         again.type = "button"; again.className = "xp-btn wo-again"; again.textContent = "Play it again";
         again.addEventListener("click", () => os.replay());
@@ -259,30 +337,62 @@ back: { url: "/experiments/", label: "Experiments" }
     },
   });
   const params = new URLSearchParams(location.search);
-  if (params.has("record")) { window.os = os; window.loadModel = () => import("/js/experiments/web-os-model.js"); }
+  if (params.has("record")) { window.os = os; window.loadModel = () => import("/js/experiments/web-os-model.js"); window.loadEyes = () => import("/js/experiments/web-os-eyes.js"); }
 
-  let gpu = { webgpu: false };
-  import("/js/experiments/web-os-model.js").then(async (M) => {
-    gpu = await M.probe();
-    liveBtn.textContent = `Run the model live, ${M.sizeMB(gpu)} MB`;
-  }).catch(() => {});
+  // The live button loads what the chosen mode needs: Qwen3 for both, and Florence-2 for Screen.
+  let gpu = { webgpu: false }, qwenMB = null, model = null, eyes = null, M = null;
+  const EYES_MB = 275;
+  function label() {
+    const screen = os.agentMode === "screen";
+    if (!model) return screen ? `Run the models live, ${qwenMB ?? "…"} MB and ${EYES_MB} MB` : `Run the model live, ${qwenMB ?? "…"} MB`;
+    if (screen && !eyes) return `Load the screen reading model, ${EYES_MB} MB`;
+    return null;
+  }
+  function refresh() {
+    const l = label();
+    liveBtn.hidden = !l;
+    if (l && !liveBtn.disabled) liveBtn.textContent = l;
+    const ready = model && (os.agentMode === "tools" || eyes);
+    input.readOnly = !ready;
+    go.disabled = !ready || os.busy;
+    if (model) status.textContent = `Live. ${M.NAME} runs on ${model.device === "webgpu" ? "your graphics card" : "your processor"}${os.agentMode === "screen" ? (eyes ? ", and Florence-2 base reads the screen on your processor." : ". Screen mode also needs the screen reading model.") : "."}`;
+  }
+  import("/js/experiments/web-os-model.js").then(async (mod) => { M = mod; gpu = await mod.probe(); qwenMB = mod.sizeMB(gpu); refresh(); }).catch(() => {});
+
+  const modeBtns = document.querySelectorAll("[data-mode]");
+  const hint = $("[data-mode-hint]");
+  const HINTS = { tools: "The agent calls the apps' functions with checked arguments.", screen: "The agent sees a picture of the screen and works the cursor and the keys." };
+  modeBtns.forEach((b) => b.addEventListener("click", () => {
+    if (os.busy || b.getAttribute("aria-pressed") === "true") return;
+    modeBtns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    hint.textContent = HINTS[b.dataset.mode];
+    os.setMode(b.dataset.mode);
+    refresh();
+  }));
 
   liveBtn.addEventListener("click", async () => {
     liveBtn.disabled = true;
     liveBtn.textContent = "Downloading…";
     try {
-      const M = await import("/js/experiments/web-os-model.js");
-      const progress = (a, t) => { liveBtn.textContent = a >= t ? "Starting the model…" : `Downloading${mb(a, t)}`; };
-      let model;
-      try { model = await M.load(gpu, progress); }
-      catch (e) { if (!gpu.webgpu) throw e; console.warn("WebGPU failed, trying WebAssembly", e); model = await M.load(gpu, progress, true); }
-      liveBtn.textContent = "The model is reading the tools…";
-      await os.live(model);
-      liveBtn.hidden = true;
-      input.readOnly = false;
-      go.disabled = false;
-      $("[data-try]").hidden = false;
-      status.textContent = `Live. ${M.NAME} runs on ${model.device === "webgpu" ? "your graphics card" : "your processor"}. The desktop starts fresh.`;
+      M ||= await import("/js/experiments/web-os-model.js");
+      const wasLive = !!model;
+      if (!model) {
+        const progress = (a, t) => { liveBtn.textContent = a >= t ? "Starting the model…" : `Downloading Qwen3${mb(a, t)}`; };
+        try { model = await M.load(gpu, progress); }
+        catch (e) { if (!gpu.webgpu) throw e; console.warn("WebGPU failed, trying WebAssembly", e); model = await M.load(gpu, progress, true); }
+      }
+      if (os.agentMode === "screen" && !eyes) {
+        const E = await import("/js/experiments/web-os-eyes.js");
+        eyes = await E.load((a, t) => { liveBtn.textContent = a >= t ? "Starting the screen reader…" : `Downloading Florence-2${mb(a, t)}`; });
+        os.setEyes(eyes);
+      }
+      if (!wasLive) {
+        liveBtn.textContent = "The model is reading its instructions…";
+        await os.live(model, eyes);
+        $("[data-try]").hidden = false;
+      }
+      liveBtn.disabled = false;
+      refresh();
       input.focus();
     } catch (e) {
       fail(e);
@@ -292,10 +402,12 @@ back: { url: "/experiments/", label: "Experiments" }
   });
   $("[data-form]").addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (os.mode !== "live" || os.busy) return;
+    if (os.mode !== "live" || os.busy || input.readOnly) return;
     go.disabled = true;
+    modeBtns.forEach((b) => (b.disabled = true));
     try { await os.ask(input.value); } catch (err) { fail(err); }
-    go.disabled = false;
+    modeBtns.forEach((b) => (b.disabled = false));
+    refresh();
   });
   document.querySelectorAll(".wo-chip").forEach((c) => c.addEventListener("click", () => { input.value = c.textContent; input.focus(); }));
 </script>

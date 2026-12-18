@@ -57,31 +57,34 @@ export async function load(gpu, progress, wasm = false) {
   // once, and each answer starts from what it kept of them, its key-value
   // cache. On the graphics card the reading is quick, and the runtime frees
   // cache buffers it replaces, so the cache is not shared there.
-  let prefix = null;
+  // One kept cache for each system message: Tools mode and Screen mode each have their own.
+  const prefixes = new Map();
   const ids = (t) => Array.from(t.data, Number);
-  async function prefixFor(system) {
+  async function prefixFor(system, tools) {
     if (device !== "wasm") return null;
-    if (prefix?.system === system) return prefix;
-    const text = tokenizer.apply_chat_template([{ role: "system", content: system }], { tools: chatTools(), tokenize: false, enable_thinking: false });
+    const key = system + JSON.stringify(tools);
+    if (prefixes.has(key)) return prefixes.get(key);
+    const text = tokenizer.apply_chat_template([{ role: "system", content: system }], { tools, tokenize: false, enable_thinking: false });
     const inputs = tokenizer(text, { add_special_tokens: false });
     const out = await model.generate({ ...inputs, max_new_tokens: 1, do_sample: false, return_dict_in_generate: true });
-    prefix = { system, ids: ids(inputs.input_ids), cache: out.past_key_values };
-    return prefix;
+    const pre = { ids: ids(inputs.input_ids), cache: out.past_key_values };
+    prefixes.set(key, pre);
+    return pre;
   }
   return {
     device,
     /** Reads the system message ahead of the first request. */
-    warm: (system) => prefixFor(system),
+    warm: (system, tools = chatTools()) => prefixFor(system, tools),
     /**
      * Writes one answer to the conversation so far, with the tools in the
      * prompt. onText(textSoFar) is called as it writes. Always the most
      * likely token, so the same conversation gets the same answer.
      */
-    async ask(messages, onText) {
+    async ask(messages, onText, tools = chatTools()) {
       const t0 = performance.now();
-      const inputs = tokenizer.apply_chat_template(messages, { tools: chatTools(), add_generation_prompt: true, return_dict: true, enable_thinking: false });
+      const inputs = tokenizer.apply_chat_template(messages, { tools, add_generation_prompt: true, return_dict: true, enable_thinking: false });
       const all = ids(inputs.input_ids);
-      const pre = await prefixFor(messages[0].content);
+      const pre = await prefixFor(messages[0].content, tools);
       const extra = {};
       // A copy of the cache object, holding the same tensors: generate()
       // adds to its copy and leaves the kept one as it was.
