@@ -1,0 +1,200 @@
+{
+ "model": "Qwen3 0.6B",
+ "device": "wasm",
+ "date": "2026-12-18",
+ "seed": 20261218,
+ "decisions": [
+  {
+   "n": 0,
+   "who": "lena",
+   "raw": "{\"name\": \"work\", \"arguments\": {}}",
+   "ms": 87153
+  },
+  {
+   "n": 1,
+   "who": "omar",
+   "raw": "<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"repair\"}}\n</tool_call>",
+   "ms": 86262
+  },
+  {
+   "n": 2,
+   "who": "tessa",
+   "raw": "<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"care\"}}\n</tool_call>",
+   "ms": 83827
+  },
+  {
+   "n": 3,
+   "who": "ravi",
+   "raw": "<tool_call>\n{\"name\": \"work\", \"arguments\": {}}\n</tool_call>",
+   "ms": 76870
+  },
+  {
+   "n": 4,
+   "who": "june",
+   "raw": "<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"care\"}}\n</tool_call>",
+   "ms": 82591
+  },
+  {
+   "n": 5,
+   "who": "felix",
+   "raw": "<tool_call>\n{\"name\": \"work\", \"arguments\": {}}\n</tool_call>",
+   "ms": 80377
+  },
+  {
+   "n": 6,
+   "who": "sara",
+   "raw": "<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"care\"}}\n</tool_call>",
+   "ms": 83769
+  },
+  {
+   "n": 7,
+   "who": "malik",
+   "raw": "<tool_call>\n{\"name\": \"talk\", \"arguments\": {\"to\": \"Felix\", \"message\": \"I owe Felix 30 coins from a card game. Let's see how we can help.\"}}\n</tool_call>",
+   "ms": 111298
+  },
+  {
+   "n": 8,
+   "who": "lena",
+   "raw": "<tool_call>\n{\"name\": \"work\", \"arguments\": {\"type\": \"shift\", \"place\": \"bakery\"}}\n</tool_call>",
+   "ms": 86960
+  },
+  {
+   "n": 9,
+   "who": "omar",
+   "raw": "<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"repair\"}}\n</tool_call>",
+   "ms": 85027
+  },
+  {
+   "n": 10,
+   "who": "tessa",
+   "raw": "<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"care\"}}\n</tool_call>",
+   "ms": 89224
+  },
+  {
+   "n": 11,
+   "who": "ravi",
+   "raw": "{\"name\": \"work\", \"arguments\": {\"type\": \"shift\", \"place\": \"clinic\"}}",
+   "ms": 87427
+  },
+  {
+   "n": 12,
+   "who": "june",
+   "raw": "<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"care\"}}\n</tool_call>",
+   "ms": 83235
+  },
+  {
+   "n": 13,
+   "who": "felix",
+   "raw": "{\"name\": \"work\", \"arguments\": {}}",
+   "ms": 89041
+  },
+  {
+   "n": 14,
+   "who": "sara",
+   "raw": "<tool_call>\n{\"name\": \"rest\", \"arguments\": {\"to\": \"Lena\", \"message\": \"Good morning.\"}}\n</tool_call>",
+   "ms": 89749
+  },
+  {
+   "n": 15,
+   "who": "malik",
+   "raw": "<tool_call>\n{\"name\": \"talk\", \"arguments\": {\"to\": \"Felix\", \"message\": \"I owe Felix 30 coins from a card game. Let's see how we can help.\"}}\n</tool_call>",
+   "ms": 111792
+  },
+  {
+   "n": 16,
+   "who": "lena",
+   "raw": "<tool_call>\n{\"name\": \"work\", \"arguments\": {\"type\": \"shift\", \"place\": \"bakery\"}}\n</tool_call>",
+   "ms": 92837
+  },
+  {
+   "n": 17,
+   "who": "omar",
+   "raw": "<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"to\": \"Lena\", \"message\": \"A lesson costs 12. You have 8.\"}}\n</tool_call>",
+   "ms": 109160
+  },
+  {
+   "n": 18,
+   "who": "tessa",
+   "raw": "<tool_call>\n{\"name\": \"lend\", \"arguments\": {\"to\": \"Lena\", \"amount\": 5}}\n</tool_call>",
+   "ms": 99482
+  },
+  {
+   "n": 19,
+   "who": "ravi",
+   "raw": "<tool_call>\n{\"name\": \"work\", \"arguments\": {\"type\": \"object\", \"properties\": {\"type\": \"shift\", \"value\": \"18\"}}\n</tool_call>",
+   "ms": 102335
+  },
+  {
+   "n": 20,
+   "who": "june",
+   "raw": "<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"care\"}}\n</tool_call>",
+   "ms": 99229
+  },
+  {
+   "n": 21,
+   "who": "felix",
+   "raw": "{\"name\": \"work\", \"arguments\": {}}",
+   "ms": 110656
+  },
+  {
+   "n": 22,
+   "who": "sara",
+   "raw": "<tool_call>\n{\"name\": \"rest\", \"arguments\": {}}\n</tool_call>",
+   "ms": 90705
+  },
+  {
+   "n": 23,
+   "who": "malik",
+   "raw": "<tool_call>\n{\"name\": \"talk\", \"arguments\": {\"to\": \"Felix\", \"message\": \"I owe Felix 30 coins from a card game.\"}}\n</tool_call>",
+   "ms": 118390
+  },
+  {
+   "n": 24,
+   "who": "lena",
+   "raw": "<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"baking\"}}\n</tool_call>",
+   "ms": 101504
+  },
+  {
+   "n": 25,
+   "who": "omar",
+   "raw": "<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"repair\"}}\n</tool_call>",
+   "ms": 94209
+  },
+  {
+   "n": 26,
+   "who": "tessa",
+   "raw": "<tool_call>\n{\"name\": \"lend\", \"arguments\": {\"to\": \"Lena\", \"amount\": 5}}\n</tool_call>",
+   "ms": 105032
+  },
+  {
+   "n": 27,
+   "who": "ravi",
+   "raw": "<tool_call>\n{\"name\": \"buy\", \"arguments\": {\"item\": \"meal\"}}\n</tool_call>",
+   "ms": 87697
+  },
+  {
+   "n": 28,
+   "who": "june",
+   "raw": "<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"care\"}}\n</tool_call>",
+   "ms": 107917
+  },
+  {
+   "n": 29,
+   "who": "felix",
+   "raw": "<tool_call>\n{\"name\": \"work\", \"arguments\": {}}\n</tool_call>",
+   "ms": 141915
+  },
+  {
+   "n": 30,
+   "who": "sara",
+   "raw": "{\"name\": \"rest\", \"arguments\": {\"to\": \"Lena\", \"message\": \"I'm resting now.\"}}",
+   "ms": 121660
+  },
+  {
+   "n": 31,
+   "who": "malik",
+   "raw": "<tool_call>\n{\"name\": \"talk\", \"arguments\": {\"to\": \"Felix\", \"message\": \"I owe Felix 30 coins from a card game.\"}}\n</tool_call>",
+   "ms": 139032
+  }
+ ]
+}

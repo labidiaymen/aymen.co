@@ -1,0 +1,253 @@
+---
+layout: layouts/experiment.njk
+title: "Town"
+lede: "Eight people in a small town. A language model on your device decides what each one does, and plain code applies the consequences."
+explain: "<div class=\"wk-col\"><p>The town is plain code. It keeps the money, the clock, the prices, the wages, the rent and the hunger of eight people. It knows what each job asks for and what each action does. Nothing in it decides for anyone.</p><p>Each day has a morning and an evening, and every person gets a turn in each. The model gets that person&rsquo;s profile: name, age, a line of context, money, hunger, job, home, skills and the last six things that happened to them. It also gets the jobs, the homes and the prices, and every action in town as a tool. It answers with one tool call.</p><p>Plain code checks the call against the tool&rsquo;s schema. A call that fails the check is shown as refused, and the person loses the turn. A call that passes goes to the world, and the world decides what happens. A job turns down someone without the skill. A thief can be seen, fined, kept in the cell for a turn and refused by every workplace for two days. Rent is taken every night, and a person who cannot pay it is put out.</p><p>Nothing is forbidden. The model can quit, lie, steal, borrow and never pay back. What it says to another person is not checked. That person only remembers it.</p><h3>What the model did</h3><ul class=\"wk-tech\"><li><b>Work</b><span>Felix worked every turn he had. He never ate and collapsed on the second evening. Ravi bought a meal when he was hungry. Tessa lent Lena money twice.</span></li><li><b>The same move</b><span>Omar asked for a lesson in each of his four turns. He never had enough money for it. June has a job at the shop and never worked. She spent her last coins on a lesson, then asked for the same lesson again with nothing left. She could not pay the rent that night and slept in the park.</span></li><li><b>Talk instead of work</b><span>Malik had no job and four turns. He used all four to tell Felix that he owed him from a card game. He never paid.</span></li><li><b>Refused calls</b><span>Lena and Ravi added a place and a type to work, which takes no arguments. Sara copied the example for talk into rest. Each one lost the turn.</span></li><li><b>No theft</b><span>Nobody stole in the recorded run. Nobody looked for a job either.</span></li></ul></div><div class=\"wk-col\"><h3>Built with</h3><ul class=\"wk-tech\"><li><b>Language model</b><span><a href=\"https://huggingface.co/Qwen/Qwen3-0.6B\">Qwen3 0.6B</a>, which was trained to call tools, with its thinking mode off. It always takes its most likely next token. It is the normal model, with its normal training.</span></li><li><b>In the browser</b><span><a href=\"https://huggingface.co/docs/transformers.js\">transformers.js</a>, on the graphics card when the browser has WebGPU, else on the processor. The loader is the one the Web OS uses.</span></li><li><b>The replay</b><span>The page starts on a run I recorded with the model on the processor of a headless browser: its answers, and how long each took. The replay sends each answer through the same checks and the same world as a live run. The town is planned for four days. The recording covers the first two, so every run on the page stops there.</span></li><li><b>The rules</b><span>A few lines of code, in the same form as the model&rsquo;s answers, through the same checks. The comparison under the town is computed in the page from both runs.</span></li><li><b>The map</b><span>SVG drawn by the page. Each circle is a person, at the place of their last action. An open circle has no home.</span></li><li><b>The code</b><span><a href=\"https://github.com/labidiaymen/aymen.co/blob/master/scripts/experiments/town-core.js\">The town, the tools and the rules</a> and <a href=\"https://github.com/labidiaymen/aymen.co/blob/master/scripts/experiments/town.js\">the page</a>.</span></li></ul></div>"
+description: "A small town of eight people, each one driven by a language model in the browser through tool calls, next to the same town run by plain rules."
+permalink: /experiments/town/
+unlisted: true
+back: { url: "/experiments/", label: "Experiments" }
+---
+<div class="tw" data-tw>
+  <div class="tw-top">
+    <div class="tw-pill" role="group" aria-label="Who decides">
+      <button type="button" data-who="model" aria-pressed="true">The model</button>
+      <button type="button" data-who="rules" aria-pressed="false">The rules</button>
+    </div>
+    <button type="button" class="xp-btn" data-skip>Show the end</button>
+    <button type="button" class="xp-btn tw-live" data-live>Run the model live</button>
+    <p class="tw-status" data-status role="status">Loading the replay of a recorded run…</p>
+  </div>
+  <div class="tw-stage">
+    <div class="tw-mapbox">
+      <p class="tw-clock" data-clock aria-live="off"></p>
+      <svg class="tw-map" data-map role="img" aria-label="The town from above. Each circle is a person, at the place of their last action."></svg>
+    </div>
+    <aside class="tw-side" aria-label="Every call">
+      <p class="tw-side-h"><b>Every call</b><span>Newest first</span></p>
+      <ol class="tw-log" data-log></ol>
+    </aside>
+  </div>
+  <h2 class="tw-h">The people</h2>
+  <div class="tw-cards" data-cards></div>
+  <p class="tw-err" data-err hidden></p>
+
+  <section class="tw-cmp" aria-labelledby="tw-cmp-h">
+    <h2 class="tw-h" id="tw-cmp-h">The same town, run by rules</h2>
+    <p class="tw-cmp-lede">The rules are a few lines of plain code. Eat when hungry. Without a job, take the best one you can get, or learn the skill for one. With a job, work. Rent the cheapest bed once there is money for two nights. Pay back debts, then save. They never talk, lend, steal or quit. Both columns come from real runs of the same town over the same two days, with the same seed, through the same world.</p>
+    <div class="tw-cmp-grid">
+      <table class="tw-table" data-cmp>
+        <caption data-start></caption>
+        <thead><tr><th scope="col"></th><th scope="col">The model</th><th scope="col">The rules</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <figure class="tw-fig">
+        <svg class="tw-chart" data-chart role="img" aria-label="Money in town after each part of a day, for the model and for the rules"></svg>
+        <figcaption>Money in town after each morning and each evening: cash and savings, less what is owed to the bank.</figcaption>
+      </figure>
+    </div>
+    <table class="tw-table tw-people" data-people>
+      <caption>Each person at the end</caption>
+      <thead><tr><th scope="col"></th><th scope="col">The model</th><th scope="col">The rules</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+</div>
+
+<style>
+.xp:has(.tw) { max-width: 84rem; }
+.tw-top { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .8rem; margin: 0 0 .8rem; }
+.tw-pill { display: inline-flex; padding: 3px; border-radius: 999px; background: color-mix(in srgb, var(--text) 7%, transparent); }
+.tw-pill button { font: inherit; font-size: .82rem; font-weight: 500; color: var(--text-muted); background: none; border: 0; border-radius: 999px; padding: .3rem .9rem; cursor: pointer; }
+.tw-pill button[aria-pressed=true] { background: var(--bg-elevated); color: var(--text); box-shadow: 0 1px 3px rgb(0 0 0 / .15); }
+.tw-pill button:disabled { cursor: default; opacity: .6; }
+.tw-live { margin-left: auto; background: var(--text) !important; color: var(--bg) !important; border-color: var(--text) !important; font-weight: 600; }
+.tw-live:disabled, .tw-top .xp-btn:disabled { opacity: .6; cursor: default; }
+.tw-status { flex-basis: 100%; margin: 0; font-size: .85rem; color: var(--text-muted); }
+.tw-status b { color: var(--accent-strong); font-weight: 600; }
+
+.tw-stage { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; border: 1px solid var(--hairline); border-radius: 16px; overflow: hidden; background: var(--bg-elevated); height: clamp(420px, calc(100svh - 260px), 640px); }
+.tw-mapbox { position: relative; min-width: 0; display: grid; place-items: center; padding: .8rem; background: var(--bg); }
+.tw-map { width: 100%; height: 100%; max-height: 100%; display: block; font-family: var(--sans); }
+.tw-clock { position: absolute; left: 1rem; top: .7rem; margin: 0; font-size: .8rem; font-weight: 600; font-variant-numeric: tabular-nums; padding: .15rem .55rem; border-radius: 999px; background: var(--bg-elevated); border: 1px solid var(--hairline); }
+.tw-road { fill: color-mix(in srgb, var(--text) 7%, var(--bg)); }
+.tw-lane { stroke: var(--bg); stroke-width: 1.5; stroke-dasharray: 8 8; }
+.tw-lot { fill: var(--bg-elevated); stroke: var(--hairline); stroke-width: 1.5; }
+.tw-home .tw-lot { fill: color-mix(in srgb, var(--text) 4%, var(--bg-elevated)); }
+.tw-work .tw-lot { fill: color-mix(in srgb, var(--accent) 9%, var(--bg-elevated)); stroke: color-mix(in srgb, var(--accent) 35%, var(--hairline)); }
+.tw-bank .tw-lot { fill: color-mix(in srgb, var(--accent) 18%, var(--bg-elevated)); stroke: color-mix(in srgb, var(--accent) 55%, var(--hairline)); }
+.tw-open .tw-lot { fill: none; stroke-dasharray: 4 4; }
+.tw-mark { fill: none; stroke: var(--dots); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tw-tree { fill: color-mix(in srgb, var(--accent) 22%, transparent); stroke: color-mix(in srgb, var(--accent) 45%, transparent); }
+.tw-label { font-size: 12px; font-weight: 600; fill: var(--text-muted); }
+.tw-dot { cursor: pointer; transition: transform .6s cubic-bezier(.3, .7, .2, 1); }
+.tw-dot circle { fill: var(--text); stroke: var(--bg-elevated); stroke-width: 2; }
+.tw-dot text { font-size: 11px; font-weight: 700; fill: var(--bg); pointer-events: none; }
+.tw-dot.is-out circle { fill: var(--bg-elevated); stroke: var(--text); stroke-width: 1.8; }
+.tw-dot.is-out text { fill: var(--text); }
+.tw-dot.is-picked circle { fill: var(--accent); stroke: var(--bg-elevated); }
+.tw-dot.is-picked text { fill: var(--bg); }
+.tw-dot:focus { outline: none; }
+.tw-dot:focus-visible circle { stroke: var(--accent); stroke-width: 3; }
+.tw-bubble rect { fill: var(--text); }
+.tw-bubble text { font-size: 11px; fill: var(--bg); }
+
+.tw-side { display: flex; flex-direction: column; min-height: 0; border-left: 1px solid var(--hairline); }
+.tw-side-h { margin: 0; padding: .7rem 1rem .55rem; border-bottom: 1px solid var(--hairline); display: flex; justify-content: space-between; align-items: baseline; }
+.tw-side-h b { font-weight: 600; font-size: .9rem; }
+.tw-side-h span { font-size: .72rem; color: var(--text-muted); }
+.tw-log { flex: 1; min-height: 0; overflow-y: auto; list-style: none; margin: 0; padding: .6rem; display: flex; flex-direction: column; gap: .45rem; font-size: .8rem; }
+.tw-empty { color: var(--text-muted); padding: .8rem; border: 1px dashed var(--hairline); border-radius: 10px; }
+.tw-call { border: 1px solid var(--hairline); border-left: 3px solid var(--hairline); border-radius: 8px; padding: .45rem .6rem; background: var(--bg); }
+.tw-call.is-done { border-left-color: var(--accent); }
+.tw-call.is-failed { border-left-color: var(--dots); }
+.tw-call.is-refused, .tw-call.is-none, .tw-call.is-caught { border-left-color: var(--fail); }
+.tw-call.is-news, .tw-call.is-away { background: none; border-style: dashed; border-left-width: 1px; color: var(--text-muted); }
+.tw-call-h { display: flex; gap: .5rem; align-items: baseline; margin: 0 0 .2rem; }
+.tw-call-h b { font-weight: 600; }
+.tw-call-h span { font-size: .7rem; color: var(--text-muted); }
+.tw-call-h .tw-ms { margin-left: auto; font-variant-numeric: tabular-nums; }
+.tw-raw { font: .68rem/1.45 var(--mono); color: var(--text-muted); white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 .25rem; max-height: 5rem; overflow-y: auto; }
+.tw-raw:empty { display: none; }
+.tw-call.is-writing .tw-raw::after { content: ""; display: inline-block; width: .35rem; height: .7rem; margin-left: .2rem; background: var(--text-muted); animation: tw-blink 1s steps(2) infinite; }
+@keyframes tw-blink { 50% { opacity: 0; } }
+.tw-res { display: flex; gap: .4rem; align-items: baseline; margin: 0; min-width: 0; }
+.tw-res code { font: .72rem var(--mono); overflow-wrap: anywhere; min-width: 0; }
+.tw-st { flex: none; font-size: .6rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: .05rem .35rem; border-radius: 4px; color: var(--bg); background: var(--accent-strong); }
+.tw-call.is-failed .tw-st { background: var(--text-muted); }
+.tw-call.is-refused .tw-st, .tw-call.is-none .tw-st { background: var(--fail); }
+.tw-out { margin: .15rem 0 0; color: var(--text-muted); font-size: .76rem; line-height: 1.4; }
+.tw-out.is-extra { font-size: .7rem; }
+.tw-call.is-news .tw-out, .tw-call.is-away .tw-out { margin: 0; }
+
+.tw-h { font-family: var(--serif); font-weight: 500; font-size: 1.35rem; margin: 1.8rem 0 .7rem; }
+.tw-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); gap: .7rem; }
+.tw-card { border: 1px solid var(--hairline); border-radius: 12px; background: var(--bg-elevated); padding: .7rem .8rem; font-size: .8rem; cursor: pointer; min-width: 0; }
+.tw-card.is-picked { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.tw-card-h { display: flex; justify-content: space-between; align-items: baseline; }
+.tw-card-h b { font-size: .92rem; font-weight: 600; }
+.tw-card-h span { color: var(--text-muted); font-size: .75rem; }
+.tw-ctx { margin: .15rem 0 .5rem; color: var(--text-muted); line-height: 1.4; }
+.tw-facts { display: grid; grid-template-columns: 4rem 1fr; gap: .1rem .5rem; margin: 0 0 .4rem; }
+.tw-facts dt { color: var(--text-muted); }
+.tw-facts dd { margin: 0; font-variant-numeric: tabular-nums; }
+.tw-facts dd.is-neg { color: var(--fail); font-weight: 600; }
+.tw-spark { display: block; width: 100%; height: 44px; margin: .2rem 0 .35rem; }
+.tw-line { fill: none; stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.tw-end { fill: var(--accent); }
+.tw-zero { stroke: var(--fail); stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+.tw-skills { display: flex; flex-wrap: wrap; gap: .25rem; margin: 0 0 .4rem; }
+.tw-skills span { font-size: .7rem; padding: .05rem .4rem; border-radius: 999px; background: color-mix(in srgb, var(--text) 7%, transparent); }
+.tw-mem { list-style: none; margin: 0; padding: .4rem 0 0; border-top: 1px solid var(--hairline); display: flex; flex-direction: column; gap: .2rem; max-height: 8.5rem; overflow-y: auto; }
+.tw-mem li { line-height: 1.35; overflow-wrap: anywhere; }
+.tw-mem i { font-style: normal; font-size: .68rem; color: var(--text-muted); }
+.tw-err { color: var(--fail); }
+
+.tw-cmp-lede { max-width: 46rem; font-size: .95rem; line-height: 1.6; margin: 0 0 1rem; }
+.tw-cmp-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.tw-table { width: 100%; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.tw-table caption { text-align: left; font-size: .8rem; color: var(--text-muted); padding: 0 0 .4rem; }
+.tw-table th, .tw-table td { text-align: left; padding: .35rem .5rem; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+.tw-table thead th { font-weight: 600; font-size: .78rem; color: var(--text-muted); }
+.tw-table tbody th { font-weight: 400; color: var(--text-muted); }
+.tw-people { margin-top: 1.4rem; }
+.tw-fig { margin: 0; }
+.tw-chart { width: 100%; height: auto; display: block; font-family: var(--sans); }
+.tw-fig figcaption { font-size: .78rem; color: var(--text-muted); margin-top: .3rem; }
+.tw-grid { stroke: var(--hairline); stroke-width: 1; }
+.tw-axis { font-size: 11px; fill: var(--text-muted); }
+.tw-cline { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.tw-c-model { stroke: var(--accent); fill: var(--accent); }
+.tw-c-rules { stroke: var(--text-muted); fill: var(--text-muted); }
+.tw-cline.tw-c-model, .tw-cline.tw-c-rules { fill: none; }
+.tw-cline.tw-c-rules { stroke-dasharray: 5 4; }
+.tw-cend { stroke: var(--bg); stroke-width: 2; }
+.tw-hit { fill: transparent; stroke: none; }
+.tw-clabel { font-size: 11px; font-weight: 600; fill: var(--text); }
+
+@media (max-width: 760px) {
+  .tw-stage { display: block; height: auto; }
+  .tw-mapbox { display: block; padding: .5rem; }
+  .tw-clock { position: static; display: inline-block; margin: 0 0 .4rem; }
+  .tw-side { border-left: 0; border-top: 1px solid var(--hairline); }
+  .tw-log { max-height: 26rem; }
+  .tw-live { margin-left: 0; }
+  .tw-cmp-grid { grid-template-columns: 1fr; }
+  .tw-cards { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tw-dot { transition: none; }
+  .tw-call.is-writing .tw-raw::after { animation: none; }
+}
+
+@media (min-width: 900px) {
+  .xp:has(.tw) .xp-explain { max-width: 64rem; display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; align-items: start; }
+  .xp:has(.tw) .wk-col > h3:first-child { margin-top: 0; }
+}
+.xp-explain .wk-col h3 { margin-bottom: .8rem; }
+.xp-explain .wk-tech { padding: 0; list-style: none; }
+.xp-explain .wk-tech li { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; margin: 0 0 .6rem; }
+.xp-explain .wk-tech b { font-weight: 600; }
+@media (max-width: 560px) { .xp-explain .wk-tech li { display: block; } .xp-explain .wk-tech b { display: block; } }
+</style>
+<script type="module">
+  import { start, compare } from "/js/experiments/town.js";
+  const $ = (q) => document.querySelector(q);
+  const root = $("[data-tw]"), status = $("[data-status]"), liveBtn = $("[data-live]"), skipBtn = $("[data-skip]");
+  const whoBtns = document.querySelectorAll("[data-who]");
+  const mb = (a, b) => (b ? ` ${Math.round(a / 1e6)} of ${Math.round(b / 1e6)} MB` : "");
+  const fail = (e) => { const p = $("[data-err]"); p.hidden = false; p.textContent = "Something failed: " + (e && e.message ? e.message : e); console.error(e); };
+  let model = null, M = null, gpu = { webgpu: false }, size = null;
+  const part = (x) => `day ${x.day}, ${x.slot === 0 ? "morning" : "evening"}`;
+  function setStatus(x) {
+    if (x.missing) { status.textContent = "There is no recorded run yet. The button runs the model live on your device."; return; }
+    const b = document.createElement("b");
+    if (!x.replay) {
+      b.textContent = "Live.";
+      status.replaceChildren(b, x.end ? " The run has ended." : ` Decision ${x.n} of at most ${x.total}, ${part(x)}. ${M.NAME} runs on ${model.device === "webgpu" ? "your graphics card" : "your processor"}.`);
+    } else {
+      b.textContent = x.who === "rules" ? "The rules." : "Replay of a recorded run.";
+      status.replaceChildren(b, x.end ? " The run has ended. " : ` Decision ${x.n} of at most ${x.total}, ${part(x)}.${x.who === "rules" ? " Plain code decides." : " The model is not running on your device."}`);
+      if (x.end) {
+        const again = document.createElement("button");
+        again.type = "button"; again.className = "xp-btn"; again.textContent = "Play it again";
+        again.addEventListener("click", () => town.replay(town.who));
+        status.append(again);
+      }
+    }
+    skipBtn.disabled = !!x.end || !x.replay;
+  }
+  const town = start(root, { onStatus: setStatus });
+  compare(root).catch(fail);
+  const params = new URLSearchParams(location.search);
+  if (params.has("record")) { window.town = town; window.loadModel = () => import("/js/experiments/web-os-model.js"); }
+
+  whoBtns.forEach((b) => b.addEventListener("click", () => {
+    if (town.mode === "live" && town.busy) return;
+    whoBtns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    town.replay(b.dataset.who);
+  }));
+  skipBtn.addEventListener("click", () => town.skip());
+
+  import("/js/experiments/web-os-model.js").then(async (mod) => { M = mod; gpu = await mod.probe(); size = mod.sizeMB(gpu); if (!liveBtn.disabled) liveBtn.textContent = `Run the model live, ${size} MB`; }).catch(() => {});
+  liveBtn.addEventListener("click", async () => {
+    liveBtn.disabled = true;
+    liveBtn.textContent = "Downloading…";
+    try {
+      M ||= await import("/js/experiments/web-os-model.js");
+      const progress = (a, t) => { liveBtn.textContent = a >= t ? "Starting the model…" : `Downloading Qwen3${mb(a, t)}`; };
+      try { model = await M.load(gpu, progress); }
+      catch (e) { if (!gpu.webgpu) throw e; console.warn("WebGPU failed, trying WebAssembly", e); model = await M.load(gpu, progress, true); }
+      liveBtn.textContent = "Running live";
+      whoBtns.forEach((x) => { x.disabled = true; x.setAttribute("aria-pressed", String(x.dataset.who === "model")); });
+      await town.live(model);
+      whoBtns.forEach((x) => (x.disabled = false));
+      liveBtn.textContent = "The live run has ended";
+    } catch (e) {
+      fail(e);
+      whoBtns.forEach((x) => (x.disabled = false));
+      liveBtn.disabled = false;
+      liveBtn.textContent = "The model did not load. Try again";
+    }
+  });
+</script>
