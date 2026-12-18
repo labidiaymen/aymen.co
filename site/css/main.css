@@ -2454,6 +2454,12 @@ html[dir="rtl"] .lesson-steps { padding-left: 0; padding-right: 1.2rem; }
   .learn-page .course-grid { grid-template-columns: repeat(3, 1fr); }
 }
 
+/* The top bar as wide as the page under it, on the pages wider than the text column. */
+body:has(main .xp) .site-header .container { max-width: 64rem; }
+body:has(main .xp .wo-os) .site-header .container { max-width: 92rem; }
+body:has(main .mx) .site-header .container { max-width: 72rem; }
+body:has(main .mp) .site-header .container { max-width: 50rem; }
+
 /* About: a row of covers from the shelf, linking to the Reading page. */
 .about-shelf, .prose .about-shelf { list-style: none; margin: 0.6rem 0 0.8rem; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.6rem; }
 .about-shelf li { margin: 0; }
