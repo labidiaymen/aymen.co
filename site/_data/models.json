@@ -67,7 +67,36 @@
     "image",
     "pdf"
    ],
-   "scores": {},
+   "scores": {
+    "gpqa": {
+     "v": 0.936,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FLuM8jKSdPbQpk65q9Bc6TM.eval",
+     "rank": 22,
+     "of": 67
+    },
+    "fm": {
+     "v": 0.821,
+     "setting": "max",
+     "log": null,
+     "rank": 22,
+     "of": 64
+    },
+    "sqa": {
+     "v": 0.296,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FKoWC628wMAhmW52pfPxxUf.eval",
+     "rank": 52,
+     "of": 59
+    },
+    "aime": {
+     "v": 1,
+     "setting": "max",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FnRYKn3VWiANcL4jBBCNgCT.eval",
+     "rank": 1,
+     "of": 70
+    }
+   },
    "similar": [
     "mistral/mistral-5-nano",
     "mistral/mistral-large-4",
@@ -267,28 +296,28 @@
      "setting": "max",
      "log": null,
      "rank": 3,
-     "of": 65
+     "of": 67
     },
     "fm": {
      "v": 0.944,
      "setting": "max",
      "log": null,
      "rank": 2,
-     "of": 63
+     "of": 64
     },
     "sqa": {
      "v": 0.764,
      "setting": "max",
      "log": null,
      "rank": 4,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 1,
      "setting": "max",
      "log": null,
      "rank": 1,
-     "of": 68
+     "of": 70
     }
    },
    "eci": {
@@ -371,29 +400,29 @@
      "v": 0.923,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FeWS7GkVRBou456gV4bfgt6.eval",
-     "rank": 29,
-     "of": 65
+     "rank": 30,
+     "of": 67
     },
     "fm": {
      "v": 0.8,
      "setting": "max",
      "log": null,
-     "rank": 24,
-     "of": 63
+     "rank": 25,
+     "of": 64
     },
     "sqa": {
      "v": 0.296,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FZkBM4S2PAWdY6jtakf4GcL.eval",
      "rank": 52,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 0.997,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FBG8YL9AucYUkjJNigaui3q.eval",
-     "rank": 17,
-     "of": 68
+     "rank": 18,
+     "of": 70
     }
    },
    "eci": {
@@ -440,29 +469,29 @@
      "v": 0.88,
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FSZGDApfMM5CeyBWBD56CvT.eval",
-     "rank": 51,
-     "of": 65
+     "rank": 53,
+     "of": 67
     },
     "fm": {
      "v": 0.495,
      "setting": "xhigh",
      "log": null,
-     "rank": 52,
-     "of": 63
+     "rank": 53,
+     "of": 64
     },
     "sqa": {
      "v": 0.129,
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F7RQ4abX6PfmL9cWTb8YQNV.eval",
-     "rank": 56,
-     "of": 57
+     "rank": 58,
+     "of": 59
     },
     "aime": {
      "v": 0.967,
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FmhHE7HfJ2kcHVfZSBGdrbE.eval",
-     "rank": 37,
-     "of": 68
+     "rank": 39,
+     "of": 70
     }
    },
    "eci": {
@@ -674,29 +703,29 @@
      "v": 0.905,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FiX99FekibijLF69a6xSPvf.eval",
-     "rank": 39,
-     "of": 65
+     "rank": 40,
+     "of": 67
     },
     "fm": {
      "v": 0.674,
      "setting": "max",
      "log": null,
-     "rank": 38,
-     "of": 63
+     "rank": 39,
+     "of": 64
     },
     "sqa": {
      "v": 0.37,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FJjagkYRRaBuoTJpLYDh9De.eval",
      "rank": 44,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 0.972,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FfzUyoADBkyjvbCA9uBYHCU.eval",
-     "rank": 35,
-     "of": 68
+     "rank": 37,
+     "of": 70
     }
    },
    "eci": {
@@ -746,28 +775,28 @@
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FoRxFiWKdd7DmcfFkg999ph.eval",
      "rank": 5,
-     "of": 65
+     "of": 67
     },
     "fm": {
      "v": 0.912,
      "setting": "xhigh",
      "log": null,
      "rank": 7,
-     "of": 63
+     "of": 64
     },
     "sqa": {
      "v": 0.752,
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FoNv3qiZwkezTmFHngNKsne.eval",
      "rank": 6,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 1,
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FYsAqrfCM6uNnSuhZn6VWg5.eval",
      "rank": 1,
-     "of": 68
+     "of": 70
     }
    },
    "eci": {
@@ -815,28 +844,28 @@
      "setting": "max",
      "log": null,
      "rank": 1,
-     "of": 65
+     "of": 67
     },
     "fm": {
      "v": 0.926,
      "setting": "max",
      "log": null,
      "rank": 5,
-     "of": 63
+     "of": 64
     },
     "sqa": {
      "v": 0.785,
      "setting": "max",
      "log": null,
      "rank": 2,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 1,
      "setting": "max",
      "log": null,
      "rank": 1,
-     "of": 68
+     "of": 70
     }
    },
    "eci": {
@@ -884,28 +913,28 @@
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FD2iF9SqjZaKyP3dyi7vHDq.eval",
      "rank": 6,
-     "of": 65
+     "of": 67
     },
     "fm": {
      "v": 0.926,
      "setting": "max",
      "log": null,
      "rank": 5,
-     "of": 63
+     "of": 64
     },
     "sqa": {
      "v": 0.708,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FF59Jq8ubsUwmvwK7q7xUfq.eval",
      "rank": 11,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 1,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FZA6kkyfAkRdACfwiGPgab8.eval",
      "rank": 1,
-     "of": 68
+     "of": 70
     }
    },
    "eci": {
@@ -954,28 +983,28 @@
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FJymHNEjNLezBkB7xketUQW.eval",
      "rank": 18,
-     "of": 65
+     "of": 67
     },
     "fm": {
      "v": 0.786,
      "setting": "xhigh",
      "log": null,
-     "rank": 27,
-     "of": 63
+     "rank": 28,
+     "of": 64
     },
     "sqa": {
      "v": 0.541,
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FkJsZPr4qVFgYzKv39fBRk6.eval",
      "rank": 26,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 1,
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FKLBQVMFLGR3k2FuoHcKho8.eval",
      "rank": 1,
-     "of": 68
+     "of": 70
     }
    },
    "eci": {
@@ -1025,28 +1054,28 @@
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FXRQWGQeJDNvVcvSYCn247P.eval",
      "rank": 1,
-     "of": 65
+     "of": 67
     },
     "fm": {
      "v": 0.881,
      "setting": "xhigh",
      "log": null,
      "rank": 15,
-     "of": 63
+     "of": 64
     },
     "sqa": {
      "v": 0.709,
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FBTWvEjbekh8TC7kWurJnrR.eval",
      "rank": 10,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 1,
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F4UjF9rJBYSXuztFtjTmPWS.eval",
      "rank": 1,
-     "of": 68
+     "of": 70
     }
    },
    "eci": {
@@ -1096,28 +1125,28 @@
      "setting": "high",
      "log": null,
      "rank": 3,
-     "of": 65
+     "of": 67
     },
     "fm": {
      "v": 0.905,
      "setting": "high",
      "log": null,
      "rank": 10,
-     "of": 63
+     "of": 64
     },
     "sqa": {
      "v": 0.777,
      "setting": "high",
      "log": null,
      "rank": 3,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 1,
      "setting": "high",
      "log": null,
      "rank": 1,
-     "of": 68
+     "of": 70
     }
    },
    "eci": {
@@ -1165,28 +1194,28 @@
      "setting": "max",
      "log": null,
      "rank": 7,
-     "of": 65
+     "of": 67
     },
     "fm": {
      "v": 0.951,
      "setting": "max",
      "log": null,
      "rank": 1,
-     "of": 63
+     "of": 64
     },
     "sqa": {
      "v": 0.94,
      "setting": "max",
      "log": null,
      "rank": 1,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 0.997,
      "setting": "max",
      "log": null,
-     "rank": 17,
-     "of": 68
+     "rank": 18,
+     "of": 70
     }
    },
    "eci": {
@@ -1235,15 +1264,15 @@
      "v": 0.726,
      "setting": "max",
      "log": null,
-     "rank": 33,
-     "of": 63
+     "rank": 34,
+     "of": 64
     },
     "aime": {
      "v": 0.989,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FnZUF7ahsSbH2hAZGWixCza.eval",
-     "rank": 24,
-     "of": 68
+     "rank": 26,
+     "of": 70
     }
    },
    "eci": {
@@ -1325,28 +1354,28 @@
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F5Jm2Rvv9sNx7M8nodinFAp.eval",
      "rank": 14,
-     "of": 65
+     "of": 67
     },
     "fm": {
      "v": 0.909,
      "setting": "max",
      "log": null,
      "rank": 9,
-     "of": 63
+     "of": 64
     },
     "sqa": {
      "v": 0.573,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FBixeio8A6SejZtUzFXFSXK.eval",
      "rank": 23,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 1,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FYnwukT2gyJHGKzPNPU9hry.eval",
      "rank": 1,
-     "of": 68
+     "of": 70
     }
    },
    "eci": {
@@ -1499,14 +1528,14 @@
      "setting": "max",
      "log": null,
      "rank": 22,
-     "of": 63
+     "of": 64
     },
     "aime": {
      "v": 0.994,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FAFigcTGzpgZgMi6j2fpboa.eval",
-     "rank": 20,
-     "of": 68
+     "rank": 21,
+     "of": 70
     }
    },
    "eci": {
@@ -1553,29 +1582,29 @@
      "v": 0.896,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FZEKWTGJiWFscHimMkiUmec.eval",
-     "rank": 46,
-     "of": 65
+     "rank": 48,
+     "of": 67
     },
     "fm": {
      "v": 0.751,
      "setting": "max",
      "log": null,
-     "rank": 29,
-     "of": 63
+     "rank": 30,
+     "of": 64
     },
     "sqa": {
      "v": 0.238,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FNwnrUMtveqHDYB2Um4ycmA.eval",
-     "rank": 54,
-     "of": 57
+     "rank": 55,
+     "of": 59
     },
     "aime": {
      "v": 0.989,
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FiiEPrSjWXHH6Zq9CK4Zmcr.eval",
-     "rank": 24,
-     "of": 68
+     "rank": 26,
+     "of": 70
     }
    },
    "eci": {
@@ -1617,7 +1646,29 @@
     "image",
     "pdf"
    ],
-   "scores": {},
+   "scores": {
+    "gpqa": {
+     "v": 0.902,
+     "setting": "high",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FbrFy5AcCtkxoccgJToWYmR.eval",
+     "rank": 44,
+     "of": 67
+    },
+    "sqa": {
+     "v": 0.224,
+     "setting": "high",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FJYSfRXRddi6hYzpnSD3G7V.eval",
+     "rank": 56,
+     "of": 59
+    },
+    "aime": {
+     "v": 0.994,
+     "setting": "high",
+     "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FgmJrht9jW92sRXiYyfSqEP.eval",
+     "rank": 21,
+     "of": 70
+    }
+   },
    "eci": {
     "v": 154.91,
     "lo": 152.47,
@@ -1663,28 +1714,28 @@
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FLspviLnbeZ82WCngWp6rwR.eval",
      "rank": 10,
-     "of": 65
+     "of": 67
     },
     "fm": {
      "v": 0.937,
      "setting": "max",
      "log": null,
      "rank": 3,
-     "of": 63
+     "of": 64
     },
     "sqa": {
      "v": 0.739,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FdfT5VD7cQug8XW6GQHyJUF.eval",
      "rank": 7,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 1,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FDi7y6sES4PGQbXNkXYhdqM.eval",
      "rank": 1,
-     "of": 68
+     "of": 70
     }
    },
    "eci": {
@@ -1732,28 +1783,28 @@
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FQPk8jbJvo4986sbWtdte6J.eval",
      "rank": 9,
-     "of": 65
+     "of": 67
     },
     "fm": {
      "v": 0.888,
      "setting": "max",
      "log": null,
      "rank": 14,
-     "of": 63
+     "of": 64
     },
     "sqa": {
      "v": 0.465,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FGtJ5yd3ZPQ7HVcm6Q9ssQz.eval",
      "rank": 34,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 1,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FbSEaZLPehiNVDQL7HP9EJS.eval",
      "rank": 1,
-     "of": 68
+     "of": 70
     }
    },
    "eci": {
@@ -1801,28 +1852,28 @@
      "setting": "max",
      "log": null,
      "rank": 16,
-     "of": 65
+     "of": 67
     },
     "fm": {
      "v": 0.912,
      "setting": "max",
      "log": null,
      "rank": 7,
-     "of": 63
+     "of": 64
     },
     "sqa": {
      "v": 0.722,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FCgLfiGcNwMPVzxr8GdNUAK.eval",
      "rank": 9,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 1,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FLSfona7P3jCAnZFXJ2YA7F.eval",
      "rank": 1,
-     "of": 68
+     "of": 70
     }
    },
    "eci": {
@@ -1869,29 +1920,29 @@
      "v": 0.905,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F7F3QFMAkwnCV62HcvxP96q.eval",
-     "rank": 39,
-     "of": 65
+     "rank": 40,
+     "of": 67
     },
     "fm": {
      "v": 0.789,
      "setting": "max",
      "log": null,
-     "rank": 26,
-     "of": 63
+     "rank": 27,
+     "of": 64
     },
     "sqa": {
      "v": 0.414,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FHX9sRVWJtZiNvneALnVzs8.eval",
      "rank": 40,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 0.989,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F4uDz9b6SosxDSZf7swMD9D.eval",
-     "rank": 24,
-     "of": 68
+     "rank": 26,
+     "of": 70
     }
    },
    "eci": {
@@ -1939,28 +1990,28 @@
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FaJD7ZfFftu2cZoToJhhzF7.eval",
      "rank": 14,
-     "of": 65
+     "of": 67
     },
     "fm": {
      "v": 0.898,
      "setting": "max",
      "log": null,
      "rank": 12,
-     "of": 63
+     "of": 64
     },
     "sqa": {
      "v": 0.607,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FdonMeEKBZZdqpQsojKWJEm.eval",
      "rank": 19,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 1,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FVZAUcNkzeMSMm9paxBhj6B.eval",
      "rank": 1,
-     "of": 68
+     "of": 70
     }
    },
    "eci": {
@@ -2103,29 +2154,29 @@
      "v": 0.927,
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FhxAhYJfXdPNanxatXpG5hC.eval",
-     "rank": 27,
-     "of": 65
+     "rank": 28,
+     "of": 67
     },
     "fm": {
      "v": 0.53,
      "setting": "xhigh",
      "log": null,
-     "rank": 49,
-     "of": 63
+     "rank": 50,
+     "of": 64
     },
     "sqa": {
      "v": 0.56,
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F6izDCw5ygCLZJEKPS8jV5T.eval",
      "rank": 24,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 0.981,
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FJhgwm7QpspGcvm7DUVqUDg.eval",
-     "rank": 31,
-     "of": 68
+     "rank": 33,
+     "of": 70
     }
    },
    "eci": {
@@ -2211,37 +2262,6 @@
    ]
   },
   {
-   "id": "cohere/north-small-translate-09-2026",
-   "name": "North Small Translate",
-   "url": "/experiments/models/cohere/north-small-translate-09-2026/",
-   "description": "Open-weight translation model for more than 50 languages and locale variants",
-   "lab": "Cohere",
-   "labId": "cohere",
-   "doc": "https://docs.cohere.com/docs/models",
-   "released": "2026-09-09",
-   "knowledge": null,
-   "context": 32768,
-   "output": 16000,
-   "input": 0,
-   "out": 0,
-   "cache": null,
-   "tools": false,
-   "reasoning": false,
-   "structured": false,
-   "open": true,
-   "beta": false,
-   "modalities": [
-    "text"
-   ],
-   "scores": {},
-   "similar": [
-    "cohere/north-small-translate-1.0",
-    "cohere/north-mini-code-1.0",
-    "cohere/north-mini-code-1-0",
-    "cohere/command-a-plus-05-2026"
-   ]
-  },
-  {
    "id": "cohere/north-small-translate-1.0",
    "name": "North Small Translate",
    "url": "/experiments/models/cohere/north-small-translate-1.0/",
@@ -2267,8 +2287,39 @@
    "scores": {},
    "similar": [
     "cohere/north-small-translate-09-2026",
-    "cohere/north-mini-code-1.0",
     "cohere/north-mini-code-1-0",
+    "cohere/north-mini-code-1.0",
+    "cohere/command-a-plus-05-2026"
+   ]
+  },
+  {
+   "id": "cohere/north-small-translate-09-2026",
+   "name": "North Small Translate",
+   "url": "/experiments/models/cohere/north-small-translate-09-2026/",
+   "description": "Open-weight translation model for more than 50 languages and locale variants",
+   "lab": "Cohere",
+   "labId": "cohere",
+   "doc": "https://docs.cohere.com/docs/models",
+   "released": "2026-09-09",
+   "knowledge": null,
+   "context": 32768,
+   "output": 16000,
+   "input": 0,
+   "out": 0,
+   "cache": null,
+   "tools": false,
+   "reasoning": false,
+   "structured": false,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text"
+   ],
+   "scores": {},
+   "similar": [
+    "cohere/north-small-translate-1.0",
+    "cohere/north-mini-code-1-0",
+    "cohere/north-mini-code-1.0",
     "cohere/command-a-plus-05-2026"
    ]
   },
@@ -2303,28 +2354,28 @@
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F3h8STJpG2VzY9LiBUzwotv.eval",
      "rank": 8,
-     "of": 65
+     "of": 67
     },
     "fm": {
      "v": 0.937,
      "setting": "max",
      "log": null,
      "rank": 3,
-     "of": 63
+     "of": 64
     },
     "sqa": {
      "v": 0.756,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FPppwnX7EjXx2SeTcFN8Ujn.eval",
      "rank": 5,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 1,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FL7kW8yxFKCjVXhxNnt3VTq.eval",
      "rank": 1,
-     "of": 68
+     "of": 70
     }
    },
    "eci": {
@@ -2374,28 +2425,28 @@
      "setting": "high",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FBr3mjs2GrYcCwX9AMwcihU.eval",
      "rank": 10,
-     "of": 65
+     "of": 67
     },
     "fm": {
      "v": 0.684,
      "setting": "high",
      "log": null,
-     "rank": 37,
-     "of": 63
+     "rank": 38,
+     "of": 64
     },
     "sqa": {
      "v": 0.697,
      "setting": "high",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FgZ4bwozTKtpmZTqnqX3a33.eval",
      "rank": 14,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 0.989,
      "setting": "high",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FNeYuqgQyWtFWAHEjQYPm5Z.eval",
-     "rank": 24,
-     "of": 68
+     "rank": 26,
+     "of": 70
     }
    },
    "eci": {
@@ -2444,15 +2495,15 @@
      "v": 0.744,
      "setting": "xhigh",
      "log": null,
-     "rank": 31,
-     "of": 63
+     "rank": 32,
+     "of": 64
     },
     "aime": {
      "v": 0.992,
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FWmxkx5m3qaQuwzem6gzZmg.eval",
-     "rank": 22,
-     "of": 68
+     "rank": 24,
+     "of": 70
     }
    },
    "eci": {
@@ -2500,21 +2551,21 @@
      "setting": "max",
      "log": null,
      "rank": 11,
-     "of": 63
+     "of": 64
     },
     "sqa": {
      "v": 0.708,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FExyL3GN8s34tizrXV3VmS3.eval",
      "rank": 11,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 1,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FmRAASXsUuoJmc2oR5G89zR.eval",
      "rank": 1,
-     "of": 68
+     "of": 70
     }
    },
    "eci": {
@@ -2562,22 +2613,22 @@
      "v": 0.902,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FJvt5BNr4ERbE9QGgMcEbmT.eval",
-     "rank": 43,
-     "of": 65
+     "rank": 44,
+     "of": 67
     },
     "fm": {
      "v": 0.558,
      "setting": "max",
      "log": null,
-     "rank": 48,
-     "of": 63
+     "rank": 49,
+     "of": 64
     },
     "aime": {
      "v": 0.939,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FNCikvVWc5SEyMEbCqvVNb2.eval",
-     "rank": 46,
-     "of": 68
+     "rank": 48,
+     "of": 70
     }
    },
    "eci": {
@@ -2655,29 +2706,29 @@
      "v": 0.909,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FdLDBahYBTGRNjbsXA5pyr3.eval",
-     "rank": 34,
-     "of": 65
+     "rank": 35,
+     "of": 67
     },
     "fm": {
      "v": 0.688,
      "setting": "max",
      "log": null,
-     "rank": 36,
-     "of": 63
+     "rank": 37,
+     "of": 64
     },
     "sqa": {
      "v": 0.41,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTY8R8FV7zCwByEipkqyg2P.eval",
      "rank": 41,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 0.911,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FgoZR5yGxZic9TZ23ezCL3w.eval",
-     "rank": 52,
-     "of": 68
+     "rank": 54,
+     "of": 70
     }
    },
    "eci": {
@@ -2729,29 +2780,29 @@
      "v": 0.909,
      "setting": "high",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTPdRwHTJtaJYSu2Cxc5Czn.eval",
-     "rank": 34,
-     "of": 65
+     "rank": 35,
+     "of": 67
     },
     "fm": {
      "v": 0.453,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FKUar3FaFjzq5SMKrEhtn8e.eval",
-     "rank": 53,
-     "of": 63
+     "rank": 54,
+     "of": 64
     },
     "sqa": {
      "v": 0.47,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FSq9xqkVTmFvELpQy9KH5TM.eval",
      "rank": 32,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 0.967,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FHjTDENSpy9sancDzr7pccY.eval",
-     "rank": 37,
-     "of": 68
+     "rank": 39,
+     "of": 70
     }
    },
    "eci": {
@@ -2799,28 +2850,28 @@
      "setting": "high",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FhnP6Z88x8bPEBRZ2PW6kps.eval",
      "rank": 18,
-     "of": 65
+     "of": 67
     },
     "fm": {
      "v": 0.66,
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FZb2AKwa942D7dBTTcebAba.eval",
-     "rank": 40,
-     "of": 63
+     "rank": 41,
+     "of": 64
     },
     "sqa": {
      "v": 0.493,
      "setting": "high",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTpHYtuPG6kYZFvMK7Z6Hqj.eval",
      "rank": 30,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 0.992,
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F7crLvnfQc987dC6mr3iGbf.eval",
-     "rank": 22,
-     "of": 68
+     "rank": 24,
+     "of": 70
     }
    },
    "eci": {
@@ -2870,7 +2921,7 @@
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FmLLmVVvo6t23MM5yxq7ryW.eval",
      "rank": 20,
-     "of": 57
+     "of": 59
     }
    },
    "eci": {
@@ -2918,29 +2969,29 @@
      "v": 0.927,
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTEVNDC9QXBh7PQvX9kHZip.eval",
-     "rank": 27,
-     "of": 65
+     "rank": 28,
+     "of": 67
     },
     "fm": {
      "v": 0.747,
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FABT89ieSWGnGj4RYMduHiG.eval",
-     "rank": 30,
-     "of": 63
+     "rank": 31,
+     "of": 64
     },
     "sqa": {
      "v": 0.458,
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fbfftd5EzUK9yAekafEofvK.eval",
      "rank": 36,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 0.994,
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FaGRKHaq9uSawfYVpC565zU.eval",
-     "rank": 20,
-     "of": 68
+     "rank": 21,
+     "of": 70
     }
    },
    "eci": {
@@ -2988,28 +3039,28 @@
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FD3mtasTumfvjR4fjmnHWRy.eval",
      "rank": 20,
-     "of": 65
+     "of": 67
     },
     "fm": {
      "v": 0.856,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fff7GeS7rdperjxSBZ7MHZY.eval",
      "rank": 19,
-     "of": 63
+     "of": 64
     },
     "sqa": {
      "v": 0.599,
      "setting": "max",
      "log": null,
      "rank": 21,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 0.989,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FKxvHAT9SV2dTDn7jBnTk6f.eval",
-     "rank": 24,
-     "of": 68
+     "rank": 26,
+     "of": 70
     }
    },
    "eci": {
@@ -3058,22 +3109,22 @@
      "v": 0.833,
      "setting": "high",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fchbh6XstiqtUa5W9zuyfjS.eval",
-     "rank": 58,
-     "of": 65
+     "rank": 60,
+     "of": 67
     },
     "fm": {
      "v": 0.26,
      "setting": "high",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F8o2J9uQLKDCTiCFwYdkJRK.eval",
-     "rank": 60,
-     "of": 63
+     "rank": 61,
+     "of": 64
     },
     "aime": {
      "v": 0.711,
      "setting": "high",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fmqsc4vFuKtAHXxbYyX9WwK.eval",
-     "rank": 65,
-     "of": 68
+     "rank": 67,
+     "of": 70
     }
    },
    "eci": {
@@ -3123,28 +3174,28 @@
      "setting": "high",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F86SY5JbPB49xXhHFQW6tHu.eval",
      "rank": 16,
-     "of": 65
+     "of": 67
     },
     "fm": {
      "v": 0.589,
      "setting": "high",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fnb9LnDeeQyvRCqsbsTANGD.eval",
-     "rank": 46,
-     "of": 63
+     "rank": 47,
+     "of": 64
     },
     "sqa": {
      "v": 0.662,
      "setting": "high",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FF83pa7Gfsb4UNVttTnS5Hk.eval",
      "rank": 17,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 0.942,
      "setting": "high",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FajQFZGMjvyMTH2ULDZhwtz.eval",
-     "rank": 45,
-     "of": 68
+     "rank": 47,
+     "of": 70
     }
    },
    "eci": {
@@ -3191,29 +3242,29 @@
      "v": 0.931,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FB8MaPUe3EYwUZASsNqE7C9.eval",
-     "rank": 26,
-     "of": 65
+     "rank": 27,
+     "of": 67
     },
     "fm": {
      "v": 0.722,
      "setting": "max",
      "log": null,
-     "rank": 34,
-     "of": 63
+     "rank": 35,
+     "of": 64
     },
     "sqa": {
      "v": 0.506,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FmZLWt2JSYvJyGhMvji7CT8.eval",
      "rank": 29,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 0.972,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FA33om9MTYMC7xYeLv9X7Ha.eval",
-     "rank": 35,
-     "of": 68
+     "rank": 37,
+     "of": 70
     }
    },
    "eci": {
@@ -3260,22 +3311,22 @@
      "v": 0.823,
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fi6i3gQf3ng2aAipvowPpws.eval",
-     "rank": 61,
-     "of": 65
+     "rank": 63,
+     "of": 67
     },
     "fm": {
      "v": 0.193,
      "setting": "none",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FdoNrgGQY5SytQV22WRqw5L.eval",
-     "rank": 63,
-     "of": 63
+     "rank": 64,
+     "of": 64
     },
     "aime": {
      "v": 0.867,
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTjoS7sNuqVTc4LVyGRo4wa.eval",
-     "rank": 55,
-     "of": 68
+     "rank": 57,
+     "of": 70
     }
    },
    "similar": [
@@ -3348,29 +3399,29 @@
      "v": 0.916,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FLWkDtkmd3TNmLzMhfZD5HW.eval",
-     "rank": 31,
-     "of": 65
+     "rank": 32,
+     "of": 67
     },
     "fm": {
      "v": 0.821,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FYLAk5J3Wd8EruVXee8bAQb.eval",
      "rank": 22,
-     "of": 63
+     "of": 64
     },
     "sqa": {
      "v": 0.41,
      "setting": "max",
      "log": null,
      "rank": 41,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 0.983,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FAhtQ5ggs4pTfLDqHFjueGy.eval",
-     "rank": 29,
-     "of": 68
+     "rank": 31,
+     "of": 70
     }
    },
    "eci": {
@@ -3417,29 +3468,29 @@
      "v": 0.935,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FnuKCgZReCBsXKCkNj9bK37.eval",
-     "rank": 22,
-     "of": 65
+     "rank": 23,
+     "of": 67
     },
     "fm": {
      "v": 0.891,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FVBpT2WWYKBZtUxG9Z3svGh.eval",
      "rank": 13,
-     "of": 63
+     "of": 64
     },
     "sqa": {
      "v": 0.697,
      "setting": "max",
      "log": null,
      "rank": 14,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 1,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F7RjsANKwwsePSstcZeSMhX.eval",
      "rank": 1,
-     "of": 68
+     "of": 70
     }
    },
    "eci": {
@@ -3486,29 +3537,29 @@
      "v": 0.933,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F4bLcFNu5zF6YuZf3qVKoHE.eval",
-     "rank": 24,
-     "of": 65
+     "rank": 25,
+     "of": 67
     },
     "fm": {
      "v": 0.86,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FJ6evjTMgHkrun8txnEvzdN.eval",
      "rank": 18,
-     "of": 63
+     "of": 64
     },
     "sqa": {
      "v": 0.432,
      "setting": "max",
      "log": null,
      "rank": 39,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 0.997,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FjUmmCNezoW7jWiK72SVCaP.eval",
-     "rank": 17,
-     "of": 68
+     "rank": 18,
+     "of": 70
     }
    },
    "eci": {
@@ -3555,29 +3606,29 @@
      "v": 0.934,
      "setting": "high",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F9kSgmUd9vh4CBXz3tJhctN.eval",
-     "rank": 23,
-     "of": 65
+     "rank": 24,
+     "of": 67
     },
     "fm": {
      "v": 0.572,
      "setting": "high",
      "log": null,
-     "rank": 47,
-     "of": 63
+     "rank": 48,
+     "of": 64
     },
     "sqa": {
      "v": 0.483,
      "setting": "high",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F7HWW3sjRstKzb9JpcnvLaV.eval",
      "rank": 31,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 0.978,
      "setting": "high",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Ff8Pac6hqib4t7x2s4HCRoT.eval",
-     "rank": 32,
-     "of": 68
+     "rank": 34,
+     "of": 70
     }
    },
    "eci": {
@@ -3624,29 +3675,29 @@
      "v": 0.905,
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FHhiYxEx3Bf8YDPUh34K4DC.eval",
-     "rank": 39,
-     "of": 65
+     "rank": 40,
+     "of": 67
     },
     "fm": {
      "v": 0.656,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FV6YuGpcu8MCbJNXKoJMA6b.eval",
-     "rank": 42,
-     "of": 63
+     "rank": 43,
+     "of": 64
     },
     "sqa": {
      "v": 0.337,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FLPo74T9L3CawnKX5LLUrSZ.eval",
      "rank": 48,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 0.947,
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FT2wFfuSkUdyjpyqurxNmNK.eval",
-     "rank": 43,
-     "of": 68
+     "rank": 45,
+     "of": 70
     }
    },
    "eci": {
@@ -3698,29 +3749,29 @@
      "v": 0.919,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fc5kpB4axzmygRywWqBKFmv.eval",
-     "rank": 30,
-     "of": 65
+     "rank": 31,
+     "of": 67
     },
     "fm": {
      "v": 0.592,
      "setting": "max",
      "log": null,
-     "rank": 45,
-     "of": 63
+     "rank": 46,
+     "of": 64
     },
     "sqa": {
      "v": 0.342,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FWgjFZzojpiv54XqUhvfuUG.eval",
      "rank": 46,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 0.864,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FXjFqou6MyT2XLpkUsCrgxM.eval",
-     "rank": 57,
-     "of": 68
+     "rank": 59,
+     "of": 70
     }
    },
    "eci": {
@@ -3735,37 +3786,6 @@
     "zai/glm-5.3-flash",
     "google/gemini-3-flash-preview",
     "xai/grok-4.20-0309-reasoning"
-   ]
-  },
-  {
-   "id": "cohere/north-mini-code-1.0",
-   "name": "North Mini Code",
-   "url": "/experiments/models/cohere/north-mini-code-1.0/",
-   "description": "Cohere coding model for practical software engineering and agentic edits",
-   "lab": "Cohere",
-   "labId": "cohere",
-   "doc": "https://docs.cohere.com/docs/models",
-   "released": "2026-06-09",
-   "knowledge": "2025-09-23",
-   "context": 256000,
-   "output": 64000,
-   "input": 0,
-   "out": 0,
-   "cache": null,
-   "tools": true,
-   "reasoning": true,
-   "structured": false,
-   "open": true,
-   "beta": false,
-   "modalities": [
-    "text"
-   ],
-   "scores": {},
-   "similar": [
-    "cohere/north-small-translate-09-2026",
-    "cohere/north-small-translate-1.0",
-    "cohere/north-mini-code-1-0",
-    "cohere/command-a-plus-05-2026"
    ]
   },
   {
@@ -3793,9 +3813,40 @@
    ],
    "scores": {},
    "similar": [
-    "cohere/north-small-translate-09-2026",
     "cohere/north-small-translate-1.0",
+    "cohere/north-small-translate-09-2026",
     "cohere/north-mini-code-1.0",
+    "cohere/command-a-plus-05-2026"
+   ]
+  },
+  {
+   "id": "cohere/north-mini-code-1.0",
+   "name": "North Mini Code",
+   "url": "/experiments/models/cohere/north-mini-code-1.0/",
+   "description": "Cohere coding model for practical software engineering and agentic edits",
+   "lab": "Cohere",
+   "labId": "cohere",
+   "doc": "https://docs.cohere.com/docs/models",
+   "released": "2026-06-09",
+   "knowledge": "2025-09-23",
+   "context": 256000,
+   "output": 64000,
+   "input": 0,
+   "out": 0,
+   "cache": null,
+   "tools": true,
+   "reasoning": true,
+   "structured": false,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text"
+   ],
+   "scores": {},
+   "similar": [
+    "cohere/north-small-translate-1.0",
+    "cohere/north-small-translate-09-2026",
+    "cohere/north-mini-code-1-0",
     "cohere/command-a-plus-05-2026"
    ]
   },
@@ -3830,28 +3881,28 @@
      "setting": "max",
      "log": null,
      "rank": 20,
-     "of": 65
+     "of": 67
     },
     "fm": {
      "v": 0.87,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FE28uZiJvrPgKtawbJpoZQ8.eval",
      "rank": 17,
-     "of": 63
+     "of": 64
     },
     "sqa": {
      "v": 0.707,
      "setting": "xhigh",
      "log": null,
      "rank": 13,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 1,
      "setting": "high",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FhwrnvtEbDAocFtjcsHqsQh.eval",
      "rank": 1,
-     "of": 68
+     "of": 70
     }
    },
    "eci": {
@@ -3898,22 +3949,22 @@
      "v": 0.879,
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FURoWjw9Htc6QPwABVcrybw.eval",
-     "rank": 52,
-     "of": 65
+     "rank": 54,
+     "of": 67
     },
     "fm": {
      "v": 0.344,
      "setting": "none",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTt8tBXHoCEYqGLePWXkM8u.eval",
-     "rank": 59,
-     "of": 63
+     "rank": 60,
+     "of": 64
     },
     "aime": {
      "v": 0.933,
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FJvdw6GAXiS6T79bkpbk6Ra.eval",
-     "rank": 47,
-     "of": 68
+     "rank": 49,
+     "of": 70
     }
    },
    "eci": {
@@ -3960,15 +4011,15 @@
      "v": 0.909,
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FhDESmyGFrbZDomjff3rqzD.eval",
-     "rank": 34,
-     "of": 65
+     "rank": 35,
+     "of": 67
     },
     "aime": {
      "v": 0.711,
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F79ZP6iwoBaF5t9a5VRqPnw.eval",
-     "rank": 65,
-     "of": 68
+     "rank": 67,
+     "of": 70
     }
    },
    "eci": {
@@ -4015,29 +4066,29 @@
      "v": 0.91,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FdqgqP2uEPswfECCVj2Kbr9.eval",
-     "rank": 33,
-     "of": 65
+     "rank": 34,
+     "of": 67
     },
     "fm": {
      "v": 0.8,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FGVmgtgKMwEqc54f3jA7auP.eval",
-     "rank": 24,
-     "of": 63
+     "rank": 25,
+     "of": 64
     },
     "sqa": {
      "v": 0.53,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FViC6pxQZUVS3E9M9iEubF7.eval",
      "rank": 27,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 0.983,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F37pJqPpXTE6ia9ikmmGPJ4.eval",
-     "rank": 29,
-     "of": 68
+     "rank": 31,
+     "of": 70
     }
    },
    "eci": {
@@ -4089,29 +4140,29 @@
      "v": 0.909,
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FW6mTanyjvXhasFBzHukv4S.eval",
-     "rank": 34,
-     "of": 65
+     "rank": 35,
+     "of": 67
     },
     "fm": {
      "v": 0.646,
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FRG2biwnmGybSVTVxxMdRWa.eval",
-     "rank": 43,
-     "of": 63
+     "rank": 44,
+     "of": 64
     },
     "sqa": {
      "v": 0.558,
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FDMjUrG6eZEqwcQ4SqUoViu.eval",
      "rank": 25,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 0.956,
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FD3YDUZSfEUDsS4frLbEKDu.eval",
-     "rank": 40,
-     "of": 68
+     "rank": 42,
+     "of": 70
     }
    },
    "eci": {
@@ -4154,10 +4205,10 @@
    ],
    "scores": {},
    "similar": [
-    "cohere/north-small-translate-09-2026",
     "cohere/north-small-translate-1.0",
-    "cohere/north-mini-code-1.0",
-    "cohere/north-mini-code-1-0"
+    "cohere/north-small-translate-09-2026",
+    "cohere/north-mini-code-1-0",
+    "cohere/north-mini-code-1.0"
    ]
   },
   {
@@ -4190,29 +4241,29 @@
      "v": 0.833,
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FH2FvRXagQRQmiNa7WrNMU2.eval",
-     "rank": 58,
-     "of": 65
+     "rank": 60,
+     "of": 67
     },
     "fm": {
      "v": 0.225,
      "setting": "none",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FRoscWx4NUGVqcHdko6QhKd.eval",
-     "rank": 61,
-     "of": 63
+     "rank": 62,
+     "of": 64
     },
     "sqa": {
      "v": 0.159,
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FFoMSS4FmH3VxpsvZiUJPCv.eval",
-     "rank": 55,
-     "of": 57
+     "rank": 57,
+     "of": 59
     },
     "aime": {
      "v": 0.844,
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F9zx2EXPTvPmxsL9qFCjP3x.eval",
-     "rank": 59,
-     "of": 68
+     "rank": 61,
+     "of": 70
     }
    },
    "eci": {
@@ -4259,29 +4310,29 @@
      "v": 0.907,
      "setting": "low",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F2CdomqtBVz2it7a2Zx2G2t.eval",
-     "rank": 38,
-     "of": 65
+     "rank": 39,
+     "of": 67
     },
     "fm": {
      "v": 0.853,
      "setting": "xhigh",
      "log": null,
      "rank": 20,
-     "of": 63
+     "of": 64
     },
     "sqa": {
      "v": 0.63,
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTijCafTTJUFrJ6jPGvBbgq.eval",
      "rank": 18,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 0.844,
      "setting": "low",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FCdmtwZ8NR8YeTXWiLVTRDJ.eval",
-     "rank": 59,
-     "of": 68
+     "rank": 61,
+     "of": 70
     }
    },
    "eci": {
@@ -4329,7 +4380,7 @@
      "setting": "xhigh",
      "log": null,
      "rank": 16,
-     "of": 63
+     "of": 64
     }
    },
    "eci": {
@@ -4376,22 +4427,22 @@
      "v": 0.859,
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FbuLf8Ne29xmzMZBRQkvrQG.eval",
-     "rank": 56,
-     "of": 65
+     "rank": 58,
+     "of": 67
     },
     "fm": {
      "v": 0.351,
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FVonoEhAsGSJ2FHU33qnhui.eval",
-     "rank": 58,
-     "of": 63
+     "rank": 59,
+     "of": 64
     },
     "aime": {
      "v": 0.911,
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F452pB5w5ea6uy92e2q2NMv.eval",
-     "rank": 52,
-     "of": 68
+     "rank": 54,
+     "of": 70
     }
    },
    "eci": {
@@ -4508,29 +4559,29 @@
      "v": 0.888,
      "setting": "high",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FVw7spGUnJyf3vuzSjTcj2F.eval",
-     "rank": 49,
-     "of": 65
+     "rank": 51,
+     "of": 67
     },
     "fm": {
      "v": 0.428,
      "setting": "high",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FbdsZjrG4ayzP8NAJg5q586.eval",
-     "rank": 55,
-     "of": 63
+     "rank": 56,
+     "of": 64
     },
     "sqa": {
      "v": 0.332,
      "setting": "high",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FY39ZRp553ULpUDBV2XrBbc.eval",
      "rank": 49,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 0.933,
      "setting": "high",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FfzoUFmy77NpEDtXyA6w6ap.eval",
-     "rank": 47,
-     "of": 68
+     "rank": 49,
+     "of": 70
     }
    },
    "eci": {
@@ -4577,22 +4628,22 @@
      "v": 0.848,
      "setting": "none",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F9kErpmgQ42wTvgJaFn478v.eval",
-     "rank": 57,
-     "of": 65
+     "rank": 59,
+     "of": 67
     },
     "fm": {
      "v": 0.204,
      "setting": "none",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FYRvn36dmMyDbS5e4XkF4Xi.eval",
-     "rank": 62,
-     "of": 63
+     "rank": 63,
+     "of": 64
     },
     "aime": {
      "v": 0.867,
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F3n5KDcBaKqJh3WTg7qU2rs.eval",
-     "rank": 55,
-     "of": 68
+     "rank": 57,
+     "of": 70
     }
    },
    "eci": {
@@ -4646,29 +4697,29 @@
      "v": 0.902,
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FVJezHrJ5YPCbpui8pZgcJg.eval",
-     "rank": 43,
-     "of": 65
+     "rank": 44,
+     "of": 67
     },
     "fm": {
      "v": 0.702,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FZkNQ7GER7Mc9FSPmpUzgKH.eval",
-     "rank": 35,
-     "of": 63
+     "rank": 36,
+     "of": 64
     },
     "sqa": {
      "v": 0.517,
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F2c4rvmf5N7QXTugrFLMZ83.eval",
      "rank": 28,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 0.978,
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FjyCZnpXG2bh9G43X8pT75m.eval",
-     "rank": 32,
-     "of": 68
+     "rank": 34,
+     "of": 70
     }
    },
    "eci": {
@@ -4718,7 +4769,7 @@
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FbCdwpRXgZtvQLYC4wA9JXr.eval",
      "rank": 22,
-     "of": 57
+     "of": 59
     }
    },
    "eci": {
@@ -4770,29 +4821,29 @@
      "v": 0.899,
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FCBbeMKRRSeRsXnvSfn7Png.eval",
-     "rank": 45,
-     "of": 65
+     "rank": 47,
+     "of": 67
     },
     "fm": {
      "v": 0.368,
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FMhwme9odWJMzMjoYkW8r6B.eval",
-     "rank": 57,
-     "of": 63
+     "rank": 58,
+     "of": 64
     },
     "sqa": {
      "v": 0.34,
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FR2fMFAtRXah864hMifdQGV.eval",
      "rank": 47,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 0.933,
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fb7Lw9ExxAhVY3hdExoh4MP.eval",
-     "rank": 47,
-     "of": 68
+     "rank": 49,
+     "of": 70
     }
    },
    "eci": {
@@ -4838,15 +4889,15 @@
      "v": 0.732,
      "setting": "minimal",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FUsx9KaiXvHZU4qrzgc4sLg.eval",
-     "rank": 63,
-     "of": 65
+     "rank": 65,
+     "of": 67
     },
     "aime": {
      "v": 0.822,
      "setting": "minimal",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FmstwSH7noJfvhGcd6Lz5kd.eval",
-     "rank": 62,
-     "of": 68
+     "rank": 64,
+     "of": 70
     }
    },
    "eci": {
@@ -4892,15 +4943,15 @@
      "v": 0.758,
      "setting": "minimal",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FP5L8qbXo42vTvbU3UvTNjk.eval",
-     "rank": 62,
-     "of": 65
+     "rank": 64,
+     "of": 67
     },
     "aime": {
      "v": 0.733,
      "setting": "minimal",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FjFJucVunfLgoQqoFvPVQWP.eval",
-     "rank": 64,
-     "of": 68
+     "rank": 66,
+     "of": 70
     }
    },
    "eci": {
@@ -4988,29 +5039,29 @@
      "v": 0.884,
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Ff6ZdMtRpdfskGbrBCzrKSn.eval",
-     "rank": 50,
-     "of": 65
+     "rank": 52,
+     "of": 67
     },
     "fm": {
      "v": 0.382,
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FjbyVWnEvvFVNNc8AEF6WcQ.eval",
-     "rank": 56,
-     "of": 63
+     "rank": 57,
+     "of": 64
     },
     "sqa": {
      "v": 0.441,
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F4LWNorP8Fy8V8doxirNFcH.eval",
      "rank": 38,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 0.933,
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FjYiGAFfUQKJuRStPzU3PX3.eval",
-     "rank": 47,
-     "of": 68
+     "rank": 49,
+     "of": 70
     }
    },
    "eci": {
@@ -5124,29 +5175,29 @@
      "v": 0.869,
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FgKB2rCD7mHzFN2MCt2YCni.eval",
-     "rank": 55,
-     "of": 65
+     "rank": 57,
+     "of": 67
     },
     "fm": {
      "v": 0.512,
      "setting": "xhigh",
      "log": null,
-     "rank": 50,
-     "of": 63
+     "rank": 51,
+     "of": 64
     },
     "sqa": {
      "v": 0.294,
      "setting": "high",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FZ3pjKgAULY9j9wmzQpdqZG.eval",
-     "rank": 53,
-     "of": 57
+     "rank": 54,
+     "of": 59
     },
     "aime": {
      "v": 0.889,
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FQGMk6JNCYuUkFMF4zdVCsM.eval",
-     "rank": 54,
-     "of": 68
+     "rank": 56,
+     "of": 70
     }
    },
    "eci": {
@@ -5290,29 +5341,29 @@
      "v": 0.893,
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FSTxFZiSPAPScUuENvXBWLc.eval",
-     "rank": 48,
-     "of": 65
+     "rank": 50,
+     "of": 67
     },
     "fm": {
      "v": 0.449,
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FFLDt53waLTeshC7PK9uVy2.eval",
-     "rank": 54,
-     "of": 63
+     "rank": 55,
+     "of": 64
     },
     "sqa": {
      "v": 0.302,
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FGVm7khGvtdnQKGfkgAHD8q.eval",
      "rank": 51,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 0.922,
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FmM6vdJpgjLY9prnetXzZJS.eval",
-     "rank": 51,
-     "of": 68
+     "rank": 53,
+     "of": 70
     }
    },
    "eci": {
@@ -5399,29 +5450,29 @@
      "v": 0.933,
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FfFatyce8UvpN7ZivdmrhAy.eval",
-     "rank": 24,
-     "of": 65
+     "rank": 25,
+     "of": 67
     },
     "fm": {
      "v": 0.786,
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FPaYEQ37A2n6giYBwZGBnXY.eval",
-     "rank": 27,
-     "of": 63
+     "rank": 28,
+     "of": 64
     },
     "sqa": {
      "v": 0.451,
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FAzCkm282PLhDdLJ8DnAQQc.eval",
      "rank": 37,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 0.978,
      "setting": "high",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FDpPahiEawokzgidE3cNZbS.eval",
-     "rank": 32,
-     "of": 68
+     "rank": 34,
+     "of": 70
     }
    },
    "eci": {
@@ -5468,21 +5519,21 @@
      "setting": "xhigh",
      "log": null,
      "rank": 12,
-     "of": 65
+     "of": 67
     },
     "fm": {
      "v": 0.825,
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FZFVa8dw7oiir6PhcF8XZMo.eval",
      "rank": 21,
-     "of": 63
+     "of": 64
     },
     "sqa": {
      "v": 0.463,
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FRfSJbuuuMkeVHQj7xrth4u.eval",
      "rank": 35,
-     "of": 57
+     "of": 59
     }
    },
    "eci": {
@@ -5532,28 +5583,28 @@
      "setting": "high",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FBgmrBFsbsaD8rNpebv49Da.eval",
      "rank": 13,
-     "of": 65
+     "of": 67
     },
     "fm": {
      "v": 0.596,
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FhVifTUdQZrFEYabgCRu8Qq.eval",
-     "rank": 44,
-     "of": 63
+     "rank": 45,
+     "of": 64
     },
     "sqa": {
      "v": 0.735,
      "setting": "high",
      "log": null,
      "rank": 8,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 0.956,
      "setting": "high",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fnhim2QCRgpir5cZdqrmUz3.eval",
-     "rank": 40,
-     "of": 68
+     "rank": 42,
+     "of": 70
     }
    },
    "eci": {
@@ -5650,22 +5701,22 @@
      "v": 0.874,
      "setting": "32K",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F58eQmyCfPa3FufhXJFvAL2.eval",
-     "rank": 54,
-     "of": 65
+     "rank": 56,
+     "of": 67
     },
     "sqa": {
      "v": 0.355,
      "setting": "high",
      "log": null,
      "rank": 45,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 0.858,
      "setting": "32K",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F9LWdzVN5w4ihNvncsaCWMu.eval",
-     "rank": 58,
-     "of": 68
+     "rank": 60,
+     "of": 70
     }
    },
    "eci": {
@@ -5717,15 +5768,15 @@
      "v": 0.878,
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fn4hyz75SVpwPEisKVVjvNg.eval",
-     "rank": 53,
-     "of": 65
+     "rank": 55,
+     "of": 67
     },
     "aime": {
      "v": 0.8,
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fccbx7KQY9bTD563vzBXwSg.eval",
-     "rank": 63,
-     "of": 68
+     "rank": 65,
+     "of": 70
     }
    },
    "eci": {
@@ -5779,29 +5830,29 @@
      "v": 0.905,
      "setting": "32K",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FDiXCMhdfhcjaCUSzYWgACy.eval",
-     "rank": 39,
-     "of": 65
+     "rank": 40,
+     "of": 67
     },
     "fm": {
      "v": 0.66,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FkgJ2d6XbKj3dZutDcBYSKU.eval",
-     "rank": 40,
-     "of": 63
+     "rank": 41,
+     "of": 64
     },
     "sqa": {
      "v": 0.47,
      "setting": "max",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F85fhMxLaebWtLoi6oLpTbi.eval",
      "rank": 32,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 0.944,
      "setting": "64K",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTUPC8VdX4jApFa4MGfNP4t.eval",
-     "rank": 44,
-     "of": 68
+     "rank": 46,
+     "of": 70
     }
    },
    "eci": {
@@ -5877,15 +5928,15 @@
      "v": 0.605,
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FGL7htq7XRnbzqpAVK5f862.eval",
-     "rank": 65,
-     "of": 65
+     "rank": 67,
+     "of": 67
     },
     "aime": {
      "v": 0.583,
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F9ekki5tJhyjmA7ZMLoUxzo.eval",
-     "rank": 68,
-     "of": 68
+     "rank": 70,
+     "of": 70
     }
    },
    "similar": [
@@ -5985,22 +6036,22 @@
      "v": 0.833,
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F6phXzd4aCbnBUSQmBsaywa.eval",
-     "rank": 58,
-     "of": 65
+     "rank": 60,
+     "of": 67
     },
     "sqa": {
      "v": 0.322,
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FaYau6EG7CCaWVSyVq3vvQc.eval",
      "rank": 50,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 0.833,
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FGYzmrzMfeSjNjm2J6L9PeT.eval",
-     "rank": 61,
-     "of": 68
+     "rank": 63,
+     "of": 70
     }
    },
    "eci": {
@@ -6056,29 +6107,29 @@
      "v": 0.894,
      "setting": "high",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FgVdraDT3pXmaExP9VbqME4.eval",
-     "rank": 47,
-     "of": 65
+     "rank": 49,
+     "of": 67
     },
     "fm": {
      "v": 0.512,
      "setting": null,
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FEtgrDq6ei6kZe8K7QbXUe3.eval",
-     "rank": 50,
-     "of": 63
+     "rank": 51,
+     "of": 64
     },
     "sqa": {
      "v": 0.668,
      "setting": "high",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2F7cc6cDCXjsPjtKt36bbeMR.eval",
      "rank": 16,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 0.956,
      "setting": "high",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fa4uE6KgMhGSUjcnemRnbkA.eval",
-     "rank": 40,
-     "of": 68
+     "rank": 42,
+     "of": 70
     }
    },
    "eci": {
@@ -6131,29 +6182,29 @@
      "v": 0.914,
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FEjo6Fy7XYxUDcCwbejfcYX.eval",
-     "rank": 32,
-     "of": 65
+     "rank": 33,
+     "of": 67
     },
     "fm": {
      "v": 0.674,
      "setting": "xhigh",
      "log": null,
-     "rank": 38,
-     "of": 63
+     "rank": 39,
+     "of": 64
     },
     "sqa": {
      "v": 0.371,
      "setting": "xhigh",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FE3325ytkSNYP8ez53VA4fE.eval",
      "rank": 43,
-     "of": 57
+     "of": 59
     },
     "aime": {
      "v": 0.961,
      "setting": "high",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FLiUMZyNSM8q93KDubWgYCh.eval",
-     "rank": 39,
-     "of": 68
+     "rank": 41,
+     "of": 70
     }
    },
    "eci": {
@@ -6199,8 +6250,8 @@
      "v": 0.74,
      "setting": "xhigh",
      "log": null,
-     "rank": 32,
-     "of": 63
+     "rank": 33,
+     "of": 64
     }
    },
    "eci": {
@@ -6474,22 +6525,22 @@
      "v": 0.712,
      "setting": "32K",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FGEaAdb9UmoUFbEtBx7WzAR.eval",
-     "rank": 64,
-     "of": 65
+     "rank": 66,
+     "of": 67
     },
     "sqa": {
      "v": 0.126,
      "setting": "32K",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FVhBM9HgJ2RuSVwXriRXMVJ.eval",
-     "rank": 57,
-     "of": 57
+     "rank": 59,
+     "of": 59
     },
     "aime": {
      "v": 0.667,
      "setting": "32K",
      "log": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FneZvEzLi6yeL9z5KjGef7H.eval",
-     "rank": 67,
-     "of": 68
+     "rank": 69,
+     "of": 70
     }
    },
    "eci": {
@@ -6595,10 +6646,10 @@
    ],
    "scores": {},
    "similar": [
-    "cohere/north-small-translate-09-2026",
     "cohere/north-small-translate-1.0",
-    "cohere/north-mini-code-1.0",
-    "cohere/north-mini-code-1-0"
+    "cohere/north-small-translate-09-2026",
+    "cohere/north-mini-code-1-0",
+    "cohere/north-mini-code-1.0"
    ]
   },
   {
@@ -6626,10 +6677,10 @@
    ],
    "scores": {},
    "similar": [
-    "cohere/north-small-translate-09-2026",
     "cohere/north-small-translate-1.0",
-    "cohere/north-mini-code-1.0",
-    "cohere/north-mini-code-1-0"
+    "cohere/north-small-translate-09-2026",
+    "cohere/north-mini-code-1-0",
+    "cohere/north-mini-code-1.0"
    ]
   },
   {
@@ -6691,10 +6742,10 @@
    ],
    "scores": {},
    "similar": [
-    "cohere/north-small-translate-09-2026",
     "cohere/north-small-translate-1.0",
-    "cohere/north-mini-code-1.0",
-    "cohere/north-mini-code-1-0"
+    "cohere/north-small-translate-09-2026",
+    "cohere/north-mini-code-1-0",
+    "cohere/north-mini-code-1.0"
    ]
   },
   {
@@ -6914,10 +6965,10 @@
    ],
    "scores": {},
    "similar": [
-    "cohere/north-small-translate-09-2026",
     "cohere/north-small-translate-1.0",
-    "cohere/north-mini-code-1.0",
-    "cohere/north-mini-code-1-0"
+    "cohere/north-small-translate-09-2026",
+    "cohere/north-mini-code-1-0",
+    "cohere/north-mini-code-1.0"
    ]
   },
   {
@@ -6945,10 +6996,10 @@
    ],
    "scores": {},
    "similar": [
-    "cohere/north-small-translate-09-2026",
     "cohere/north-small-translate-1.0",
-    "cohere/north-mini-code-1.0",
-    "cohere/north-mini-code-1-0"
+    "cohere/north-small-translate-09-2026",
+    "cohere/north-mini-code-1-0",
+    "cohere/north-mini-code-1.0"
    ]
   },
   {
@@ -7007,10 +7058,10 @@
    ],
    "scores": {},
    "similar": [
-    "cohere/north-small-translate-09-2026",
     "cohere/north-small-translate-1.0",
-    "cohere/north-mini-code-1.0",
-    "cohere/north-mini-code-1-0"
+    "cohere/north-small-translate-09-2026",
+    "cohere/north-mini-code-1-0",
+    "cohere/north-mini-code-1.0"
    ]
   },
   {
@@ -7070,10 +7121,10 @@
    ],
    "scores": {},
    "similar": [
-    "cohere/north-small-translate-09-2026",
     "cohere/north-small-translate-1.0",
-    "cohere/north-mini-code-1.0",
-    "cohere/north-mini-code-1-0"
+    "cohere/north-small-translate-09-2026",
+    "cohere/north-mini-code-1-0",
+    "cohere/north-mini-code-1.0"
    ]
   },
   {
@@ -7101,10 +7152,10 @@
    ],
    "scores": {},
    "similar": [
-    "cohere/north-small-translate-09-2026",
     "cohere/north-small-translate-1.0",
-    "cohere/north-mini-code-1.0",
-    "cohere/north-mini-code-1-0"
+    "cohere/north-small-translate-09-2026",
+    "cohere/north-mini-code-1-0",
+    "cohere/north-mini-code-1.0"
    ]
   },
   {
@@ -7132,10 +7183,10 @@
    ],
    "scores": {},
    "similar": [
-    "cohere/north-small-translate-09-2026",
     "cohere/north-small-translate-1.0",
-    "cohere/north-mini-code-1.0",
-    "cohere/north-mini-code-1-0"
+    "cohere/north-small-translate-09-2026",
+    "cohere/north-mini-code-1-0",
+    "cohere/north-mini-code-1.0"
    ]
   },
   {
