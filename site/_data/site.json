@@ -24,11 +24,6 @@
       "url": "/experiments/",
       "children": [
         {
-          "label": "Models",
-          "url": "/experiments/models/",
-          "note": "Prices, features and benchmark scores, side by side"
-        },
-        {
           "label": "AI experiments",
           "url": "/experiments/#ai",
           "note": "Small models and small networks that run in your browser"
@@ -37,6 +32,11 @@
           "label": "3D Art",
           "url": "/experiments/#3d",
           "note": "Small pieces in 3D"
+        },
+        {
+          "label": "Models",
+          "url": "/experiments/models/",
+          "note": "Prices, features and benchmark scores, side by side"
         }
       ]
     },
