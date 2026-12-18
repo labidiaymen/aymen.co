@@ -23,3 +23,7 @@ get sentence-bert             https://arxiv.org/pdf/1908.10084
 get react                     https://arxiv.org/pdf/2210.03629
 get swe-agent                 https://arxiv.org/pdf/2405.15793
 get graphrag                  https://arxiv.org/pdf/2404.16130v2
+# Web pages, cited by angular-change-detection.md and read online, not downloaded:
+#   https://angular.dev/best-practices/runtime-performance  https://angular.dev/best-practices/skipping-subtrees
+#   https://angular.dev/best-practices/zone-pollution  https://angular.dev/guide/zoneless  https://angular.dev/guide/signals
+#   https://angular.dev/api/core/ChangeDetectionStrategy  https://angular.dev/api/core/ChangeDetectorRef
