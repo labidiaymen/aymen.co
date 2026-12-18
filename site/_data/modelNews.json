@@ -12,5 +12,68 @@
   "id": "mistral/mistral-5-nano",
   "name": "Mistral 5 Nano",
   "lab": "Mistral"
+ },
+ {
+  "date": "2026-12-18",
+  "type": "score",
+  "id": "mistral/mistral-5-flash",
+  "name": "Mistral 5 Flash",
+  "lab": "Mistral",
+  "bench": "GPQA Diamond",
+  "value": 0.936
+ },
+ {
+  "date": "2026-12-18",
+  "type": "score",
+  "id": "mistral/mistral-5-flash",
+  "name": "Mistral 5 Flash",
+  "lab": "Mistral",
+  "bench": "FrontierMath 1-3",
+  "value": 0.821
+ },
+ {
+  "date": "2026-12-18",
+  "type": "score",
+  "id": "mistral/mistral-5-flash",
+  "name": "Mistral 5 Flash",
+  "lab": "Mistral",
+  "bench": "SimpleQA Verified",
+  "value": 0.296
+ },
+ {
+  "date": "2026-12-18",
+  "type": "score",
+  "id": "mistral/mistral-5-flash",
+  "name": "Mistral 5 Flash",
+  "lab": "Mistral",
+  "bench": "OTIS Mock AIME",
+  "value": 1
+ },
+ {
+  "date": "2026-12-18",
+  "type": "score",
+  "id": "mistral/mistral-large-4",
+  "name": "Mistral Large 4",
+  "lab": "Mistral",
+  "bench": "GPQA Diamond",
+  "value": 0.902
+ },
+ {
+  "date": "2026-12-18",
+  "type": "score",
+  "id": "mistral/mistral-large-4",
+  "name": "Mistral Large 4",
+  "lab": "Mistral",
+  "bench": "SimpleQA Verified",
+  "value": 0.224
+ },
+ {
+  "date": "2026-12-18",
+  "type": "score",
+  "id": "mistral/mistral-large-4",
+  "name": "Mistral Large 4",
+  "lab": "Mistral",
+  "bench": "OTIS Mock AIME",
+  "value": 0.994
  }
 ]

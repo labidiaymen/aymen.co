@@ -63,7 +63,10 @@ function csv(text) {
 
 // "claude-opus-5_max" and "gpt-5.4-2026-03-05_high" name a model plus a
 // setting. The base is the part before "_", without a trailing date.
-const base = (v) => v.toLowerCase().split("_")[0].replace(/-fallback$/, "").replace(/-\d{4}-\d{2}-\d{2}$/, "");
+// Epoch writes some ids differently from models.dev. Mistral Large 4 is its
+// final release (the -oss row), the same row its ECI comes from.
+const EPOCH_ALIAS = { "mistral-5-0-flash": "mistral-5-flash", "mistral-5-0-nano": "mistral-5-nano", "mistral-large-4-0-oss": "mistral-large-4" };
+const base = (v) => { const b = v.toLowerCase().split("_")[0].replace(/-fallback$/, "").replace(/-\d{4}-\d{2}-\d{2}$/, ""); return EPOCH_ALIAS[b] || b; };
 const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 
 async function get(url) {
