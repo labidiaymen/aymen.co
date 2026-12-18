@@ -1,5 +1,5 @@
 {
- "pulled": "2026-12-17",
+ "pulled": "2026-12-18",
  "sources": {
   "modelsdev": {
    "name": "models.dev",
@@ -42,6 +42,72 @@
   }
  ],
  "models": [
+  {
+   "id": "mistral/mistral-5-flash",
+   "name": "Mistral 5 Flash",
+   "url": "/experiments/models/mistral/mistral-5-flash/",
+   "description": "Mistral's 422B-parameter (24B active) multimodal MoE reasoning model for agentic and coding work",
+   "lab": "Mistral",
+   "labId": "mistral",
+   "doc": "https://docs.mistral.ai/getting-started/models/",
+   "released": "2026-12-17",
+   "knowledge": null,
+   "context": 1048576,
+   "output": 262144,
+   "input": 0.21,
+   "out": 0.6,
+   "cache": 0.025,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": true,
+   "beta": true,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {},
+   "similar": [
+    "mistral/mistral-5-nano",
+    "mistral/mistral-large-4",
+    "mistral/mistral-small-2603",
+    "mistral/ministral-14b-2512"
+   ]
+  },
+  {
+   "id": "mistral/mistral-5-nano",
+   "name": "Mistral 5 Nano",
+   "url": "/experiments/models/mistral/mistral-5-nano/",
+   "description": "Mistral's compact 95B-parameter (7B active) multimodal MoE reasoning model that runs on a single GPU",
+   "lab": "Mistral",
+   "labId": "mistral",
+   "doc": "https://docs.mistral.ai/getting-started/models/",
+   "released": "2026-12-17",
+   "knowledge": null,
+   "context": 1048576,
+   "output": 262144,
+   "input": 0.105,
+   "out": 0.3,
+   "cache": 0.0125,
+   "tools": true,
+   "reasoning": true,
+   "structured": true,
+   "open": true,
+   "beta": true,
+   "modalities": [
+    "text",
+    "image",
+    "pdf"
+   ],
+   "scores": {},
+   "similar": [
+    "mistral/mistral-5-flash",
+    "mistral/mistral-large-4",
+    "mistral/mistral-small-2603",
+    "mistral/ministral-14b-2512"
+   ]
+  },
   {
    "id": "deepseek/deepseek-flash",
    "name": "DeepSeek V4.1 Flash 1214",
@@ -5124,10 +5190,10 @@
    ],
    "scores": {},
    "similar": [
+    "mistral/mistral-5-flash",
+    "mistral/mistral-5-nano",
     "mistral/mistral-large-4",
-    "mistral/ministral-14b-2512",
-    "mistral/ministral-3b-2512",
-    "mistral/ministral-8b-2512"
+    "mistral/ministral-14b-2512"
    ]
   },
   {
@@ -6244,10 +6310,10 @@
    ],
    "scores": {},
    "similar": [
+    "mistral/mistral-5-flash",
+    "mistral/mistral-5-nano",
     "mistral/mistral-large-4",
-    "mistral/mistral-small-2603",
-    "mistral/ministral-3b-2512",
-    "mistral/ministral-8b-2512"
+    "mistral/mistral-small-2603"
    ]
   },
   {
@@ -6277,10 +6343,10 @@
    ],
    "scores": {},
    "similar": [
+    "mistral/mistral-5-flash",
+    "mistral/mistral-5-nano",
     "mistral/mistral-large-4",
-    "mistral/mistral-small-2603",
-    "mistral/ministral-14b-2512",
-    "mistral/ministral-8b-2512"
+    "mistral/mistral-small-2603"
    ]
   },
   {
@@ -6310,10 +6376,10 @@
    ],
    "scores": {},
    "similar": [
+    "mistral/mistral-5-flash",
+    "mistral/mistral-5-nano",
     "mistral/mistral-large-4",
-    "mistral/mistral-small-2603",
-    "mistral/ministral-14b-2512",
-    "mistral/ministral-3b-2512"
+    "mistral/mistral-small-2603"
    ]
   },
   {
@@ -6786,10 +6852,10 @@
    ],
    "scores": {},
    "similar": [
+    "mistral/mistral-5-flash",
+    "mistral/mistral-5-nano",
     "mistral/mistral-large-4",
-    "mistral/mistral-small-2603",
-    "mistral/ministral-14b-2512",
-    "mistral/ministral-3b-2512"
+    "mistral/mistral-small-2603"
    ]
   },
   {
