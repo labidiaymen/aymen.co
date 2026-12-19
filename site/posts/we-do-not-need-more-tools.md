@@ -16,6 +16,12 @@ If an open source tool cannot be extended, we can build a small internal tool fo
 
 So a missing feature is no longer a reason to start a new tool.
 
+## Code is cheap now
+
+Generating code is now cheap. Everybody wants to promote their own version of that tool.
+
+We need to concentrate our effort into these systems instead. We need to work consistently, and to get everybody on the same page.
+
 ## The same goes for languages
 
 Do we need more programming languages? I don't think so. We now work at a higher level.
