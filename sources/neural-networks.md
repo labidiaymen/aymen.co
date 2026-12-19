@@ -74,3 +74,22 @@ marked ours, "two ways" instead of "the two ways", an example of inputs that
 interact, the slide 10 wording, minus signs in the slide 5 drawing, rows in
 order. Nothing rejected. The review stops here: three rounds, the last error
 fixed and checked in the sources, no fourth round.
+
+## Arabic translation
+
+`site/ar/explain/neural-networks.njk` translates the same 12 slides into Arabic.
+It makes no claim the English slides do not make, so the rows above cover it.
+Written by Claude on 2026-12-19. Not yet reviewed by Aymen.
+
+Terms, with where they come from (searched 2026-12-19):
+
+- الشبكة العصبية (neural network), الطبقة المخفية (hidden layer), الانحياز
+  (bias), الانتشار العكسي (backpropagation), التدرج (gradient), انحدار التدرج
+  (gradient descent): Google Machine Learning Crash Course, Arabic pages.
+- قابل للاشتقاق (differentiable): Ultralytics glossary, Arabic.
+- التكلفة (cost): already used on the site's Arabic pages.
+- tanh stays in Latin letters, as in the English.
+- Ours: العصبون (neuron, Google also writes العُقد), الضغط and دالة الضغط
+  (squash, the English page avoids the term activation), استراتيجيات التطور
+  (evolution strategies, no Arabic source found), the drawing labels المطلوب /
+  الناتج (needs / gives).
