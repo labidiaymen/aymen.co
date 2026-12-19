@@ -323,6 +323,8 @@ export function make3d(host, { map, names, kinds, onPick }) {
 
   const v = new THREE.Vector3();
   let width = 0, height = 0;
+  // The town opens seen from the corner by the bank, at a slant.
+  const VIEW_TALL = [51, 60, -48], VIEW_WIDE = [45, 50, -43];
   function resize() {
     const r = host.getBoundingClientRect();
     if (!r.width || !r.height) return;
@@ -336,7 +338,7 @@ export function make3d(host, { map, names, kinds, onPick }) {
     // the screen. Only until the visitor turns it.
     const tall = width / height < 1.1;
     camera.fov = tall ? 50 : width / height < 1.6 ? 44 : 38;
-    if (!moved) camera.position.set(...(tall ? [50, 62, 1] : [0, 50, 46]));
+    if (!moved) camera.position.set(...(tall ? VIEW_TALL : VIEW_WIDE));
     camera.updateProjectionMatrix();
   }
   let moved = false;
