@@ -69,7 +69,7 @@ const scenes = [];
 
 // 1. Numbers in, numbers out.
 {
-  const ins = ["0.5", "-1", "0.2"], outs = ["0.9", "0.1"];
+  const ins = ["0.5", "−1", "0.2"], outs = ["0.9", "0.1"];
   let out = at(0, tx(60, 30, "numbers in", "dg-sub") + tx(340, 30, "numbers out", "dg-sub"));
   ins.forEach((s, i) => out += at(0.2 + i * 0.12, tok(30, 60 + i * 50, 60, s)));
   out += at(0.7, arrow(96, 125, 140, 125) + box(144, 95, 112, 60, "dg-human") + tx(200, 130, "network", "dg-label dg-human-text"));
@@ -81,7 +81,7 @@ const scenes = [];
 // 2. One neuron: multiply, add with the bias, squash.
 {
   scenes.push(
-    at(0, tok(14, 52, 50, "0.5") + tok(14, 152, 50, "-1")) +
+    at(0, tok(14, 52, 50, "0.5") + tok(14, 152, 50, "−1")) +
     at(0.3, line(68, 67, 170, 112) + tx(112, 76, "× 0.8", "dg-sub")) +
     at(0.5, line(68, 167, 170, 128) + tx(112, 168, "× 0.3", "dg-sub")) +
     at(0.8, node(186, 120, 18, "dg-line dg-human") + tx(186, 125, "+", "dg-label dg-human-text") + tx(186, 162, "bias 0.1", "dg-sub")) +
@@ -142,14 +142,18 @@ const scenes = [];
   scenes.push(out);
 }
 
-// 8. Gradient descent: small steps down the cost.
+// 8. Gradient descent: small steps down the cost, into the nearest valley.
+// A lower valley is there, and the steps never reach it.
 {
-  let out = at(0, line(30, 200, 380, 200, "dg-line dg-ghost") + line(30, 200, 30, 30, "dg-line dg-ghost") +
-    tx(360, 222, "a weight", "dg-sub", "end") + tx(40, 26, "cost", "dg-sub", "start") +
-    `<path class="dg-line sd" pathLength="1" d="M40,50 C120,60 150,180 220,182 C290,184 320,90 380,60"/>`);
-  const steps = [[70, 58], [104, 84], [134, 126], [160, 158], [188, 175], [212, 181]];
-  steps.forEach(([x, y], i) => out += at(0.8 + i * 0.22, `<circle class="ls-dot" cx="${x}" cy="${y}" r="5"/>`));
-  scenes.push(out + at(2.2, tx(150, 222, "the steps go down the cost", "dg-sub dg-human-text")));
+  const P = [[30, 50], [80, 55], [110, 150], [150, 150]];
+  const bez = (t) => [0, 1].map((k) => r1((1 - t) ** 3 * P[0][k] + 3 * (1 - t) ** 2 * t * P[1][k] + 3 * (1 - t) * t ** 2 * P[2][k] + t ** 3 * P[3][k]));
+  let out = at(0, line(30, 212, 385, 212, "dg-line dg-ghost") + line(30, 212, 30, 30, "dg-line dg-ghost") +
+    tx(385, 232, "a weight", "dg-sub", "end") + tx(40, 26, "cost", "dg-sub", "start") +
+    `<path class="dg-line sd" pathLength="1" d="M30,50 C80,55 110,150 150,150 C190,150 200,95 240,95 C285,95 290,200 330,200 C360,200 372,120 385,90"/>`);
+  [0.15, 0.35, 0.55, 0.72, 0.86, 1].forEach((t, i) => { const [x, y] = bez(t); out += at(0.8 + i * 0.22, `<circle class="ls-dot" cx="${x}" cy="${y}" r="5"/>`); });
+  out += at(2.2, tx(130, 232, "the steps go down the cost", "dg-sub dg-human-text"));
+  out += at(2.6, tx(330, 60, "a lower cost", "dg-sub") + arrow(330, 70, 330, 188, "dg-line dg-ghost"));
+  scenes.push(out);
 }
 
 // 9. Evolution strategies: copies with small random changes, move toward the better ones.
@@ -179,9 +183,9 @@ const scenes = [];
 // 11. The cost is the only teacher: random labels, learned by heart, chance on new pictures.
 {
   const labels = ["dog", "car", "cat", "ship"];
-  let out = at(0, tx(110, 26, "random labels", "dg-sub"));
+  let out = at(0, tx(110, 26, "names given at random", "dg-sub"));
   labels.forEach((s, i) => out += at(0.2 + i * 0.12, box(30 + (i % 2) * 90, 40 + Math.floor(i / 2) * 76, 70, 50) + tx(65 + (i % 2) * 90, 106 + Math.floor(i / 2) * 76, s, "dg-sub")));
-  out += at(1.0, tx(110, 222, "every one learned by heart", "dg-sub dg-human-text"));
+  out += at(1.0, tx(110, 222, "learned by heart", "dg-sub dg-human-text"));
   out += at(1.4, box(270, 80, 90, 70, "dg-ghost") + tx(315, 122, "?", "dg-label"));
   out += at(1.8, tx(315, 26, "a new picture", "dg-sub") + tx(315, 182, "right by chance only", "dg-sub dg-human-text"));
   scenes.push(out);

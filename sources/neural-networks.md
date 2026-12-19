@@ -28,9 +28,9 @@ up to show the idea and are not measured.
 | 7 | Backpropagation | For every weight, how the cost changes, going back layer by layer. | BP | "To minimize E by gradient descent it is necessary to compute the partial derivative of E with respect to each weight in the network." / "The backward pass which propagates derivatives from the top layer back to the bottom one is more complicated." |
 | 7 | Backpropagation | Proposed for networks in 1981, found again by several teams in the mid 1980s. | DL | "Werbos (1981) proposed applying these techniques to training artificial neural networks. The idea was finally developed in practice after being independently rediscovered in different ways (LeCun, 1985; Parker, 1985; Rumelhart et al., 1986a)." |
 | 8 | Gradient descent | Each weight steps against its gradient, repeated over the examples. | BP, DL | BP: "To minimize E by gradient descent" (p2) and "The procedure repeatedly adjusts the weights" (p1). DL: "Designing and training a neural network is not much diﬀerent from training any other machine learning model with gradient descent." |
-| 9 | Another way: try changes | Copies with small random changes, each scored, step toward the better ones. | ES p3 | Algorithm 1: "Sample" noise, "Compute returns Fi" for θ plus σ times each noise, then move θ by the sum of the returns times their noise. |
+| 9 | Another way: try changes | Copies with small random changes, each scored (higher is better), and in the version tested a step toward the better ones. | ES p3, p2 | The paper tests one version: "The version of ES we use in this work belongs to the class of natural evolution strategies (NES)" (p2). Other versions recombine the best: "The highest scoring parameter vectors are then recombined to form the population for the next generation" (p2). Algorithm 1: "Sample" noise, "Compute returns Fi" for θ plus σ times each noise, then move θ by the sum of the returns times their noise. |
 | 9 | Another way: try changes | A family of methods that never work back from the cost. | ES p1, p2 | "Evolution Strategies (ES), a class of black box optimization algorithms" / "no need for backpropagating gradients". |
-| 8 | Gradient descent | The cost usually falls, nothing guarantees the best weights. | DL | "Stochastic gradient descent applied to nonconvex loss functions has no such convergence guarantee and is sensitive to the values of the initial parameters." |
+| 8 | Gradient descent | The cost usually falls, nothing guarantees the best weights. 'usually falls' is **ours**. The drawing's lower valley that the steps never reach is **ours**, a picture of the passage. | DL | "Stochastic gradient descent applied to nonconvex loss functions has no such convergence guarantee and is sensitive to the values of the initial parameters." |
 | 10 | Side by side | Backpropagation needs every step from the weights to the cost to be differentiable, and gives every weight its direction in one pass back. | BP, ES p5 | BP equations 4 to 6 apply the chain rule from the output back to each weight: "We can then apply the chain rule to compute" and "For a weight wji, from i to j the derivative is". BP on the squash: "Any input-output function which has a bounded derivative will do." ES, by contrast: "F(θ) can be non-smooth in θ". 'smooth enough to say which way is down' is **ours**, a plain gloss of differentiable. |
 | 10 | Side by side | ES needs only a score at the end, works when the training cannot look inside how the score is made. | ES p6, p5 | "only the total return of an episode is used" / "because we do not have explicit access to the underlying state transition function of our decision problems, the gradients cannot be computed". |
 | 10 | Side by side | ES needs many tries for each step, which run in parallel. | ES p3, p7 | Algorithm 1 samples n changes and computes a return for each before one update. "By parallelizing the evaluation of perturbed parameters across 720 CPUs". |
@@ -52,3 +52,13 @@ backpropagation, and is dropped. Also: tanh as classic, not common, the
 so it points right), "every label" holds for CIFAR10 only, rows for the weights
 and the gradient, the made-up numbers noted, the bias in "one multiplication",
 "gradient" and "evolution strategies" introduced. Nothing rejected.
+
+Round 2, 2026-12-19, a new agent. Two errors fixed: slide 9 described every
+evolution strategy by the update of the version the paper tests, and the slide
+11 drawing still said "every one learned by heart". Also: slide 7 now says the
+result tells each weight which way to move, "score" is explained as higher is
+better, "labels" became names given at random, the slide 8 drawing shows a
+lower valley the steps never reach, "usually falls" is marked ours, minus signs
+in the drawings. Rejected: "one weighted sum" on slide 4, because the note
+already marks the one-input picture as ours. Left for Aymen: larger small
+labels on small phones, a style shared by every explainer.
