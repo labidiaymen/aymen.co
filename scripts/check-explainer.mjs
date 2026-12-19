@@ -16,7 +16,7 @@
 // checks do not see a path that crosses its own label.
 // Exits 1 when a label spills or a slide does not fit.
 import { createServer } from "node:http";
-import { createReadStream, existsSync, mkdirSync, statSync } from "node:fs";
+import { createReadStream, existsSync, mkdirSync, readdirSync, statSync, unlinkSync } from "node:fs";
 import { extname, join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { createRequire } from "node:module";
@@ -40,6 +40,8 @@ if (!existsSync(join(SITE, url, "index.html"))) {
   process.exit(1);
 }
 mkdirSync(OUT, { recursive: true });
+// Old screenshots of a longer draft would sit next to the new ones: clear them.
+for (const f of readdirSync(OUT)) if (/^(desk|phone|small|dark)-\d+\.png$/.test(f)) unlinkSync(join(OUT, f));
 
 const TYPES = {
   ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript",

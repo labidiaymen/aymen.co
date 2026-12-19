@@ -4,6 +4,8 @@ Page: `site/explain/neural-networks.njk`. Drawings: `scripts/diagrams/neural-net
 Sourced on 2026-12-19. The explainer is about the idea, with no experiment as
 its example. It replaces a first draft (branch `claude/nn-explainer`) that was
 built on the code of the robot experiment. Page numbers of PDFs are PDF pages.
+The numbers in the drawings (the inputs, weights, answers and costs) are made
+up to show the idea and are not measured.
 
 - **BP**: D. E. Rumelhart, G. E. Hinton, R. J. Williams, "Learning representations by back-propagating errors", Nature 323, 533-536, 9 October 1986. `papers/backprop.pdf`, from Hinton's page (https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf). A scan with no text layer: its quotes were read from the page images (PDF p1 is journal page 533, p2 is 534), and `check-sources.mjs` marks them UNCHECKED. Not committed.
 - **DL**: I. Goodfellow, Y. Bengio, A. Courville, "Deep Learning", MIT Press 2016, chapter 6, "Deep Feedforward Networks". `papers/deep-learning-ch6.html`, the free online chapter (https://www.deeplearningbook.org/contents/mlp.html). Not committed: the book is not under a free license.
@@ -14,21 +16,39 @@ built on the code of the robot experiment. Page numbers of PDFs are PDF pages.
 |---|---|---|---|---|
 | 1 | Numbers in, numbers out | A network reads numbers and answers with numbers. | DL | "A feedforward network deﬁnes a mapping". A picture, a sound or a sentence turned into numbers first is **ours**, a plain description. |
 | 2 | One neuron | Each input times a weight, added up, with a bias. | BP | "The total input, xj, to unit j is a linear function of the outputs, yi, of the units that are connected to j and of the weights, wji, on these connections" / "Units can be given biases by introducing an extra input to each unit which always has a value of 1." |
-| 2 | One neuron | Then squashed, tanh is a common one. | BP, DL | BP: "A unit has a real-valued output, yj, which is a non-linear function of its total input". DL: "the hyperbolic tangent activation function g(z) = tanh(z)". That tanh stays between −1 and 1 is its definition. |
+| 2 | One neuron | Then squashed, tanh is one classic squash. | BP, DL | BP: "A unit has a real-valued output, yj, which is a non-linear function of its total input". DL: "the hyperbolic tangent activation function g(z) = tanh(z)". That tanh stays between −1 and 1 is its definition. Classic, not current: "Prior to the introduction of rectified linear units, most neural networks used the logistic sigmoid activation function" (DL), and the rectified linear unit "is the default activation function recommended" (DL). |
 | 2 | One neuron | The example: 0.5 × 0.8 + (−1) × 0.3 + 0.1 = 0.2, tanh(0.2) = 0.197. | | **ours**, made-up numbers. Computed: `Math.tanh(0.2).toFixed(3)` is 0.197. |
 | 3 | Layers | Layers, each reads the one before, hidden in between. | DL | "Because the training data does not show the desired output for each of these layers, they are called hidden layers." / "the learning algorithm must decide how to use these layers to best implement an approximation of f∗". |
 | 3 | Layers | Hidden units find their own features. | BP | "internal 'hidden' units which are not part of the input or output come to represent important features of the task domain". |
-| 4 | Why the squash | Without it, the layers add up to one linear function. | DL | "if f(1) were linear, then the feedforward network as a whole would remain a linear function of its input." 'a straight line' is **ours**, the picture of a linear function of one input. |
+| 4 | Why the squash | Without it, the layers add up to one linear function. | DL | "if f(1) were linear, then the feedforward network as a whole would remain a linear function of its input." 'a straight line' is **ours**, the picture of a linear function of one input. 'one multiplication and one addition' adds back the intercept that DL sets aside: "Ignoring the intercept terms for the moment". 'build curves' is **ours**, the picture of a nonlinear function. |
 | 4 | Why the squash | With it, the network can learn how inputs interact. | DL | "the model capacity is limited to linear functions, so the model cannot understand the interaction between any two input variables." |
 | 5 | The weights are the knowledge | Learning changes the weights, a new network starts random. | BP | "The procedure repeatedly adjusts the weights of the connections in the network" / Fig. 1: "The initial weights were random". 'answers nonsense' is **ours**. |
+| 5 | The weights are the knowledge | Everything it learns is in the weights and biases. | DL | "learns the value of the parameters θ that result in the best function approximation". |
 | 6 | A cost | One number for how wrong, squared difference. | BP | "so as to minimize a measure of the difference between the actual output vector of the net and the desired output vector." Equation 3 is half the sum of the squared differences over cases and outputs. |
 | 7 | Backpropagation | For every weight, how the cost changes, going back layer by layer. | BP | "To minimize E by gradient descent it is necessary to compute the partial derivative of E with respect to each weight in the network." / "The backward pass which propagates derivatives from the top layer back to the bottom one is more complicated." |
+| 7 | Backpropagation | Proposed for networks in 1981, found again by several teams in the mid 1980s. | DL | "Werbos (1981) proposed applying these techniques to training artificial neural networks. The idea was finally developed in practice after being independently rediscovered in different ways (LeCun, 1985; Parker, 1985; Rumelhart et al., 1986a)." |
 | 8 | Gradient descent | Each weight steps against its gradient, repeated over the examples. | BP, DL | BP: "To minimize E by gradient descent" (p2) and "The procedure repeatedly adjusts the weights" (p1). DL: "Designing and training a neural network is not much diﬀerent from training any other machine learning model with gradient descent." |
 | 9 | Another way: try changes | Copies with small random changes, each scored, step toward the better ones. | ES p3 | Algorithm 1: "Sample" noise, "Compute returns Fi" for θ plus σ times each noise, then move θ by the sum of the returns times their noise. |
-| 9 | Another way: try changes | They never work back from the cost. | ES p2 | "no need for backpropagating gradients". |
-| 10 | Side by side | Backpropagation needs a cost it can differentiate. | BP, ES p5 | BP: "Any input-output function which has a bounded derivative will do." ES: "the gradients cannot be computed with a backpropagation-like algorithm" when there is no "explicit access to the underlying state transition function". |
-| 10 | Side by side | ES needs only a score at the end, works through a simulation. | ES p6, p5 | "only the total return of an episode is used" / "because we do not have explicit access to the underlying state transition function of our decision problems, the gradients cannot be computed". |
-| 10 | Side by side | ES needs many tries, which run in parallel. | ES p1, p7 | "while using between 3x and 10x as much data" / "By parallelizing the evaluation of perturbed parameters across 720 CPUs". |
-| 11 | The cost is the only teacher | Random labels, learned by heart, chance on new pictures. | ZHANG p2 | "Deep neural networks easily fit random labels. More precisely, when trained on a completely random labeling of the true data, neural networks achieve 0 training error. The test error, of course, is no better than random chance". The pictures are CIFAR10 and ImageNet. |
+| 9 | Another way: try changes | A family of methods that never work back from the cost. | ES p1, p2 | "Evolution Strategies (ES), a class of black box optimization algorithms" / "no need for backpropagating gradients". |
+| 8 | Gradient descent | The cost usually falls, nothing guarantees the best weights. | DL | "Stochastic gradient descent applied to nonconvex loss functions has no such convergence guarantee and is sensitive to the values of the initial parameters." |
+| 10 | Side by side | Backpropagation needs every step from the weights to the cost to be differentiable, and gives every weight its direction in one pass back. | BP, ES p5 | BP equations 4 to 6 apply the chain rule from the output back to each weight: "We can then apply the chain rule to compute" and "For a weight wji, from i to j the derivative is". BP on the squash: "Any input-output function which has a bounded derivative will do." ES, by contrast: "F(θ) can be non-smooth in θ". 'smooth enough to say which way is down' is **ours**, a plain gloss of differentiable. |
+| 10 | Side by side | ES needs only a score at the end, works when the training cannot look inside how the score is made. | ES p6, p5 | "only the total return of an episode is used" / "because we do not have explicit access to the underlying state transition function of our decision problems, the gradients cannot be computed". |
+| 10 | Side by side | ES needs many tries for each step, which run in parallel. | ES p3, p7 | Algorithm 1 samples n changes and computes a return for each before one update. "By parallelizing the evaluation of perturbed parameters across 720 CPUs". |
+| 11 | The cost is the only teacher | Random labels, learned by heart, chance on new pictures. | ZHANG p2 | "Deep neural networks easily fit random labels. More precisely, when trained on a completely random labeling of the true data, neural networks achieve 0 training error. The test error, of course, is no better than random chance". The pictures are CIFAR10 and ImageNet. 0 training error is for CIFAR10. On ImageNet with random labels: "95.20% accuracy is still very surprising for a million random labels from 1000 categories" (p5), so the slide says 'the labels', not every label. |
+| 11 | The cost is the only teacher | A network learns whatever lowers its cost. | | **ours**, the plain reading of what a cost is for. |
 | 11 | The cost is the only teacher | A low cost on the examples does not prove the idea was learned. | ZHANG p2 | **ours**, the plain reading of the result above. |
 | 12 | Read further | The four sources above. | | |
+
+## Review rounds
+
+Round 1, 2026-12-19, a new agent with `.claude/skills/explainer/reviewer.md`.
+Each finding was checked in the sources. Fixed: slide 7 read as if
+backpropagation was first described in 1986, the book cites Werbos 1981 and
+three rediscoveries. Slide 10 sourced "differentiate" to a sentence about the
+squash, now the chain rule. Slide 8 promised good weights, gradient descent has
+no such guarantee. The 3x to 10x data comparison was with A3C, not with
+backpropagation, and is dropped. Also: tanh as classic, not common, the
+"simulation" contrast, the slide 9 arrow (the step is the score-weighted sum,
+so it points right), "every label" holds for CIFAR10 only, rows for the weights
+and the gradient, the made-up numbers noted, the bias in "one multiplication",
+"gradient" and "evolution strategies" introduced. Nothing rejected.

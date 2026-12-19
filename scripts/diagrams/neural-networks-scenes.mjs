@@ -149,7 +149,7 @@ const scenes = [];
     `<path class="dg-line sd" pathLength="1" d="M40,50 C120,60 150,180 220,182 C290,184 320,90 380,60"/>`);
   const steps = [[70, 58], [104, 84], [134, 126], [160, 158], [188, 175], [212, 181]];
   steps.forEach(([x, y], i) => out += at(0.8 + i * 0.22, `<circle class="ls-dot" cx="${x}" cy="${y}" r="5"/>`));
-  scenes.push(out + at(2.2, tx(150, 222, "each step lowers the cost", "dg-sub dg-human-text")));
+  scenes.push(out + at(2.2, tx(150, 222, "the steps go down the cost", "dg-sub dg-human-text")));
 }
 
 // 9. Evolution strategies: copies with small random changes, move toward the better ones.
@@ -159,7 +159,7 @@ const scenes = [];
   let out = at(0, `<circle class="ls-dot" cx="${c[0]}" cy="${c[1]}" r="7"/>` + tx(188, 134, "the weights", "dg-sub", "end"));
   copies.forEach(([x, y, s], i) => out += at(0.4 + i * 0.2, line(c[0], c[1], x, y, "dg-line dg-ghost") + node(x, y, 6, s === "better" ? "dg-line dg-human" : "dg-line") +
     tx(x, y < 130 ? y - 14 : y + 24, s, s === "better" ? "dg-sub dg-human-text" : "dg-sub")));
-  out += at(1.6, arrow(205, 124, 240, 104, "dg-line dg-human") + tx(200, 30, "a small step toward the better copies", "dg-sub dg-human-text"));
+  out += at(1.6, arrow(208, 130, 250, 130, "dg-line dg-human") + tx(200, 30, "a small step toward the better copies", "dg-sub dg-human-text"));
   scenes.push(out);
 }
 
@@ -171,7 +171,7 @@ const scenes = [];
     tx(x + 91, 100, "needs", "dg-label") + two(x + 91, 122, need) +
     tx(x + 91, 170, "gives", "dg-label") + two(x + 91, 192, give));
   scenes.push(
-    col(12, "backpropagation", ["a cost it can", "differentiate"], ["a direction for", "every weight"], 0, "dg-human") +
+    col(12, "backpropagation", ["a differentiable", "path to the cost"], ["a direction for", "every weight"], 0, "dg-human") +
     col(206, "evolution strategies", ["only a score"], ["a step from", "many tries"], 0.8)
   );
 }
