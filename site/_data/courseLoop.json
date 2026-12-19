@@ -1,6 +1,7 @@
 [
   "/explain/agent-platform/",
   "/explain/coding-agent/",
+  "/explain/attention/",
   "/explain/mixture-of-experts/",
   "/explain/tool-calling/",
   "/explain/mcp/",
