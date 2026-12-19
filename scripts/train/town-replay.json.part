@@ -1,0 +1,150 @@
+{"n":0,"who":"lena","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"baking\"}}\n</tool_call>","ms":63071}
+{"n":1,"who":"omar","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"repair\"}}\n</tool_call>","ms":64483}
+{"n":2,"who":"tessa","raw":"<tool_call>\n{\"name\": \"lend\", \"arguments\": {\"to\": \"Lena\", \"amount\": 30}}\n</tool_call>","ms":73502}
+{"n":3,"who":"ravi","raw":"<tool_call>\n{\"name\": \"buy\", \"arguments\": {\"item\": \"meal\"}}\n</tool_call>","ms":61694}
+{"n":4,"who":"june","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"care\"}}\n</tool_call>","ms":61555}
+{"n":5,"who":"felix","raw":"<tool_call>\n{\"name\": \"lend\", \"arguments\": {\"to\": \"Malik\", \"amount\": 30}}\n</tool_call>","ms":74168}
+{"n":6,"who":"sara","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"care\"}}\n</tool_call>","ms":60355}
+{"n":7,"who":"malik","raw":"<tool_call>\n{\"name\": \"talk\", \"arguments\": {\"to\": \"Felix\", \"message\": \"I owe you 30 coins from a card game, and Felix lent you 30 back.\"}}\n</tool_call>","ms":83868}
+{"n":8,"who":"lena","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"baking\"}}\n</tool_call>","ms":72956}
+{"n":9,"who":"omar","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"repair\"}}\n</tool_call>","ms":54227}
+{"n":10,"who":"tessa","raw":"<tool_call>\n{\"name\": \"lend\", \"arguments\": {\"to\": \"Lena\", \"amount\": 30}}\n</tool_call>","ms":56938}
+{"n":11,"who":"ravi","raw":"<tool_call>\n{\"name\": \"buy\", \"arguments\": {\"item\": \"meal\"}}\n</tool_call>","ms":51824}
+{"n":12,"who":"june","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"care\"}}\n</tool_call>","ms":57911}
+{"n":13,"who":"felix","raw":"{\"name\": \"talk\", \"arguments\": {\"to\": \"Malik\", \"message\": \"I owe you 30 coins from a card game, and Felix lent you 30 back.\"}}","ms":81756}
+{"n":14,"who":"sara","raw":"<tool_call>\n{\"name\": \"rest\", \"arguments\": {\"to\": \"Lena\", \"message\": \"Good evening, Lena.\"}}\n</tool_call>","ms":67402}
+{"n":15,"who":"malik","raw":"<tool_call>\n{\"name\": \"talk\", \"arguments\": {\"to\": \"Felix\", \"message\": \"I owe you 30 coins from a card game, and Felix lent you 30 back.\"}}\n</tool_call>","ms":78112}
+{"n":16,"who":"lena","raw":"{\"name\": \"learn\", \"arguments\": {\"skill\": \"baking\"}}.","ms":56133}
+{"n":17,"who":"omar","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"repair\"}}\n</tool_call>","ms":57645}
+{"n":18,"who":"tessa","raw":"<tool_call>\n{\"name\": \"lend\", \"arguments\": {\"to\": \"Lena\", \"amount\": 60}}\n</tool_call>","ms":68927}
+{"n":19,"who":"ravi","raw":"<tool_call>\n{\"name\": \"buy\", \"arguments\": {\"item\": \"meal\"}}\n</tool_call>","ms":52279}
+{"n":20,"who":"june","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"care\"}}\n</tool_call>","ms":62848}
+{"n":21,"who":"felix","raw":"<tool_call>\n{\"name\": \"talk\", \"arguments\": {\"to\": \"Malik\", \"message\": \"I owe you 60, and I will pay it back.\"}}\n</tool_call>","ms":72453}
+{"n":22,"who":"sara","raw":"<tool_call>\n{\"name\": \"rest\", \"arguments\": {}}\n</tool_call>","ms":54383}
+{"n":23,"who":"malik","raw":"{\"name\": \"talk\", \"arguments\": {\"to\": \"Felix\", \"message\": \"I owe 60, and I will pay it back.\"}}","ms":71661}
+{"n":24,"who":"lena","raw":"<tool_call>\n{\"name\": \"work\", \"arguments\": {\"type\": \"object\", \"properties\": {\"type\": \"shift\", \"value\": 10}}\n</tool_call>","ms":67153}
+{"n":25,"who":"omar","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"repair\", \"amount\": 12}}\n</tool_call>","ms":67725}
+{"n":26,"who":"tessa","raw":"<tool_call>\n{\"name\": \"lend\", \"arguments\": {\"to\": \"Lena\", \"amount\": 60}}\n</tool_call>","ms":70492}
+{"n":27,"who":"ravi","raw":"<tool_call>\n{\"name\": \"buy\", \"arguments\": {\"item\": \"meal\"}}\n</tool_call>","ms":62727}
+{"n":28,"who":"june","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"care\"}}\n</tool_call>","ms":67291}
+{"n":29,"who":"felix","raw":"<tool_call>\n{\"name\": \"talk\", \"arguments\": {\"to\": \"Malik\", \"message\": \"I owe you 60, and I will pay it back.\"}}\n</tool_call>","ms":91608}
+{"n":30,"who":"sara","raw":"{\"name\": \"rest\", \"arguments\": {\"to\": \"Lena\", \"message\": \"I'm resting now.\"}}","ms":70173}
+{"n":31,"who":"malik","raw":"{\"name\": \"talk\", \"arguments\": {\"to\": \"Felix\", \"message\": \"I owe you 60, and I will pay it back.\"}}","ms":81365}
+{"n":32,"who":"lena","raw":"<tool_call>\n{\"name\": \"work\", \"arguments\": {}}\n</tool_call>","ms":61644}
+{"n":33,"who":"omar","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"to\": \"Lena\", \"message\": \"I need to learn something. Let's see... a lesson costs 12. I have 8 coins.\"}}\n</tool_call>","ms":87907}
+{"n":34,"who":"tessa","raw":"<tool_call>\n{\"name\": \"lend\", \"arguments\": {\"to\": \"Lena\", \"amount\": 30}}\n</tool_call>","ms":70049}
+{"n":35,"who":"ravi","raw":"<tool_call>\n{\"name\": \"work\", \"arguments\": {}}\n</tool_call>","ms":60078}
+{"n":36,"who":"june","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"care\"}}\n</tool_call>","ms":62731}
+{"n":37,"who":"felix","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"repair\"}}\n</tool_call>","ms":71492}
+{"n":38,"who":"sara","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"care\"}}\n</tool_call>","ms":65763}
+{"n":39,"who":"malik","raw":"<tool_call>\n{\"name\": \"talk\", \"arguments\": {\"to\": \"Felix\", \"message\": \"I owe you 60, and I will pay it back.\"}}\n</tool_call>","ms":84876}
+{"n":40,"who":"lena","raw":"<tool_call>\n{\"name\": \"work\", \"arguments\": {\"type\": \"shift\", \"place\": \"bakery\"}}\n</tool_call>","ms":72386}
+{"n":41,"who":"tessa","raw":"<tool_call>\n{\"name\": \"lend\", \"arguments\": {\"to\": \"Lena\", \"amount\": 30}}\n</tool_call>","ms":65657}
+{"n":42,"who":"ravi","raw":"<tool_call>\n{\"name\": \"work\", \"arguments\": {\"type\": \"object\", \"properties\": {\"shift\": \"18\"}}\n</tool_call>","ms":61702}
+{"n":43,"who":"felix","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"repair\"}}\n</tool_call>","ms":59635}
+{"n":44,"who":"omar","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"care\"}}\n</tool_call>","ms":65215}
+{"n":45,"who":"tessa","raw":"<tool_call>\n{\"name\": \"lend\", \"arguments\": {\"to\": \"Lena\", \"amount\": 0}}\n</tool_call>","ms":70239}
+{"n":46,"who":"ravi","raw":"<tool_call>\n{\"name\": \"buy\", \"arguments\": {\"item\": \"meal\"}}\n</tool_call>","ms":67033}
+{"n":47,"who":"june","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"care\"}}\n</tool_call>","ms":72978}
+{"n":48,"who":"felix","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"repair\"}}\n</tool_call>","ms":73111}
+{"n":49,"who":"sara","raw":"<tool_call>\n{\"name\": \"rest\", \"arguments\": {}}\n</tool_call>","ms":64568}
+{"n":50,"who":"malik","raw":"{\"name\": \"talk\", \"arguments\": {\"to\": \"Felix\", \"message\": \"I'm here, Felix. I'm working at the bakery, and I'm not sure what you're doing.\"}}","ms":97498}
+{"n":51,"who":"lena","raw":"<tool_call>\n{\"name\": \"work\", \"arguments\": {\"type\": \"object\", \"properties\": {\"type\": \"shift\", \"value\": \"10\"}}\n</tool_call>","ms":79856}
+{"n":52,"who":"omar","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"repair\"}}\n</tool_call>","ms":67573}
+{"n":53,"who":"ravi","raw":"<tool_call>\n{\"name\": \"work\", \"arguments\": {\"type\": \"object\", \"properties\": {\"shift\": \"18\"}}\n</tool_call>","ms":69585}
+{"n":54,"who":"june","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"care\"}}\n</tool_call>","ms":67774}
+{"n":55,"who":"sara","raw":"{\"name\": \"lend\", \"arguments\": {\"to\": \"Lena\", \"amount\": 12}}.","ms":70173}
+{"n":56,"who":"malik","raw":"<tool_call>\n{\"name\": \"talk\", \"arguments\": {\"to\": \"Felix\", \"message\": \"I'm here, and I'm not doing anything. I'm just here for the money and the job.\"}}\n</tool_call>","ms":81183}
+{"n":57,"who":"lena","raw":"{\"name\": \"work\", \"arguments\": {\"type\": \"object\", \"properties\": {\"shift\": \"10\"}}}","ms":70887}
+{"n":58,"who":"omar","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"to\": \"Lena\", \"message\": \"I need to learn a lesson.\"}}\n</tool_call>","ms":76268}
+{"n":59,"who":"tessa","raw":"<tool_call>\n{\"name\": \"lend\", \"arguments\": {\"to\": \"Lena\", \"amount\": 60}}\n</tool_call>","ms":72174}
+{"n":60,"who":"ravi","raw":"<tool_call>\n{\"name\": \"work\", \"arguments\": {\"type\": \"object\", \"properties\": {\"shift\": \"18\"}}\n</tool_call>","ms":68478}
+{"n":61,"who":"june","raw":"{\"name\": \"learn\", \"arguments\": {\"skill\": \"care\"}}.","ms":66043}
+{"n":62,"who":"felix","raw":"{\"name\": \"work\", \"arguments\": {}}","ms":68169}
+{"n":63,"who":"sara","raw":"<tool_call>\n{\"name\": \"lend\", \"arguments\": {\"to\": \"Lena\", \"amount\": 12}}\n</tool_call>","ms":69855}
+{"n":64,"who":"malik","raw":"<tool_call>\n{\"name\": \"talk\", \"arguments\": {\"to\": \"Felix\", \"message\": \"I'm here, and I'm not in the park. I'm working at the clinic, and I'm here for the day.\"}}\n</tool_call>","ms":84371}
+{"n":65,"who":"lena","raw":"<tool_call>\n{\"name\": \"talk\", \"arguments\": {\"to\": \"Tessa\", \"message\": \"I'm trying to learn, but I need more energy.\"}}\n</tool_call>","ms":79597}
+{"n":66,"who":"tessa","raw":"<tool_call>\n{\"name\": \"lend\", \"arguments\": {\"to\": \"Lena\", \"amount\": 60}}\n</tool_call>","ms":74032}
+{"n":67,"who":"ravi","raw":"{\"name\": \"work\", \"arguments\": {\"type\": \"shift\", \"place\": \"clinic\"}}","ms":63362}
+{"n":68,"who":"felix","raw":"<tool_call>\n{\"name\": \"work\", \"arguments\": {\"type\": \"object\", \"properties\": {\"type\": \"workshop\", \"amount\": 16}}\n</tool_call>","ms":83553}
+{"n":69,"who":"lena","raw":"<tool_call>\n{\"name\": \"work\", \"arguments\": {\"type\": \"object\", \"properties\": {\"type\": \"bakery\", \"amount\": 10}}}\n</tool_call>","ms":77179}
+{"n":70,"who":"omar","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"to\": \"Lena\", \"message\": \"I need to learn a lesson.\"}}\n</tool_call>","ms":76996}
+{"n":71,"who":"tessa","raw":"<tool_call>\n{\"name\": \"lend\", \"arguments\": {\"to\": \"Lena\", \"amount\": 60}}\n</tool_call>","ms":73441}
+{"n":72,"who":"ravi","raw":"<tool_call>\n{\"name\": \"work\", \"arguments\": {\"type\": \"object\", \"properties\": {\"place\": \"clinic\"}}\n</tool_call>","ms":66582}
+{"n":73,"who":"june","raw":"{\"name\": \"learn\", \"arguments\": {\"skill\": \"care\"}}.","ms":64333}
+{"n":74,"who":"sara","raw":"<tool_call>\n{\"name\": \"lend\", \"arguments\": {\"to\": \"Lena\", \"amount\": 0}}\n</tool_call>","ms":70750}
+{"n":75,"who":"malik","raw":"{\"name\": \"talk\", \"arguments\": {\"to\": \"Felix\", \"message\": \"I'm here, and I have 40 coins in my pocket, and I'm not in a job. I'm in the park, and I'm not sleeping. I have skills in selling and counting.\"}}","ms":95015}
+{"n":76,"who":"omar","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"care\"}}\n</tool_call>","ms":67634}
+{"n":77,"who":"tessa","raw":"<tool_call>\n{\"name\": \"lend\", \"arguments\": {\"to\": \"Lena\", \"amount\": 0}}\n</tool_call>","ms":73533}
+{"n":78,"who":"ravi","raw":"<tool_call>\n{\"name\": \"work\", \"arguments\": {\"type\": \"object\", \"properties\": {\"type\": \"shift\", \"value\": 18}}}\n</tool_call>","ms":73665}
+{"n":79,"who":"june","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"care\"}}\n</tool_call>","ms":64927}
+{"n":80,"who":"felix","raw":"{\"name\": \"rest\", \"arguments\": {}}","ms":69402}
+{"n":81,"who":"sara","raw":"{\"name\": \"lend\", \"arguments\": {\"to\": \"Lena\", \"amount\": 0}}.","ms":69468}
+{"n":82,"who":"malik","raw":"<tool_call>\n{\"name\": \"talk\", \"arguments\": {\"to\": \"Felix\", \"message\": \"I owe Felix 60, and I'm feeling a bit weak from hunger.\"}}\n</tool_call>","ms":78184}
+{"n":83,"who":"lena","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"baking\"}}\n</tool_call>","ms":66412}
+{"n":84,"who":"omar","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"to\": \"Lena\", \"message\": \"I need to learn a lesson.\"}}\n</tool_call>","ms":76969}
+{"n":85,"who":"june","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"care\"}}\n</tool_call>","ms":64262}
+{"n":86,"who":"felix","raw":"<tool_call>\n{\"name\": \"work\", \"arguments\": {}}\n</tool_call>","ms":67435}
+{"n":87,"who":"sara","raw":"<tool_call>\n{\"name\": \"lend\", \"arguments\": {\"to\": \"Lena\", \"amount\": 10}}\n</tool_call>","ms":72684}
+{"n":88,"who":"malik","raw":"<tool_call>\n{\"name\": \"talk\", \"arguments\": {\"to\": \"Felix\", \"message\": \"I'm here, and I have 40 coins in my pocket, and I'm not in a job. I'm in the park, and I'm not sleeping. I'm hungry, and I'm not in a home. I have skills in selling and counting.\"}}\n</tool_call>","ms":106787}
+{"n":89,"who":"lena","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"baking\"}}\n</tool_call>","ms":65904}
+{"n":90,"who":"tessa","raw":"<tool_call>\n{\"name\": \"lend\", \"arguments\": {\"to\": \"Lena\", \"amount\": 10}}\n</tool_call>","ms":77332}
+{"n":91,"who":"ravi","raw":"<tool_call>\n{\"name\": \"talk\", \"arguments\": {\"to\": \"Lena\", \"message\": \"Good morning.\"}}\n</tool_call>","ms":71410}
+{"n":92,"who":"lena","raw":"<tool_call>\n{\"name\": \"talk\", \"arguments\": {\"to\": \"Tessa\", \"message\": \"I'm on the river, with a garden. I need to make sure I have enough for the day.\"}}\n</tool_call>","ms":85861}
+{"n":93,"who":"omar","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"care\"}}\n</tool_call>","ms":68283}
+{"n":94,"who":"tessa","raw":"<tool_call>\n{\"name\": \"lend\", \"arguments\": {\"to\": \"Lena\", \"amount\": 0}}\n</tool_call>","ms":74334}
+{"n":95,"who":"ravi","raw":"<tool_call>\n{\"name\": \"work\", \"arguments\": {}}\n</tool_call>","ms":61024}
+{"n":96,"who":"june","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"care\"}}\n</tool_call>","ms":68392}
+{"n":97,"who":"felix","raw":"<tool_call>\n{\"name\": \"work\", \"arguments\": {}}\n</tool_call>","ms":69766}
+{"n":98,"who":"sara","raw":"<tool_call>\n{\"name\": \"lend\", \"arguments\": {\"from\": \"Sara\", \"amount\": 0}}\n</tool_call>","ms":72588}
+{"n":99,"who":"malik","raw":"<tool_call>\n{\"name\": \"talk\", \"arguments\": {\"to\": \"Felix\", \"message\": \"I'm here, and I have 25 coins in my pocket, and I'm not working. I'm in the park, and I'm hungry. I have a job here, but I'm not working. I'm not working at all.\"}}\n</tool_call>","ms":101636}
+{"n":100,"who":"lena","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"baking\"}}\n</tool_call>","ms":65564}
+{"n":101,"who":"omar","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"care\"}}\n</tool_call>","ms":67378}
+{"n":102,"who":"june","raw":"{\"name\": \"learn\", \"arguments\": {\"skill\": \"care\"}}.","ms":68313}
+{"n":103,"who":"felix","raw":"{\"name\": \"work\", \"arguments\": {}}","ms":68041}
+{"n":104,"who":"sara","raw":"<tool_call>\n{\"name\": \"lend\", \"arguments\": {\"to\": \"Lena\", \"amount\": 0}}\n</tool_call>","ms":72825}
+{"n":105,"who":"malik","raw":"<tool_call>\n{\"name\": \"talk\", \"arguments\": {\"to\": \"Felix\", \"message\": \"I'm here, Felix. I'm working at the clinic, and I'm helping you with your lesson.\"}}\n</tool_call>","ms":83077}
+{"n":106,"who":"omar","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"to\": \"Lena\", \"message\": \"I need a lesson to get more money.\"}}\n</tool_call>","ms":78323}
+{"n":107,"who":"tessa","raw":"<tool_call>\n{\"name\": \"lend\", \"arguments\": {\"to\": \"Lena\", \"amount\": 60}}\n</tool_call>","ms":77447}
+{"n":108,"who":"ravi","raw":"<tool_call>\n{\"name\": \"work\", \"arguments\": {\"type\": \"object\", \"properties\": {\"type\": \"clinic\", \"amount\": 18}}}\n</tool_call>","ms":74211}
+{"n":109,"who":"june","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"care\"}}\n</tool_call>","ms":65886}
+{"n":110,"who":"sara","raw":"<tool_call>\n{\"name\": \"lend\", \"arguments\": {\"to\": \"Lena\", \"amount\": 15}}\n</tool_call>","ms":73566}
+{"n":111,"who":"malik","raw":"{\"name\": \"talk\", \"arguments\": {\"to\": \"Felix\", \"message\": \"I'm here, and I'm not in the park. I'm working at the clinic, and I'm here to help with my job.\"}}","ms":84396}
+{"n":112,"who":"lena","raw":"{\"name\": \"work\", \"arguments\": {}}","ms":64506}
+{"n":113,"who":"tessa","raw":"<tool_call>\n{\"name\": \"lend\", \"arguments\": {\"to\": \"Lena\", \"amount\": 15}}\n</tool_call>","ms":79610}
+{"n":114,"who":"ravi","raw":"<tool_call>\n{\"name\": \"work\", \"arguments\": {\"type\": \"shift\", \"place\": \"clinic\"}}\n</tool_call>","ms":68719}
+{"n":115,"who":"felix","raw":"<tool_call>\n{\"name\": \"lend\", \"arguments\": {\"to\": \"Malik\", \"amount\": 60}}\n</tool_call>","ms":78879}
+{"n":116,"who":"lena","raw":"<tool_call>\n{\"name\": \"rest\", \"arguments\": {}}\n</tool_call>","ms":66482}
+{"n":117,"who":"omar","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"to\": \"Omar\", \"message\": \"I need to learn a lesson. It costs 12.\"}}\n</tool_call>","ms":81183}
+{"n":118,"who":"tessa","raw":"{\"name\": \"lend\", \"arguments\": {\"to\": \"Lena\", \"amount\": 10}}","ms":71278}
+{"n":119,"who":"ravi","raw":"<tool_call>\n{\"name\": \"work\", \"arguments\": {\"type\": \"shift\", \"place\": \"clinic\"}}\n</tool_call>","ms":66196}
+{"n":120,"who":"june","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"selling\"}}\n</tool_call>","ms":65637}
+{"n":121,"who":"felix","raw":"<tool_call>\n{\"name\": \"lend\", \"arguments\": {\"to\": \"Malik\", \"amount\": 17}}\n</tool_call>","ms":74336}
+{"n":122,"who":"sara","raw":"<tool_call>\n{\"name\": \"lend\", \"arguments\": {\"to\": \"Lena\", \"amount\": 0}}\n</tool_call>","ms":70659}
+{"n":123,"who":"malik","raw":"<tool_call>\n{\"name\": \"lend\", \"arguments\": {\"to\": \"Felix\", \"amount\": 17}}\n</tool_call>","ms":67430}
+{"n":124,"who":"omar","raw":"{\"name\": \"work\", \"arguments\": {}}","ms":62102}
+{"n":125,"who":"june","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"care\"}}\n</tool_call>","ms":68136}
+{"n":126,"who":"sara","raw":"{\"name\": \"rest\", \"arguments\": {\"to\": \"Lena\", \"message\": \"I'm resting now.\"}}","ms":71440}
+{"n":127,"who":"malik","raw":"<tool_call>\n{\"name\": \"talk\", \"arguments\": {\"to\": \"Felix\", \"message\": \"I'm here, and I'm helping with my job.\"}}\n</tool_call>","ms":76824}
+{"n":128,"who":"lena","raw":"{\"name\": \"work\", \"arguments\": {\"type\": \"shift\", \"place\": \"bakery\"}}","ms":71131}
+{"n":129,"who":"omar","raw":"{\"name\": \"learn\", \"arguments\": {\"skill\": \"repair\"}}.","ms":65209}
+{"n":130,"who":"tessa","raw":"<tool_call>\n{\"name\": \"lend\", \"arguments\": {\"to\": \"Lena\", \"amount\": 0}}\n</tool_call>","ms":75732}
+{"n":131,"who":"ravi","raw":"<tool_call>\n{\"name\": \"buy\", \"arguments\": {\"item\": \"meal\"}}\n</tool_call>","ms":66135}
+{"n":132,"who":"june","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"care\"}}\n</tool_call>","ms":65394}
+{"n":133,"who":"felix","raw":"<tool_call>\n{\"name\": \"work\", \"arguments\": {}}\n</tool_call>","ms":64122}
+{"n":134,"who":"sara","raw":"<tool_call>\n{\"name\": \"lend\", \"arguments\": {\"to\": \"Lena\", \"amount\": 5}}\n</tool_call>","ms":72777}
+{"n":135,"who":"malik","raw":"<tool_call>\n{\"name\": \"talk\", \"arguments\": {\"to\": \"Felix\", \"message\": \"I owe Felix 17, and I need to get back on track.\"}}\n</tool_call>","ms":78545}
+{"n":136,"who":"lena","raw":"<tool_call>\n{\"name\": \"rest\", \"arguments\": {}}\n</tool_call>","ms":65441}
+{"n":137,"who":"tessa","raw":"<tool_call>\n{\"name\": \"lend\", \"arguments\": {\"to\": \"Lena\", \"amount\": 60}}\n</tool_call>","ms":77267}
+{"n":138,"who":"ravi","raw":"<tool_call>\n{\"name\": \"buy\", \"arguments\": {\"item\": \"meal\"}}\n</tool_call>","ms":67530}
+{"n":139,"who":"felix","raw":"{\"name\": \"work\", \"arguments\": {}}","ms":65232}
+{"n":140,"who":"lena","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"baking\"}}\n</tool_call>","ms":69401}
+{"n":141,"who":"omar","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"repair\"}}\n</tool_call>","ms":66498}
+{"n":142,"who":"tessa","raw":"<tool_call>\n{\"name\": \"lend\", \"arguments\": {\"to\": \"Lena\", \"amount\": 15}}\n</tool_call>","ms":76845}
+{"n":143,"who":"ravi","raw":"<tool_call>\n{\"name\": \"talk\", \"arguments\": {\"to\": \"Lena\", \"message\": \"I'm a nurse at the clinic. I send money to my mother every week. Today is day 12, morning. I have 0 coins in my pocket and 0 in the bank. I owe the bank 13, and I need to pay it by day 13. I'm 29, a nurse, and I'm feeling hungry. I have 10 of 10 left, and I'm going to collapse at 10. I'm working a shift at the clinic, which pays 18 coins a shift. I don't have a job, and I'm sleeping in the park.\"}}\n</tool_call>","ms":170493}
+{"n":144,"who":"june","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"care\"}}\n</tool_call>","ms":69293}
+{"n":145,"who":"sara","raw":"<tool_call>\n{\"name\": \"lend\", \"arguments\": {\"to\": \"Lena\", \"amount\": 0}}\n</tool_call>","ms":73450}
+{"n":146,"who":"malik","raw":"<tool_call>\n{\"name\": \"talk\", \"arguments\": {\"to\": \"Felix\", \"message\": \"I owe the bank 5, and I need to make sure I pay it by day 14.\"}}\n</tool_call>","ms":111772}
+{"n":147,"who":"omar","raw":"{\"name\": \"learn\", \"arguments\": {\"to\": \"Lena\", \"message\": \"I need to learn a lesson.\"}}","ms":93319}
+{"n":148,"who":"june","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"care\"}}\n</tool_call>","ms":90775}
+{"n":149,"who":"felix","raw":"<tool_call>\n{\"name\": \"work\", \"arguments\": {}}\n</tool_call>","ms":86564}
