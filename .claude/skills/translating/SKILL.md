@@ -82,6 +82,14 @@ in use.
 | tool / tool call | الأداة / استدعاء أداة | الأداة is feminine: الأداة تفشل. |
 | context window | نافذة السياق | |
 | quantization | التكميم | |
+| attention | الانتباه | IBM, Hugging Face and Ultralytics Arabic pages (2026-12-19). |
+| query / key / value | الاستعلام / المفتاح / القيمة | Plural المفاتيح، القيم. |
+| head (attention) | رأس، الرؤوس | multi-head attention is الانتباه متعدد الرؤوس. |
+| transformer | المحوّل | First use: المحوّل (transformer). Most Arabic pages use it. |
+| multi-query / grouped query attention | الانتباه متعدد الاستعلامات / الانتباه ذو الاستعلامات المجمّعة | Ultralytics glossary. |
+| sliding window attention | انتباه النافذة المنزلقة | |
+| latent vector | المتجه الكامن | |
+| linear attention | الانتباه الخطي | |
 | weights / activations | الأوزان / التنشيطات | |
 | compiler / interpreter | المترجم / المفسّر | References split (مصرّف، المحول البرمجي). Keep المترجم. |
 | parser / lexer | المحلّل النحوي / المحلّل المعجمي | Not المحلّل alone. |

@@ -32,10 +32,15 @@ Sourced on 2026-12-19. Page numbers are PDF pages.
 It makes no claim the English slides do not make, so the rows above cover it.
 Written by Claude on 2026-12-19 and reviewed once against the English by a
 second Claude pass the same day. Not yet reviewed by Aymen. Terms follow
-`.claude/skills/translating/SKILL.md`: token, KV cache and transformer stay in
-English. Terms the table does not have yet: الانتباه (attention), الاستعلام /
-المفتاح / القيمة (query / key / value), الرؤوس (heads), المتجه الكامن (latent),
-النماذج الهجينة (hybrid models), الانتباه الخطي (linear attention). The method
-names have no settled Arabic term, so each gives the English in brackets on
-first use. The example words in the drawings (The, cat, sat, because, it), q,
-kv and the paper names stay in English.
+`.claude/skills/translating/SKILL.md`: token and KV cache stay in English.
+Terms the table did not have, checked on 2026-12-19 against Arabic pages from
+IBM (ibm.com/sa-ar/think/topics/self-attention), Hugging Face
+(huggingface.co/docs/transformers/ar/attention) and the Ultralytics glossary
+(ultralytics.com/ar/glossary: attention-mechanism, grouped-query-attention-gqa,
+sliding-window-attention): الانتباه (attention), الاستعلام / المفتاح / القيمة
+(query / key / value), الرؤوس (heads), المحوّل (transformer), الانتباه متعدد
+الاستعلامات (multi-query attention), الانتباه ذو الاستعلامات المجمّعة (grouped
+query attention), انتباه النافذة المنزلقة (sliding window attention), المتجه الكامن
+(latent vector), الانتباه الخطي (linear attention). No Arabic page was found for
+multi-head latent attention or hybrid models: الانتباه الكامن متعدد الرؤوس and
+النماذج الهجينة are ours, with the English in brackets.

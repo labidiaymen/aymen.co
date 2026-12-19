@@ -44,7 +44,7 @@ translation: { url: "/explain/attention/", lang: "en", label: "English" }
     <ol class="lesson-steps" aria-live="polite">
       <li data-title="نظرة إلى الوراء" data-section="الفكرة">
         <h2 class="lesson-step-title">نظرة إلى الوراء</h2>
-        <p>يقرأ النموذج اللغوي النص على شكل tokens. يتيح الانتباه <bdi dir="ltr" style="white-space:nowrap">(attention)</bdi> لكل token أن ينظر إلى نفسه وإلى الـ&nbsp;tokens التي تسبقه، وأن يأخذ منها ما يحتاج إليه. في الـ&nbsp;transformer العادي، لكل طبقة انتباهها الخاص.</p>
+        <p>يقرأ النموذج اللغوي النص على شكل tokens. يتيح الانتباه <bdi dir="ltr" style="white-space:nowrap">(attention)</bdi> لكل token أن ينظر إلى نفسه وإلى الـ&nbsp;tokens التي تسبقه، وأن يأخذ منها ما يحتاج إليه. في المحوّل <bdi dir="ltr" style="white-space:nowrap">(transformer)</bdi> العادي، لكل طبقة انتباهها الخاص.</p>
         <p>الانتباه هو ما يجعل النموذج يعرف أن «it» تعود على «cat».</p>
       </li>
       <li data-title="الاستعلام والمفتاح والقيمة">
@@ -69,8 +69,8 @@ translation: { url: "/explain/attention/", lang: "en", label: "English" }
       </li>
       <li data-title="مفاتيح مشتركة" data-section="انتباه أرخص">
         <h2 class="lesson-step-title">مفاتيح مشتركة</h2>
-        <p>يتيح انتباه الاستعلامات المجمّعة <bdi dir="ltr" style="white-space:nowrap">(grouped query attention)</bdi> لعدة رؤوس استعلام أن تتشارك رأس مفاتيح وقيم واحدًا. يحتفظ النموذج بكل رؤوس الاستعلام، لكن الـ&nbsp;KV&nbsp;cache يحمل مفاتيح وقيمًا أقل.</p>
-        <p>في التصميم الأصلي، لكل رأس استعلام رأس مفاتيح وقيم خاص به. ويذهب الانتباه متعدد الاستعلامات <bdi dir="ltr" style="white-space:nowrap">(multi-query attention)</bdi> إلى الطرف الآخر، حيث تتشارك كل رؤوس الاستعلام رأس مفاتيح وقيم واحدًا. ويقع انتباه الاستعلامات المجمّعة بين الاثنين.</p>
+        <p>يتيح الانتباه ذو الاستعلامات المجمّعة <bdi dir="ltr" style="white-space:nowrap">(grouped query attention)</bdi> لعدة رؤوس استعلام أن تتشارك رأس مفاتيح وقيم واحدًا. يحتفظ النموذج بكل رؤوس الاستعلام، لكن الـ&nbsp;KV&nbsp;cache يحمل مفاتيح وقيمًا أقل.</p>
+        <p>في التصميم الأصلي، لكل رأس استعلام رأس مفاتيح وقيم خاص به. ويذهب الانتباه متعدد الاستعلامات <bdi dir="ltr" style="white-space:nowrap">(multi-query attention)</bdi> إلى الطرف الآخر، حيث تتشارك كل رؤوس الاستعلام رأس مفاتيح وقيم واحدًا. ويقع الانتباه ذو الاستعلامات المجمّعة بين الاثنين.</p>
       </li>
       <li data-title="نافذة">
         <h2 class="lesson-step-title">نافذة</h2>
