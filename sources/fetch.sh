@@ -35,3 +35,11 @@ for p in integration_parameters simulation_structures getting_started_js rigid_b
 #   https://angular.dev/best-practices/runtime-performance  https://angular.dev/best-practices/skipping-subtrees
 #   https://angular.dev/best-practices/zone-pollution  https://angular.dev/guide/zoneless  https://angular.dev/guide/signals
 #   https://angular.dev/api/core/ChangeDetectionStrategy  https://angular.dev/api/core/ChangeDetectorRef
+# For the attention explainer, under arXiv's own terms: fetched, not committed.
+get multi-query               https://arxiv.org/pdf/1911.02150
+get gqa                       https://arxiv.org/pdf/2305.13245
+get mistral-7b                https://arxiv.org/pdf/2310.06825
+get gemma-2                   https://arxiv.org/pdf/2408.00118
+get deepseek-v2               https://arxiv.org/pdf/2405.04434
+get mamba-2                   https://arxiv.org/pdf/2405.21060
+get jamba                     https://arxiv.org/pdf/2403.19887
