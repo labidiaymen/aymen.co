@@ -26,6 +26,14 @@ Take a knowledge system. It is easy to start developing a file system inside the
 
 But why not plug it into a tool that already does this? An S3 compatible store, like MinIO or Amazon S3, already stores the files and keeps their versions.
 
+## A direction, not a committee
+
+I am not a fan of committees. But we should have a direction for the tools and the systems we use, and everybody should use them.
+
+So we invite everybody into the selection of tools. We listen to the arguments and the points. Then we standardize the tools the company uses.
+
+That does not mean we block teams from using other tools. They should use the selected ones. If a team has a stronger argument for another tool, it is okay to use it. Then we invite the people who decide to work on it, and maybe add it to the list and make it available to other teams.
+
 ## The same goes for languages
 
 Do we need more programming languages? I don't think so. We now work at a higher level.
