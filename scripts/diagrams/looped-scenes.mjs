@@ -81,7 +81,7 @@ const scenes = [];
     at(0.9, loop(150, 110, 100, 52) + tx(200, 40, "every loop", "dg-sub dg-human-text")) +
     at(1.3, arrow(254, 130, 292, 130)) +
     at(1.5, box(296, 110, 90, 40) + tx(341, 135, "output") + tx(341, 98, "runs once", "dg-sub")) +
-    at(2.0, `<path class="dg-line dg-runtime sd" pathLength="1" d="M59,154 Q120,214 186,156"/>` + head(186, 156, 186 - 120, 156 - 214, "dg-line dg-runtime")) +
+    at(2.0, `<path class="dg-line dg-human sd" pathLength="1" d="M59,154 Q120,214 186,156"/>` + head(186, 156, 186 - 120, 156 - 214, "dg-line dg-human")) +
     at(2.3, tx(122, 222, "fed in again", "dg-sub dg-human-text"))
   );
 }
@@ -112,7 +112,7 @@ const scenes = [];
 {
   scenes.push(
     at(0, tx(200, 28, "you choose the loops", "dg-sub") + tok(14, 62, 80, "quick") + arrow(98, 77, 146, 77)) +
-    at(0.3, box(150, 58, 100, 38) + tx(200, 82, "block") + loop(150, 58, 100, 20, "dg-line dg-ghost")) +
+    at(0.3, box(150, 58, 100, 38) + tx(200, 82, "block")) +
     at(0.6, tx(268, 82, "one loop", "dg-sub", "start")) +
     at(1.0, tok(14, 168, 80, "hard") + arrow(98, 183, 146, 183)) +
     at(1.3, box(150, 164, 100, 38, "dg-human") + tx(200, 188, "block", "dg-label dg-human-text")) +
