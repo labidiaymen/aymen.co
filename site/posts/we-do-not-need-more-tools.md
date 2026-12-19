@@ -44,6 +44,6 @@ We should put our effort into contributing to a language that already exists, ra
 
 ## Regroup our forces
 
-In Arabic, توحيد قوانا. Regroup our forces, standardize what we share, and go one step higher.
+We need to regroup our forces, standardize what we share, and go one step higher.
 
 We do not need another tool. We need to use the ones we have, together.
