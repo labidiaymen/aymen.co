@@ -21,6 +21,8 @@ Files:
 - The paper text, one line per PDF page: `<text dir>/<paper>.txt`. Line N is
   page N. Read with `sed -n Np` and search with `grep -n`.
 - Screenshots of every slide: `<shot dir>`
+- Papers with no text layer, as page images: <scan images, or "none">. Read
+  their quotes from the images. `check-sources.mjs` reports them UNCHECKED.
 - The house rules: `.claude/skills/writing/SKILL.md`
 - Rejected in earlier rounds, with the reason: <list, or "none">. Raise one of
   these again only with new evidence.

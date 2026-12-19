@@ -49,3 +49,8 @@ get universal-transformers    https://arxiv.org/pdf/1807.03819
 get recurrent-depth           https://arxiv.org/pdf/2502.05171
 get ouro                      https://arxiv.org/pdf/2510.25741
 get latent-thoughts           https://arxiv.org/pdf/2502.17416
+# For the neural networks explainer, not committed: a 1986 scan from the
+# author's page, the online chapter of a book under copyright, and an arXiv paper.
+get backprop                  https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf
+get rethinking-generalization https://arxiv.org/pdf/1611.03530
+[ -s deep-learning-ch6.html ] || curl -sSL -o deep-learning-ch6.html https://www.deeplearningbook.org/contents/mlp.html; echo "ok  deep-learning-ch6.html"

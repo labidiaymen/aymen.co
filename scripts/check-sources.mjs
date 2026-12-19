@@ -12,7 +12,8 @@
 // ligatures and hyphenation do not matter.
 //
 // Prints one line per passage: ok, WRONG PAGE (found, but on another page) or
-// MISSING (not in any listed paper). Exits 1 if any passage is not ok.
+// MISSING (not in any listed paper), or UNCHECKED when the row names no file.
+// Exits 1 if any passage is WRONG PAGE or MISSING.
 import { readFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
@@ -65,6 +66,28 @@ function paperPages(paper) {
 const note = readFileSync(join(root, 'sources', `${name}.md`), 'utf8');
 let failures = 0;
 let checked = 0;
+let unchecked = 0;
+
+// A note can name its sources by key, in a list above the table:
+//   - **ES**: ... `papers/evolution-strategies.pdf` ...
+//   - **CORE**: `scripts/experiments/robot-core.js`.
+// A key in the Source column then stands for that file. A code or text file is
+// searched whole, a PDF on the pages given after the key ("ES p4").
+const keys = new Map();
+for (const m of note.matchAll(/^- \*\*([\w-]+)\*\*:[^\n]*?`([^`]+\.(?:pdf|js|mjs|cjs|ts|json|md|html|py))`/gm)) {
+  keys.set(m[1], m[2]);
+}
+const fileCache = new Map();
+function fileText(path) {
+  if (!fileCache.has(path)) {
+    const full = existsSync(join(root, path)) ? join(root, path) : join(root, 'sources', path);
+    let text = existsSync(full) ? readFileSync(full, 'utf8') : null;
+    // A web page: keep the text, drop the tags and the styles.
+    if (text && path.endsWith('.html')) text = text.replace(/<(style|script)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ');
+    fileCache.set(path, text === null ? null : normalize(text));
+  }
+  return fileCache.get(path);
+}
 
 for (const line of note.split('\n')) {
   if (!line.startsWith('|') || /^\|\s*-/.test(line) || /^\|\s*#\s*\|/.test(line)) continue;
@@ -80,11 +103,22 @@ for (const line of note.split('\n')) {
     const pages = [...part.matchAll(/\bp(\d+)/g)].map((m) => Number(m[1]));
     refs.push({ paper: paper[1], pages });
   }
+  // Keys from the list above the table, each with the pages that follow it.
+  const keyRe = new RegExp(`\\b(${[...keys.keys()].map((k) => k.replace(/[-]/g, '\\-')).join('|') || '$^'})\\b`, 'g');
+  const found = [...source.matchAll(keyRe)];
+  found.forEach((m, n) => {
+    const path = keys.get(m[1]);
+    const rest = source.slice(m.index + m[0].length, found[n + 1]?.index ?? source.length);
+    if (path.endsWith('.pdf')) {
+      const paper = path.split('/').pop().replace(/\.pdf$/, '');
+      refs.push({ paper, pages: [...rest.matchAll(/\bp(\d+)/g)].map((x) => Number(x[1])) });
+    } else refs.push({ file: path });
+  });
   // A page given inside the passage, as in "... values" (p3) or (p3, p4), also counts.
   const inline = [...passage.matchAll(/\((p\d+(?:,\s*p\d+)*)\)/g)].flatMap((m) =>
     [...m[1].matchAll(/p(\d+)/g)].map((n) => Number(n[1])),
   );
-  for (const ref of refs) ref.pages.push(...inline);
+  for (const ref of refs) ref.pages?.push(...inline);
 
   const quotes = [...passage.matchAll(/"([^"]+)"/g)].map((m) => m[1]);
   for (const quote of quotes) {
@@ -96,7 +130,15 @@ for (const line of note.split('\n')) {
       let status = 'MISSING';
       let where = '';
       for (const ref of refs) {
+        if (ref.file) {
+          const text = fileText(ref.file);
+          if (text === null) { where = `${ref.file} not found`; continue; }
+          if (text.includes(needle)) { status = 'ok'; break; }
+          continue;
+        }
         const pages = paperPages(ref.paper);
+        // A scanned paper has no text layer: its quotes are read from the page images.
+        if (pages && pages.every((p) => p.length < 200)) { status = 'UNCHECKED'; where = `${ref.paper}.pdf is a scan, read it by hand`; continue; }
         if (!pages) {
           where = `${ref.paper}.pdf not found, run bash sources/fetch.sh`;
           continue;
@@ -112,12 +154,14 @@ for (const line of note.split('\n')) {
           where = `${ref.paper}.pdf p${found + 1}, note says p${ref.pages.join(', p') || '?'}`;
         }
       }
-      if (!refs.length) where = 'no paper in the Source column';
-      if (status !== 'ok') failures++;
+      // Nothing to look it up in: a commit message, a run, our own words.
+      if (!refs.length) { status = 'UNCHECKED'; where = 'no file in the Source column'; }
+      if (status === 'UNCHECKED') unchecked++;
+      else if (status !== 'ok') failures++;
       console.log(`${status.padEnd(10)} ${label}${where ? `  [${where}]` : ''}`);
     }
   }
 }
 
-console.log(`\n${checked} passages checked, ${failures} not ok.`);
+console.log(`\n${checked} passages checked, ${failures} not ok${unchecked ? `, ${unchecked} with no file to check them in: read those by hand` : ''}.`);
 process.exit(failures ? 1 : 0);

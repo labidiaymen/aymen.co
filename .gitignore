@@ -30,3 +30,6 @@ sources/papers/latent-thoughts.pdf
 sources/papers/artificial-life-of-plants.pdf
 sources/papers/rapier-*.html
 .wrangler/
+sources/papers/backprop.pdf
+sources/papers/deep-learning-ch6.html
+sources/papers/rethinking-generalization.pdf
