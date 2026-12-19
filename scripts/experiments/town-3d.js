@@ -268,7 +268,7 @@ export function make3d(host, { map, names, kinds, onPick }) {
     e.append(b, small);
     e.addEventListener("click", () => onPick?.(id));
     labels.appendChild(e);
-    const p = { id, fig, e, small, path: [], phase: i, placed: false, lift: 0 };
+    const p = { id, fig, e, small, path: [], phase: i, placed: false, w: 0, h: 0 };
     people.set(id, p);
     return p;
   }
@@ -305,9 +305,8 @@ export function make3d(host, { map, names, kinds, onPick }) {
       const p = people.get(q.id) || person(q.id, q.name, i);
       const group = by[q.at];
       const to = standAt(q.at, group.indexOf(q), group.length);
-      p.small.textContent = q.doing || "";
-      p.lift = group.indexOf(q) % 3;
-      p.e.classList.toggle("is-crowd", group.length > 2);
+      if (p.small.textContent !== (q.doing || "")) { p.small.textContent = q.doing || ""; p.w = 0; }
+      if (p.e.classList.contains("is-crowd") !== group.length > 2) { p.e.classList.toggle("is-crowd", group.length > 2); p.w = 0; }
       p.e.classList.toggle("is-out", !q.home);
       p.e.classList.toggle("is-picked", !!q.picked);
       if (!p.placed) { p.fig.position.copy(to); p.placed = true; p.at = q.at; p.path = []; return; }
@@ -328,6 +327,8 @@ export function make3d(host, { map, names, kinds, onPick }) {
     const r = host.getBoundingClientRect();
     if (!r.width || !r.height) return;
     width = r.width; height = r.height;
+    // Fonts may have loaded since the labels were measured.
+    for (const o of [...placeLabels, ...people.values()]) o.w = 0;
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     // A narrow view stands farther back, so the whole town fits across.
@@ -344,11 +345,55 @@ export function make3d(host, { map, names, kinds, onPick }) {
   ro.observe(host);
   resize();
 
-  function label(e, pos) {
+  // Where a point lands on the screen, or null when it is out of view.
+  function onScreen(pos) {
     v.copy(pos).project(camera);
-    const on = v.z < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1;
-    e.style.visibility = on ? "visible" : "hidden";
-    if (on) e.style.transform = `translate(${((v.x + 1) / 2) * width}px, ${((1 - v.y) / 2) * height}px) translate(-50%, -100%)`;
+    if (!(v.z < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1)) return null;
+    return { x: ((v.x + 1) / 2) * width, y: ((1 - v.y) / 2) * height };
+  }
+  function put(e, at) {
+    e.style.visibility = at ? "visible" : "hidden";
+    if (at) e.style.transform = `translate(${at.x}px, ${at.y}px) translate(-50%, -100%)`;
+  }
+  // A label's size changes only with its text, so it is measured then.
+  const size = (o) => (o.w ? o : Object.assign(o, { w: o.e.offsetWidth, h: o.e.offsetHeight }));
+
+  // The labels of people never cover each other or the name of a place.
+  // Each one starts over its person. The one lowest on the screen keeps
+  // its place, and each next one takes the clear spot nearest its person.
+  // Spots around a label's own place, nearest first.
+  function spots(o) {
+    const out = [];
+    for (let j = -2; j <= 4; j++) for (const k of [0, -1, 1, -2, 2]) out.push({ dx: k * (o.w / 2 + 3), dy: -j * (o.h + 3), d: (k * o.w / 2) ** 2 + (j * o.h * 1.3) ** 2 });
+    return out.sort((a, b) => a.d - b.d);
+  }
+  function layout(list) {
+    const GAP = 2;
+    const taken = [];
+    const box = (x, y, o) => ({ l: x - o.w / 2 - GAP, r: x + o.w / 2 + GAP, t: y - o.h - GAP, b: y + GAP });
+    for (const l of placeLabels) {
+      const at = onScreen(l.pos);
+      put(l.e, at);
+      if (at) taken.push(box(at.x, at.y, size(l)));
+    }
+    const shown = list.filter((x) => x.at).sort((a, b) => b.at.y - a.at.y);
+    for (const x of shown) {
+      const o = size(x.p);
+      const clear = (cx, cy) => { const me = box(cx, cy, o); return me.t >= 0 && me.l >= 0 && me.r <= width && me.b <= height && !taken.some((t) => me.l < t.r && me.r > t.l && me.t < t.b && me.b > t.t); };
+      // The spot it had last frame wins while it stays clear, so labels do not jump.
+      let best = o.off && clear(x.at.x + o.off.dx, x.at.y + o.off.dy) ? o.off : null;
+      if (!best) for (const c of spots(o)) if (clear(x.at.x + c.dx, x.at.y + c.dy)) { best = c; break; }
+      o.off = best;
+      if (best) { x.at.x += best.dx; x.at.y += best.dy; }
+      else {
+        // Nothing clear nearby: move straight up until it is clear.
+        const y0 = x.at.y;
+        for (let tries = 0; tries < 40 && !clear(x.at.x, x.at.y); tries++) x.at.y -= o.h / 2;
+        if (!clear(x.at.x, x.at.y)) for (x.at.y = y0; x.at.y < height && !clear(x.at.x, x.at.y); ) x.at.y += o.h / 2;
+      }
+      taken.push(box(x.at.x, x.at.y, o));
+    }
+    for (const x of list) put(x.p.e, x.at);
   }
 
   const SPEED = 9;
@@ -360,6 +405,7 @@ export function make3d(host, { map, names, kinds, onPick }) {
     last = now;
     frames.push(now);
     while (frames.length && now - frames[0] > 2000) frames.shift();
+    const tags = [];
     for (const p of people.values()) {
       if (p.path.length) {
         const target = p.path[0];
@@ -374,9 +420,9 @@ export function make3d(host, { map, names, kinds, onPick }) {
         const face = lots[p.at] ? -lots[p.at].front : 1;
         p.fig.rotation.y += ((face > 0 ? 0 : Math.PI) - p.fig.rotation.y) * Math.min(1, dt * 6);
       }
-      label(p.e, new THREE.Vector3(p.fig.position.x, p.path.length ? 2.9 : 2.9 + p.lift * 1.3, p.fig.position.z));
+      tags.push({ p, at: onScreen(new THREE.Vector3(p.fig.position.x, 2.9, p.fig.position.z)) });
     }
-    for (const l of placeLabels) label(l.e, l.pos);
+    layout(tags);
     controls.update();
     renderer.render(scene, camera);
     raf = requestAnimationFrame(frame);
