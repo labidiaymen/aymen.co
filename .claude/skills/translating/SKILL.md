@@ -91,6 +91,15 @@ in use.
 | latent vector | المتجه الكامن | |
 | linear attention | الانتباه الخطي | |
 | weights / activations | الأوزان / التنشيطات | |
+| neural network | الشبكة العصبية | Google ML Crash Course, Arabic. |
+| neuron | العصبون | Ours. Some pages use العُقد or الخلايا العصبية. |
+| bias | الانحياز | Google ML Crash Course, Arabic. |
+| hidden layer | الطبقة المخفية | Google ML Crash Course, Arabic. |
+| cost | التكلفة | |
+| backpropagation | الانتشار العكسي | Google ML Crash Course, Arabic. |
+| gradient / gradient descent | التدرج / انحدار التدرج | Google ML Crash Course, Arabic. |
+| differentiable | قابل للاشتقاق | Ultralytics, Arabic. |
+| evolution strategies | استراتيجيات التطور | Ours, no Arabic source found. |
 | compiler / interpreter | المترجم / المفسّر | References split (مصرّف، المحول البرمجي). Keep المترجم. |
 | parser / lexer | المحلّل النحوي / المحلّل المعجمي | Not المحلّل alone. |
 | runtime | بيئة التشغيل | |

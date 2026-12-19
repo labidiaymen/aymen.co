@@ -93,3 +93,14 @@ Terms, with where they come from (searched 2026-12-19):
   (squash, the English page avoids the term activation), استراتيجيات التطور
   (evolution strategies, no Arabic source found), the drawing labels المطلوب /
   الناتج (needs / gives).
+
+Arabic review round 1 (2026-12-19, a new agent, the translating review and
+reviewer.md steps 5 and 6): no errors. Fixed: slide 8 "against it" now names
+the gradient, slides 8 and 9 "work back" now say through the layers, (squash)
+moved next to its verb, the slide 11 word order, "فهي" on slide 3, "can" in
+the description.
+
+Arabic review round 2 (2026-12-19, a new agent): no errors. Fixed: the slide 11
+word order again, "فتكون" on slide 5, the slide 7 label now says "اتجاه تحريك".
+Not changed: the drawings stay left to right, as the translating skill says.
+The review stops here: two rounds, the last with no error.

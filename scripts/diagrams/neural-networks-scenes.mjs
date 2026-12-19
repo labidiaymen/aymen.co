@@ -50,7 +50,7 @@ const AR = process.argv.includes("--ar") ? {
   "layer 3": "⁧الطبقة 3⁩",
   "cost": "التكلفة",
   "forward: the answer": "إلى الأمام: الجواب",
-  "backward: which way to move each weight": "إلى الخلف: اتجاه كل وزن",
+  "backward: which way to move each weight": "إلى الخلف: اتجاه تحريك كل وزن",
   "a weight": "وزن",
   "the steps go down the cost": "الخطوات تنزل على منحنى التكلفة",
   "a lower cost": "تكلفة أدنى",
