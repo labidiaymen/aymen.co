@@ -6,7 +6,7 @@ description: How to make an interactive explainer for aymen.co (site/explain/), 
 # Making an explainer
 
 This is the flow that produced the attention and the looped transformer
-explainers (2026-12-19 and 20). Each step is here because skipping it let a
+explainers (2026-12-19). Each step is here because skipping it let a
 real error through once. The `CLAUDE.md` section "Courses" has the standing
 rules. This file is the order of work.
 

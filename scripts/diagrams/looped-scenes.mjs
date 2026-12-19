@@ -163,19 +163,19 @@ const scenes = [];
   );
 }
 
-// 9. Read further: the papers behind the slides.
+// 9. Read further: the papers behind the slides, oldest first.
 {
   const paper = (x, name, sub, d) => at(d,
-    box(x, 50, 74, 118) + `<path class="dg-line" d="M${x + 58},50 L${x + 74},66"/>` +
-    line(x + 10, 128, x + 64, 128, "dg-line dg-ghost") + line(x + 10, 142, x + 56, 142, "dg-line dg-ghost") +
-    line(x + 10, 156, x + 60, 156, "dg-line dg-ghost") +
-    `<text class="dg-label" x="${x + 37}" y="92" text-anchor="middle" style="font-size:11px">${AR[name] ?? name}</text>` + tx(x + 37, 110, sub, "dg-sub"));
+    box(x, 50, 68, 118) + `<path class="dg-line" d="M${x + 52},50 L${x + 68},66"/>` +
+    line(x + 9, 128, x + 59, 128, "dg-line dg-ghost") + line(x + 9, 142, x + 52, 142, "dg-line dg-ghost") +
+    line(x + 9, 156, x + 56, 156, "dg-line dg-ghost") +
+    `<text class="dg-label" x="${x + 34}" y="92" text-anchor="middle" style="font-size:11px">${AR[name] ?? name}</text>` + tx(x + 34, 110, sub, "dg-sub"));
   scenes.push(
-    paper(8, "Universal", "the idea", 0) +
-    paper(86, "Latent", "thoughts", 0.2) +
-    paper(164, "Recurrent", "depth", 0.4) +
-    paper(242, "Ouro", "exit gate", 0.6) +
-    paper(320, "Dory", "loop count", 0.8)
+    paper(11, "Universal", "the idea", 0) +
+    paper(89, "Recurrent", "depth", 0.2) +
+    paper(167, "Latent", "thoughts", 0.4) +
+    paper(245, "Ouro", "exit gate", 0.6) +
+    paper(323, "Dory", "loop count", 0.8)
   );
 }
 

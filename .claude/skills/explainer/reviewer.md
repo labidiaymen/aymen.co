@@ -1,6 +1,7 @@
 # Reviewer brief
 
-Give this file to a new agent, word for word, with the paths filled in. The
+Give the part below the line to a new agent, word for word, with every
+`<placeholder>` filled in. The
 agent has not seen the draft or this conversation. Do not add your own view of
 what is right or wrong with the draft.
 
@@ -13,8 +14,8 @@ worst error you can miss.
 
 Files:
 
-- The page: `site/explain/<name>.njk` (or `site/ar/explain/<name>.njk`)
-- The drawings: `scripts/diagrams/<name>-scenes.mjs`
+- The page: `<page>`
+- The drawings: `<scene script>`
 - The source note: `sources/<name>.md`, one row per claim with the paper, the
   page and the exact passage
 - The paper text, one line per PDF page: `<text dir>/<paper>.txt`. Line N is
