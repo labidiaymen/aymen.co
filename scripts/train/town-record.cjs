@@ -33,7 +33,7 @@ const srv = http.createServer((q, r) => {
     fs.appendFileSync(part, t.slice(9) + '\n');
   });
   page.setDefaultTimeout(0);
-  await page.goto(`http://localhost:${port}/experiments/town/?record`);
+  await page.goto(`http://localhost:${port}/experiments/town/?record&view=2d`);
   await page.waitForFunction(() => window.town, null, { timeout: 60000 });
   const rec = await page.evaluate(async (prior) => {
     window.town.stop();

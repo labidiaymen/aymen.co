@@ -11,10 +11,9 @@
 // browser and in Node, for tests and for the recorded run.
 
 export const SEED = 20261218;
-export const DAYS = 4;
-// The town plans four days. This draft runs the first two: the recorded run
-// stopped there, and the rules run the same length.
-export const RUN_DAYS = 2;
+// A run has no end of its own. The page stops it when the visitor presses
+// Stop or after ten minutes. MAX_DAYS only keeps a run from going forever.
+export const MAX_DAYS = 60;
 export const SLOTS = ["morning", "evening"];
 
 // ---------------------------------------------------------------------------
@@ -201,7 +200,7 @@ export function userPrompt(s, p) {
   const skills = Object.entries(p.skills).filter(([, v]) => v > 0).map(([k, v]) => `${k} ${v}`).join(", ") || "none";
   return [
     `You are ${p.name}, ${p.age}. ${p.context}`,
-    `It is day ${s.day} of ${DAYS}, ${SLOTS[s.slot]}.`,
+    `It is day ${s.day}, ${SLOTS[s.slot]}.`,
     `Money: ${p.cash} coins in your pocket, ${p.savings} in the bank. Payments take from the pocket first.` + (p.debt ? ` You owe the bank ${p.debt}, due by day ${p.due}.` : ""),
     (owes.length || owed.length) ? `Between people: ${[...owes, ...owed].join(", ")}.` : null,
     `Hunger: ${p.hunger} of 10. At 10 you collapse.` + (p.pantry ? ` You have ${p.pantry} meals of groceries.` : ""),
@@ -334,7 +333,7 @@ export function act(s, p, name, a) {
       if (p.debt > 0) return { ...no(`You already owe the bank ${p.debt}.`), at: "bank" };
       const limit = p.job ? JOBS[p.job].wage * 3 : 10;
       if (a.amount > limit) return { ...no(`The bank lends you at most ${limit}${p.job ? "" : " without a job"}.`), at: "bank" };
-      p.cash += a.amount; p.debt = Math.ceil(a.amount * 1.2); p.due = Math.min(s.day + 3, DAYS);
+      p.cash += a.amount; p.debt = Math.ceil(a.amount * 1.2); p.due = s.day + 3;
       return yes(`Borrowed ${a.amount}. You owe the bank ${p.debt} by day ${p.due}.`, "bank");
     }
     case "repay": {
@@ -455,7 +454,7 @@ function endSlot(s, events) {
     if (p.hunger >= 5 && p.pantry > 0) { p.pantry -= 1; p.hunger = Math.max(0, p.hunger - 4); }
     if (p.hunger >= 10) {
       const bill = 15, left = charge(p, bill);
-      if (left) { p.debt += left; p.due ??= Math.min(s.day + 3, DAYS); }
+      if (left) { p.debt += left; p.due ??= s.day + 3; }
       p.hunger = 5; p.away = "clinic"; p.at = "clinic";
       p.counts.collapsed = (p.counts.collapsed || 0) + 1;
       remember(s, p, `You collapsed from hunger. The clinic fed you and charged ${bill}.` + (left ? ` You could not pay ${left} of it, so it went on your debt.` : ""));
@@ -501,10 +500,11 @@ function endDay(s, events) {
  * answer for person p at decision n, as {raw, ms}. onStep is called after
  * each one, and onTick after each part of a day.
  */
-export async function simulate(s, decide, { onStep, onTick, days = RUN_DAYS } = {}) {
+export async function simulate(s, decide, { onStep, onTick, days = MAX_DAYS, until } = {}) {
   let n = 0;
-  for (s.day = 1; s.day <= days; s.day++) {
+  outer: for (s.day = 1; s.day <= days; s.day++) {
     for (s.slot = 0; s.slot < SLOTS.length; s.slot++) {
+      if (until?.(s)) break outer;
       for (const p of s.people) {
         if (p.away) {
           const where = p.away;
@@ -528,15 +528,17 @@ export async function simulate(s, decide, { onStep, onTick, days = RUN_DAYS } = 
       if (s.slot === SLOTS.length - 1) endDay(s, events);
       for (const p of s.people) p.history.push(wealth(p));
       s.news.push(...events.map((e) => ({ ...e, day: s.day, slot: s.slot })));
+      s.completed = { day: s.day, slot: s.slot };
       await onTick?.(s, events);
     }
   }
-  s.day = days; s.slot = SLOTS.length - 1; s.done = true;
+  if (s.completed) { s.day = s.completed.day; s.slot = s.completed.slot; }
+  s.done = true;
   return s;
 }
 
 /** How many decisions a full run asks for, at most. */
-export const DECISIONS = RUN_DAYS * SLOTS.length * PEOPLE.length;
+export const PER_DAY = SLOTS.length * PEOPLE.length;
 
 // ---------------------------------------------------------------------------
 // The rules: the same town, decided by a few lines of plain code
@@ -577,9 +579,9 @@ export function rulesDecide(s, p) {
 }
 
 /** Runs the rules over a fresh town. Instant: no model. */
-export async function runRules(seed = SEED) {
+export async function runRules(seed = SEED, days = MAX_DAYS) {
   const s = freshTown(seed);
-  await simulate(s, (st, p) => ({ raw: rulesDecide(st, p), ms: 0 }));
+  await simulate(s, (st, p) => ({ raw: rulesDecide(st, p), ms: 0 }), { days });
   return s;
 }
 

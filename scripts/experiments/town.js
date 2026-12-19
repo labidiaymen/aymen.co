@@ -16,11 +16,15 @@
 // The comparison under the town is computed in the page from both runs.
 
 import recorded from "./town-replay.json";
-import { freshTown, simulate, summary, rulesDecide, runRules, wealth, first, MAP, MAP_TALL, PLACE_NAMES, JOBS, HOMES, DAYS, RUN_DAYS, SLOTS, DECISIONS, SEED, SKILLS, systemPrompt, chatTools } from "./town-core.js";
+import { freshTown, simulate, summary, rulesDecide, runRules, wealth, first, MAP, MAP_TALL, PLACE_NAMES, JOBS, HOMES, MAX_DAYS, PER_DAY, SLOTS, SEED, SKILLS, systemPrompt, chatTools } from "./town-core.js";
 
 const SVG = "http://www.w3.org/2000/svg";
-const REPLAY_WAIT = 900;
+// How long each answer takes to appear, and the pause after each part of a day.
+const REPLAY_WAIT = 3000;
 const RULES_WAIT = 260;
+const TICK_WAIT = 1000;
+/** A run plays for ten minutes at most. */
+export const LIMIT = 10 * 60 * 1000;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 export const clean = (t) => t.replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, "").replace(/ +$/gm, "");
 
@@ -37,15 +41,28 @@ function svg(tag, attrs = {}, parent) {
   return e;
 }
 
-/** Runs the recorded answers through the world, with no waiting. */
-export async function replayed(rec = recorded) {
+/**
+ * Runs the recorded answers through the world, with no waiting, for at
+ * most days days, and stops where the recording runs out.
+ */
+export async function replayed(rec = recorded, days = MAX_DAYS) {
   const s = freshTown(rec.seed ?? SEED);
+  let used = 0;
   await simulate(s, (st, p, n) => {
-    const d = rec.decisions?.[n];
-    if (!d || d.who !== p.id) return { raw: "", ms: 0, missing: true };
-    return { raw: d.raw, ms: d.ms };
-  });
+    const d = rec.decisions[n];
+    if (!d || d.who !== p.id) throw new Error("The recording does not match the town at decision " + (n + 1) + ".");
+    used++;
+    return d;
+  }, { days, until: (st) => used + st.people.filter((p) => !p.away).length > rec.decisions.length });
   return s;
+}
+
+/** How many whole days the recording covers. */
+export async function recordedDays(rec = recorded) {
+  if (!rec.decisions?.length) return 0;
+  const s = await replayed(rec);
+  if (!s.completed) return 0;
+  return s.completed.slot === SLOTS.length - 1 ? s.completed.day : s.completed.day - 1;
 }
 
 export function start(root, { onStatus } = {}) {
@@ -54,7 +71,7 @@ export function start(root, { onStatus } = {}) {
   const cards = root.querySelector("[data-cards]");
   const clock = root.querySelector("[data-clock]");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let token = 0, mode = "replay", who = "model", busy = false, picked = null, skip = false;
+  let token = 0, mode = "replay", who = "model", busy = false, picked = null;
   let s = freshTown(recorded.seed ?? SEED);
 
   // -------------------------------------------------------------------------
@@ -127,7 +144,7 @@ export function start(root, { onStatus } = {}) {
         dots[p.id].style.transform = `translate(${x}px, ${y}px)`;
       });
     }
-    clock.textContent = s.done ? `Day ${RUN_DAYS}, the end` : `Day ${s.day}, ${SLOTS[s.slot]}`;
+    clock.textContent = `Day ${s.day}, ${SLOTS[s.slot]}`;
     view3d?.place(s.people.map((p) => ({ id: p.id, name: first(p.id), at: p.at, home: !!p.home, doing: p.doing, picked: picked === p.id })));
   }
 
@@ -183,7 +200,7 @@ export function start(root, { onStatus } = {}) {
 
   function sparkline(node, hist, label) {
     node.textContent = "";
-    const n = RUN_DAYS * SLOTS.length;
+    const n = Math.max(4, hist.length - 1);
     const vals = hist.length ? hist : [0];
     const lo = Math.min(0, ...vals), hi = Math.max(10, ...vals);
     const X = (i) => 2 + (i / n) * 196, Y = (v) => 40 - ((v - lo) / (hi - lo)) * 34;
@@ -287,19 +304,57 @@ export function start(root, { onStatus } = {}) {
   // Running the town
   // -------------------------------------------------------------------------
 
-  async function play(decide, replay, mine) {
+  // A run plays until the visitor presses Stop, until it has played for
+  // LIMIT, or until the recording has no answers left. Stop pauses it: the
+  // clock only counts while it plays.
+  let paused = false, waiting = [], played = 0, since = null, ended = null;
+  const elapsed = () => played + (since ? performance.now() - since : 0);
+  const left = () => Math.max(0, LIMIT - elapsed());
+  async function gate(mine) {
+    while (paused && token === mine) await new Promise((r) => waiting.push(r));
+    if (token !== mine) throw new Error("stopped");
+  }
+  function pause() {
+    if (!busy || paused) return;
+    paused = true;
+    played += performance.now() - since; since = null;
+    status();
+  }
+  function resume() {
+    if (!paused) return;
+    paused = false; since = performance.now();
+    waiting.splice(0).forEach((r) => r());
+    status();
+  }
+  function status() {
+    onStatus?.({ who, replay: mode === "replay", day: s.day, slot: s.slot, left: left(), paused, end: ended, playing: busy && !paused });
+  }
+  let ticker = null;
+
+  async function play(decide, replay, mine, enough) {
     s = freshTown(recorded.seed ?? SEED);
     log.textContent = "";
     buildCards();
     draw();
+    paused = false; waiting.splice(0).forEach((r) => r()); played = 0; since = performance.now(); ended = null;
+    clearInterval(ticker);
+    ticker = setInterval(() => { if (token === mine && busy) status(); }, 1000);
+    let used = 0;
     await simulate(s, async (st, p, n, prompt) => {
-      if (token !== mine) throw new Error("stopped");
+      await gate(mine);
       const view = pending(p, replay);
       const t = await decide(st, p, n, prompt, view);
+      used++;
       view.step = t;
       lastView = view;
       return t;
     }, {
+      // Stops at the start of a part of the day, so every run ends on a whole morning or evening.
+      until: (st) => {
+        if (left() <= 0) { ended = "time"; return true; }
+        if (enough && !enough(used, st)) { ended = "recording"; return true; }
+        return false;
+      },
       onStep: async (step, p) => {
         if (token !== mine) throw new Error("stopped");
         if (step.away) { p.doing = step.away === "cell" ? "in the cell" : "at the clinic"; away(p, step.away); draw(); return; }
@@ -308,32 +363,42 @@ export function start(root, { onStatus } = {}) {
         p.doing = doing(st);
         say(p, st?.name === "talk" && st.status === "done" ? `${first(p.id)}: ${st.args.message}` : null);
         draw();
-        const n = step.n + 1;
-        onStatus?.({ who, replay, n, total: DECISIONS, day: s.day, slot: s.slot });
+        status();
       },
       onTick: async (st, events) => {
         if (st.slot === SLOTS.length - 1) for (const p of st.people) p.doing = p.home ? "asleep" : "asleep in the park";
         for (const e of events) if (/collapsed/.test(e.text)) find(e.who).doing = "at the clinic";
-        news(events); draw(); if (!skip && !reduce) await sleep(replay ? 500 : 0); },
+        news(events); draw();
+        if (!reduce && replay) await sleep(TICK_WAIT);
+        await gate(mine);
+      },
     });
+    ended ||= "days";
+    played = elapsed(); since = null;
+    clearInterval(ticker);
     say(null, null);
     draw();
   }
   let lastView = null;
 
   async function waitText(view, raw, ms, mine) {
-    if (skip || reduce) { view.raw.textContent = clean(raw); return; }
+    if (reduce) { view.raw.textContent = clean(raw); return; }
     const t0 = performance.now();
     while (performance.now() - t0 < ms) {
       if (token !== mine) return;
       view.raw.textContent = clean(raw).slice(0, Math.round((raw.length * (performance.now() - t0)) / ms));
       await sleep(40);
     }
+    view.raw.textContent = clean(raw);
   }
+
+  // The recording has enough answers for the next part of the day when it
+  // has one for every person who is not away.
+  const recordedEnough = (used, st) => used + st.people.filter((p) => !p.away).length <= recorded.decisions.length;
 
   async function replay(kind = who) {
     const mine = ++token;
-    who = kind; mode = "replay"; skip = false; busy = true;
+    who = kind; mode = "replay"; busy = true;
     try {
       if (kind === "rules") {
         await play(async (st, p, n, prompt, view) => {
@@ -345,11 +410,11 @@ export function start(root, { onStatus } = {}) {
         await play(async (st, p, n, prompt, view) => {
           const d = recorded.decisions[n];
           if (!d || d.who !== p.id) throw new Error("The recording does not match the town at decision " + (n + 1) + ".");
-          await waitText(view, d.raw, Math.min(d.ms, REPLAY_WAIT), mine);
+          await waitText(view, d.raw, REPLAY_WAIT, mine);
           return { raw: d.raw, ms: d.ms };
-        }, true, mine);
+        }, true, mine, recordedEnough);
       }
-      if (token === mine) onStatus?.({ who, replay: true, end: true });
+      if (token === mine) { busy = false; status(); }
     } catch (e) { if (e.message !== "stopped") throw e; }
     finally { if (token === mine) busy = false; }
   }
@@ -357,7 +422,7 @@ export function start(root, { onStatus } = {}) {
   /** Runs the model live, from a fresh town. */
   async function live(model) {
     const mine = ++token;
-    who = "model"; mode = "live"; skip = false; busy = true;
+    who = "model"; mode = "live"; busy = true;
     const system = systemPrompt(), tools = chatTools();
     await model.warm(system, tools);
     try {
@@ -365,7 +430,7 @@ export function start(root, { onStatus } = {}) {
         const r = await model.ask([{ role: "system", content: system }, { role: "user", content: prompt }], (t) => { view.raw.textContent = clean(t); }, tools);
         return { raw: clean(r.raw), ms: r.ms };
       }, false, mine);
-      if (token === mine) onStatus?.({ who, replay: false, end: true });
+      if (token === mine) { busy = false; status(); }
       return s;
     } catch (e) { if (e.message !== "stopped") throw e; }
     finally { if (token === mine) busy = false; }
@@ -410,9 +475,11 @@ export function start(root, { onStatus } = {}) {
     hide3d: () => view3d?.pause(),
     get view3d() { return view3d; },
     record,
-    /** Shows the end of the run at once. */
-    skip: () => { skip = true; },
-    stop: () => { token++; busy = false; },
+    get paused() { return paused; },
+    get ended() { return ended; },
+    pause,
+    resume,
+    stop: () => { token++; busy = false; clearInterval(ticker); },
   };
 }
 
@@ -421,7 +488,8 @@ export function start(root, { onStatus } = {}) {
 // ---------------------------------------------------------------------------
 
 export async function compare(root) {
-  const [m, r] = await Promise.all([recorded.decisions?.length ? replayed() : null, runRules()]);
+  const days = await recordedDays();
+  const [m, r] = await Promise.all([days ? replayed(recorded, days) : null, runRules(SEED, days || 1)]);
   const sm = m && summary(m), sr = summary(r);
   const table = root.querySelector("[data-cmp]");
   const rows = [
@@ -449,7 +517,8 @@ export async function compare(root) {
     tr.append(el("td", null, fmt ? fmt(sr[key], "rules") : String(sr[key])));
     tb.appendChild(tr);
   }
-  table.querySelector("[data-start]").textContent = `Both start with ${sr.start} coins in town, on seed ${SEED}.`;
+  table.querySelector("[data-start]").textContent = `${days > 1 ? `Days 1 to ${days}` : "Day 1"}, the days the recording covers, for both. Both start with ${sr.start} coins in town, on seed ${SEED}.`;
+  root.querySelectorAll("[data-days]").forEach((e) => (e.textContent = days === 1 ? "the first day" : `the first ${days} days`));
 
   // Each person at the end, side by side.
   const pt = root.querySelector("[data-people] tbody");
@@ -479,7 +548,8 @@ export async function compare(root) {
     const t = svg("text", { x: L - 6, y: Y(v), "text-anchor": "end", dy: "0.35em", class: "tw-axis" }, chart);
     t.textContent = v;
   }
-  for (let d = 1; d <= RUN_DAYS; d++) {
+  const every = Math.ceil((n / 2) / 7);
+  for (let d = every; d <= n / 2; d += every) {
     const t = svg("text", { x: X(d * 2), y: H - 8, "text-anchor": "middle", class: "tw-axis" }, chart);
     t.textContent = `Day ${d}`;
   }

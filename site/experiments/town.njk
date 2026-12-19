@@ -5,7 +5,7 @@ lede: "Eight people in a small town. A language model on your device decides wha
 explain: "<div class=\"wk-col\"><p>The town is plain code. It keeps the money, the clock, the prices, the wages, the rent and the hunger of eight people. It knows what each job asks for and what each action does. Nothing in it decides for anyone.</p><p>Each day has a morning and an evening, and every person gets a turn in each. The model gets that person&rsquo;s profile: name, age, a line of context, money, hunger, job, home, skills and the last six things that happened to them. It also gets the jobs, the homes and the prices, and every action in town as a tool. It answers with one tool call.</p><p>Plain code checks the call against the tool&rsquo;s schema. A call that fails the check is shown as refused, and the person loses the turn. A call that passes goes to the world, and the world decides what happens. A job turns down someone without the skill. A thief can be seen, fined, kept in the cell for a turn and refused by every workplace for two days. Rent is taken every night, and a person who cannot pay it is put out.</p><p>Nothing is forbidden. The model can quit, lie, steal, borrow and never pay back. What it says to another person is not checked. That person only remembers it.</p><h3>What the model did</h3><ul class=\"wk-tech\"><li><b>Work</b><span>Felix worked every turn he had. He never ate and collapsed on the second evening. Ravi bought a meal when he was hungry. Tessa lent Lena money twice.</span></li><li><b>The same move</b><span>Omar asked for a lesson in each of his four turns. He never had enough money for it. June has a job at the shop and never worked. She spent her last coins on a lesson, then asked for the same lesson again with nothing left. She could not pay the rent that night and slept in the park.</span></li><li><b>Talk instead of work</b><span>Malik had no job and four turns. He used all four to tell Felix that he owed him from a card game. He never paid.</span></li><li><b>Refused calls</b><span>Lena and Ravi added a place and a type to work, which takes no arguments. Sara copied the example for talk into rest. Each one lost the turn.</span></li><li><b>No theft</b><span>Nobody stole in the recorded run. Nobody looked for a job either.</span></li></ul></div><div class=\"wk-col\"><h3>Built with</h3><ul class=\"wk-tech\"><li><b>Language model</b><span><a href=\"https://huggingface.co/Qwen/Qwen3-0.6B\">Qwen3 0.6B</a>, which was trained to call tools, with its thinking mode off. It always takes its most likely next token. It is the normal model, with its normal training.</span></li><li><b>In the browser</b><span><a href=\"https://huggingface.co/docs/transformers.js\">transformers.js</a>, on the graphics card when the browser has WebGPU, else on the processor. The loader is the one the Web OS uses.</span></li><li><b>The replay</b><span>The page starts on a run I recorded with the model on the processor of a headless browser: its answers, and how long each took. The replay sends each answer through the same checks and the same world as a live run. The town is planned for four days. The recording covers the first two, so every run on the page stops there.</span></li><li><b>The rules</b><span>A few lines of code, in the same form as the model&rsquo;s answers, through the same checks. The comparison under the town is computed in the page from both runs.</span></li><li><b>The map</b><span>Two views of the same town. The 3D view is drawn with <a href=\"https://threejs.org\">three.js</a>, and the people walk along the streets to the place of their last action. The flat view is SVG, where each circle is a person and an open circle has no home. A phone starts on the flat view.</span></li><li><b>The code</b><span><a href=\"https://github.com/labidiaymen/aymen.co/blob/master/scripts/experiments/town-core.js\">The town, the tools and the rules</a> and <a href=\"https://github.com/labidiaymen/aymen.co/blob/master/scripts/experiments/town.js\">the page</a>.</span></li></ul></div>"
 description: "A small town of eight people, each one driven by a language model in the browser through tool calls, next to the same town run by plain rules."
 permalink: /experiments/town/
-unlisted: true
+og: /images/experiments/town.png
 back: { url: "/experiments/", label: "Experiments" }
 ---
 <div class="tw" data-tw>
@@ -18,7 +18,7 @@ back: { url: "/experiments/", label: "Experiments" }
       <button type="button" data-view="3d" aria-pressed="false">3D</button>
       <button type="button" data-view="2d" aria-pressed="true">2D</button>
     </div>
-    <button type="button" class="xp-btn" data-skip>Show the end</button>
+    <button type="button" class="xp-btn tw-play" data-play>Stop</button>
     <button type="button" class="xp-btn tw-live" data-live>Run the model live</button>
     <p class="tw-status" data-status role="status">Loading the replay of a recorded run…</p>
   </div>
@@ -39,7 +39,7 @@ back: { url: "/experiments/", label: "Experiments" }
 
   <section class="tw-cmp" aria-labelledby="tw-cmp-h">
     <h2 class="tw-h" id="tw-cmp-h">The same town, run by rules</h2>
-    <p class="tw-cmp-lede">The rules are a few lines of plain code. Eat when hungry. Without a job, take the best one you can get, or learn the skill for one. With a job, work. Rent the cheapest bed once there is money for two nights. Pay back debts, then save. They never talk, lend, steal or quit. Both columns come from real runs of the same town over the same two days, with the same seed, through the same world.</p>
+    <p class="tw-cmp-lede">The rules are a few lines of plain code. Eat when hungry. Without a job, take the best one you can get, or learn the skill for one. With a job, work. Rent the cheapest bed once there is money for two nights. Pay back debts, then save. They never talk, lend, steal or quit. Both columns come from real runs of the same town over <span data-days>the same days</span>, with the same seed, through the same world.</p>
     <div class="tw-cmp-grid">
       <table class="tw-table" data-cmp>
         <caption data-start></caption>
@@ -67,6 +67,8 @@ back: { url: "/experiments/", label: "Experiments" }
 .tw-pill button[aria-pressed=true] { background: var(--bg-elevated); color: var(--text); box-shadow: 0 1px 3px rgb(0 0 0 / .15); }
 .tw-pill button:disabled { cursor: default; opacity: .6; }
 .tw-live { margin-left: auto; background: var(--text) !important; color: var(--bg) !important; border-color: var(--text) !important; font-weight: 600; }
+.tw-play { min-width: 5.5rem; font-weight: 600; }
+.tw-play[hidden] { display: none; }
 .tw-live:disabled, .tw-top .xp-btn:disabled { opacity: .6; cursor: default; }
 .tw-status { flex-basis: 100%; margin: 0; font-size: .85rem; color: var(--text-muted); }
 .tw-status b { color: var(--accent-strong); font-weight: 600; }
@@ -215,29 +217,29 @@ back: { url: "/experiments/", label: "Experiments" }
 <script type="module">
   import { start, compare } from "/js/experiments/town.js";
   const $ = (q) => document.querySelector(q);
-  const root = $("[data-tw]"), status = $("[data-status]"), liveBtn = $("[data-live]"), skipBtn = $("[data-skip]");
+  const root = $("[data-tw]"), status = $("[data-status]"), liveBtn = $("[data-live]"), playBtn = $("[data-play]");
   const whoBtns = document.querySelectorAll("[data-who]");
   const mb = (a, b) => (b ? ` ${Math.round(a / 1e6)} of ${Math.round(b / 1e6)} MB` : "");
   const fail = (e) => { const p = $("[data-err]"); p.hidden = false; p.textContent = "Something failed: " + (e && e.message ? e.message : e); console.error(e); };
   let model = null, M = null, gpu = { webgpu: false }, size = null;
   const part = (x) => `day ${x.day}, ${x.slot === 0 ? "morning" : "evening"}`;
+  const clockText = (ms) => { const t = Math.ceil(ms / 1000); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`; };
+  let last = null;
   function setStatus(x) {
-    if (x.missing) { status.textContent = "There is no recorded run yet. The button runs the model live on your device."; return; }
+    last = x;
+    if (x.missing) { status.textContent = "There is no recorded run yet. The button runs the model live on your device."; playBtn.hidden = true; return; }
     const b = document.createElement("b");
-    if (!x.replay) {
-      b.textContent = "Live.";
-      status.replaceChildren(b, x.end ? " The run has ended." : ` Decision ${x.n} of at most ${x.total}, ${part(x)}. ${M.NAME} runs on ${model.device === "webgpu" ? "your graphics card" : "your processor"}.`);
-    } else {
-      b.textContent = x.who === "rules" ? "The rules." : "Replay of a recorded run.";
-      status.replaceChildren(b, x.end ? " The run has ended. " : ` Decision ${x.n} of at most ${x.total}, ${part(x)}.${x.who === "rules" ? " Plain code decides." : " The model is not running on your device."}`);
-      if (x.end) {
-        const again = document.createElement("button");
-        again.type = "button"; again.className = "xp-btn"; again.textContent = "Play it again";
-        again.addEventListener("click", () => town.replay(town.who));
-        status.append(again);
-      }
-    }
-    skipBtn.disabled = !!x.end || !x.replay;
+    b.textContent = !x.replay ? "Live." : x.who === "rules" ? "The rules." : "Replay of a recorded run.";
+    let t;
+    if (x.end === "time") t = ` The ten minutes are over. It stopped on ${part(x)}.`;
+    else if (x.end === "recording") t = ` The recording ends after ${part(x)}.`;
+    else if (x.end) t = ` The run has ended on ${part(x)}.`;
+    else if (x.paused) t = ` Stopped on ${part(x)}, ${clockText(x.left)} left.`;
+    else t = ` ${part(x)[0].toUpperCase() + part(x).slice(1)}, ${clockText(x.left)} left.` + (!x.replay ? ` ${M.NAME} runs on ${model.device === "webgpu" ? "your graphics card" : "your processor"}.` : x.who === "rules" ? " Plain code decides." : " The model is not running on your device.");
+    status.replaceChildren(b, t);
+    playBtn.hidden = false;
+    playBtn.textContent = x.end ? "Play again" : x.paused ? "Play" : "Stop";
+    playBtn.setAttribute("aria-label", x.end ? "Play the run again from the start" : x.paused ? "Play" : "Stop");
   }
   const town = start(root, { onStatus: setStatus });
   compare(root).catch(fail);
@@ -249,7 +251,11 @@ back: { url: "/experiments/", label: "Experiments" }
     whoBtns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     town.replay(b.dataset.who);
   }));
-  skipBtn.addEventListener("click", () => town.skip());
+  playBtn.addEventListener("click", () => {
+    if (last?.end) { if (town.mode === "live") return; town.replay(town.who); }
+    else if (town.paused) town.resume();
+    else town.pause();
+  });
 
   // The 3D view: three.js loads only when it is first shown. It starts in
   // 3D on a wide screen, and in 2D on a phone or with reduced motion.
