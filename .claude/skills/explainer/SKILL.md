@@ -72,20 +72,41 @@ height of every slide on a phone. It writes a screenshot of every slide.
 - Once the page is listed, a closing slide that points to the next explainer is
   added. It takes room too, so leave some margin.
 
-## 4. A fresh review
+## 4. Review rounds
 
-Ask a reviewer that has not seen the draft (a new agent, not this
-conversation). Give it the page, the drawing script, the source note, the
-paper text files, the screenshots and the `writing` rules. Do not give it your
-conclusions. Ask for accuracy against the papers first, then drawings against
-the text, then the writing rules, then gaps for a new reader. Under 500 words,
-ranked.
+First the mechanical check of the source note:
 
-Each review of the first two explainers found real errors the author had
+```
+node scripts/check-sources.mjs <name>
+```
+
+It looks up every quoted passage in the paper text, on the page the note
+gives, and reports `MISSING` or `WRONG PAGE`. Our own words quoted in a note go
+in single quotes so they are not looked up. On its first run it found a wrong
+page and a quote of our own words in the published attention note. Fix the
+note until it passes.
+
+Then review in rounds, two at least and three at most:
+
+1. Start a **new** agent for each round, never one that has seen the draft or an
+   earlier round. Give it `reviewer.md` from this folder, word for word, with
+   the paths filled in. The only thing it gets from earlier rounds is the list
+   of findings you rejected and why.
+2. Verify each finding yourself in the paper text before you apply it. A
+   reviewer can be wrong too. Apply the true ones, update the source note, and
+   write down each rejected one with its reason.
+3. Build, then run `check-sources.mjs` and `check-explainer.mjs` again.
+4. Stop when a round reports no `error`, and never before the second round. If
+   the third round still reports an `error`, stop anyway and show Aymen the
+   open findings with the draft. Do not run a fourth round.
+
+Each round on the first two explainers found real errors the author had
 missed: a claim the paper did not make ("writes nothing"), a result that holds
 only "in theory", "slower" where the paper measured compute, a rebuilt cache
-the paper says is never built. Verify each finding in the paper text before
-applying it, and update the source note with the fix.
+the paper says is never built.
+
+Add a line to the source note for each round: the date, what it found, what was
+fixed and what was rejected.
 
 ## 5. The Arabic page
 
@@ -102,8 +123,10 @@ Follow the `translating` skill. In addition:
   fits in English can run off the canvas in Arabic. The check script catches it.
 - Labels go in the scene script's `AR` map. Re-run `paste-scenes.py` with the
   Arabic page and card. It must print `scenes same` for the English page.
-- Run `check-explainer.mjs ar/<name>`, then a second fresh review of the Arabic
-  against the English, as `translating` describes.
+- Run `check-explainer.mjs ar/<name>`, then review the Arabic in rounds as in
+  step 4: a new agent each round, two to three rounds. Its brief is the
+  translation review in `translating`, checking the Arabic against the English
+  for meaning first, and `reviewer.md` steps 5 and 6 for the drawings.
 - Add an "Arabic translation" section to the source note: who wrote it, who
   reviewed it, and the terms that are ours.
 
