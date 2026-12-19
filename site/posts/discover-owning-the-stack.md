@@ -17,7 +17,7 @@ This article is about the feature, and about the deeper point: some products can
 
 Search answers the questions you already have. Discover surfaces what you did not know to ask.
 
-Instead of arriving with a query, you arrive with curiosity. Discover presents [a feed of topics? stories? briefs?], each one synthesized by our agents from fresh web content in our index. Not a list of links to go read elsewhere. Synthesized pieces: context, sources, and the connections between stories, produced by the same agents that power everything else on the platform.
+Instead of arriving with a query, you arrive with curiosity. Discover presents a feed of short stories, grouped by topic, each one synthesized by our agents from fresh web content in our index. Not a list of links to go read elsewhere. Synthesized pieces: context, sources, and the connections between stories, produced by the same agents that power everything else on the platform.
 
 ## Why owning both halves is the whole feature
 
@@ -40,7 +40,7 @@ Put the two together and the pipeline almost draws itself. The index detects. Th
 
 ## The build-out
 
-The feed refreshes [continuously? daily?]. Topic selection runs on [query demand signals from the index? editorial topic lists?]. Each piece is generated through the same self-correcting loop as our documents: structured output, deterministic validation, agents fixing their own failures before anything reaches a user.
+The feed is split into topics, by region and by language: the United States, business, and tech and science in French and in English. Each story has a title, a short summary, its sources, and one line on why it matters. Each piece is generated through the same self-correcting loop as our documents: structured output, deterministic validation, agents fixing their own failures before anything reaches a user.
 
 ## The strategic point
 
