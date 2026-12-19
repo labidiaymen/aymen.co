@@ -22,6 +22,11 @@ sources/papers/gemma-2.pdf
 sources/papers/deepseek-v2.pdf
 sources/papers/mamba-2.pdf
 sources/papers/jamba.pdf
+sources/papers/dory.pdf
+sources/papers/universal-transformers.pdf
+sources/papers/recurrent-depth.pdf
+sources/papers/ouro.pdf
+sources/papers/latent-thoughts.pdf
 sources/papers/artificial-life-of-plants.pdf
 sources/papers/rapier-*.html
 .wrangler/

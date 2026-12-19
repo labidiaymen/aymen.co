@@ -43,3 +43,9 @@ get gemma-2                   https://arxiv.org/pdf/2408.00118
 get deepseek-v2               https://arxiv.org/pdf/2405.04434
 get mamba-2                   https://arxiv.org/pdf/2405.21060
 get jamba                     https://arxiv.org/pdf/2403.19887
+# For the looped transformer explainer, under arXiv's own terms: fetched, not committed.
+get dory                      https://arxiv.org/pdf/2611.03998
+get universal-transformers    https://arxiv.org/pdf/1807.03819
+get recurrent-depth           https://arxiv.org/pdf/2502.05171
+get ouro                      https://arxiv.org/pdf/2510.25741
+get latent-thoughts           https://arxiv.org/pdf/2502.17416
