@@ -100,6 +100,9 @@ for (const [size, width, height, scheme] of [
   await page.goto(base + url);
   const slides = await page.locator(".lesson-steps > li").count();
   const misfit = [];
+  // Measured on the first slide: a listed explainer ends on a closing slide
+  // that hides the scene.
+  let drawing = 0;
   for (let i = 0; i < slides; i++) {
     // Long enough for the scene's drawing to finish playing.
     await page.waitForTimeout(3400);
@@ -109,10 +112,10 @@ for (const [size, width, height, scheme] of [
       return r.bottom <= innerHeight + 1 && document.documentElement.scrollWidth <= innerWidth;
     });
     if (!fits) misfit.push(i + 1);
+    if (i === 0) drawing = await page.evaluate(() => document.querySelector(".ls-scene").getBoundingClientRect().height | 0);
     const next = page.locator('[data-act="next"]');
     if (i < slides - 1 && (await next.isEnabled())) await next.click();
   }
-  const drawing = await page.evaluate(() => document.querySelector(".ls-scene").getBoundingClientRect().height | 0);
   let line = `${size} ${width}x${height}: ${slides} slides, ${misfit.length ? `slide ${misfit.join(", ")} do not fit` : "all fit"}, ` +
     `${errors.length} script error(s), drawing ${drawing}px tall`;
   if (size === "phone") {

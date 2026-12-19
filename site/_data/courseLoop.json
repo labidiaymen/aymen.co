@@ -2,6 +2,7 @@
   "/explain/agent-platform/",
   "/explain/coding-agent/",
   "/explain/attention/",
+  "/explain/looped-transformer/",
   "/explain/mixture-of-experts/",
   "/explain/tool-calling/",
   "/explain/mcp/",
