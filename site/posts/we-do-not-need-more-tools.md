@@ -22,6 +22,10 @@ Generating code is now cheap. Everybody wants to promote their own version of th
 
 We need to concentrate our effort into these systems instead. We need to work consistently, and to get everybody on the same page.
 
+Take a knowledge system. It is easy to start developing a file system inside the database and to manage versions there. It is a single source of truth.
+
+But why not plug it into a tool that already does this? An S3 compatible store, like MinIO or Amazon S3, already stores the files and keeps their versions.
+
 ## The same goes for languages
 
 Do we need more programming languages? I don't think so. We now work at a higher level.
