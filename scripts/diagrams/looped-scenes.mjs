@@ -29,7 +29,7 @@ const box = (x, y, w, h, cls = "") =>
 // left to right, so a label that mixes Arabic and a Latin word sits in a
 // right-to-left isolate (U+2067 ... U+2069) to read in the right order. The
 // paper names stay English.
-const AR = process.argv.includes("--ar") ? {"a standard model": "نموذج عادي", "a looped model": "نموذج حلقي", "block": "الكتلة", "each layer once": "كل طبقة مرة واحدة", "the same weights again": "الأوزان نفسها مرة أخرى", "input": "الإدخال", "runs once": "مرة واحدة", "recurrent": "المتكررة", "every loop": "في كل حلقة", "output": "الإخراج", "fed in again": "تُدخل من جديد", "a reasoning model writes it out": "نموذج الاستدلال يكتب تفكيره", "answer": "الإجابة", "a looped model thinks inside": "النموذج الحلقي يفكر في داخله", "nearly": "تكاد", "matches": "تضاهي", "few weights, many passes": "أوزان قليلة، تمريرات كثيرة", "many weights, one pass": "أوزان كثيرة، تمريرة واحدة", "you choose the loops": "تختار عدد الحلقات", "quick": "سريع", "hard": "صعب", "one loop": "حلقة واحدة", "more loops": "حلقات أكثر", "work for one token": "⁧العمل لـ token واحد⁩", "four loops": "أربع حلقات", "a cache for every loop": "⁧KV cache لكل حلقة⁩", "last loop only": "الحلقة الأخيرة فقط", "grows with the loops": "يكبر مع الحلقات", "same size as no loops": "بحجم نموذج بلا حلقات", "standard": "عادي", "looped": "حلقي", "storing facts": "حفظ الحقائق", "combining facts": "الجمع بين الحقائق", "the idea": "الفكرة", "thoughts": "الأفكار", "depth": "العمق", "exit gate": "بوابة الخروج", "loop count": "عدد الحلقات", "layer 1": "⁧الطبقة 1⁩", "layer 2": "⁧الطبقة 2⁩", "layer 3": "⁧الطبقة 3⁩", "layer 4": "⁧الطبقة 4⁩"} : {};
+const AR = process.argv.includes("--ar") ? {"a standard model": "نموذج عادي", "a looped model": "نموذج حلقي", "block": "الكتلة", "each layer once": "كل طبقة مرة واحدة", "the same weights again": "الأوزان نفسها مرة أخرى", "input": "الإدخال", "runs once": "مرة واحدة", "recurrent": "المتكررة", "every loop": "في كل حلقة", "output": "الإخراج", "fed in again": "تُدخل من جديد", "a reasoning model writes it out": "نموذج الاستدلال يكتب تفكيره", "answer": "الإجابة", "a looped model thinks inside": "النموذج الحلقي يفكر في داخله", "nearly": "تكاد", "matches": "تضاهي", "few weights, many passes": "أوزان قليلة، تمريرات كثيرة", "many weights, one pass": "أوزان كثيرة، تمريرة واحدة", "you choose the loops": "تختار عدد الحلقات", "quick": "سريع", "hard": "صعب", "one loop": "حلقة واحدة", "more loops": "حلقات أكثر", "work for one token": "⁧العمل لـ token واحد⁩", "four loops": "أربع حلقات", "a cache for every loop": "⁧KV cache لكل حلقة⁩", "last loop only": "الحلقة الأخيرة فقط", "grows with the loops": "يكبر مع الحلقات", "same size as no loops": "بحجم نموذج بلا حلقات", "standard": "عادي", "looped": "حلقي", "storing facts": "حفظ الحقائق", "combining facts": "الجمع بين الحقائق", "the idea": "الفكرة", "thoughts": "الأفكار", "depth": "العمق", "gate": "البوابة", "4B model": "⁧نموذج 4B⁩", "layer 1": "⁧الطبقة 1⁩", "layer 2": "⁧الطبقة 2⁩", "layer 3": "⁧الطبقة 3⁩", "layer 4": "⁧الطبقة 4⁩"} : {};
 const tx = (x, y, s, cls = "dg-label", a = "middle") => (s = AR[s] ?? s, `<text class="${cls}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`);
 function head(x, y, dx, dy, cls = "dg-line") {
   const len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, s = 7, w = 5;
@@ -171,11 +171,11 @@ const scenes = [];
     line(x + 9, 156, x + 56, 156, "dg-line dg-ghost") +
     `<text class="dg-label" x="${x + 34}" y="92" text-anchor="middle" style="font-size:11px">${AR[name] ?? name}</text>` + tx(x + 34, 110, sub, "dg-sub"));
   scenes.push(
-    paper(11, "Universal", "the idea", 0) +
+    paper(11, "Universal", "2018", 0) +
     paper(89, "Recurrent", "depth", 0.2) +
     paper(167, "Latent", "thoughts", 0.4) +
-    paper(245, "Ouro", "exit gate", 0.6) +
-    paper(323, "Dory", "loop count", 0.8)
+    paper(245, "Ouro", "gate", 0.6) +
+    paper(323, "Dory", "4B model", 0.8)
   );
 }
 

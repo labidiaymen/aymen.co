@@ -10,17 +10,19 @@ Sourced on 2026-12-19. Page numbers are PDF pages.
 | 2 | Three parts | Dory is from NVIDIA. | dory.pdf, p1 | The authors' addresses are at nvidia.com and the paper is "© 2026 NVIDIA". arXiv lists no affiliation. |
 | 3 | Thinking without words | Reasoning models spend compute by writing tokens, a looped model spends it in its hidden state. | dory.pdf, p1; recurrent-depth.pdf, p1 | "this compute is mostly spent in token space: models generate longer reasoning traces" / "This stands in contrast to mainstream reasoning models that scale up compute by producing more tokens." |
 | 3 | Thinking without words | One step of chain of thought per loop. | latent-thoughts.pdf, p1 | "proving that looped models implicitly generate latent thoughts and can simulate T steps of CoT with T loops." |
-| 4 | Small but deep | In theory, many reasoning problems can be solved by repeating one step. | latent-thoughts.pdf, p1 | "theoretical results showing that many such reasoning problems can be solved via iterative algorithms". "Such" means the synthetic problems. |
+| 4 | Small but deep | On synthetic tasks, the Latent Thoughts paper shows in theory that repeating one step can solve them. | latent-thoughts.pdf, p1 | "theoretical results showing that many such reasoning problems can be solved via iterative algorithms". "Such" means the synthetic problems: "for many synthetic reasoning problems like addition, p-hop induction, and math problems". |
+| 4 | Small but deep | Depth can matter more than weights. | latent-thoughts.pdf, p1 | "many reasoning problems require a large depth but not necessarily many parameters". The paper states this as its claim, from its results on synthetic tasks. |
 | 4 | Small but deep | On synthetic tasks, a short block looped many times nearly matches a model as deep as all its loops. | latent-thoughts.pdf, p1 | "for many synthetic reasoning problems like addition, p-hop induction, and math problems, a k-layer transformer looped L times nearly matches the performance of a kL-layer non-looped model". |
 | 4 | Small but deep | Dory, 4 billion weights, beats models with more than twice its weights in total, on average with two or more loops. | dory.pdf, p1 | "With two or more loops, Dory1.0-4B outperforms larger models such as Qwen3.5-9B, Gemma 4 12B, and Gemma 4 26B-A4B on average across 12 benchmarks." Reported by the authors, not checked. The three models have 9, 12 and 26 billion weights in total. Gemma 4 26B-A4B uses about 4 billion per token, so the slide says 'in total'. |
 | 5 | Choose the depth | One model, any loop count per request. | dory.pdf, p1 | "a single checkpoint can be served at any loop count k and trade inference compute for accuracy per request, with no retraining and no model swap." "Quick" and "hard" requests are **ours**. The paper routes harder prompts to deeper loops in training: "a difficulty-aware loop curriculum that routes harder prompts to deeper loops." |
-| 5 | Choose the depth | Trained with a mix of loop counts. | dory.pdf, p2 | "retained the random loop sampling used in pretraining". |
+| 5 | Choose the depth | Trained with a mix of loop counts. | dory.pdf, p2 | "retained the random loop sampling used in pretraining". The method is from a separate paper that Dory cites: "We train Dory1.0-4B with a mixture of loop counts (Ladhak et al., 2026)" (p1). The page says Dory is trained this way, not that Dory introduced it. |
 | 5 | Choose the depth | Ouro, from ByteDance Seed and university partners, learns a gate that stops looping when gains stall. | ouro.pdf, p7 | "a smaller value indicates that gains have stalled and LoopLM should opt for an early exit." Affiliations "1 ByteDance Seed, 2 UC Santa Cruz, 3 Princeton University" (p1) and eight more, with most core contributors at ByteDance Seed. |
 | 5 | Choose the depth | The Universal Transformer, from 2018, let each token choose its number of steps. | universal-transformers.pdf, p4 | "Adaptive Computation Time (ACT) (Graves, 2016) is a mechanism for dynamically modulating the number of computational steps needed to process each input symbol". arXiv 1807.03819, July 2018. The authors are from the University of Amsterdam, DeepMind and Google Brain (p1). |
 | 6 | Each loop costs | Every loop runs the recurrent block again, so more loops mean more work per token. | dory.pdf, p2, p1 | "the recurrent block runs k times" / "partially offsetting the higher compute per token". |
 | 6 | Each loop costs | Fewer tokens with more loops, counting only the tokens it writes, a whole task with two loops costs at most a quarter more compute. | dory.pdf, p1, p12 | "Approximating generation compute as output tokens times layer applications per token" / "two loops cost only 1.03–1.25× the compute of one loop across the four tasks". Also:  "across four agentic benchmarks, four loops reduce the number of generated tokens per attempt by 1.3–2.5× relative to one loop ... partially offsetting the higher compute per token." The estimate counts only the tokens the model writes, not reading the prompt and tool outputs. The blocks in the drawing are not to scale. Dory's blocks are 16, 40 and 16 layers. |
 | 7 | The cache | A cache per loop grows with the loops. | dory.pdf, p14 | "a loop-i query attends to earlier tokens' loop-i keys and values. The recurrent block's KV memory therefore grows linearly with the loop count k". |
-| 7 | The cache | Dory keeps the last loop only, same size as no loops, most of the gains kept. | dory.pdf, p14, p1 | "Last-loop KV caching ... maintains a single cache per recurrent attention layer, overwriting its entries at each loop." / "keeping its KV-cache footprint equal to that of a non-looped model at any loop count while retaining most of the accuracy gains." |
+| 7 | The cache | Keys and values are what each token leaves for later tokens to look up. | | **ours**, a plain gloss. The attention explainer, linked from the slide, explains them. |
+| 7 | The cache | Dory keeps the last loop only, same size as no loops, most of the gains kept. | dory.pdf, p14, p1 | "Last-loop KV caching ... maintains a single cache per recurrent attention layer, overwriting its entries at each loop." / "keeping its KV-cache footprint equal to that of a non-looped model at any loop count while retaining most of the accuracy gains." Also from the cited paper: "Last-loop KV caching (Ladhak et al., 2026)" (p14). The drawing shows one cache per loop for the recurrent block only. The input and output blocks keep one cache each. |
 | 8 | Knowledge needs weights | About the same knowledge per weight, in the same controlled tests looping improves combining facts. | ouro.pdf, p3 | "recurrence does not increase raw knowledge storage (approximately 2 bits per parameter for looped and non-looped models) but dramatically enhances knowledge manipulation capabilities on tasks requiring fact composition and multi-hop reasoning." The bar heights in the drawing are not measured values. |
 | 9 | Read further | Links to the five papers above. | | |
 
@@ -35,6 +37,18 @@ and named Ouro by its model name, the labs on slides 2 and 5 had no row,
 "token", "gate", "synthetic" and "agent tasks" were not explained. Nothing
 rejected. Slide 6 then grew to the tallest slide, so its comparison with a
 standard model of the same weights was dropped.
+
+Round 2, 2026-12-19, a new agent. One error fixed: slide 4 stated the
+theoretical result for reasoning problems in general, the paper proves it for
+synthetic problems. Also fixed: the four tested tasks on slide 6, the
+controlled-test scope on slide 8, "steps" to "passes" on slide 5, a gloss for
+keys and values on slide 7, a row for "depth can matter more than weights",
+the credit of loop mixing and last-loop caching to Ladhak et al. in this note,
+and the slide 9 card labels ("2018", "gate", "4B model"). Rejected: a gloss for
+"layer" on slide 1, because slide 1 is already the tallest on phones and the
+slide shows layers running in order. Rejected for now: larger small labels at
+narrow widths, because `dg-sub` is shared by every explainer and is a site
+change for Aymen to decide.
 
 ## Arabic translation
 
