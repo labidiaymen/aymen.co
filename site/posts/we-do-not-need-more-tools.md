@@ -1,0 +1,31 @@
+---
+title: "We do not need more tools"
+date: 2026-12-19
+categories: ["ai"]
+description: "Contributing to a language we already have moves everyone forward. Inventing another one splits the work again."
+permalink: "/ai/we-do-not-need-more-tools/"
+unlisted: true
+---
+We have enough tools. What we are missing is how we organize them, how we use them, and how we govern their use.
+
+## A missing feature is not a reason
+
+If a tool is missing something, or needs to be adapted, that is easy now. A coding agent can adapt it to what we need.
+
+If an open source tool cannot be extended, we can build a small internal tool for what is missing. It fits our need, and it sits next to the tools we already run.
+
+So a missing feature is no longer a reason to start a new tool.
+
+## The same goes for languages
+
+Do we need more programming languages? I don't think so. We now work at a higher level.
+
+Moving to a better language is also easier now than it has ever been. Rust is one example. So many tools are migrating to it.
+
+We should put our effort into contributing to a language that already exists, rather than inventing another one or vibe coding it.
+
+## Regroup our forces
+
+In Arabic, توحيد قوانا. Regroup our forces, standardize what we share, and go one step higher.
+
+We do not need another tool. We need to use the ones we have, together.
