@@ -15,6 +15,8 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { makePerson } from "./city-person.js";
+// Shirt colours for the town, with no orange or red.
+const TOPS = [0x2f6fde, 0x27ae60, 0xe2e0da, 0x8e44ad, 0x30343c, 0x7fa7c9, 0x4f6d7a, 0x9aa5ad];
 
 // Streets on the flat map: two across, two down.
 const ACROSS = [139, 272], DOWN = [170, 470];
@@ -33,8 +35,8 @@ function rng(seed) {
 }
 
 const THEMES = {
-  light: { bg: 0xfbfaf8, ground: 0xe4dfd4, road: 0xbdb8ae, lane: 0xf6f3ec, wall: 0xf3efe7, wall2: 0xe7e1d5, roof: 0x9a6a52, roof2: 0x5d6b70, accent: 0x0d7377, trim: 0x8b857a, grass: 0xb9cfa4, tree: 0x5f8f5a, trunk: 0x7a5e45, stone: 0xd8d2c6, water: 0x9cc7c8, glass: 0x8fb3bd, hemi: [0xffffff, 0x8a857c, 1.5], sun: 2.2 },
-  dark: { bg: 0x111314, ground: 0x2c3135, road: 0x41474c, lane: 0x6d7378, wall: 0xb3ada3, wall2: 0x948f87, roof: 0x7a5242, roof2: 0x4a565b, accent: 0x4fd1c5, trim: 0x5d5a55, grass: 0x3d5a3a, tree: 0x416a3e, trunk: 0x5a4433, stone: 0x5b5852, water: 0x3d6f73, glass: 0x5f7f88, hemi: [0xb8c4d0, 0x2a2a2a, 1.1], sun: 1.3 },
+  light: { bg: 0xfbfaf8, ground: 0xe4dfd4, road: 0xbdb8ae, lane: 0xf6f3ec, wall: 0xf3efe7, wall2: 0xe7e1d5, roof: 0x7d8c86, roof2: 0x5d6b70, accent: 0x0d7377, trim: 0x8b857a, grass: 0xb9cfa4, tree: 0x5f8f5a, trunk: 0x7a5e45, stone: 0xd8d2c6, water: 0x9cc7c8, glass: 0x8fb3bd, hemi: [0xffffff, 0x8a857c, 1.5], sun: 2.2 },
+  dark: { bg: 0x111314, ground: 0x2c3135, road: 0x41474c, lane: 0x6d7378, wall: 0xb3ada3, wall2: 0x948f87, roof: 0x56625e, roof2: 0x4a565b, accent: 0x4fd1c5, trim: 0x5d5a55, grass: 0x3d5a3a, tree: 0x416a3e, trunk: 0x5a4433, stone: 0x5b5852, water: 0x3d6f73, glass: 0x5f7f88, hemi: [0xb8c4d0, 0x2a2a2a, 1.1], sun: 1.3 },
 };
 
 /**
@@ -72,7 +74,7 @@ export function make3d(host, { map, names, kinds, onPick }) {
 
   const hemi = new THREE.HemisphereLight(...T.hemi);
   scene.add(hemi);
-  const sun = new THREE.DirectionalLight(0xfff1dc, T.sun);
+  const sun = new THREE.DirectionalLight(0xffffff, T.sun);
   sun.position.set(-25, 50, 30);
   sun.castShadow = true;
   sun.shadow.mapSize.set(1024, 1024);
@@ -254,7 +256,7 @@ export function make3d(host, { map, names, kinds, onPick }) {
 
   const people = new Map();
   function person(id, name, i) {
-    const fig = makePerson(rng(9001 + i * 17));
+    const fig = makePerson(rng(9001 + i * 17), { tops: TOPS });
     fig.scale.setScalar(1.35);
     fig.traverse((o) => { if (o.isMesh) o.castShadow = true; });
     scene.add(fig);

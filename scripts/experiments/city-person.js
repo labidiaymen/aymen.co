@@ -29,10 +29,13 @@ const mesh = (parts) => new THREE.Mesh(mergeGeometries(parts), material);
 
 const capsule = (r, len) => new THREE.CapsuleGeometry(r, len, 4, 10);
 
-/** Makes a person. rand: a function giving numbers in [0, 1). Returns a group with walk(phase). */
-export function makePerson(rand = Math.random) {
+/**
+ * Makes a person. rand: a function giving numbers in [0, 1). tops: the
+ * colours a shirt can take. Returns a group with walk(phase).
+ */
+export function makePerson(rand = Math.random, { tops = TOPS } = {}) {
   const pick = (a) => a[Math.floor(rand() * a.length)];
-  const skin = pick(SKINS), hair = pick(HAIR), top = pick(TOPS), legs = pick(LEGS);
+  const skin = pick(SKINS), hair = pick(HAIR), top = pick(tops), legs = pick(LEGS);
   const root = new THREE.Group();
   const body = new THREE.Group();
   body.scale.setScalar(0.92 + rand() * 0.16);

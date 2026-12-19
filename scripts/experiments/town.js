@@ -91,9 +91,11 @@ export function start(root, { onStatus } = {}) {
     // Streets between the blocks.
     const across = tall ? [118, 238, 358] : [139, 272], down = tall ? [121, 239] : [170, 470];
     for (const y of across) svg("rect", { x: 0, y: y - 12, width: W, height: 24, class: "tw-road" }, g);
-    for (const x of down) svg("rect", { x: x - 12, y: 0, width: 24, height: H, class: "tw-road" }, g);
+    // On a phone the park spans two blocks, so the street on its right stops above it.
+    const end = (x) => (tall && x === down[1] ? across[2] + 12 : H);
+    for (const x of down) svg("rect", { x: x - 12, y: 0, width: 24, height: end(x), class: "tw-road" }, g);
     for (const y of across) svg("line", { x1: 0, y1: y, x2: W, y2: y, class: "tw-lane" }, g);
-    for (const x of down) svg("line", { x1: x, y1: 0, x2: x, y2: H, class: "tw-lane" }, g);
+    for (const x of down) svg("line", { x1: x, y1: 0, x2: x, y2: end(x) - 12, class: "tw-lane" }, g);
     for (const [k, b] of Object.entries(lay)) {
       const kind = KIND(k);
       const grp = svg("g", { class: "tw-place tw-" + kind, "data-place": k }, g);
@@ -537,13 +539,16 @@ export async function compare(root) {
   const total = (s) => s.people[0].history.map((_, i) => s.people.reduce((a, p) => a + p.history[i], 0));
   const series = [m && { k: "model", name: "The model", v: total(m) }, { k: "rules", name: "The rules", v: total(r) }].filter(Boolean);
   const all = series.flatMap((x) => x.v);
-  const lo = Math.floor(Math.min(...all) / 25) * 25, hi = Math.ceil(Math.max(...all) / 25) * 25;
+  // A step that keeps the axis to a handful of lines, whatever the range.
+  const span = Math.max(...all) - Math.min(...all);
+  const step = [25, 50, 100, 200, 250, 500].find((x) => span / x <= 7) || 1000;
+  const lo = Math.floor(Math.min(...all) / step) * step, hi = Math.ceil(Math.max(...all) / step) * step;
   const W = 560, H = 220, L = 44, R = 116, T = 12, B = 30;
   const n = series[0].v.length - 1;
   const X = (i) => L + (i / n) * (W - L - R), Y = (v) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
   chart.setAttribute("viewBox", `0 0 ${W} ${H}`);
   chart.textContent = "";
-  for (let v = lo; v <= hi; v += 25) {
+  for (let v = lo; v <= hi; v += step) {
     svg("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), class: "tw-grid" }, chart);
     const t = svg("text", { x: L - 6, y: Y(v), "text-anchor": "end", dy: "0.35em", class: "tw-axis" }, chart);
     t.textContent = v;
