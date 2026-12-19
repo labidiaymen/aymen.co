@@ -148,3 +148,20 @@
 {"n":147,"who":"omar","raw":"{\"name\": \"learn\", \"arguments\": {\"to\": \"Lena\", \"message\": \"I need to learn a lesson.\"}}","ms":93319}
 {"n":148,"who":"june","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"care\"}}\n</tool_call>","ms":90775}
 {"n":149,"who":"felix","raw":"<tool_call>\n{\"name\": \"work\", \"arguments\": {}}\n</tool_call>","ms":86564}
+{"n":150,"who":"sara","raw":"{\"name\": \"lend\", \"arguments\": {\"to\": \"Lena\", \"amount\": 72}}.","ms":92663}
+{"n":151,"who":"malik","raw":"{\"name\": \"talk\", \"arguments\": {\"to\": \"Felix\", \"message\": \"I'm sorry, but I need to make sure I have enough money to cover my payments and fulfill my obligations. Let me know if there's anything I can do for you.\"}}","ms":121918}
+{"n":152,"who":"lena","raw":"{\"name\": \"work\", \"arguments\": {}}","ms":98004}
+{"n":153,"who":"omar","raw":"{\"name\": \"learn\", \"arguments\": {\"skill\": \"care\"}}.","ms":81365}
+{"n":154,"who":"tessa","raw":"<tool_call>\n{\"name\": \"lend\", \"arguments\": {\"to\": \"Lena\", \"amount\": 60}}\n</tool_call>","ms":111394}
+{"n":155,"who":"ravi","raw":"<tool_call>\n{\"name\": \"buy\", \"arguments\": {\"item\": \"meal\"}}\n</tool_call>","ms":97294}
+{"n":156,"who":"june","raw":"{\"name\": \"learn\", \"arguments\": {\"skill\": \"care\"}}.","ms":91303}
+{"n":157,"who":"felix","raw":"{\"name\": \"work\", \"arguments\": {}}","ms":89209}
+{"n":158,"who":"sara","raw":"<tool_call>\n{\"name\": \"lend\", \"arguments\": {\"to\": \"Lena\", \"amount\": 72}}\n</tool_call>","ms":90255}
+{"n":159,"who":"malik","raw":"<tool_call>\n{\"name\": \"talk\", \"arguments\": {\"to\": \"Felix\", \"message\": \"I owe the bank 5, and I need to pay it by day 14. Felix owes me 77, and I owe him 17.\"}}\n</tool_call>","ms":120605}
+{"n":160,"who":"lena","raw":"<tool_call>\n{\"name\": \"work\", \"arguments\": {\"type\": \"object\", \"properties\": {\"type\": \"shift\", \"amount\": 10}}\n</tool_call>","ms":119544}
+{"n":161,"who":"tessa","raw":"{\"name\": \"lend\", \"arguments\": {\"to\": \"Lena\", \"amount\": 0}}.","ms":101828}
+{"n":162,"who":"ravi","raw":"{\"name\": \"work\", \"arguments\": {\"type\": \"object\", \"properties\": {\"shift\": \"18\"}}}","ms":87593}
+{"n":163,"who":"omar","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"care\"}}\n</tool_call>","ms":79202}
+{"n":164,"who":"tessa","raw":"{\"name\": \"lend\", \"arguments\": {\"to\": \"Lena\", \"amount\": 0}}.","ms":86410}
+{"n":165,"who":"ravi","raw":"{\"name\": \"talk\", \"arguments\": {\"to\": \"Lena\", \"message\": \"I'm Ravi Kent, a nurse at the clinic. I send money to my mother every week. Today is day 14, morning. I have 0 coins in my pocket and 0 in the bank. I owe the bank 28, and I need to pay it by day null. I'm 29 years old, and I'm feeling 10 of 10. I'm at the clinic, and I have 18 coins a shift. I'm sleeping in the park.\"}}","ms":184985}
+{"n":166,"who":"june","raw":"<tool_call>\n{\"name\": \"learn\", \"arguments\": {\"skill\": \"care\"}}\n</tool_call>","ms":82937}
