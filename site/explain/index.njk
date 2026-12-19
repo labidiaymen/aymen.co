@@ -1,0 +1,40 @@
+---
+layout: layouts/base.njk
+title: "Explainers"
+description: "Interactive explainers by Aymen Labidi."
+permalink: /explain/
+# The same list in Arabic: shows the language switch in the top bar.
+translation: { url: "/ar/explain/", lang: "ar", label: "عربي" }
+---
+{#- Every page with `course: true` in its front matter, newest first, as a card:
+    the drawing from its first slide, its title, what it covers and its parts. #}
+<section class="container page learn-page">
+  <header class="page-head">
+    <h1>Explainers</h1>
+    <p class="page-lead">What I explain over and over, as slides I can share.</p>
+    <p class="page-more"><a href="/glossary/">Glossary of the terms <span aria-hidden="true">→</span></a></p>
+  </header>
+  <ul class="course-grid">
+    {#- In the order of _data/courseLoop.json. A draft (unlisted) stays out. #}
+    {%- for url in courseLoop %}{% for item in collections.all %}
+    {%- if item.url == url and item.data.course and not item.data.unlisted %}
+    <li>
+      <a class="course-card" href="{{ item.url }}">
+        <span class="course-art">{% if item.data.courseArt %}{% include item.data.courseArt %}{% endif %}</span>
+        <span class="course-body">
+          <span class="course-kicker">Interactive explainer{% if item.data.courseSlides %} · {{ item.data.courseSlides }} slides{% endif %}</span>
+          <span class="course-title">{{ item.data.title }}</span>
+          <span class="course-desc">{{ item.data.description }}</span>
+          {%- if item.data.courseParts %}
+          <span class="course-parts">
+            {%- for part in item.data.courseParts %}<span class="course-part">{{ part }}</span>{% endfor -%}
+          </span>
+          {%- endif %}
+          <span class="course-start">Open the explainer <span aria-hidden="true">→</span></span>
+        </span>
+      </a>
+    </li>
+    {%- endif %}
+    {%- endfor %}{% endfor %}
+  </ul>
+</section>

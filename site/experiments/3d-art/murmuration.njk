@@ -1,0 +1,56 @@
+---
+layout: layouts/experiment.njk
+title: "Murmuration"
+lede: "A quarter of a million particles that gather into shapes and swirl around your pointer."
+how: "Every particle's position and velocity live in two textures on the GPU. Each frame, one shader adds curl noise, a pull toward the current shape and a swirl around the pointer, and a second shader moves every particle. Nothing goes back to the CPU. Drag to orbit, scroll to zoom. On a phone the flock is a quarter of the size. Built with <a href=\"https://threejs.org\">three.js</a>."
+description: "A quarter of a million particles on the GPU, flowing through curl noise into shapes you pick."
+permalink: /experiments/3d-art/murmuration/
+tags: art
+artOrder: 3
+back: { url: "/experiments/", label: "Experiments" }
+og: /images/3d-art/murmuration.png
+---
+<div class="mm xp-bleed" data-mm>
+  <div class="mm-ui">
+    <div class="mm-shapes" role="group" aria-label="Shape">
+      <button type="button" data-shape="0">Sphere</button>
+      <button type="button" data-shape="1">Knot</button>
+      <button type="button" data-shape="2">Galaxy</button>
+      <button type="button" data-shape="3">Flock</button>
+      <button type="button" data-auto>Cycle</button>
+    </div>
+    <label class="mm-turb">Turbulence <input type="range" min="0" max="3" step="0.05" value="1" data-turb></label>
+  </div>
+  <p class="mm-stat" data-stat aria-live="polite">Starting the GPU…</p>
+</div>
+<style>
+.mm { position: relative; height: clamp(380px, calc(100svh - 220px), 860px); border-radius: 18px; overflow: hidden; background: #06080a; border: 1px solid var(--hairline); }
+.mm canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.mm canvas:active { cursor: grabbing; }
+.mm-ui { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; pointer-events: none; }
+.mm-shapes, .mm-turb { pointer-events: auto; display: inline-flex; gap: .25rem; padding: .3rem; border-radius: 999px; background: rgb(255 255 255 / .07); border: 1px solid rgb(255 255 255 / .1); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.mm-shapes button { font: inherit; font-size: .82rem; color: #c9d1d3; background: none; border: 0; border-radius: 999px; padding: .4rem .8rem; cursor: pointer; }
+.mm-shapes button:hover { color: #fff; }
+.mm-shapes button[aria-pressed=true] { background: #e9f6f4; color: #06080a; }
+.mm-turb { align-items: center; gap: .6rem; padding: .45rem .9rem; color: #c9d1d3; font-size: .82rem; }
+.mm-turb input { accent-color: #7ce3d9; width: 7rem; }
+.mm-stat { position: absolute; top: .9rem; left: 1rem; margin: 0; font: 500 .75rem var(--mono); color: rgb(233 246 244 / .55); pointer-events: none; }
+.mm.is-failed .mm-ui { display: none; }
+.mm.is-failed .mm-stat { position: static; padding: 2rem; font-size: .95rem; color: #e9f6f4; }
+@media (max-width: 640px) { .mm-ui { justify-content: center; } .mm-shapes button { padding: .4rem .6rem; } }
+</style>
+<script type="module">
+  import { start } from "/js/experiments/murmuration.js";
+  const root = document.querySelector("[data-mm]");
+  const stat = root.querySelector("[data-stat]");
+  const shapes = [...root.querySelectorAll("[data-shape]")];
+  const ui = {
+    status: (t) => { stat.textContent = t; },
+    fps: (f, n) => { stat.textContent = n.toLocaleString("en-US") + " particles · " + f + " fps"; },
+    shape: (s) => shapes.forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.shape === s))),
+    onShape: (fn) => shapes.forEach((b) => b.addEventListener("click", () => fn(+b.dataset.shape))),
+    onTurb: (fn) => root.querySelector("[data-turb]").addEventListener("input", (e) => fn(+e.target.value)),
+    onAuto: (fn) => root.querySelector("[data-auto]").addEventListener("click", fn),
+  };
+  start(root, ui);
+</script>

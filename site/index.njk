@@ -2,7 +2,7 @@
 layout: layouts/base.njk
 ---
 <section class="container home-intro">
-  <h1 class="intro-name">Labidi Aymen</h1>
+  <h1 class="intro-name">Aymen Labidi</h1>
   <p class="intro-role">Architect &amp; Engineering Manager <a href="https://www.inetum.com/" rel="noopener" target="_blank">@Inetum</a> · Founder of Nuraly · Tunisia</p>
   <div class="intro-prose">
     <p>
@@ -13,23 +13,31 @@ layout: layouts/base.njk
   </div>
   <p class="intro-currently">
     Currently: building <a href="https://joule.sh/" rel="noopener" target="_blank">Joule</a>, an agent AI platform
-    · <a href="https://lumen-lang.org/" rel="noopener" target="_blank">Lumen</a>, a TypeScript-syntax language
+    <span class="nw">· <a href="https://lumen-lang.org/" rel="noopener" target="_blank">Lumen</a>,</span> a TypeScript-syntax language
     that compiles to a native binary
-    · shipping code with AI agents at <a href="/ai/nuraly-how-we-ship-code-with-ai-agents/">Nuraly</a>
+    · shipping code with AI agents at <span class="nw"><a href="/ai/nuraly-how-we-ship-code-with-ai-agents/">Nuraly</a></span>
   </p>
+  {#- Open letters: every listed post with `format: letter`, newest first. -#}
+  {%- set letters = [] %}
+  {%- for post in collections.posts %}{% if post.data.format == "letter" %}{% set letters = (letters.push(post), letters) %}{% endif %}{% endfor %}
+  {%- if letters.length %}
+  <p class="intro-currently intro-letters">{{ "Open letter" if letters.length == 1 else "Open letters" }}:
+    {%- for post in letters %} <a href="{{ post.url }}">{{ post.data.title }}</a>{% if not loop.last %} ·{% endif %}{% endfor %}
+  </p>
+  {%- endif %}
 </section>
 
-<section class="container home-section">
-  <h2 class="rule-heading">Writing</h2>
-  {#- The three newest posts lead with their picture, with anything pinned
-      held at the top; the rest are ledger rows. #}
-  {%- set ordered = collections.posts | pinnedFirst %}
-  {%- set featured = ordered | limit(3) %}
-  {%- set lcpIndex = featured | firstImageIndex %}
-  {%- for item in featured %}
-  <a class="featured-item" href="{{ item.data.external or item.url }}"{% if item.data.external %} rel="noopener" target="_blank"{% endif %}>
+{#- Hand-picked posts live in _data/picks.json, shared with the About page.
+    Listed posts only: an unlisted post must never be linked from here. -#}
+{%- set startHere = picks.startHere %}
+{%- set inPractice = picks.inPractice %}
+
+<section class="container home-section home-start">
+  <h2 class="rule-heading">Start here</h2>
+  {%- for url in startHere %}{% for item in collections.posts %}{% if item.url == url %}
+  <a class="featured-item" href="{{ item.url }}">
     <span class="featured-body">
-      <span class="featured-title">{{ item.data.title }}{% if item.data.external %} <span class="ext" aria-hidden="true">↗︎</span>{% endif %}</span>
+      <span class="featured-title">{{ item.data.title }}</span>
       {%- if item.data.description %}
       <span class="featured-lede">{{ item.data.description }}</span>
       {%- endif %}
@@ -38,38 +46,135 @@ layout: layouts/base.njk
         {{ item.date | readableDate }} · {{ item.templateContent | readingTime }} min read
       </span>
     </span>
-    {#- `thumb` fills this slot for a post that carries its own visual in the
-        body and would only repeat it at the top of the article. #}
     {%- set featuredImage = item.data.cover or item.data.thumb %}
     {%- if featuredImage %}
-    {#- All of these sit above the fold, so all load eagerly — lazy made them
-        pop in on every load. The LCP hint goes to the first one that has an
-        image, so it is never split and never lands on a post without one. #}
-    <img class="featured-cover-img" src="{{ featuredImage }}" alt="{{ item.data.title }}"
-         loading="eager" {% if loop.index0 == lcpIndex %}decoding="sync" fetchpriority="high"{% else %}decoding="async"{% endif %}>
+    <img class="featured-cover-img" src="{{ featuredImage }}" alt="{{ item.data.title }}" loading="eager" decoding="async">
     {%- endif %}
   </a>
-  {%- endfor %}
-  {%- set posts = ordered | limit(16) | skip(3) %}
+  {%- endif %}{% endfor %}{% endfor %}
+</section>
+
+<section class="container home-section">
+  <h2 class="rule-heading">In practice</h2>
+  <ul class="post-list in-practice">
+    {%- for url in inPractice %}{% for post in collections.posts %}{% if post.url == url %}
+    <li class="post-row">
+      <a class="note-compact" href="{{ post.url }}">
+        <span class="note-compact-row">
+          <span class="post-row-title">{{ post.data.title }}</span>
+          <span class="post-row-leader" aria-hidden="true"></span>
+          <span class="post-row-meta">{{ post.date | readableDate }}</span>
+        </span>
+        {%- if post.data.description %}
+        <span class="note-snippet">{{ post.data.description }}</span>
+        {%- endif %}
+      </a>
+    </li>
+    {%- endif %}{% endfor %}{% endfor %}
+  </ul>
+</section>
+
+{#- Lines quoted verbatim from the posts. Each must exist word for word in
+    the post it links to; nothing here is written for this page. #}
+{#- Explainers in the order of _data/courseLoop.json. -#}
+{%- set liveCourses = [] %}
+{%- for url in courseLoop %}{% for item in collections.all %}{% if item.url == url and not item.data.unlisted %}{% set liveCourses = (liveCourses.push(item), liveCourses) %}{% endif %}{% endfor %}{% endfor %}
+{%- if liveCourses.length %}
+<section class="container home-section">
+  <h2 class="rule-heading">Explainers</h2>
+  <ul class="home-courses home-row">
+    {%- for item in liveCourses | limit(4) %}
+    <li>
+      <a class="home-course" href="{{ item.url }}">
+        <span class="home-course-art">{% include item.data.courseArt %}</span>
+        <span class="home-course-title">{{ item.data.title }}</span>
+        <span class="home-course-meta">{{ item.data.courseSlides }} slides</span>
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+  <p class="index-more"><a href="/explain/">All explainers →</a></p>
+</section>
+{%- endif %}
+
+{#- Four experiments, by hand: the order is the point, so it is not a collection. #}
+<section class="container home-section">
+  <h2 class="rule-heading">Experiments</h2>
+  <ul class="home-courses home-row">
+    {%- for x in [
+      { url: "/experiments/maze/", image: "/images/experiments/maze.png", title: "Maze", meta: "A small model, a random walker and a learner" },
+      { url: "/experiments/walker/", image: "/images/3d-art/walker.png", title: "Walker", meta: "A small network learns to walk" },
+      { url: "/experiments/3d-art/coupe/", image: "/images/3d-art/coupe.png", title: "Coupe", meta: "Take it apart, or take it drifting" },
+      { url: "/experiments/3d-art/bonsai/", image: "/images/3d-art/bonsai.png", title: "Bonsai", meta: "A new tree from the same rules" }
+    ] %}
+    <li>
+      <a class="home-course" href="{{ x.url }}">
+        <span class="home-course-art home-xp-art"><img src="{{ x.image }}" alt="" width="1200" height="750" loading="lazy"></span>
+        <span class="home-course-title">{{ x.title }}</span>
+        <span class="home-course-meta">{{ x.meta }}</span>
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+  <p class="index-more"><a href="/experiments/">All experiments →</a></p>
+</section>
+
+<section class="container home-section">
+  <h2 class="rule-heading">On record</h2>
+  <ul class="post-list on-record">
+    {%- for entry in onRecord %}{% for post in collections.posts %}{% if post.url == entry.url %}
+    <li class="post-row">
+      <a class="note-compact" href="{{ post.url }}">
+        <span class="on-record-quote">{{ entry.quote }}</span>
+        <span class="on-record-source">{{ post.data.title }} · {{ post.date | readableDate }}</span>
+      </a>
+    </li>
+    {%- endif %}{% endfor %}{% endfor %}
+  </ul>
+</section>
+
+<section class="container home-section">
+  <h2 class="rule-heading">More writing</h2>
+  {%- set shown = startHere.concat(inPractice) %}
+  {%- for post in letters %}{% set shown = (shown.push(post.url), shown) %}{% endfor %}
+  {%- set rest = [] %}
+  {%- for post in collections.posts | pinnedFirst %}{% if post.url not in shown %}{% set rest = (rest.push(post), rest) %}{% endif %}{% endfor %}
+  {#- The six newest posts not already shown above, listed newest first. -#}
+  {%- set posts = rest | limit(6) | byDateDesc %}
   {% include "post-list.njk" %}
   <p class="index-more"><a href="/blog/">Full index, {{ collections.posts.length }} posts →</a></p>
 </section>
 
+<section class="container home-section">
+  <h2 class="rule-heading">Projects</h2>
+  <ul class="project-index">
+    {%- for item in building %}
+    <li>
+      <a href="{{ item.url }}" rel="noopener" target="_blank">{{ item.name }} <span class="ext" aria-hidden="true">↗︎</span></a>
+      <span class="project-desc">{{ item.desc | firstSentence }}</span>
+    </li>
+    {%- endfor %}
+  </ul>
+  <p class="index-more project-earlier">Earlier:
+    {%- for post in collections.categoryMap | categoryPosts("projects") %} <a href="{{ post.url }}">{{ post.data.title | replace(" - Augmented Reality Books", "") }}</a>{% if not loop.last %},{% endif %}{% endfor %}.
+    <a href="/projects/">All projects →</a></p>
+</section>
+
+{#- The newest notes, so they can be found from the home page. -#}
 {%- if collections.notes.length %}
 <section class="container home-section">
   <h2 class="rule-heading">Notes</h2>
-  <ul class="post-list">
-    {%- for note in collections.notes | limit(4) %}
+  <ul class="post-list home-notes">
+    {%- for note in collections.notes | limit(3) %}
     <li class="post-row">
       <a class="note-compact" href="{{ note.url }}">
         <span class="note-compact-row">
-          {#- An untitled note is its own headline, so it fills the row alone. #}
-          <span class="post-row-title">{{ note.data.title or (note.templateContent | excerpt | truncate(90)) }}</span>
+          <span class="post-row-title">{{ note.data.title or (note.templateContent | excerpt) }}</span>
           <span class="post-row-leader" aria-hidden="true"></span>
           <span class="post-row-meta">{{ note.date | readableDate }}</span>
         </span>
         {%- if note.data.title %}
-        <span class="note-snippet">{{ note.templateContent | excerpt | truncate(130) }}</span>
+        <span class="note-snippet">{{ note.templateContent | excerpt }}</span>
         {%- endif %}
       </a>
     </li>
@@ -78,21 +183,3 @@ layout: layouts/base.njk
   <p class="index-more"><a href="/notes/">All notes →</a></p>
 </section>
 {%- endif %}
-
-<section class="container home-section">
-  <h2 class="rule-heading">Projects</h2>
-  <ul class="project-index">
-    {%- for item in building %}
-    <li>
-      <a href="{{ item.url }}" rel="noopener" target="_blank">{{ item.name }} <span class="ext" aria-hidden="true">↗︎</span></a>
-      <span class="project-desc">{{ item.desc | truncate(90) }}</span>
-    </li>
-    {%- endfor %}
-    {%- for post in collections.categoryMap | categoryPosts("projects") %}
-    <li>
-      <a href="{{ post.url }}">{{ post.data.title }}</a>
-      <span class="project-desc">{{ post.templateContent | excerpt | truncate(90) }}</span>
-    </li>
-    {%- endfor %}
-  </ul>
-</section>

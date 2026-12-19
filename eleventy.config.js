@@ -287,7 +287,8 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("seriesList", (seriesMap) =>
     [...(seriesMap || new Map()).entries()]
       .map(([name, all]) => listed(all))
-      .filter((parts) => parts.length)
+      // A series needs two listed parts to count, as on the post page.
+      .filter((parts) => parts.length >= 2)
       .map((parts) => ({
         name: parts[0].data.series,
         total: parts.length,
@@ -322,6 +323,57 @@ module.exports = function (eleventyConfig) {
 
   eleventyConfig.addFilter("limit", (arr, n) => (arr || []).slice(0, n));
 
+  // Models pages (/models/). Formatting for site/_data/models.json.
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  eleventyConfig.addFilter("monthYear", (d) => {
+    if (!d) return "";
+    const [y, m] = String(d).split("-");
+    return m ? `${MONTHS[+m - 1]} ${y}` : y;
+  });
+  eleventyConfig.addFilter("usd", (v) => {
+    if (v == null) return "–";
+    if (v === 0) return "$0";
+    if (v < 0.1) return "$" + +v.toPrecision(2);
+    return "$" + (v < 1 || v % 1 ? v.toFixed(2) : String(v));
+  });
+  eleventyConfig.addFilter("tokensShort", (n) => {
+    if (!n) return "–";
+    return n >= 1e6 ? `${Math.round(n / 1e5) / 10}M` : `${Math.round(n / 1e3)}K`;
+  });
+  eleventyConfig.addFilter("ordinal", (n) => {
+    const s = n % 100 >= 11 && n % 100 <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" })[n % 10] || "th";
+    return `${n}${s}`;
+  });
+  eleventyConfig.addFilter("labInitials", (lab) => {
+    const w = String(lab).replace(/\(.*\)/, "").trim().split(/[\s.]+/).filter(Boolean);
+    return (w.length > 1 ? w[0][0] + w[1][0] : w[0].slice(0, 2)).toUpperCase();
+  });
+  // [{ month: "2026-12", items }] newest first, for the model news page.
+  eleventyConfig.addFilter("byMonth", (items, key) => {
+    const groups = new Map();
+    for (const it of [...items].filter((x) => x[key]).sort((a, b) => b[key].localeCompare(a[key]))) {
+      const k = it[key].slice(0, 7);
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(it);
+    }
+    return [...groups].map(([month, items]) => ({ month, items }));
+  });
+  // A model's history, newest first: its entries in modelNews.json, then its release.
+  eleventyConfig.addFilter("modelHistory", (news, m) => [
+    ...(news || []).filter((n) => n.id === m.id).reverse(),
+    ...(m.released ? [{ date: m.released, type: "released" }] : []),
+  ]);
+  // Models released in the `days` before the data was pulled, newest first.
+  eleventyConfig.addFilter("recentModels", (models, pulled, days) => {
+    const from = new Date(new Date(pulled).getTime() - days * 864e5).toISOString().slice(0, 10);
+    return models.filter((m) => m.released && m.released >= from).sort((a, b) => b.released.localeCompare(a.released));
+  });
+  eleventyConfig.addFilter("fullDate", (d) => {
+    const [y, m, day] = String(d).split("-");
+    return day ? `${+day} ${MONTHS[+m - 1]} ${y}` : `${MONTHS[+m - 1]} ${y}`;
+  });
+  eleventyConfig.addFilter("modelById", (models, id) => models.find((m) => m.id === id));
+
   eleventyConfig.addFilter("skipFirst", (arr) => (arr || []).slice(1));
 
   eleventyConfig.addFilter("skip", (arr, n) => (arr || []).slice(n));
@@ -335,6 +387,8 @@ module.exports = function (eleventyConfig) {
   // `pinned: true` holds a post at the top of the home page regardless of date.
   // The Writing archive stays strictly chronological, so a pinned post is not
   // pulled out of its year there.
+  eleventyConfig.addFilter("firstSentence", (text) => { const m = String(text || "").match(/^.*?[.!?](?=\s|$)/); return m ? m[0] : text; });
+  eleventyConfig.addFilter("byDateDesc", (posts) => [...(posts || [])].sort((a, b) => b.date - a.date));
   eleventyConfig.addFilter("pinnedFirst", (posts) =>
     [...(posts || [])].sort(
       (a, b) => (b.data.pinned ? 1 : 0) - (a.data.pinned ? 1 : 0) || b.date - a.date
@@ -352,6 +406,19 @@ module.exports = function (eleventyConfig) {
     return groups;
   });
 
+  // The first <p> of rendered content, as plain text and never cut short: an
+  // archive line has to stay a whole sentence, which excerpt does not promise.
+  eleventyConfig.addFilter("firstParagraph", (content) => {
+    const m = String(content || "").match(/<p[^>]*>([\s\S]*?)<\/p>/);
+    return (m ? m[1] : "")
+      .replace(/<[^>]+>/g, "")
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;|&apos;/g, "'")
+      .replace(/&amp;/g, "&")
+      .replace(/&nbsp;/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  });
   eleventyConfig.addFilter("excerpt", (content) => {
     const text = String(content || "")
       .replace(/<[^>]+>/g, " ")

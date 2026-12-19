@@ -1,0 +1,80 @@
+---
+layout: layouts/experiment.njk
+title: "Walker"
+lede: "A body on two legs, a physics engine, and a small neural network that moves its hips, knees and ankles. Nobody told it how to walk."
+explain: "<div class=\"wk-col\"><p>The network reads the body: its tilt, its speed, its spin, its height, the angle of each joint and a steady clock. It answers with a target angle for each of the six joints, and a motor in each joint pulls toward it. Training starts from random numbers. Each generation tries the network with many small random changes, each one both ways, and moves it toward the changes that walked further. This is evolution strategies, from <a href=\"https://arxiv.org/abs/1703.03864\">Salimans and others at OpenAI in 2017</a>.</p><h3>The network</h3><ul class=\"wk-tech\"><li><b>What an output means</b><span>Each output is a number from -1 to 1. It becomes a target angle inside that joint&rsquo;s range, and a motor pulls the joint toward it.</span></li><li><b>The clock</b><span>A steady wave, one and a half beats a second. The network has no rhythm of its own, so this is where its step timing can come from.</span></li><li><b>What it was scored on</b><span>Only how far it got forward, plus a little for each second it stayed up. Nothing told it to lift a foot or swing a leg.</span></li><li><b>Its limits</b><span>It only walks forward, on flat ground, and it drifts to one side as it goes. It trained on 12-second walks, and it keeps going for a full minute.</span></li></ul></div><div class=\"wk-col\"><h3>Built with</h3><ul class=\"wk-tech\"><li><b>Drawing</b><span><a href=\"https://threejs.org\">three.js</a>.</span></li><li><b>Physics</b><span><a href=\"https://rapier.rs/\">Rapier</a>, a 3D engine compiled to WebAssembly, at 60 steps a second.</span></li><li><b>The network</b><span>18 inputs, 16 hidden units and 6 outputs, with tanh. That is 406 numbers. It decides 30 times a second.</span></li><li><b>Training</b><span>Evolution strategies with Adam. 129 walkers a generation, 600 generations, in Node on one processor core, in about 45 minutes.</span></li><li><b>Watch it learn</b><span>The same code in your browser, with 25 walkers a generation.</span></li><li><b>No machine learning library</b><span>The network and the training are plain JavaScript in one file. <a href=\"https://github.com/labidiaymen/aymen.co/blob/master/scripts/experiments/walk-core.js\">Read the training</a>, <a href=\"https://github.com/labidiaymen/aymen.co/blob/master/scripts/experiments/walker-net.js\">the drawing of the network</a> and <a href=\"https://github.com/labidiaymen/aymen.co/blob/master/scripts/experiments/walker.js\">the page</a>.</span></li></ul></div>"
+description: "A two-legged body that learned to walk by evolution strategies, in 3D."
+permalink: /experiments/walker/
+tags: art
+artOrder: 6
+back: { url: "/experiments/", label: "Experiments" }
+og: /images/3d-art/walker.png
+---
+<div class="wk xp-bleed" data-wk>
+  <p class="wk-stat" data-stat aria-live="polite">Loading the physics…</p>
+  <div class="wk-ui">
+    <div class="wk-pill" role="group" aria-label="Mode">
+      <button type="button" data-mode="trained" aria-pressed="true">Trained</button>
+      <button type="button" data-mode="learn" aria-pressed="false">Watch it learn</button>
+    </div>
+    <button type="button" class="wk-fast" data-fast aria-pressed="false" hidden>Faster</button>
+  </div>
+</div>
+<figure class="wk-net">
+  <canvas data-net aria-label="The walker's network: what it reads, its hidden units, and the joints it moves"></canvas>
+  <figcaption>The network, live. Orange is positive and blue is negative. A line is a weight times the value it carries.</figcaption>
+</figure>
+<style>
+.wk-net { margin: 1rem 0 0; }
+.wk-net canvas { display: block; width: 100%; height: 400px; border-radius: 18px; background: #141618; border: 1px solid var(--hairline); }
+.wk-net figcaption { font-size: .8rem; color: var(--text-muted); margin: .5rem 0 0; }
+@media (max-width: 520px) { .wk-net canvas { height: 340px; } }
+/* On a wide screen the text fills the width in two columns: how it works and the network, and what it is built with. */
+@media (min-width: 900px) {
+  .xp:has(.wk) .xp-explain { max-width: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; align-items: start; }
+  .xp:has(.wk) .wk-col > h3:first-child { margin-top: 0; }
+}
+.xp-explain .wk-col h3 { margin-bottom: .8rem; }
+.xp-explain .wk-tech { padding: 0; list-style: none; }
+.xp-explain .wk-tech li { display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; margin: 0 0 .6rem; }
+.xp-explain .wk-tech b { font-weight: 600; }
+@media (max-width: 560px) { .xp-explain .wk-tech li { display: block; } .xp-explain .wk-tech b { display: block; } }
+.wk { position: relative; height: clamp(380px, calc(100svh - 220px), 860px); border-radius: 18px; overflow: hidden; background: radial-gradient(ellipse 70% 80% at 50% 38%, #2b3134, #0c0e0f); border: 1px solid var(--hairline); -webkit-user-select: none; user-select: none; }
+.wk canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.wk-stat { position: absolute; top: .9rem; left: 1rem; right: 1rem; margin: 0; font: 500 .75rem var(--mono); color: rgb(244 239 230 / .6); pointer-events: none; }
+.wk-ui { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .6rem; pointer-events: none; }
+.wk-ui > * { pointer-events: auto; }
+.wk-pill { display: inline-flex; gap: .25rem; padding: .3rem; border-radius: 999px; background: rgb(255 255 255 / .08); border: 1px solid rgb(255 255 255 / .12); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.wk-pill button, .wk-fast { font: inherit; font-size: .82rem; color: #c9c2b6; background: none; border: 0; border-radius: 999px; padding: .4rem .8rem; cursor: pointer; }
+.wk-pill button:hover, .wk-fast:hover { color: #fff; }
+.wk-pill button[aria-pressed=true], .wk-fast[aria-pressed=true] { background: #f4efe6; color: #1a1714; }
+.wk-fast { padding: .55rem 1rem; background: rgb(255 255 255 / .08); border: 1px solid rgb(255 255 255 / .12); }
+.wk.is-failed .wk-ui { display: none; }
+.wk.is-failed .wk-stat { position: static; padding: 2rem; font-size: .95rem; }
+</style>
+<script type="module">
+  import { start } from "/js/experiments/walker.js";
+  const root = document.querySelector("[data-wk]");
+  const stat = root.querySelector("[data-stat]");
+  const modes = [...root.querySelectorAll("[data-mode]")];
+  const fast = root.querySelector("[data-fast]");
+  try {
+    const w = await start(root, { onStat: (t) => { stat.textContent = t; }, net: document.querySelector("[data-net]") });
+    modes.forEach((b) => b.addEventListener("click", () => {
+      modes.forEach((m) => m.setAttribute("aria-pressed", String(m === b)));
+      w.setMode(b.dataset.mode);
+      fast.hidden = b.dataset.mode !== "learn";
+      fast.setAttribute("aria-pressed", "false");
+      w.setFast(false);
+    }));
+    fast.addEventListener("click", () => {
+      const on = fast.getAttribute("aria-pressed") !== "true";
+      fast.setAttribute("aria-pressed", String(on));
+      w.setFast(on);
+    });
+  } catch (e) {
+    console.error(e);
+    root.classList.add("is-failed");
+    stat.textContent = "This piece needs WebGL, and this browser did not start it.";
+  }
+</script>

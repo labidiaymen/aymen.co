@@ -1,8 +1,8 @@
 {
-  "title": "Labidi Aymen",
+  "title": "Aymen Labidi",
   "url": "https://aymen.co",
   "description": "Architect & Engineering Manager at Inetum, founder of Nuraly. Writing about AI agents in production, software architecture, and the web.",
-  "author": "Labidi Aymen",
+  "author": "Aymen Labidi",
   "role": "Architect & Engineering Manager @Inetum · Founder of Nuraly",
   "email": "labidi@aymen.co",
   "social": {
@@ -16,21 +16,39 @@
       "url": "/blog/"
     },
     {
-      "label": "Notes",
-      "url": "/notes/"
+      "label": "Explainers",
+      "url": "/explain/"
     },
     {
-      "label": "Reading",
-      "url": "/reading/"
+      "label": "Experiments",
+      "url": "/experiments/",
+      "children": [
+        {
+          "label": "Models",
+          "url": "/experiments/models/",
+          "note": "Prices, features and benchmark scores, side by side"
+        },
+        {
+          "label": "AI experiments",
+          "url": "/experiments/#ai",
+          "note": "Small models and small networks that run in your browser"
+        },
+        {
+          "label": "3D Art",
+          "url": "/experiments/#3d",
+          "note": "Small pieces in 3D"
+        }
+      ]
     },
     {
-      "label": "Projects",
-      "url": "/projects/"
+      "label": "Work",
+      "url": "/work/"
     },
     {
       "label": "About",
       "url": "/about/"
     }
   ],
-  "analyticsToken": ""
+  "analyticsToken": "d0a8befdb0f94e85abefd2dd57e51fa0",
+  "buttondown": ""
 }

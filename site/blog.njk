@@ -11,6 +11,7 @@ permalink: /blog/
     {#- Search has no nav slot; the hint belongs where someone is scanning 54
         posts and might want it. #}
     <p class="search-hint"><span class="hint-key">Press <kbd class="nav-kbd">/</kbd>, or </span><a href="/search/">search all {{ collections.posts.length }} posts</a>.</p>
+    <p class="notes-hint">Shorter posts are in <a href="/notes/">Notes</a> <span aria-hidden="true">→</span></p>
     <p class="filter-line">Filed under
       {%- for group in collections.categoryMap | limit(8) %}
       <a href="/{{ group.slug }}/">{{ group.label }}</a>{% if not loop.last %} · {% endif %}
@@ -29,7 +30,7 @@ permalink: /blog/
         <a class="post-row-link" href="{{ item.first.url }}">
           <span class="post-row-title">{{ item.name }}</span>
           <span class="post-row-leader" aria-hidden="true"></span>
-          <span class="post-row-meta">{{ item.total }} parts</span>
+          <span class="post-row-meta">{{ item.total }} {{ "part" if item.total == 1 else "parts" }}</span>
         </a>
       </li>
       {%- endfor %}

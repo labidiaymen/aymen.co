@@ -1,0 +1,12 @@
+{#- The email sign-up at the end of an article. It renders only once
+    `buttondown` in _data/site.json names the Buttondown account. #}
+{%- if site.buttondown %}
+<form class="subscribe" action="https://buttondown.com/api/emails/embed-subscribe/{{ site.buttondown }}" method="post">
+  <label class="subscribe-label" for="subscribe-email">Get new articles by email.</label>
+  <div class="subscribe-row">
+    <input class="subscribe-input" id="subscribe-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+    <input type="hidden" name="tag" value="site">
+    <button class="subscribe-btn" type="submit">Subscribe</button>
+  </div>
+</form>
+{%- endif %}

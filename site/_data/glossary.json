@@ -1,0 +1,390 @@
+[
+ {
+  "en": "Agents",
+  "ar": "الوكلاء",
+  "terms": [
+   {
+    "en": "coding agent",
+    "ar": "وكيل البرمجة",
+    "slug": "coding-agent",
+    "slide": 1,
+    "defEn": "A coding agent is a language model that works in a loop. It takes one action, such as running the tests, reads what came back, and chooses the next action from what it read.",
+    "defAr": "وكيل البرمجة نموذجُ لغة يعمل في حلقة. يقوم بإجراء واحد، كتشغيل الاختبارات، ثم يقرأ النتيجة، ويختار الإجراء التالي بناءً على ما قرأه."
+   },
+   {
+    "en": "harness",
+    "ar": "harness",
+    "slug": "coding-agent",
+    "slide": 2,
+    "defEn": "A program around the model, called the harness, runs that call on the machine and adds the result to the conversation. The harness also decides which tools exist and what the model sees.",
+    "defAr": "برنامجٌ يحيط بالنموذج، يُسمّى الـ&nbsp;harness، ينفّذ هذا الاستدعاء على الجهاز ويضيف النتيجة إلى المحادثة. ويقرّر الـ&nbsp;harness أيضًا ما الأدوات المتاحة وما الذي يراه النموذج."
+   },
+   {
+    "en": "hook",
+    "ar": "hook",
+    "slug": "coding-agent",
+    "slide": 7,
+    "defEn": "A hook is a shell command that the harness runs at a fixed point, such as after every edit or before every command. It runs every time, because the harness runs it and the model does not choose.",
+    "defAr": "الـ&nbsp;hook أمرُ طرفية يشغّله الـ&nbsp;harness في نقطة ثابتة، كأن يكون ذلك بعد كل تعديل أو قبل كل أمر. وهو يعمل في كل مرة، لأن الـ&nbsp;harness هو من يشغّله، والنموذج لا يختار ذلك."
+   },
+   {
+    "en": "subagent",
+    "ar": "وكيل فرعي",
+    "slug": "coding-agent",
+    "slide": 10,
+    "defEn": "A subagent is another model loop with its own context window, its own instructions and its own tools. It does the noisy work, such as reading logs or long test output, and sends back only a summary.",
+    "defAr": "الوكيل الفرعي حلقةُ نموذج أخرى، لها نافذة سياقها وتعليماتها وأدواتها الخاصة. يقوم بالعمل الذي يُنتج مخرجات كثيرة، مثل قراءة السجلات أو مخرجات الاختبارات الطويلة، ولا يعيد إلا ملخصًا."
+   },
+   {
+    "en": "compaction",
+    "ar": "الضغط",
+    "slug": "coding-agent",
+    "slide": 13,
+    "defEn": "Near the limit, the harness compacts the conversation. Compaction is one more model call: a summary prompt runs over the conversation, and the summary it writes replaces the older turns.",
+    "defAr": "عند الاقتراب من الحد، يضغط الـ&nbsp;harness المحادثة. والضغط استدعاءٌ إضافي للنموذج: prompt تلخيص يعمل على المحادثة، والملخص الذي يكتبه يحلّ محل الأدوار الأقدم."
+   },
+   {
+    "en": "skill",
+    "ar": "skill",
+    "slug": "agent-platform",
+    "slide": 2,
+    "defEn": "A skill is a short file that tells an agent how to do one kind of job. It holds the rules for that job in plain text, the same way you would explain it to a new colleague.",
+    "defAr": "الـ&nbsp;skill ملف قصير يخبر الوكيل كيف ينجز نوعًا واحدًا من المهام. يحمل قواعد تلك المهمة بنص عادي، بالطريقة نفسها التي تشرحها بها لزميل جديد."
+   },
+   {
+    "en": "workflow",
+    "ar": "سير العمل",
+    "slug": "agent-platform",
+    "slide": 1,
+    "defEn": "A workflow is the path a piece of work takes. Each step is a node, and the arrows between the nodes decide what happens next.",
+    "defAr": "سير العمل (workflow) هو المسار الذي تسلكه قطعة من العمل. كل خطوة فيه عقدة، والأسهم بين العقد تقرّر ما يحدث بعد ذلك."
+   },
+   {
+    "en": "output filter",
+    "ar": "فلتر المخرجات",
+    "slug": "output-filters",
+    "slide": 1,
+    "defEn": "A coding agent reads the output of every command it runs. An output filter cuts that output down before the agent reads it.",
+    "defAr": "يقرأ وكيل البرمجة مخرجات كل أمر يشغّله. فلتر المخرجات يختصر هذه المخرجات قبل أن يقرأها الوكيل."
+   }
+  ]
+ },
+ {
+  "en": "Tools and protocols",
+  "ar": "الأدوات والبروتوكولات",
+  "terms": [
+   {
+    "en": "tool calling",
+    "ar": "استدعاء الأدوات",
+    "slug": "tool-calling",
+    "slide": 1,
+    "defEn": "A model reads text and writes text. It cannot query a database or run a command by itself. Tool calling lets it ask the program around it to do that work.",
+    "defAr": "يقرأ النموذج نصًّا ويكتب نصًّا. لا يستطيع وحده أن يستعلم من قاعدة بيانات أو أن يشغّل أمرًا. يسمح له استدعاء الأدوات بأن يطلب هذا العمل من البرنامج الذي يحيط به."
+   },
+   {
+    "en": "tool call",
+    "ar": "استدعاء أداة",
+    "slug": "tool-calling",
+    "slide": 3,
+    "defEn": "When a tool fits, the model writes a call in place of an answer. The call holds the tool name and its arguments as JSON.",
+    "defAr": "حين تناسب أداةٌ المهمة، يكتب النموذج استدعاءً بدل الإجابة. يحمل الاستدعاء اسم الأداة ووسائطها بصيغة JSON."
+   },
+   {
+    "en": "MCP",
+    "ar": "MCP",
+    "slug": "mcp",
+    "slide": 1,
+    "defEn": "MCP is one protocol between applications and tools. A tool written once as an MCP server works in every application that speaks MCP.",
+    "defAr": "MCP بروتوكول واحد بين التطبيقات والأدوات. والأداة التي تُكتب مرة واحدة كخادم MCP تعمل في كل تطبيق يدعم MCP."
+   },
+   {
+    "en": "host, client, server",
+    "ar": "المضيف والعميل والخادم",
+    "slug": "mcp",
+    "slide": 2,
+    "defEn": "The host is the AI application, such as Claude Code or VS Code. It opens one client for each server. Each client keeps its own connection to one server.",
+    "defAr": "المضيف (host) هو تطبيق الذكاء الاصطناعي، مثل Claude Code أو VS Code. وهو يفتح عميلًا (client) لكل خادم (server). ويحتفظ كل عميل باتصاله الخاص بخادم واحد."
+   },
+   {
+    "en": "LLM gateway",
+    "ar": "بوابة LLM",
+    "slug": "llm-gateway",
+    "slide": 2,
+    "defEn": "An LLM gateway is a server that sits between your apps and the providers. The apps send every request to the gateway in one format, and the gateway forwards it to the right provider.",
+    "defAr": "بوابة LLM (LLM gateway) خادم يقع بين تطبيقاتك والمزوّدين. ترسل التطبيقات كل طلب إلى البوابة بصيغة واحدة، والبوابة توجّهه إلى المزوّد المناسب."
+   },
+   {
+    "en": "virtual key",
+    "ar": "مفتاح افتراضي",
+    "slug": "llm-gateway",
+    "slide": 3,
+    "defEn": "The provider keys stay inside the gateway. Each app or team gets its own key from the gateway instead. That key decides which models it may call.",
+    "defAr": "تبقى مفاتيح المزوّدين داخل البوابة. وبدلًا منها يحصل كل تطبيق أو فريق على مفتاحه الخاص من البوابة، وهو مفتاح افتراضي (virtual key). هذا المفتاح يحدّد النماذج التي يُسمح لحامله باستدعائها."
+   },
+   {
+    "en": "fallbacks",
+    "ar": "البدائل الاحتياطية",
+    "slug": "llm-gateway",
+    "slide": 6,
+    "defEn": "When a call fails, the gateway can retry it, and then send it to another model. A failing model or provider is replaced by a healthy backup, and the app does not change anything.",
+    "defAr": "حين يفشل استدعاء، يمكن للبوابة أن تعيد المحاولة، ثم أن ترسله إلى نموذج آخر. النموذج أو المزوّد الذي يفشل يحلّ محلّه بديلٌ سليم، ولا يغيّر التطبيق شيئًا."
+   }
+  ]
+ },
+ {
+  "en": "Identity and access",
+  "ar": "الهوية والصلاحيات",
+  "terms": [
+   {
+    "en": "agent identity",
+    "ar": "هوية الوكيل",
+    "slug": "agent-identity",
+    "slide": 2,
+    "defEn": "An agent identity is an account that belongs to the agent, not to a person. The agent signs in with its own credential, never with a person’s password.",
+    "defAr": "هوية الوكيل حساب يخصّ الوكيل، لا شخصًا. ويسجّل الوكيل دخوله ببيانات اعتماد خاصة به، ولا يستخدم أبدًا كلمة مرور شخص."
+   },
+   {
+    "en": "access token",
+    "ar": "token الوصول",
+    "slug": "agent-identity",
+    "slide": 3,
+    "defEn": "A token is a credential that a service checks before it answers a call. When an agent works for a user, its token can name both of them. The user is the subject whose rights are used. The agent is the actor that makes the call.",
+    "defAr": "الـ&nbsp;token بيانات اعتماد تتحقّق منها الخدمة قبل أن تجيب عن الاستدعاء. وحين يعمل الوكيل لحساب مستخدم، يمكن للـ&nbsp;token أن يذكر الاثنين معًا. المستخدم هو الطرف الأصلي (subject)، وصلاحياته هي التي تُستخدم. والوكيل هو الفاعل (actor) الذي يُجري الاستدعاء."
+   },
+   {
+    "en": "scope",
+    "ar": "النطاق",
+    "slug": "agent-identity",
+    "slide": 4,
+    "defEn": "A scope is a label in the token that says what it allows, such as reading files. The agent asks for the smallest scope its task needs.",
+    "defAr": "النطاق (scope) وسم في الـ&nbsp;token يحدّد ما يسمح به، مثل قراءة الملفات. ويطلب الوكيل أصغر نطاق تحتاجه مهمته."
+   },
+   {
+    "en": "excessive agency",
+    "ar": "الوكالة المفرطة",
+    "slug": "agent-identity",
+    "slide": 6,
+    "defEn": "OWASP names the risk excessive agency: the agent can do more than its task needs.",
+    "defAr": "تسمّي OWASP هذا الخطر الوكالة المفرطة (excessive agency): أن يستطيع الوكيل أكثر مما تحتاجه مهمته."
+   }
+  ]
+ },
+ {
+  "en": "Models and inference",
+  "ar": "النماذج والاستدلال",
+  "terms": [
+   {
+    "en": "token",
+    "ar": "token",
+    "slug": "inference",
+    "slide": 1,
+    "defEn": "A model does not read letters or whole words. It reads tokens, which are short pieces of text. A common word is often one token, and a rare word is often split into several.",
+    "defAr": "لا يقرأ النموذج حروفًا ولا كلمات كاملة، بل يقرأ tokens، وهي قطع قصيرة من النص. الكلمة الشائعة تكون غالبًا token واحدًا، والكلمة النادرة تُقسَّم غالبًا إلى عدة tokens."
+   },
+   {
+    "en": "prefill",
+    "ar": "prefill",
+    "slug": "inference",
+    "slide": 3,
+    "defEn": "The first phase is called prefill. The whole prompt is already known, so the model reads all of its tokens in one pass.",
+    "defAr": "تُسمّى المرحلة الأولى prefill. الـ&nbsp;prompt كله معروف مسبقًا، لذلك يقرأ النموذج كل الـ&nbsp;tokens فيه في تمريرة واحدة."
+   },
+   {
+    "en": "decode",
+    "ar": "decode",
+    "slug": "inference",
+    "slide": 4,
+    "defEn": "The second phase is called decode. The model now writes one token per step, and each step needs the token from the step before.",
+    "defAr": "تُسمّى المرحلة الثانية decode. يكتب النموذج الآن token واحدًا في كل خطوة، وكل خطوة تحتاج إلى الـ&nbsp;token من الخطوة السابقة."
+   },
+   {
+    "en": "KV cache",
+    "ar": "KV cache",
+    "slug": "inference",
+    "slide": 5,
+    "defEn": "To predict a token, the model needs results it computed for every earlier token, called keys and values. It keeps them in memory so it does not compute them again at every step. This store is the KV cache.",
+    "defAr": "لكي يتوقّع النموذج token، يحتاج إلى نتائج حسبها لكل token سابق، تُسمّى keys وvalues. يحفظها في الذاكرة حتى لا يعيد حسابها في كل خطوة. هذا المخزن هو الـ&nbsp;KV cache."
+   },
+   {
+    "en": "continuous batching",
+    "ar": "المعالجة على دفعات",
+    "slug": "inference",
+    "slide": 6,
+    "defEn": "A server runs many requests together, and each decode step serves all of them at once. With continuous batching, a finished request leaves between two steps and a waiting request takes its place, without waiting for the others to finish.",
+    "defAr": "يشغّل الخادم طلبات كثيرة معًا، وكل خطوة decode تخدمها كلها في الوقت نفسه. مع الـ&nbsp;continuous batching، يخرج الطلب المنتهي بين خطوتين، ويأخذ مكانه طلبٌ كان ينتظر، دون انتظار أن تنتهي الطلبات الأخرى."
+   },
+   {
+    "en": "prompt caching",
+    "ar": "prompt caching",
+    "slug": "inference",
+    "slide": 7,
+    "defEn": "Prompt caching lets the provider reuse its work on the start of the prompt, as long as that start is exactly the same as in an earlier call made a few minutes before.",
+    "defAr": "الـ&nbsp;prompt caching يسمح للمزوّد بإعادة استخدام ما حسبه لبداية الـ&nbsp;prompt، ما دامت هذه البداية مطابقة تمامًا لما كانت عليه في استدعاء سابق قبل دقائق قليلة."
+   },
+   {
+    "en": "mixture of experts",
+    "ar": "مزيج الخبراء",
+    "slug": "mixture-of-experts",
+    "slide": 1,
+    "defEn": "A mixture of experts replaces the feed-forward block inside a layer with several copies of it, called experts. Each expert has its own weights, and each of these layers has its own set of experts.",
+    "defAr": "مزيج الخبراء يستعيض عن كتلة التغذية الأمامية (feed-forward) داخل الطبقة بعدة نسخ منها، تُسمّى الخبراء. لكل خبير أوزانه الخاصة، ولكل طبقة من هذه الطبقات مجموعتها الخاصة من الخبراء."
+   },
+   {
+    "en": "router",
+    "ar": "الموجّه",
+    "slug": "mixture-of-experts",
+    "slide": 2,
+    "defEn": "A small network called the router looks at each token and gives every expert a score. The token goes to the few experts with the highest scores.",
+    "defAr": "شبكة صغيرة تُسمّى الموجّه (router) تنظر إلى كل token وتعطي كل خبير درجة. ويذهب الـ&nbsp;token إلى الخبراء القليلين أصحاب أعلى الدرجات."
+   },
+   {
+    "en": "weights",
+    "ar": "الأوزان",
+    "slug": "quantization",
+    "slide": 1,
+    "defEn": "A language model is a very large set of numbers called weights. Each weight is usually stored in 16 bits.",
+    "defAr": "نموذج اللغة مجموعة كبيرة جدًا من الأرقام تُسمّى الأوزان. يُخزَّن كل وزن عادةً في <bdi dir=\"ltr\">16&nbsp;bit</bdi>."
+   },
+   {
+    "en": "quantization",
+    "ar": "التكميم",
+    "slug": "quantization",
+    "slide": 3,
+    "defEn": "Quantization stores each weight in fewer bits, often 8 or 4. The price is some accuracy.",
+    "defAr": "يخزّن التكميم كل وزن في عدد أقل من الـ&nbsp;bits، غالبًا 8 أو 4. والثمن جزء من الدقة."
+   },
+   {
+    "en": "activations",
+    "ar": "التنشيطات",
+    "slug": "quantization",
+    "slide": 7,
+    "defEn": "Activations are the values the model computes while it runs.",
+    "defAr": "التنشيطات هي القيم التي يحسبها النموذج أثناء عمله."
+   },
+   {
+    "en": "perplexity",
+    "ar": "perplexity",
+    "slug": "quantization",
+    "slide": 9,
+    "defEn": "Perplexity measures how well a model predicts a text.",
+    "defAr": "الـ&nbsp;perplexity تقيس مدى قدرة النموذج على توقّع نص."
+   },
+   {
+    "en": "KL divergence",
+    "ar": "KL divergence",
+    "slug": "quantization",
+    "slide": 9,
+    "defEn": "KL divergence measures how far the quantized model's predictions are from the original's.",
+    "defAr": "الـ&nbsp;KL divergence تقيس بُعد توقّعات النموذج المُكمَّم عن توقّعات الأصلي."
+   }
+  ]
+ },
+ {
+  "en": "Retrieval",
+  "ar": "الاسترجاع",
+  "terms": [
+   {
+    "en": "embedding",
+    "ar": "التضمين",
+    "slug": "embeddings",
+    "slide": 1,
+    "defEn": "An embedding model reads a piece of text and returns a list of numbers, called a vector. A model returns vectors of one fixed length, whether the text is one word or a paragraph.",
+    "defAr": "يقرأ نموذج التضمين نصًا ويُرجع قائمة من الأرقام تُسمّى متجهًا (vector). يُرجع النموذج متجهات بطول ثابت واحد، سواء كان النص كلمة واحدة أو فقرة."
+   },
+   {
+    "en": "cosine similarity",
+    "ar": "cosine similarity",
+    "slug": "embeddings",
+    "slide": 2,
+    "defEn": "To compare two texts, you compare their vectors, usually by the angle between them. This measure is called cosine similarity.",
+    "defAr": "لمقارنة نصّين، تقارن متجهيهما، وعادةً بالزاوية بينهما. يُسمّى هذا المقياس cosine similarity."
+   },
+   {
+    "en": "RAG",
+    "ar": "RAG",
+    "slug": "rag",
+    "slide": 1,
+    "defEn": "RAG, retrieval-augmented generation, searches your documents first and puts the passages it finds in the prompt.",
+    "defAr": "RAG، أي التوليد المعزّز بالاسترجاع (retrieval-augmented generation)، يبحث في مستنداتك أولًا ويضع المقاطع التي يجدها في الـ&nbsp;prompt."
+   },
+   {
+    "en": "chunk",
+    "ar": "مقطع",
+    "slug": "rag",
+    "slide": 3,
+    "defEn": "The documents are cut into chunks of a few hundred tokens. An embedding model turns each chunk into a vector, and the vectors go into an index that searches by meaning.",
+    "defAr": "تُقطَّع المستندات إلى مقاطع من بضع مئات من الـ&nbsp;tokens. يحوّل نموذج التضمين كل مقطع إلى متجه، وتدخل المتجهات في فهرس يبحث بالمعنى."
+   },
+   {
+    "en": "hybrid search",
+    "ar": "البحث الهجين",
+    "slug": "rag",
+    "slide": 7,
+    "defEn": "Embeddings can miss an exact match, like an error code. Keyword search finds it. Hybrid search runs both and merges the results.",
+    "defAr": "قد يُفوِّت البحث بالتضمين تطابقًا حرفيًا، مثل رمز خطأ. والبحث بالكلمات المفتاحية يجده. البحث الهجين يشغّل الاثنين ويدمج النتائج."
+   },
+   {
+    "en": "reranker",
+    "ar": "مُعيد الترتيب",
+    "slug": "rag",
+    "slide": 7,
+    "defEn": "A reranker then scores each candidate against the question and keeps the best.",
+    "defAr": "ثم يقيّم مُعيد الترتيب (reranker) مدى صلة كل مقطع مرشّح بالسؤال ويحتفظ بالأفضل."
+   },
+   {
+    "en": "GraphRAG",
+    "ar": "GraphRAG",
+    "slug": "graph-rag",
+    "slide": 1,
+    "defEn": "Some questions are about the whole collection. “What are the main themes?” asks for a summary of the whole collection, not for a passage to retrieve. GraphRAG builds a different index for these questions.",
+    "defAr": "بعض الأسئلة تخصّ مجموعة المستندات كلها. سؤال «ما أهم الموضوعات؟» يطلب ملخّصًا لمجموعة المستندات كلها، لا مقطعًا يُسترجع. ويبني GraphRAG فهرسًا مختلفًا لهذه الأسئلة."
+   },
+   {
+    "en": "community",
+    "ar": "مجتمع",
+    "slug": "graph-rag",
+    "slide": 4,
+    "defEn": "Some nodes link to each other far more than to the rest. Such a group is a community. GraphRAG finds them with the Leiden algorithm.",
+    "defAr": "بعض العُقد ترتبط ببعضها أكثر بكثير مما ترتبط ببقية العُقد. تُسمّى هذه المجموعة مجتمعًا (community). ويجد GraphRAG المجتمعات بخوارزمية Leiden."
+   }
+  ]
+ },
+ {
+  "en": "Code",
+  "ar": "الكود",
+  "terms": [
+   {
+    "en": "interpreter",
+    "ar": "المفسّر",
+    "slug": "compilers",
+    "slide": 3,
+    "defEn": "An interpreter takes the code and runs it immediately. The interpreter has to be there every time the program runs.",
+    "defAr": "يأخذ المفسّر الكود ويشغّله فورًا. يجب أن يكون المفسّر موجودًا في كل مرة يعمل فيها البرنامج."
+   },
+   {
+    "en": "compiler",
+    "ar": "المترجم",
+    "slug": "compilers",
+    "slide": 4,
+    "defEn": "A compiler translates the code into another form and does not run it. You run the result yourself.",
+    "defAr": "يحوّل المترجم الكود إلى شكل آخر ولا يشغّله. وأنت من يشغّل الناتج."
+   },
+   {
+    "en": "bytecode, virtual machine",
+    "ar": "bytecode، الآلة الافتراضية",
+    "slug": "compilers",
+    "slide": 5,
+    "defEn": "A compiler can also produce bytecode, instructions for a chip that does not exist. A virtual machine is a program that plays that chip.",
+    "defAr": "يمكن للمترجم أيضًا أن ينتج bytecode، وهو تعليمات لرقاقة غير موجودة. والآلة الافتراضية برنامج يؤدّي دور هذه الرقاقة."
+   },
+   {
+    "en": "runtime",
+    "ar": "بيئة التشغيل",
+    "slug": "compilers",
+    "slide": 8,
+    "defEn": "A program also needs a runtime: the code that runs beside it, such as the garbage collector that frees memory the program no longer uses.",
+    "defAr": "يحتاج البرنامج أيضًا إلى بيئة تشغيل: الكود الذي يعمل بجانبه، مثل جامع القمامة الذي يحرّر الذاكرة التي لم يعد البرنامج يستعملها."
+   }
+  ]
+ }
+]

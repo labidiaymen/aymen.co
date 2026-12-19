@@ -1,0 +1,31 @@
+---
+layout: layouts/base.njk
+title: "المصطلحات"
+description: "المصطلحات التي تستخدمها شروحاتي، بالعربية والإنجليزية، مع الشريحة التي جاء منها كل تعريف."
+permalink: /ar/glossary/
+lang: ar
+dir: rtl
+translation: { url: "/glossary/", lang: "en", label: "English" }
+---
+{#- The Arabic side of /glossary/, from the same _data/glossary.json. #}
+<section class="container page glossary-page" data-pagefind-body>
+  <header class="page-head">
+    <h1>المصطلحات</h1>
+    <p class="page-lead">المصطلحات التي تستخدمها شروحاتي، والكلمة العربية التي أستعملها لكل منها. كل تعريف جملة من شريحة، ويحيل إليها.</p>
+  </header>
+  {%- for group in glossary %}
+  <h2 class="gl-group">{{ group.ar }}</h2>
+  <dl class="glossary">
+    {%- for term in group.terms %}
+    {%- set url = "/ar/explain/" + term.slug + "/" %}
+    <div class="gl-item" id="{{ term.en | slugify }}">
+      <dt><span class="gl-term">{{ term.ar | safe }}</span>{% if term.ar != term.en %} <span class="gl-other" lang="en" dir="ltr">{{ term.en }}</span>{% endif %}</dt>
+      <dd>
+        <p>{{ term.defAr | safe }}</p>
+        <a class="gl-src" href="{{ url }}#{{ term.slide }}">{% for item in collections.all %}{% if item.url == url %}{{ item.data.title }}{% endif %}{% endfor %}، الشريحة {{ term.slide }} <span aria-hidden="true">←</span></a>
+      </dd>
+    </div>
+    {%- endfor %}
+  </dl>
+  {%- endfor %}
+</section>

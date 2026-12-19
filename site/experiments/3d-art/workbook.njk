@@ -1,0 +1,76 @@
+---
+layout: layouts/experiment.njk
+title: "Workbook"
+lede: "A spreadsheet in 3D. Change an input and watch it run through to the summary."
+how: "The workbook is an example shop over a year, with made-up starting numbers. The inputs sheet sits at the bottom, the months in the middle and the summary on top. A cell keeps its old value until the pulse reaches it, so you can follow the order the sheet recomputes in: each month's cups depend on the month before, which is why the change sweeps from January to December. Tap a cell to see its formula and light up the cells it reads. Drag to turn, pinch or scroll to zoom. When nobody touches it, it changes an input on its own. Built with <a href=\"https://threejs.org\">three.js</a>."
+description: "A spreadsheet in 3D: three sheets, every formula a line, and a pulse that runs up the chain when an input changes."
+permalink: /experiments/3d-art/workbook/
+tags: art
+artOrder: 4
+back: { url: "/experiments/", label: "Experiments" }
+og: /images/3d-art/workbook.png
+---
+<div class="wb" data-wb>
+  <div class="wb-stage xp-bleed" data-stage><p class="wb-hint" data-hint>Drag to turn. Pinch or scroll to zoom.</p></div>
+  <p class="wb-info" data-info aria-live="polite">Tap a cell to see its formula.</p>
+  <div class="wb-inputs" data-inputs role="group" aria-label="Inputs"></div>
+</div>
+<style>
+.wb-stage { position: relative; height: clamp(340px, calc(100svh - 280px), 820px); border: 1px solid var(--hairline); border-radius: 18px; overflow: hidden; background: var(--bg-elevated); }
+.wb-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.wb-canvas:active { cursor: grabbing; }
+.wb-hint { position: absolute; z-index: 1; left: 50%; bottom: .9rem; margin: 0; transform: translateX(-50%); padding: .35rem .8rem; border-radius: 999px; background: var(--bg); border: 1px solid var(--hairline); color: var(--text-muted); font-size: .8rem; white-space: nowrap; pointer-events: none; transition: opacity .6s; animation: wb-hint-in .6s 2.4s both; }
+.wb-hint.gone { opacity: 0; }
+@keyframes wb-hint-in { from { opacity: 0; transform: translate(-50%, 6px); } }
+@media (prefers-reduced-motion: reduce) { .wb-hint { animation: none; } }
+.wb-info { min-height: 3em; margin: .8rem 0 .6rem; font-size: .95rem; line-height: 1.5; }
+.wb-info b { font-weight: 600; }
+.wb-info span { color: var(--text-muted); }
+.wb-inputs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem 1.2rem; }
+.wb-inputs label { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .15rem .6rem; font-size: .82rem; color: var(--text-muted); }
+.wb-inputs label output { font-variant-numeric: tabular-nums; color: var(--text); font-weight: 600; }
+.wb-inputs input { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); }
+@media (max-width: 760px) { .wb-inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .wb-stage { height: min(52vh, 440px); min-height: 340px; } .wb-info { font-size: .9rem; } }
+</style>
+<script type="module">
+  import { start } from "/js/experiments/workbook.js";
+  const $ = (s) => document.querySelector(s);
+  const info = $("[data-info]");
+  const sliders = new Map();
+  // The hint goes once the visitor has turned or tapped the stack.
+  $("[data-stage]").addEventListener("pointerdown", () => $("[data-hint]").classList.add("gone"), { once: true });
+  const wb = start($("[data-stage]"), {
+    onSelect: (c) => {
+      info.textContent = "";
+      if (!c) { info.textContent = "Tap a cell to see its formula."; return; }
+      const b = document.createElement("b"); b.textContent = c.where + ": " + c.value;
+      const s = document.createElement("span");
+      s.textContent = c.input
+        ? ". An input, read by " + c.readBy + (c.readBy === 1 ? " cell" : " cells") + ". Change it below."
+        : ". " + c.formula + ". It reads " + c.reads + (c.reads === 1 ? " cell" : " cells") + (c.readBy ? " and is read by " + c.readBy + "." : ".");
+      info.append(b, s);
+    },
+    onInput: (id, v) => { const r = sliders.get(id); if (r) { r.input.value = v; r.out.textContent = r.fmt(v); } },
+  });
+  for (const x of wb.inputs) {
+    const label = document.createElement("label");
+    const name = document.createElement("span"); name.textContent = x.label;
+    const out = document.createElement("output"); out.textContent = x.fmt(x.v);
+    const input = document.createElement("input");
+    Object.assign(input, { type: "range", min: x.min, max: x.max, step: x.step, value: x.v });
+    // While a slider moves, the book recomputes at most four times a second,
+    // so each pulse has time to run before the next one starts.
+    let timer = 0, lastAt = 0;
+    const apply = () => { timer = 0; lastAt = performance.now(); wb.set(x.id, +input.value); };
+    input.addEventListener("input", () => {
+      out.textContent = x.fmt(+input.value);
+      wb.select(x.id);
+      if (performance.now() - lastAt > 250) apply();
+      else if (!timer) timer = setTimeout(apply, 250);
+    });
+    label.append(name, out, input);
+    $("[data-inputs]").appendChild(label);
+    sliders.set(x.id, { input, out, fmt: x.fmt });
+  }
+</script>

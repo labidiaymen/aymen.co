@@ -1,0 +1,17 @@
+[
+  "/explain/agent-platform/",
+  "/explain/coding-agent/",
+  "/explain/mixture-of-experts/",
+  "/explain/tool-calling/",
+  "/explain/mcp/",
+  "/explain/agent-identity/",
+  "/explain/output-filters/",
+  "/explain/llm-gateway/",
+  "/explain/embeddings/",
+  "/explain/rag/",
+  "/explain/graph-rag/",
+  "/explain/inference/",
+  "/explain/quantization/",
+  "/explain/compilers/",
+  "/explain/lumen/"
+]

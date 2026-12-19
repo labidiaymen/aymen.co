@@ -1,0 +1,279 @@
+---
+layout: layouts/experiment.njk
+title: "Coupe"
+lede: "An original 1980s coupe. Take it apart, or take it drifting."
+how: "The car is an original design, not a model of a real one. In the garage, slide it apart and tap any part to name it. Lift the engine out and it opens up too: block, crank, pistons, head, camshaft, intake, manifold and the rest, with the crank turning and the pistons running. On the lot, the car runs on a small two-tyre model. Power on the back wheels uses up their grip, and the handbrake takes most of it away, which is what lets the tail step out. Arrow keys or WASD to drive, space for the handbrake, or the buttons on a phone. The model driver does not beat chance. In my tests it picks by the order of the actions in the list, not by where the car is. When I reverse the list, its pick flips with it. Built with <a href=\"https://threejs.org\">three.js</a>."
+description: "An original 1980s-style coupe in 3D that comes apart into its parts, then drives and drifts on a lot."
+permalink: /experiments/3d-art/coupe/
+tags: art
+artOrder: 0
+back: { url: "/experiments/", label: "Experiments" }
+og: /images/3d-art/coupe.png
+headExtra: '<div class="cp-tabs" role="tablist" aria-label="Mode"> <button class="xp-btn" role="tab" data-to="apart" aria-selected="true">Take apart</button> <button class="xp-btn" role="tab" data-to="drift" aria-selected="false">Drift</button> </div>'
+---
+<div class="cp" data-cp data-mode="apart">
+  <div class="cp-stage xp-bleed" data-stage>
+    <p class="cp-hud" data-hud hidden><b data-kmh>0</b> km/h <span data-angle></span><span class="cp-score" data-score></span></p>
+    <div class="cp-pad" data-pad hidden>
+      <div class="cp-pad-l">
+        <button data-k="left" aria-label="Steer left"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><kbd>A</kbd></button>
+        <button data-k="right" aria-label="Steer right"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><kbd>D</kbd></button>
+      </div>
+      <div class="cp-pad-r">
+        <button data-k="hand">Handbrake<kbd>Space</kbd></button>
+        <button data-k="brake">Brake<kbd>S</kbd></button>
+        <button data-k="gas">Gas<kbd>W</kbd></button>
+      </div>
+    </div>
+  </div>
+  <div class="cp-row" data-apart-row>
+    <label class="cp-slider">Apart <input type="range" min="0" max="1" step="0.01" value="0" data-explode></label>
+    <button class="xp-btn" data-toggle>Take it apart</button>
+    <button class="xp-btn" data-lift>Lift the engine out</button>
+    <button class="xp-btn" data-wide aria-pressed="false">Wide body</button>
+  </div>
+  <div class="cp-row cp-drive" data-drive-row hidden>
+    <div class="cp-who" role="group" aria-label="Driver">
+      <button class="xp-btn" data-who="you" aria-pressed="true">You drive</button>
+      <button class="xp-btn" data-who="model" aria-pressed="false">Model drives</button>
+      <button class="xp-btn" data-who="random" aria-pressed="false">Random</button>
+      <button class="xp-btn" data-who="learned" aria-pressed="false">Learned driver</button>
+    </div>
+    <span class="cp-dstatus" data-dstatus role="status"></span>
+  </div>
+  <div class="cp-mind" data-mind hidden>
+    <div><p class="cp-mh">What the model reads, about once a second</p><pre data-mprompt></pre></div>
+    <div><p class="cp-mh">Its chances, and what it picked</p><ul data-modds></ul></div>
+  </div>
+  <p class="cp-info" data-info aria-live="polite">Tap a part to name it.</p>
+</div>
+<style>
+[data-cp] [hidden] { display: none !important; }
+.cp-tabs { display: flex; gap: .5rem; margin: 0 0 .8rem; }
+/* The tabs sit in the title row, at its end. */
+.xp-head .cp-tabs { margin: 0 0 .8rem auto; align-self: center; }
+.cp-tabs [aria-selected="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.cp-stage { position: relative; height: clamp(340px, calc(100svh - 250px), 820px); border: 1px solid var(--hairline); border-radius: 18px; overflow: hidden; background: var(--bg-elevated); }
+.cp-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+[data-mode="drift"] .cp-canvas { cursor: default; }
+.cp-hud { position: absolute; z-index: 1; top: .8rem; left: .9rem; margin: 0; padding: .3rem .7rem; border-radius: 999px; background: rgb(0 0 0 / .45); color: #fff; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.cp-hud span { opacity: .8; margin-left: .4rem; }
+.cp-hud.slide span { opacity: 1; color: #ffd28a; }
+/* No text selection, callout or double-tap zoom on the stage: a quick pair of taps on the pad must not select the page. */
+.cp-stage, .cp-stage *, .cp-tabs, .cp-row { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.cp-stage canvas, .cp-pad button { touch-action: none; }
+.cp-pad { position: absolute; z-index: 1; inset: auto .8rem .8rem; display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none; }
+.cp-pad > div { display: flex; gap: .5rem; pointer-events: auto; }
+.cp-pad button { font: inherit; font-size: .8rem; font-weight: 600; color: #fff; background: rgb(0 0 0 / .42); border: 1px solid rgb(255 255 255 / .25); border-radius: 14px; min-width: 3.4rem; height: 3.4rem; padding: 0 .7rem; display: grid; place-items: center; touch-action: none; user-select: none; -webkit-user-select: none; }
+/* Key hints under each button, only where there is a keyboard and a mouse. */
+.cp-pad button { grid-auto-flow: row; align-content: center; gap: .1rem; }
+.cp-pad kbd { display: none; font: inherit; font-size: .62rem; font-weight: 500; opacity: .65; }
+@media (hover: hover) and (pointer: fine) { .cp-pad kbd { display: block; } }
+.cp-pad button.on { background: rgb(0 0 0 / .7); border-color: #fff; }
+.cp-pad [data-k="gas"] { height: 4.2rem; }
+.cp-row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: .9rem 0 0; }
+.cp-slider { display: flex; align-items: center; gap: .6rem; font-size: .875rem; color: var(--text-muted); flex: 1; min-width: 12rem; }
+.cp-slider input { flex: 1; accent-color: var(--accent); }
+.cp-info { min-height: 3em; margin: .7rem 0 0; font-size: .95rem; line-height: 1.5; }
+.cp-info b { font-weight: 600; }
+.cp-info span { color: var(--text-muted); }
+.cp-who { display: inline-flex; gap: .35rem; }
+.cp-who [aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.cp-dstatus { color: var(--text-muted); font-size: .85rem; }
+.cp-mind { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1rem; margin: .9rem 0 0; }
+.cp-mh { font-size: .75rem; color: var(--text-muted); margin: 0 0 .35rem; }
+.cp-mind pre { font-family: var(--mono); font-size: .74rem; line-height: 1.5; white-space: pre-wrap; margin: 0; padding: .7rem .8rem; border-radius: 12px; border: 1px solid var(--hairline); background: var(--bg-elevated); min-height: 8rem; }
+.cp-mind ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; }
+.cp-mind li { position: relative; display: flex; justify-content: space-between; font-size: .85rem; padding: .3rem .6rem; border-radius: 8px; border: 1px solid var(--hairline); overflow: hidden; font-variant-numeric: tabular-nums; }
+.cp-mind li::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p, 0%); background: color-mix(in srgb, var(--accent) 24%, transparent); }
+.cp-mind li > * { position: relative; }
+.cp-mind li.picked { border-color: var(--accent); font-weight: 600; }
+@media (max-width: 640px) { .cp-mind { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .cp-stage { height: min(56vh, 470px); min-height: 340px; } .cp-pad button { min-width: 3rem; height: 3rem; font-size: .72rem; padding: 0 .5rem; } .cp-pad [data-k="gas"] { height: 3.8rem; } }
+</style>
+<script type="module">
+  import { start } from "/js/experiments/coupe.js";
+  const $ = (s) => document.querySelector(s);
+  const root = $("[data-cp]"), info = $("[data-info]"), slider = $("[data-explode]"), toggle = $("[data-toggle]");
+  const hud = $("[data-hud]");
+  // The world best is one number shared by everyone, kept by the site's Worker.
+  let world = 0, lastTele = null;
+  const showScore = () => {
+    const t = lastTele || {};
+    const bits = [];
+    if (t.run) bits.push("Drift " + t.run);
+    if (t.best) bits.push("Best " + t.best);
+    if (world) bits.push("World " + world);
+    $("[data-score]").textContent = bits.join(" · ");
+  };
+  fetch("/api/coupe/best").then((r) => (r.ok ? r.json() : null)).then((w) => { if (w) { world = w.score; showScore(); } }).catch(() => {});
+  const cp = start($("[data-stage]"), {
+    onDemo: (v, e) => { slider.value = v; engineBtn.textContent = e ? "Put the engine back" : "Lift the engine out"; },
+    onPart: (p) => {
+      info.textContent = "";
+      if (!p) { info.textContent = root.dataset.mode === "drift" ? "Arrow keys or WASD to drive, space for the handbrake." : "Tap a part to name it."; return; }
+      const b = document.createElement("b"); b.textContent = p.name + ". ";
+      const s = document.createElement("span"); s.textContent = p.note;
+      info.append(b, s);
+    },
+    onTelemetry: (t) => {
+      $("[data-kmh]").textContent = t.kmh;
+      $("[data-angle]").textContent = t.slide ? "Sliding at " + t.angle + "°" : "";
+      hud.classList.toggle("slide", t.slide);
+      lastTele = t;
+      showScore();
+    },
+    onRun: ({ score, seconds }) => {
+      // The world best is for people. A run by the model or the random driver is not sent.
+      if ((window.__coupeWho || "you") !== "you" || score <= world) return;
+      fetch("/api/coupe/best", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ score, seconds }) })
+        .then((r) => (r.ok ? r.json() : null)).then((w) => { if (w) { world = w.score; showScore(); } }).catch(() => {});
+    },
+    onMode: (m) => {
+      root.dataset.mode = m;
+      const drive = m === "drift";
+      hud.hidden = !drive;
+      $("[data-pad]").hidden = !drive;
+      const gas = $('[data-k="gas"]'); gas.classList.remove("on"); gas.setAttribute("aria-pressed", "false"); try { cp.press("gas", 0); } catch {}
+      $("[data-apart-row]").hidden = drive;
+      $("[data-drive-row]").hidden = !drive;
+      if (!drive) window.__setWho?.("you");
+      else if (window.__setWho) window.__setWho(window.__coupeWho || "you");
+      for (const t of document.querySelectorAll("[data-to]")) t.setAttribute("aria-selected", t.dataset.to === m);
+      slider.value = 0; toggle.textContent = "Take it apart";
+      engineOut = false; engineBtn.textContent = "Lift the engine out";
+    },
+  });
+  for (const ev of ["selectstart", "dblclick", "contextmenu"]) $("[data-stage]").addEventListener(ev, (e) => e.preventDefault());
+  for (const t of document.querySelectorAll("[data-to]")) t.addEventListener("click", () => { cp.setMode(t.dataset.to); if (t.dataset.to === "drift") $("[data-stage]").scrollIntoView({ behavior: "smooth", block: "center" }); });
+  // The engine comes out of an assembled car, so the car goes back together first.
+  const wideBtn = $("[data-wide]");
+  wideBtn.addEventListener("click", () => {
+    const v = wideBtn.getAttribute("aria-pressed") !== "true";
+    wideBtn.setAttribute("aria-pressed", String(v));
+    wideBtn.textContent = v ? "Narrow body" : "Wide body";
+    cp.setWide(v);
+  });
+  const engineBtn = $("[data-lift]");
+  let engineOut = false;
+  engineBtn.addEventListener("click", () => {
+    engineOut = !engineOut;
+    if (engineOut && +slider.value > 0) { slider.value = 0; cp.setExplode(0); toggle.textContent = "Take it apart"; }
+    cp.setEngineOut(engineOut ? 1 : 0);
+    engineBtn.textContent = engineOut ? "Put the engine back" : "Lift the engine out";
+  });
+  slider.addEventListener("input", () => {
+    if (engineOut) { engineOut = false; cp.setEngineOut(0); engineBtn.textContent = "Lift the engine out"; } cp.setExplode(+slider.value); toggle.textContent = +slider.value > 0.5 ? "Put it back" : "Take it apart"; });
+  // The button runs the slider to the other end, so the parts glide apart.
+  let anim = 0;
+  toggle.addEventListener("click", () => {
+    cancelAnimationFrame(anim);
+    if (engineOut) { engineOut = false; cp.setEngineOut(0); engineBtn.textContent = "Lift the engine out"; }
+    const from = +slider.value, to = from > 0.5 ? 0 : 1, t0 = performance.now();
+    const go = (now) => {
+      const k = Math.min(1, (now - t0) / 1400);
+      slider.value = from + (to - from) * k;
+      cp.setExplode(+slider.value);
+      if (k < 1) anim = requestAnimationFrame(go);
+    };
+    anim = requestAnimationFrame(go);
+    toggle.textContent = to ? "Put it back" : "Take it apart";
+  });
+  // Pad buttons hold while pressed, so two can be held at once. Gas is a toggle.
+  for (const b of document.querySelectorAll("[data-k]")) {
+    if (b.dataset.k === "gas") {
+      // Gas stays down once tapped, so one thumb is free for the handbrake.
+      b.setAttribute("aria-pressed", "false");
+      b.addEventListener("pointerdown", (e) => { e.preventDefault(); const v = !b.classList.contains("on"); b.classList.toggle("on", v); b.setAttribute("aria-pressed", String(v)); cp.press("gas", v); });
+      continue;
+    }
+    const on = (e) => { e.preventDefault(); b.setPointerCapture?.(e.pointerId); b.classList.add("on"); cp.press(b.dataset.k, 1); };
+    const off = () => { b.classList.remove("on"); cp.press(b.dataset.k, 0); };
+    b.addEventListener("pointerdown", on);
+    b.addEventListener("pointerup", off);
+    b.addEventListener("pointercancel", off);
+    b.addEventListener("lostpointercapture", off);
+  }
+  window.__coupe = cp;
+  cp.setMode("apart");
+</script>
+<script type="module">
+  // The model driver. About once a second it reads the car and the lot as
+  // text and picks an action. Between picks, code holds the controls for it.
+  import { probe, dtypeFor, MODELS, loadModel, describe, scoreActions, pickWord, ACTIONS, hold, release } from "/js/experiments/coupe-driver.js";
+  import { learnedDriver, WEIGHT_COUNT } from "/js/experiments/coupe-learner.js";
+  const $ = (s) => document.querySelector(s);
+  const cp = window.__coupe;
+  const KEY = "smollm2-135m", EVERY = 900, TEMPERATURE = 0.7;
+  const status = $("[data-dstatus]"), mind = $("[data-mind]"), promptEl = $("[data-mprompt]"), odds = $("[data-modds]");
+  let gpu = { webgpu: false }, loaded = null, loading = false, loop = 0, current = null;
+  probe().then((g) => { gpu = g; label(); });
+  const modelBtn = $('[data-who="model"]');
+  function label() { modelBtn.textContent = loaded ? "Model drives" : "Model drives (" + MODELS[KEY].mb[dtypeFor(gpu)] + " MB)"; }
+
+  function showOdds(chances, picked) {
+    odds.innerHTML = "";
+    const total = chances ? ACTIONS.reduce((a, k) => a + chances[k], 0) || 1 : 1;
+    for (const k of ACTIONS) {
+      const li = document.createElement("li"), p = chances ? chances[k] / total : 0.25;
+      if (k === picked) li.className = "picked";
+      li.style.setProperty("--p", (p * 100).toFixed(1) + "%");
+      const a = document.createElement("span"); a.textContent = k;
+      const b = document.createElement("span"); b.textContent = Math.round(p * 100) + "%";
+      li.append(a, b); odds.appendChild(li);
+    }
+  }
+
+  async function drive(token, who) {
+    while (token === loop) {
+      const t0 = performance.now();
+      const s = cp.sense();
+      let action, chances = null;
+      const prompt = describe(s);
+      promptEl.textContent = prompt;
+      if (who === "model") {
+        chances = await scoreActions(loaded, prompt);
+        if (token !== loop) return;
+        action = pickWord(chances, ACTIONS, TEMPERATURE);
+        status.textContent = (loaded.device === "webgpu" ? "Graphics card" : "Processor") + ", " + Math.round(performance.now() - t0) + " ms to decide";
+      } else {
+        action = ACTIONS[Math.floor(Math.random() * ACTIONS.length)];
+        status.textContent = "Picking at random, once a second";
+      }
+      showOdds(chances, action);
+      current = { action, at: performance.now() };
+      await new Promise((r) => setTimeout(r, Math.max(0, EVERY - (performance.now() - t0))));
+    }
+  }
+  // Between picks, the controls are held for the action on every tick.
+  setInterval(() => { if (current) hold(cp.press, current.action, cp.sense(), (performance.now() - current.at) / 1000); }, 30);
+
+  async function setWho(who) {
+    loop++; current = null; release(cp.press); cp.setAutopilot(null);
+    window.__coupeWho = who;
+    for (const b of document.querySelectorAll("[data-who]")) b.setAttribute("aria-pressed", String(b.dataset.who === who));
+    $("[data-pad]").hidden = who !== "you" || $("[data-cp]").dataset.mode !== "drift";
+    mind.hidden = who === "you" || who === "learned";
+    if (who === "you") { status.textContent = ""; return; }
+    if (who === "learned") {
+      cp.setAutopilot(learnedDriver);
+      status.textContent = "A small neural network of " + WEIGHT_COUNT + " numbers, trained by evolution. It decides on every frame.";
+      return;
+    }
+    if (who === "model" && !loaded) {
+      if (loading) return;
+      loading = true;
+      const progress = (a, b) => { if (b) status.textContent = "Downloading " + Math.round(a / 1e6) + " of " + Math.round(b / 1e6) + " MB"; };
+      try {
+        try { loaded = await loadModel(KEY, gpu, false, progress); }
+        catch (e) { if (!gpu.webgpu) throw e; loaded = await loadModel(KEY, gpu, true, progress); }
+      } catch (e) { loading = false; status.textContent = "Something failed: " + (e && e.message ? e.message : e); return; }
+      loading = false; label();
+      if (window.__coupeWho !== "model") return;
+    }
+    showOdds(null, null);
+    drive(loop, who);
+  }
+  window.__setWho = setWho;
+  for (const b of document.querySelectorAll("[data-who]")) b.addEventListener("click", () => setWho(b.dataset.who));
+</script>

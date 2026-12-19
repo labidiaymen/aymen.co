@@ -1,0 +1,28 @@
+---
+permalink: /articles.xml
+eleventyExcludeFromCollections: true
+---
+{#- Articles only, for the email list: Buttondown reads this feed and sends
+    each new item. No notes, no posts hosted elsewhere, and no full text: the
+    diagrams and images only render on the site, so the email carries the
+    title, the description and the link. #}
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ site.title }}</title>
+    <link>{{ site.url }}/</link>
+    <description>New articles by {{ site.author }}.</description>
+    <language>en</language>
+    <atom:link href="{{ site.url }}/articles.xml" rel="self" type="application/rss+xml"/>
+    {%- for post in collections.posts | byDateDesc | limit(20) %}{% if not post.data.external %}
+    {%- set link = post.url | absoluteUrl(site.url) %}
+    <item>
+      <title>{{ post.data.title }}</title>
+      <link>{{ link }}</link>
+      <guid isPermaLink="true">{{ link }}</guid>
+      <pubDate>{{ post.date | rssDate }}</pubDate>
+      <description>{{ post.data.description or (post.templateContent | excerpt) }}</description>
+    </item>
+    {%- endif %}{% endfor %}
+  </channel>
+</rss>

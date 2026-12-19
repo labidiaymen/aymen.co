@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{ lang or 'en' }}"{% if dir %} dir="{{ dir }}"{% endif %}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -53,22 +53,48 @@
   {%- endif %}
   <link rel="stylesheet" href="/css/main.css?v={{ cssHash }}">
 </head>
-<body>
+<body{% if bodyClass %} class="{{ bodyClass }}"{% endif %}>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="/" aria-label="Labidi Aymen, home">
+      <a class="brand" href="/" aria-label="Aymen Labidi, home">
         {%- if avatar %}<span class="brand-photo"><img class="brand-avatar" src="{{ avatar }}" alt="" width="30" height="30"><span class="brand-pop" aria-hidden="true"><img src="{{ avatar }}" alt="" width="168" height="168" loading="lazy"></span></span>{% endif -%}
-        {%- if page.url != "/" %}<span class="brand-name"><span class="brand-first">Labidi </span>Aymen<span class="brand-dot">.</span></span>
+        {%- if page.url != "/" %}<span class="brand-name">Aymen<span class="brand-first"> Labidi</span><span class="brand-dot">.</span></span>
         {%- elif not avatar %}<span class="brand-name">A<span class="brand-dot">.</span></span>{% endif -%}
       </a>
+      {#- A course names itself in the top bar on a wide screen; its h1 stays in the page. #}
+      {%- if bodyClass == "is-course" %}<span class="header-course" aria-hidden="true">{{ title }}</span>{% endif %}
       <nav class="site-nav" aria-label="Main">
+        {#- A course keeps only the way back to the list of courses: its own menu does the rest. #}
         {%- for item in site.nav %}
+        {%- if item.children %}
+        {%- if bodyClass != "is-course" %}
+        {#- A menu with children opens a small panel. A child is current for
+            its own page and every page under it (the models list and each model).
+            The menu itself is current anywhere under its own url. #}
+        {%- set inMenu = item.url and page.url.startsWith(item.url) %}
+        {%- for c in item.children %}{% if page.url.startsWith(c.url) %}{% set inMenu = true %}{% endif %}{% endfor %}
+        <details class="nav-menu" data-nav-menu>
+          <summary{% if inMenu %} class="is-current"{% endif %}>{{ item.label }}<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <div class="nav-sub"{% if lang == "ar" %} dir="ltr" lang="en"{% endif %}>
+            {%- for c in item.children %}
+            <a href="{{ c.url }}"{% if page.url.startsWith(c.url) %} aria-current="page"{% endif %}><b>{{ c.label }}</b>{% if c.note %}<span>{{ c.note }}</span>{% endif %}</a>
+            {%- endfor %}
+          </div>
+        </details>
+        {%- endif %}
+        {%- elif bodyClass != "is-course" or item.url == "/explain/" %}
         {#- Notes only appears once at least one note exists #}
         {%- if item.url != "/notes/" or collections.notes.length %}
-        <a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a>
+        {%- set navUrl = "/ar/explain/" if (lang == "ar" and item.url == "/explain/") else item.url %}
+        <a href="{{ navUrl }}"{% if page.url == navUrl %} aria-current="page"{% endif %}>{{ "الشروح" if (lang == "ar" and item.url == "/explain/") else item.label }}</a>
+        {%- endif %}
         {%- endif %}
         {%- endfor %}
+        {#- The same page in another language, opened at the same slide. #}
+        {%- if translation %}
+        <a class="lang-switch" href="{{ translation.url }}" hreflang="{{ translation.lang }}" lang="{{ translation.lang }}" data-keep-hash>{{ translation.label }}</a>
+        {%- endif %}
         <button class="theme-toggle" type="button" aria-label="Theme: following your system. Switch to light.">
           <svg class="icon-auto" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>
           <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -77,6 +103,25 @@
       </nav>
     </div>
   </header>
+  <script>
+    // Menus in the top bar: one open at a time, closed by Escape or a click elsewhere.
+    (function () {
+      var menus = document.querySelectorAll("[data-nav-menu]");
+      if (!menus.length) return;
+      menus.forEach(function (m) {
+        m.addEventListener("toggle", function () {
+          if (m.open) menus.forEach(function (o) { if (o !== m) o.open = false; });
+        });
+      });
+      document.addEventListener("click", function (e) {
+        menus.forEach(function (m) { if (m.open && !m.contains(e.target)) m.open = false; });
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape") return;
+        menus.forEach(function (m) { if (m.open) { m.open = false; m.querySelector("summary").focus(); } });
+      });
+    })();
+  </script>
 
   <main id="main">
     {{ content | safe }}
@@ -88,6 +133,12 @@
         <span>© {% year %} {{ site.author }}</span>
         <span class="footer-sep">·</span>
         <a href="/feed.xml">RSS</a>
+        {%- if collections.notes.length %}
+        <span class="footer-sep">·</span>
+        <a href="/notes/">Notes</a>
+        {%- endif %}
+        <span class="footer-sep">·</span>
+        <a href="/reading/">Reading</a>
       </div>
       <div class="footer-right">
         <a href="{{ site.social.github }}" rel="me noopener" target="_blank" aria-label="GitHub">
@@ -211,5 +262,10 @@
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js"
           data-cf-beacon='{"token": "{{ site.analyticsToken }}"}'></script>
   {%- endif %}
+<script>
+  document.querySelectorAll("[data-keep-hash]").forEach(function (a) {
+    a.addEventListener("click", function () { if (location.hash) a.href = a.getAttribute("href").split("#")[0] + location.hash; });
+  });
+</script>
 </body>
 </html>

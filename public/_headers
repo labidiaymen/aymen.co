@@ -24,3 +24,15 @@
 # revalidated.
 /og/*
   Cache-Control: public, max-age=300, must-revalidate
+
+# Lets the City's and the Warehouse's models use several processor threads
+# in the browser, which needs the page to be cross-origin isolated.
+# credentialless, not require-corp: other sites' files still load, without
+# cookies. Safari ignores it and runs them on one thread, as before.
+/experiments/city/
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: credentialless
+
+/experiments/warehouse/
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: credentialless

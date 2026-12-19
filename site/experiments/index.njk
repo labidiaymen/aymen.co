@@ -1,0 +1,85 @@
+---
+layout: layouts/base.njk
+title: "Experiments"
+description: "A daily comparison of AI models, small models and small networks in your browser, and art in 3D."
+permalink: /experiments/
+---
+{#- Every piece is in site/_data/experiments.json, with its tags. A piece can
+    carry two: the Walker is AI and 3D. The chips put the chosen kind first and the rest after, and the
+    address keeps the filter (/experiments/#ai), so a menu link can open it.
+    Without JavaScript every card shows in its order. #}
+<section class="xpl" data-pagefind-body>
+  <h1>Experiments</h1>
+  <p class="xpl-lede">A comparison of AI models, small models and small networks that run in your browser, and small pieces in 3D.</p>
+  <div class="xpl-chips" role="group" aria-label="Show" data-chips hidden>
+    <button type="button" data-f="all" aria-pressed="true">All</button>
+    <button type="button" data-f="ai" aria-pressed="false">AI</button>
+    <button type="button" data-f="3d" aria-pressed="false">3D</button>
+    <button type="button" data-f="data" aria-pressed="false">Data</button>
+  </div>
+  <ul class="xpl-grid">
+    {%- set names = { ai: "AI", "3d": "3D", data: "Data" } %}
+    {%- for x in experiments %}
+    <li data-tags="{{ x.tags | join(' ') }}">
+      <a href="{{ x.url }}">
+        <img src="{{ x.image }}" alt="" width="1200" height="750" loading="lazy">
+        <b>{{ x.title }}</b>
+        <span>{{ x.text }}</span>
+        <i class="xpl-tags">{% for t in x.tags %}<em>{{ names[t] }}</em>{% endfor %}</i>
+      </a>
+    </li>
+    {%- endfor %}
+    <li class="xpl-more" data-more hidden><h2>More experiments</h2></li>
+  </ul>
+</section>
+<script>
+  (() => {
+    const chips = document.querySelector("[data-chips]"), more = document.querySelector("[data-more]"), items = [...document.querySelectorAll(".xpl-grid li[data-tags]")];
+    chips.hidden = false;
+    const show = (f) => {
+      if (!["all", "ai", "3d", "data"].includes(f)) f = "all";
+      chips.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.f === f)));
+      // The chosen kind comes first. The rest follow under "More experiments",
+      // so a visitor who came for one kind can keep browsing the others.
+      items.forEach((li) => { li.classList.toggle("is-other", f !== "all" && !li.dataset.tags.split(" ").includes(f)); });
+      more.hidden = f === "all" || !items.some((li) => li.classList.contains("is-other"));
+    };
+    chips.addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      history.replaceState(null, "", b.dataset.f === "all" ? location.pathname : "#" + b.dataset.f);
+      show(b.dataset.f);
+    });
+    addEventListener("hashchange", () => show(location.hash.slice(1)));
+    show(location.hash.slice(1));
+  })();
+</script>
+<style>
+.xpl { max-width: 64rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+.xpl h1 { font-family: var(--serif); font-weight: 500; font-size: 2.4rem; margin: 0 0 .6rem; }
+.xpl-lede { font-size: 1.05rem; line-height: 1.55; max-width: 42rem; margin: 0 0 2rem; }
+.xpl-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1.25rem; }
+.xpl-grid a { display: block; height: 100%; box-sizing: border-box; border: 1px solid var(--hairline); border-radius: 16px; background: var(--bg-elevated); overflow: hidden; text-decoration: none; color: var(--text); transition: border-color .15s, transform .15s; }
+.xpl-grid a:hover { border-color: var(--dots); transform: translateY(-2px); }
+.xpl-grid img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-bottom: 1px solid var(--hairline); }
+.xpl-grid b { display: block; font-family: var(--serif); font-weight: 500; font-size: 1.3rem; margin: 1rem 1.1rem .3rem; }
+.xpl-grid span { display: block; font-size: .9rem; line-height: 1.5; color: var(--text-muted); margin: 0 1.1rem .8rem; }
+@media (prefers-reduced-motion: reduce) { .xpl-grid a { transition: none; } .xpl-grid a:hover { transform: none; } }
+.xpl-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1.5rem; }
+.xpl-chips button { font: inherit; font-size: .85rem; color: var(--text); background: var(--bg-elevated); border: 1px solid var(--hairline); border-radius: 999px; padding: .35rem .9rem; cursor: pointer; }
+.xpl-chips button:hover { border-color: var(--dots); }
+.xpl-chips button[aria-pressed=true] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.xpl-grid li[hidden] { display: none; }
+.xpl-grid li.is-other { order: 2; }
+.xpl-more { order: 1; grid-column: 1 / -1; margin: 1rem 0 -.25rem; }
+.xpl-more h2 { font: 500 .75rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); margin: 0; }
+/* On a phone, two smaller cards a row. */
+@media (max-width: 600px) {
+  .xpl-grid { grid-template-columns: 1fr 1fr; gap: .75rem; }
+  .xpl-grid a { border-radius: 12px; }
+  .xpl-grid b { font-size: 1rem; margin: .6rem .7rem .2rem; }
+  .xpl-grid span { font-size: .78rem; line-height: 1.4; margin: 0 .7rem .6rem; }
+  .xpl-tags { margin: 0 .7rem .7rem; }
+}
+.xpl-tags { display: flex; gap: .35rem; margin: 0 1.1rem 1.1rem; font-style: normal; }
+.xpl-tags em { font: 500 .68rem var(--mono); font-style: normal; letter-spacing: .04em; color: var(--text-muted); border: 1px solid var(--hairline); border-radius: 999px; padding: .1rem .5rem; }
+</style>

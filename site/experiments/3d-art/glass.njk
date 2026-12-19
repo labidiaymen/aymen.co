@@ -1,0 +1,61 @@
+---
+layout: layouts/experiment.njk
+title: "Glass"
+lede: "Clear glass that bends what is behind it. Throw the shapes, melt them together, tap to drop a bubble."
+headExtra: '<div class="gs-tabs" role="group" aria-label="Background"><button type="button" data-scene="grid" aria-pressed="true">Grid</button><button type="button" data-scene="sunset" aria-pressed="false">Sunset</button><button type="button" data-scene="bloom" aria-pressed="false">Bloom</button></div>'
+explain: "<p>Each shape is a distance function, and a smooth minimum blends them where they meet. The glass has a flat top and a rounded edge. The edge bends the background like a thick lens, and each colour bends a little differently, which leaves a thin rainbow on the rim. It is one fragment shader. <a href=\"https://github.com/labidiaymen/aymen.co/blob/master/scripts/experiments/glass.js\">Read the script</a>.</p>"
+description: "Clear glass shapes that bend the background and melt together when they touch."
+permalink: /experiments/3d-art/glass/
+tags: art
+artOrder: 2
+back: { url: "/experiments/", label: "Experiments" }
+og: /images/3d-art/glass.png
+---
+<div class="gs xp-bleed" data-gs>
+  <div class="gs-ui is-closed" data-ui>
+    <button type="button" class="gs-pill gs-tune" data-tune aria-expanded="false">Tune</button>
+    <label class="gs-pill">Bend <input type="range" min="0" max="2.5" step="0.05" value="1" data-set="bend"></label>
+    <label class="gs-pill">Frost <input type="range" min="0" max="1.5" step="0.05" value="0.5" data-set="frost"></label>
+    <label class="gs-pill">Melt <input type="range" min="0" max="2.5" step="0.05" value="1" data-set="melt"></label>
+    <label class="gs-pill">Rainbow <input type="range" min="0" max="4" step="0.1" value="1" data-set="rainbow"></label>
+    <button type="button" class="gs-pill gs-reset" data-reset>Reset</button>
+  </div>
+</div>
+<style>
+.gs { position: relative; height: clamp(380px, calc(100svh - 220px), 860px); border-radius: 18px; overflow: hidden; background: #c9cbd0; border: 1px solid var(--hairline); -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.gs canvas { display: block; touch-action: none; }
+.xp-head .gs-tabs { margin: 0 0 .8rem auto; align-self: center; display: inline-flex; gap: .25rem; padding: .25rem; border-radius: 999px; border: 1px solid var(--hairline); }
+.gs-tabs button { font: inherit; font-size: .82rem; color: var(--text-muted); background: none; border: 0; border-radius: 999px; padding: .35rem .8rem; cursor: pointer; }
+.gs-tabs button[aria-pressed=true] { background: var(--text); color: var(--bg); }
+.gs-ui { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; pointer-events: none; }
+.gs-pill { pointer-events: auto; display: inline-flex; align-items: center; gap: .55rem; padding: .45rem .9rem; border-radius: 999px; font: inherit; font-size: .8rem; color: #1d2328; background: rgb(255 255 255 / .42); border: 1px solid rgb(255 255 255 / .7); box-shadow: 0 6px 24px rgb(0 0 0 / .08), inset 0 1px 0 rgb(255 255 255 / .8); backdrop-filter: blur(14px) saturate(1.6); -webkit-backdrop-filter: blur(14px) saturate(1.6); }
+.gs-pill input { width: 5.5rem; accent-color: #1d2328; }
+.gs-reset { cursor: pointer; font-weight: 500; }
+.gs-reset:hover, .gs-tune:hover { background: rgb(255 255 255 / .62); }
+.gs-tune { display: none; cursor: pointer; font-weight: 500; }
+@media (max-width: 640px) {
+  .gs-ui { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem; left: .6rem; right: .6rem; bottom: .6rem; }
+  .gs-pill { justify-content: space-between; padding: .4rem .7rem; }
+  .gs-pill input { width: 100%; min-width: 0; }
+  .gs-tune { display: inline-flex; justify-content: center; }
+  .gs-reset { justify-content: center; }
+  .gs-ui.is-closed label.gs-pill { display: none; }
+  .gs-ui:not(.is-closed) { background: rgb(255 255 255 / .18); padding: .4rem; border-radius: 18px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+}
+.gs-fail { padding: 2rem; margin: 0; }
+</style>
+<script type="module">
+  import { start } from "/js/experiments/glass.js";
+  const root = document.querySelector("[data-gs]");
+  const tabs = [...document.querySelectorAll("[data-scene]")];
+  try {
+    const glass = start(root, { onScene: (name) => tabs.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.scene === name))) });
+    tabs.forEach((b) => b.addEventListener("click", () => glass.setScene(b.dataset.scene)));
+    root.querySelectorAll("[data-set]").forEach((input) => input.addEventListener("input", () => glass.set(input.dataset.set, +input.value)));
+    root.querySelector("[data-reset]").addEventListener("click", () => glass.reset());
+    const ui = root.querySelector("[data-ui]"), tune = root.querySelector("[data-tune]");
+    tune.addEventListener("click", () => { const open = ui.classList.toggle("is-closed") === false; tune.setAttribute("aria-expanded", String(open)); tune.textContent = open ? "Done" : "Tune"; });
+  } catch (e) {
+    root.innerHTML = '<p class="gs-fail">This piece needs WebGL 2, and this browser did not start it.</p>';
+  }
+</script>

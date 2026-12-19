@@ -1,0 +1,6 @@
+[
+  { "quote": "The pipeline was green, but the change was wrong.", "url": "/ai/the-workflow-around-our-coding-agent/" },
+  { "quote": "A background agent kept retrying a Docker bring-up and let a virtual disk grow past its own cap until the host had zero bytes free.", "url": "/ai/micromanaging-agents/" },
+  { "quote": "The vision models found the colour and the typo, but they all missed the height.", "url": "/ai/the-workflow-around-our-coding-agent/" },
+  { "quote": "Then I read it and saw three places where the same logic was reimplemented with different names.", "url": "/ai/claude-code-is-awesome-still-not-enough/" }
+]

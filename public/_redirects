@@ -29,3 +29,31 @@
 
 # Note published briefly under its date before it got a title slug
 /notes/2026-08-13/ /notes/i-quit-the-habit-not-the-hardware/ 301
+
+# Explainers moved from /learn/ to /explain/ on 2026-12-12. The RTK explainer
+# was renamed output filters before that.
+/learn/rtk/ /explain/output-filters/ 301
+/learn/* /explain/:splat 301
+/ar/learn/* /ar/explain/:splat 301
+
+# Models, 3D art and Next token all live under /experiments/
+/models/news/ /experiments/models/ 301
+/models/news /experiments/models/ 301
+/models /experiments/models/ 301
+/models/* /experiments/models/:splat 301
+/3d-art /experiments/#3d 301
+/3d-art/* /experiments/3d-art/:splat 301
+/next-token /experiments/next-token/ 301
+/next-token/* /experiments/next-token/:splat 301
+/experiments/murmuration/ /experiments/3d-art/murmuration/ 301
+/experiments/murmuration /experiments/3d-art/murmuration/ 301
+/experiments/next-token-test/ /experiments/next-token/test/ 301
+/experiments/next-token-test /experiments/next-token/test/ 301
+
+# The walker is AI and 3D, so it moved out of 3d-art
+/experiments/3d-art/walker/ /experiments/walker/ 301
+/experiments/3d-art/walker /experiments/walker/ 301
+
+# The 3D Art list is now the 3D filter on Experiments
+/experiments/3d-art/ /experiments/#3d 301
+/experiments/3d-art /experiments/#3d 301

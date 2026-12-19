@@ -6,7 +6,7 @@
       <span class="post-row-title">{{ post.data.title }}{% if post.data.external %} <span class="ext" aria-hidden="true">↗︎</span>{% endif %}</span>
       <span class="post-row-leader" aria-hidden="true"></span>
       <span class="post-row-meta">
-        {%- if post.data.categories.length %}<span class="post-row-cat">{{ post.data.categories[0] | categoryLabel }}</span> · {% endif %}{{ post.date | readableDate }}
+        {%- if post.data.format == "letter" %}<span class="post-row-cat">Open letter</span> · {% elif post.data.categories.length %}<span class="post-row-cat">{{ post.data.categories[0] | categoryLabel }}</span> · {% endif %}{{ post.date | readableDate }}
       </span>
     </a>
   </li>

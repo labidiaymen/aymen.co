@@ -1,0 +1,55 @@
+---
+layout: layouts/base.njk
+---
+{#- One interactive page (3D art, Next token): a short header, the stage, and
+    a line on how it works. `back` in the front matter adds a link above it.
+    Each page carries its own script and needs no library. #}
+<section class="xp"{% if not unlisted %} data-pagefind-body{% endif %}>
+  <header class="xp-head">
+    {%- if back %}
+    <p class="xp-back"><a href="{{ back.url }}">← {{ back.label }}</a></p>
+    {%- endif %}
+    <h1>{{ title }}</h1>
+    <p class="xp-lede">{{ lede }}</p>
+    {%- if headExtra %}{{ headExtra | safe }}{% endif %}
+  </header>
+  <div class="xp-stage">
+{{ content | safe }}
+  </div>
+  {%- if how %}
+  <p class="xp-how">{{ how | safe }}</p>
+  {%- endif %}
+  {%- if explain %}
+  <div class="xp-explain">{{ explain | safe }}</div>
+  {%- endif %}
+</section>
+<style>
+.xp { max-width: 64rem; margin: 0 auto; padding: .8rem 1.25rem 4rem; }
+/* The back link, the title and one line under it: kept short so the stage is in view. */
+.xp-head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 1rem; }
+.xp-head .xp-lede { flex: 1 1 20rem; }
+.xp a { color: var(--accent-strong); }
+.xp-back { font-size: .875rem; margin: 0; }
+.xp-back a { text-decoration: none; }
+.xp-head h1 { font-family: var(--serif); font-weight: 500; font-size: 1.7rem; margin: 0 0 .2rem; }
+.xp-lede { font-size: .95rem; line-height: 1.5; max-width: 46rem; margin: 0 0 .8rem; color: var(--text-muted); }
+.xp-stage { position: relative; }
+/* A 3D stage runs edge to edge of the window, for a fuller view. */
+.xp-bleed { width: 100vw; margin-left: calc(50% - 50vw); border-radius: 0 !important; border-left: 0 !important; border-right: 0 !important; }
+body:has(.xp-bleed) { overflow-x: clip; }
+/* With a full-width stage, the title row and the controls use the full width too. */
+.xp:has(.xp-bleed) { max-width: none; padding-left: 1rem; padding-right: 1rem; }
+@media (max-width: 640px) { .xp:has(.xp-bleed) { padding-left: .8rem; padding-right: .8rem; } }
+.xp-canvas { display: block; width: 100%; border: 1px solid var(--hairline); border-radius: 16px; background: var(--bg-elevated); touch-action: none; }
+.xp-explain { max-width: 42rem; margin: 2.5rem 0 0; font-size: 1rem; line-height: 1.65; }
+.xp-explain h2 { font-family: var(--serif); font-weight: 500; font-size: 1.5rem; margin: 0 0 .8rem; }
+.xp-explain h3 { font-size: 1rem; font-weight: 600; margin: 1.6rem 0 .3rem; }
+.xp-explain p { margin: 0 0 .8rem; }
+.xp-how { color: var(--text-muted); font-size: .875rem; line-height: 1.6; max-width: 42rem; margin: 1rem 0 0; }
+.xp-row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: 0 0 .9rem; font-size: .875rem; color: var(--text-muted); }
+.xp-row input[type=text] { font: inherit; font-size: 1rem; color: var(--text); background: var(--bg-elevated); border: 1px solid var(--hairline); border-radius: 999px; padding: .45rem .9rem; min-width: 12rem; }
+.xp-row input[type=range] { accent-color: var(--accent); }
+.xp-btn { font: inherit; font-size: .85rem; color: var(--text); background: var(--bg-elevated); border: 1px solid var(--hairline); border-radius: 999px; padding: .4rem .85rem; cursor: pointer; }
+.xp-btn:hover { border-color: var(--dots); }
+@media (max-width: 640px) { .xp-head h1 { font-size: 1.9rem; } }
+</style>
