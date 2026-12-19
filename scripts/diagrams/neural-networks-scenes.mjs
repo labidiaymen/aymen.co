@@ -115,7 +115,7 @@ const scenes = [];
 {
   const a = column(90, 3, 40, 34), b = column(190, 3, 40, 34), c = column(290, 2, 57, 34);
   let out = at(0, a.map(([x, y]) => node(x, y, 7)).join("") + wires(a, b) + b.map(([x, y]) => node(x, y, 7)).join("") + wires(b, c) + c.map(([x, y]) => node(x, y, 7)).join(""));
-  const w = ["0.8", "-1.2", "0.3", "2.1", "-0.4", "0.9", "..."];
+  const w = ["0.8", "−1.2", "0.3", "2.1", "−0.4", "0.9", "..."];
   w.forEach((s, i) => out += at(0.6 + i * 0.08, tok(30 + i * 50, 156, 44, s, i === 6 ? "dg-ghost" : "dg-human", "dg-label dg-human-text")));
   scenes.push(out + at(1.4, tx(200, 214, "the weights: all it has learned", "dg-sub dg-human-text")));
 }
