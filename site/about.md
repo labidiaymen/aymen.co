@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
 title: "About"
-description: "About Aymen Labidi, Architect & Engineering Manager at Inetum and founder of Nuraly."
+description: "About Aymen Labidi, Architect & Engineering Manager at Inetum and creator of Joule.sh."
 permalink: /about/
 # Nunjucks runs first so the Where to start list reads the same picks as the
 # home page; the prose below has no {{ }} or {% %} of its own.
@@ -13,7 +13,7 @@ templateEngineOverride: njk,md
 <img class="about-photo" src="/images/avatar.jpg" alt="" width="128" height="128">
 <div>
 <h1>Aymen Labidi</h1>
-<p class="about-role">Architect &amp; Engineering Manager at Inetum · Founder of Nuraly</p>
+<p class="about-role">Architect &amp; Engineering Manager at Inetum · Creator of <a href="https://joule.sh/" rel="noopener" target="_blank">Joule.sh</a></p>
 </div>
 </header>
 <div class="prose about-prose">
