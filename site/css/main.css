@@ -2482,7 +2482,7 @@ body:has(main .mp) .site-header .container { max-width: 50rem; }
   .about-head h1 { font-size: 1.9rem; }
 }
 
-/* Email sign-up at the end of an article (subscribe.njk). */
+/* Email sign-up (subscribe.njk), at the end of an article and on the home page. */
 .subscribe {
   margin: 2.5rem 0 0;
   padding-top: 1.1rem;
@@ -2520,6 +2520,10 @@ body:has(main .mp) .site-header .container { max-width: 50rem; }
   cursor: pointer;
 }
 .subscribe-btn:hover { color: var(--bg); background: var(--accent); }
+.subscribe-btn:disabled { opacity: 0.6; cursor: default; }
+.subscribe-note { margin: 0.5rem 0 0; font-size: 0.85rem; color: var(--text-muted); }
+.subscribe-note.is-error { color: var(--fail); }
+.home-subscribe .subscribe { margin-top: 0; padding-top: 0; border-top: 0; }
 
 /* ---------- Glossary ---------- */
 .page-more { margin: 0.9rem 0 0; font-size: 0.95rem; }

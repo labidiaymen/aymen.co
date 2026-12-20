@@ -145,6 +145,13 @@ layout: layouts/base.njk
   <p class="index-more"><a href="/blog/">Full index, {{ collections.posts.length }} posts →</a></p>
 </section>
 
+{%- if site.kitForm %}
+<section class="container home-section home-subscribe">
+  <h2 class="rule-heading">Newsletter</h2>
+  {%- set subscribeId = "home" %}{% include "subscribe.njk" %}
+</section>
+{%- endif %}
+
 <section class="container home-section">
   <h2 class="rule-heading">Projects</h2>
   <ul class="project-index">

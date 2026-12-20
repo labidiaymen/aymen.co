@@ -1,12 +1,43 @@
-{#- The email sign-up at the end of an article. It renders only once
-    `buttondown` in _data/site.json names the Buttondown account. #}
-{%- if site.buttondown %}
-<form class="subscribe" action="https://buttondown.com/api/emails/embed-subscribe/{{ site.buttondown }}" method="post">
-  <label class="subscribe-label" for="subscribe-email">Get new articles by email.</label>
+{#- The email sign-up, at the end of an article and on the home page. It
+    renders only once `kitForm` in _data/site.json names the Kit form.
+    The script sends the address to Kit in the background and answers in
+    place, so the reader never leaves the page. Without JavaScript the form
+    posts to Kit directly. #}
+{%- if site.kitForm %}
+<form class="subscribe" action="https://app.kit.com/forms/{{ site.kitForm }}/subscriptions" method="post" data-subscribe>
+  <label class="subscribe-label" for="subscribe-email-{{ subscribeId or 'post' }}">Get new articles by email.</label>
   <div class="subscribe-row">
-    <input class="subscribe-input" id="subscribe-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
-    <input type="hidden" name="tag" value="site">
+    <input class="subscribe-input" id="subscribe-email-{{ subscribeId or 'post' }}" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" required>
     <button class="subscribe-btn" type="submit">Subscribe</button>
   </div>
+  <p class="subscribe-note" data-subscribe-note aria-live="polite">No spam. Unsubscribe at any time.</p>
 </form>
+<script>
+(() => {
+  const form = document.currentScript.previousElementSibling;
+  const note = form.querySelector("[data-subscribe-note]");
+  const btn = form.querySelector("button");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    btn.disabled = true;
+    note.classList.remove("is-error");
+    note.textContent = "Sending...";
+    try {
+      const res = await fetch(form.action, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new URLSearchParams(new FormData(form)),
+      });
+      const data = await res.json();
+      if (data.status !== "success") throw new Error((data.errors && data.errors.messages || [])[0] || "failed");
+      form.querySelector(".subscribe-row").hidden = true;
+      note.textContent = "Thanks. Check your email to confirm.";
+    } catch (err) {
+      note.classList.add("is-error");
+      note.textContent = "That did not work. Check the address and try again.";
+      btn.disabled = false;
+    }
+  });
+})();
+</script>
 {%- endif %}
