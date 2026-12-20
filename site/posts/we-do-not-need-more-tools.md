@@ -4,7 +4,6 @@ date: 2026-12-19
 categories: ["ai"]
 description: "Contributing to a language we already have moves everyone forward. Inventing another one splits the work again."
 permalink: "/ai/we-do-not-need-more-tools/"
-unlisted: true
 ---
 We have enough tools. What we are missing is how we organize them, how we use them, and how we govern their use.
 
