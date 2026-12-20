@@ -2,6 +2,7 @@
 title: "We do not need more tools"
 date: 2026-12-19
 categories: ["ai"]
+cover: "/images/more-tools-cover.png"
 description: "Contributing to a language we already have moves everyone forward. Inventing another one splits the work again."
 permalink: "/ai/we-do-not-need-more-tools/"
 ---
