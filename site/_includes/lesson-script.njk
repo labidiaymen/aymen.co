@@ -107,9 +107,14 @@
     release = setTimeout(function () { heading = null; }, 900);
     track.scrollTo({ left: side * at * track.clientWidth, behavior: calm ? "auto" : "smooth" });
   }
-  /* A swipe on the text scrolls the track. The slide that settles becomes the step. */
+  /* A swipe on the text scrolls the track. The slide that settles becomes the step.
+     A scroll that comes with a new width is a resize, not a swipe, so it keeps
+     the slide. A track with no width is ignored. */
   track.addEventListener("scroll", function () {
-    var i = Math.round(Math.abs(track.scrollLeft) / track.clientWidth);
+    var w = track.clientWidth;
+    if (!w) return;
+    if (w !== width) { keep(); return; }
+    var i = Math.max(0, Math.min(steps.length - 1, Math.round(Math.abs(track.scrollLeft) / w)));
     if (heading !== null) { if (i === heading) heading = null; return; }
     if (i !== at) { at = i; render(); }
   }, { passive: true });
@@ -122,7 +127,18 @@
     x0 = null;
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(at + ((dx < 0) !== rtl ? 1 : -1));
   });
-  addEventListener("resize", function () { track.scrollLeft = side * at * track.clientWidth; render(); });
+  /* A resize keeps the current slide: the track is moved back under it, and
+     the scroll that this causes is not read as a swipe. */
+  var width = track.clientWidth;
+  function keep() {
+    width = track.clientWidth;
+    heading = at;
+    clearTimeout(release);
+    release = setTimeout(function () { heading = null; }, 300);
+    track.scrollLeft = side * at * width;
+    render();
+  }
+  addEventListener("resize", keep);
 
   prev.addEventListener("click", function () { go(at - 1); });
   next.addEventListener("click", function () { go(at + 1); });
@@ -147,6 +163,7 @@
   addEventListener("hashchange", function () { var i = fromHash(); if (i !== at) go(i); });
   at = fromHash();
   render();
-  track.scrollLeft = side * at * track.clientWidth;
+  width = track.clientWidth;
+  track.scrollLeft = side * at * width;
 })();
 </script>
