@@ -5,7 +5,7 @@ categories: ["jstips"]
 permalink: "/jstips/get-file-extension/"
 ---
 
-# Ho do you get File Extension in **JavaScript** ?
+## Ho do you get File Extension in **JavaScript** ?
 
 Using **split()** and **pop()** methods
 
