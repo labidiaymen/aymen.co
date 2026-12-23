@@ -29,7 +29,7 @@ const box = (x, y, w, h, cls = "") =>
 // left to right, so a label that mixes Arabic and a Latin word sits in a
 // right-to-left isolate (U+2067 ... U+2069) to read in the right order. The
 // example words (The, cat, sat, because, it), q, kv and the paper names stay English.
-const AR = process.argv.includes("--ar") ? {"which earlier word matters?": "أي كلمة سابقة تهمّ؟", "most relevant": "الأكثر صلة", "query": "الاستعلام", "from it": "⁧من it⁩", "keys": "المفاتيح", "values": "القيم", "new meaning of it": "⁧معنى جديد لـ it⁩", "head 1": "⁧الرأس 1⁩", "head 2": "⁧الرأس 2⁩", "head 3": "⁧الرأس 3⁩", "each head looks for something else": "كل رأس يبحث عن شيء مختلف", "stored for every token so far": "⁧محفوظة لكل token حتى الآن⁩", "new": "جديد", "in every layer, and it keeps growing": "في كل طبقة، ويظل يكبر", "each row is one token": "⁧كل صف هو token واحد⁩", "a new token": "⁧token جديد⁩", "compares with": "يقارن نفسه", "every earlier one": "بكل ما سبقه", "own keys per head": "لكل رأس مفاتيحه", "heads share keys": "الرؤوس تتشارك المفاتيح", "bigger cache": "⁧KV cache أكبر⁩", "smaller cache": "⁧KV cache أصغر⁩", "in a window layer": "في طبقة نافذة", "out of view": "خارج النافذة", "the window": "النافذة", "kept in memory": "يبقى في الذاكرة", "latent": "المتجه الكامن", "attention": "الانتباه", "compressed": "مضغوط", "reads the latent": "يقرأ المتجه الكامن", "the other layers keep a fixed-size state": "الطبقات الأخرى تحفظ حالة بحجم ثابت", "Original": "الأصلي", "the idea": "الفكرة", "groups": "المجموعات", "window": "النافذة", "state": "الحالة"} : {};
+const AR = process.argv.includes("--ar") ? {"which earlier word matters?": "أي كلمة سابقة تهمّ؟", "most relevant": "الأكثر صلة", "query": "الاستعلام", "from it": "⁧من it⁩", "keys": "المفاتيح", "values": "القيم", "weights": "الأوزان", "new meaning of it": "⁧معنى جديد لـ it⁩", "head 1": "⁧الرأس 1⁩", "head 2": "⁧الرأس 2⁩", "head 3": "⁧الرأس 3⁩", "each head looks for something else": "كل رأس يبحث عن شيء مختلف", "stored for every token so far": "⁧محفوظة لكل token حتى الآن⁩", "new": "جديد", "in every layer, and it keeps growing": "في كل طبقة، ويظل يكبر", "each row is one token": "⁧كل صف هو token واحد⁩", "a new token": "⁧token جديد⁩", "compares with": "يقارن نفسه", "every earlier one": "بكل ما سبقه", "own keys per head": "لكل رأس مفاتيحه", "heads share keys": "الرؤوس تتشارك المفاتيح", "bigger cache": "⁧KV cache أكبر⁩", "smaller cache": "⁧KV cache أصغر⁩", "in a window layer": "في طبقة نافذة", "out of view": "خارج النافذة", "the window": "النافذة", "kept in memory": "يبقى في الذاكرة", "latent": "المتجه الكامن", "attention": "الانتباه", "compressed": "مضغوط", "reads the latent": "يقرأ المتجه الكامن", "the other layers keep a fixed-size state": "الطبقات الأخرى تحفظ حالة بحجم ثابت", "Original": "الأصلي", "the idea": "الفكرة", "groups": "المجموعات", "window": "النافذة", "state": "الحالة"} : {};
 const tx = (x, y, s, cls = "dg-label", a = "middle") => (s = AR[s] ?? s, `<text class="${cls}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`);
 function head(x, y, dx, dy, cls = "dg-line") {
   const len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, s = 7, w = 5;
@@ -75,21 +75,26 @@ const WORDS = ["The", "cat", "sat", "because", "it"];
   );
 }
 
-// 2. Query, keys and values: the query is compared with every key, and the values are mixed by the scores.
+// 2. Query, keys and values: the query is compared with every key, each comparison gives a weight, and the values are mixed by those weights.
 {
-  const rows = WORDS.map((w, k) => [w, 48 + k * 40]);
-  let out = at(0, box(14, 113, 80, 30, "dg-human") + tx(54, 133, "query", "dg-label dg-human-text") + tx(54, 162, "from it", "dg-sub"));
-  out += at(0.2, tx(208, 20, "keys", "dg-sub") + tx(290, 20, "values", "dg-sub"));
+  const rows = WORDS.map((w, k) => [w, 36 + k * 37]);
+  // Illustrative weights, drawn as bar lengths only: cat matters most, as on slide 1.
+  const weight = [0.1, 0.55, 0.1, 0.1, 0.15];
+  let out = at(0, box(8, 97, 76, 30, "dg-human") + tx(46, 117, "query", "dg-label dg-human-text") + tx(46, 146, "from it", "dg-sub"));
+  out += at(0.2, tx(156, 14, "keys", "dg-sub") + tx(228, 14, "weights", "dg-sub") + tx(298, 14, "values", "dg-sub"));
   rows.forEach(([w, y], k) => {
     const on = k === 1, cls = on ? "dg-line dg-human" : "dg-line dg-ghost";
-    out += at(0.4 + k * 0.12, box(170, y - 13, 76, 26, on ? "dg-human" : "") + tx(208, y + 5, w) + box(262, y - 13, 56, 26) + tx(290, y + 4, w, "dg-sub"));
-    out += at(1.2 + k * 0.1, arrow(98, 128, 165, y, cls));
-    out += at(2.0 + k * 0.1, arrow(322, y, 350, 128 + (y - 128) * 0.12, cls));
+    out += at(0.4 + k * 0.12, box(120, y - 13, 72, 26, on ? "dg-human" : "") + tx(156, y + 5, w, on ? "dg-label dg-human-text" : "dg-label"));
+    out += at(1.0 + k * 0.1, arrow(88, 112, 116, y, cls));
+    const len = Math.round(8 + weight[k] * 64);
+    out += at(1.6 + k * 0.1, `<path class="${on ? "dg-line dg-human" : "dg-line"}" d="M204,${y} L${204 + len},${y}" style="stroke-width:7;stroke-linecap:round"/>`);
+    out += at(2.0 + k * 0.1, box(264, y - 13, 68, 26, on ? "dg-human" : "") + tx(298, y + 5, w, on ? "dg-label dg-human-text" : "dg-label"));
+    out += at(2.4 + k * 0.1, arrow(336, y, 360, 112 + (y - 112) * 0.15, cls));
   });
   scenes.push(
     out +
-    at(2.4, `<circle class="dg-line dg-human" cx="362" cy="128" r="10" fill="none"/>` + tx(362, 133, "+", "dg-sub dg-human-text")) +
-    at(2.7, arrow(362, 140, 362, 214, "dg-line dg-human") + tx(396, 234, "new meaning of it", "dg-sub dg-human-text", "end"))
+    at(2.9, `<circle class="dg-line dg-human" cx="372" cy="112" r="10" fill="none"/>` + tx(372, 117, "+", "dg-sub dg-human-text")) +
+    at(3.1, arrow(372, 124, 372, 206, "dg-line dg-human") + tx(366, 226, "new meaning of it", "dg-sub dg-human-text", "end"))
   );
 }
 
