@@ -1,0 +1,405 @@
+{
+  "source": "https://github.com/labidiaymen/agent-ticket-bench",
+  "tickets": {
+    "T-001": {
+      "title": "Stacked discount codes give the wrong total"
+    },
+    "T-002": {
+      "title": "Let customers cancel part of an order"
+    }
+  },
+  "models": {
+    "anthropic/claude-haiku-5-5": [
+      {
+        "ticket": "T-001",
+        "lang": "java",
+        "date": "2026-12-23",
+        "seconds": 25.8,
+        "costUsd": 0.01034622,
+        "hidden": {
+          "passed": 8,
+          "total": 8
+        },
+        "existing": {
+          "passed": 10,
+          "total": 10
+        },
+        "agentOk": true
+      },
+      {
+        "ticket": "T-001",
+        "lang": "dotnet",
+        "date": "2026-12-23",
+        "seconds": 19.5,
+        "costUsd": 0.010020590000000001,
+        "hidden": {
+          "passed": 8,
+          "total": 8
+        },
+        "existing": {
+          "passed": 11,
+          "total": 11
+        },
+        "agentOk": true
+      },
+      {
+        "ticket": "T-001",
+        "lang": "node",
+        "date": "2026-12-23",
+        "seconds": 16.7,
+        "costUsd": 0.010330190000000001,
+        "hidden": {
+          "passed": 8,
+          "total": 8
+        },
+        "existing": {
+          "passed": 11,
+          "total": 11
+        },
+        "agentOk": true
+      },
+      {
+        "ticket": "T-002",
+        "lang": "java",
+        "date": "2026-12-23",
+        "seconds": 160.3,
+        "costUsd": 0.11078502999999999,
+        "hidden": {
+          "passed": 78,
+          "total": 78
+        },
+        "existing": {
+          "passed": 64,
+          "total": 64
+        },
+        "agentOk": true
+      },
+      {
+        "ticket": "T-002",
+        "lang": "dotnet",
+        "date": "2026-12-23",
+        "seconds": 151.8,
+        "costUsd": 0.09904840000000001,
+        "hidden": {
+          "passed": 78,
+          "total": 78
+        },
+        "existing": {
+          "passed": 68,
+          "total": 68
+        },
+        "agentOk": true
+      },
+      {
+        "ticket": "T-002",
+        "lang": "node",
+        "date": "2026-12-23",
+        "seconds": 105.5,
+        "costUsd": 0.058207749999999996,
+        "hidden": {
+          "passed": 78,
+          "total": 78
+        },
+        "existing": {
+          "passed": 66,
+          "total": 66
+        },
+        "agentOk": true
+      }
+    ],
+    "anthropic/claude-opus-5-5": [
+      {
+        "ticket": "T-001",
+        "lang": "java",
+        "date": "2026-12-23",
+        "seconds": 41.6,
+        "costUsd": 0.33820740000000005,
+        "hidden": {
+          "passed": 8,
+          "total": 8
+        },
+        "existing": {
+          "passed": 10,
+          "total": 10
+        },
+        "agentOk": true
+      },
+      {
+        "ticket": "T-001",
+        "lang": "dotnet",
+        "date": "2026-12-23",
+        "seconds": 668,
+        "costUsd": 0.5156414,
+        "hidden": {
+          "passed": 8,
+          "total": 8
+        },
+        "existing": {
+          "passed": 11,
+          "total": 11
+        },
+        "agentOk": true
+      },
+      {
+        "ticket": "T-001",
+        "lang": "node",
+        "date": "2026-12-23",
+        "seconds": 22.1,
+        "costUsd": 0.30602460000000004,
+        "hidden": {
+          "passed": 8,
+          "total": 8
+        },
+        "existing": {
+          "passed": 10,
+          "total": 10
+        },
+        "agentOk": true
+      },
+      {
+        "ticket": "T-002",
+        "lang": "java",
+        "date": "2026-12-23",
+        "seconds": 138.3,
+        "costUsd": 0.9232798,
+        "hidden": {
+          "passed": 78,
+          "total": 78
+        },
+        "existing": {
+          "passed": 61,
+          "total": 61
+        },
+        "agentOk": true
+      },
+      {
+        "ticket": "T-002",
+        "lang": "dotnet",
+        "date": "2026-12-23",
+        "seconds": 130.3,
+        "costUsd": 0.9812987999999999,
+        "hidden": {
+          "passed": 78,
+          "total": 78
+        },
+        "existing": {
+          "passed": 66,
+          "total": 66
+        },
+        "agentOk": true
+      },
+      {
+        "ticket": "T-002",
+        "lang": "node",
+        "date": "2026-12-23",
+        "seconds": 121.4,
+        "costUsd": 0.9448310000000001,
+        "hidden": {
+          "passed": 78,
+          "total": 78
+        },
+        "existing": {
+          "passed": 64,
+          "total": 64
+        },
+        "agentOk": true
+      }
+    ],
+    "anthropic/claude-opus-5-6": [
+      {
+        "ticket": "T-001",
+        "lang": "java",
+        "date": "2026-12-23",
+        "seconds": 25.4,
+        "costUsd": 0.3147636,
+        "hidden": {
+          "passed": 8,
+          "total": 8
+        },
+        "existing": {
+          "passed": 10,
+          "total": 10
+        },
+        "agentOk": true
+      },
+      {
+        "ticket": "T-001",
+        "lang": "dotnet",
+        "date": "2026-12-23",
+        "seconds": 17.9,
+        "costUsd": 0.2934378,
+        "hidden": {
+          "passed": 8,
+          "total": 8
+        },
+        "existing": {
+          "passed": 11,
+          "total": 11
+        },
+        "agentOk": true
+      },
+      {
+        "ticket": "T-001",
+        "lang": "node",
+        "date": "2026-12-23",
+        "seconds": 13.8,
+        "costUsd": 0.2901304,
+        "hidden": {
+          "passed": 8,
+          "total": 8
+        },
+        "existing": {
+          "passed": 10,
+          "total": 10
+        },
+        "agentOk": true
+      },
+      {
+        "ticket": "T-002",
+        "lang": "java",
+        "date": "2026-12-23",
+        "seconds": 123.8,
+        "costUsd": 0.878747,
+        "hidden": {
+          "passed": 78,
+          "total": 78
+        },
+        "existing": {
+          "passed": 64,
+          "total": 64
+        },
+        "agentOk": true
+      },
+      {
+        "ticket": "T-002",
+        "lang": "dotnet",
+        "date": "2026-12-23",
+        "seconds": 87,
+        "costUsd": 0.789122,
+        "hidden": {
+          "passed": 78,
+          "total": 78
+        },
+        "existing": {
+          "passed": 70,
+          "total": 70
+        },
+        "agentOk": true
+      },
+      {
+        "ticket": "T-002",
+        "lang": "node",
+        "date": "2026-12-23",
+        "seconds": 70.5,
+        "costUsd": 0.7656474,
+        "hidden": {
+          "passed": 78,
+          "total": 78
+        },
+        "existing": {
+          "passed": 61,
+          "total": 61
+        },
+        "agentOk": true
+      }
+    ],
+    "anthropic/claude-sonnet-5-6": [
+      {
+        "ticket": "T-001",
+        "lang": "java",
+        "date": "2026-12-23",
+        "seconds": 26.4,
+        "costUsd": 0.1771006,
+        "hidden": {
+          "passed": 8,
+          "total": 8
+        },
+        "existing": {
+          "passed": 10,
+          "total": 10
+        },
+        "agentOk": true
+      },
+      {
+        "ticket": "T-001",
+        "lang": "dotnet",
+        "date": "2026-12-23",
+        "seconds": 19.6,
+        "costUsd": 0.1652633,
+        "hidden": {
+          "passed": 8,
+          "total": 8
+        },
+        "existing": {
+          "passed": 11,
+          "total": 11
+        },
+        "agentOk": true
+      },
+      {
+        "ticket": "T-001",
+        "lang": "node",
+        "date": "2026-12-23",
+        "seconds": 13.1,
+        "costUsd": 0.15275000000000002,
+        "hidden": {
+          "passed": 8,
+          "total": 8
+        },
+        "existing": {
+          "passed": 10,
+          "total": 10
+        },
+        "agentOk": true
+      },
+      {
+        "ticket": "T-002",
+        "lang": "java",
+        "date": "2026-12-23",
+        "seconds": 77.6,
+        "costUsd": 0.4161231,
+        "hidden": {
+          "passed": 78,
+          "total": 78
+        },
+        "existing": {
+          "passed": 60,
+          "total": 60
+        },
+        "agentOk": true
+      },
+      {
+        "ticket": "T-002",
+        "lang": "dotnet",
+        "date": "2026-12-23",
+        "seconds": 56.8,
+        "costUsd": 0.34771949999999996,
+        "hidden": {
+          "passed": 78,
+          "total": 78
+        },
+        "existing": {
+          "passed": 60,
+          "total": 60
+        },
+        "agentOk": true
+      },
+      {
+        "ticket": "T-002",
+        "lang": "node",
+        "date": "2026-12-23",
+        "seconds": 57.2,
+        "costUsd": 0.3776238,
+        "hidden": {
+          "passed": 78,
+          "total": 78
+        },
+        "existing": {
+          "passed": 60,
+          "total": 60
+        },
+        "agentOk": true
+      }
+    ]
+  }
+}

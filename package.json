@@ -11,6 +11,7 @@
     "preview": "npx wrangler dev",
     "note": "node scripts/new-note.mjs",
     "models": "node scripts/models/update.mjs",
+    "ticket-bench": "node scripts/ticket-bench.mjs",
     "experiments": "esbuild scripts/experiments/*.js --bundle --minify --format=esm --target=es2022 --legal-comments=eof --external:https://* --outdir=public/js/experiments"
   },
   "devDependencies": {

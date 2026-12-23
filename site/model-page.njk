@@ -135,6 +135,35 @@ eleventyComputed:
   </section>
   {%- endif %}
 
+  {#- Shown only when agent-ticket-bench has run records for this model.
+      Refresh with: npm run ticket-bench -- <path to a clone of agent-ticket-bench> #}
+  {%- set ticketRuns = ticketBench.models[m.id] %}
+  {%- if ticketRuns %}
+  {%- set langName = { "java": "Java", "dotnet": ".NET", "node": "Node" } %}
+  <section aria-labelledby="mp-tk-h">
+    <h2 class="mp-h2" id="mp-tk-h">Tickets, measured here</h2>
+    <p class="mp-tk-lead">The model works a ticket through Claude Code on a real project, then hidden tests it never saw decide whether the fix is right. The project's own tests run too, so a fix that breaks something else fails.</p>
+    <div class="mp-tk-wrap">
+      <table class="mp-tk">
+        <thead><tr><th scope="col">Ticket</th><th scope="col">Language</th><th scope="col">Hidden tests</th><th scope="col">Existing tests</th><th scope="col">Time</th><th scope="col">Cost</th></tr></thead>
+        <tbody>
+        {%- for run in ticketRuns %}
+          <tr>
+            <td>{% if loop.first or ticketRuns[loop.index0 - 1].ticket != run.ticket %}<b>{{ run.ticket }}</b> <span>{{ ticketBench.tickets[run.ticket].title }}</span>{% endif %}</td>
+            <td>{{ langName[run.lang] or run.lang }}</td>
+            <td class="{{ 'mp-tk-pass' if run.hidden.passed == run.hidden.total and run.hidden.total else 'mp-tk-fail' }}">{{ run.hidden.passed }} of {{ run.hidden.total }}</td>
+            <td>{{ run.existing.passed }} of {{ run.existing.total }}</td>
+            <td>{{ run.seconds | round(0) }} s</td>
+            <td>{{ run.costUsd | usd }}</td>
+          </tr>
+        {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="mp-muted">One run per ticket and language, on {{ ticketRuns[0].date | fullDate }}. Cost is what Claude Code reported for the run. One run is weak evidence for time and cost. <a href="{{ ticketBench.source }}">The tickets and the runner ↗</a></p>
+  </section>
+  {%- endif %}
+
   <section aria-labelledby="mp-hist-h">
     <h2 class="mp-h2" id="mp-hist-h">History</h2>
     <ol class="mp-hist">
@@ -175,6 +204,17 @@ eleventyComputed:
 </article>
 
 <style>
+.mp-tk-lead { font-size: .92rem; line-height: 1.55; color: var(--text-muted); margin: -.4rem 0 1rem; max-width: 40rem; }
+.mp-tk-wrap { overflow-x: auto; border: 1px solid var(--hairline); border-radius: 14px; background: var(--bg-elevated); }
+.mp-tk { width: 100%; border-collapse: collapse; font-size: .88rem; font-variant-numeric: tabular-nums; }
+.mp-tk th { text-align: left; font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); padding: .75rem .9rem; border-bottom: 1px solid var(--hairline); white-space: nowrap; }
+.mp-tk td { padding: .55rem .9rem; border-bottom: 1px solid var(--hairline); white-space: nowrap; vertical-align: top; }
+.mp-tk tbody tr:last-child td { border-bottom: 0; }
+.mp-tk td:first-child { white-space: normal; min-width: 12rem; }
+.mp-tk td:first-child span { display: block; color: var(--text-muted); font-size: .8rem; }
+@media (max-width: 600px) { .mp-tk td:first-child { min-width: 8.5rem; } .mp-tk th, .mp-tk td { padding-left: .6rem; padding-right: .6rem; } }
+.mp-tk-pass { color: var(--accent-strong); font-weight: 600; }
+.mp-tk-fail { color: var(--fail, #b42318); font-weight: 600; }
 .mp { max-width: 50rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
 .mp a { color: var(--accent-strong); }
 .mp-back { font-size: .875rem; margin: 0 0 1.75rem; color: var(--text-muted); }
