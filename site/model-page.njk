@@ -8,6 +8,7 @@ pagination:
 permalink: "{{ m.url }}"
 eleventyComputed:
   title: "{{ m.name }}"
+  ogCard: "/og/models/{{ m.id }}.png"
   description: "{{ m.name }} by {{ m.lab }}: list price, context window, features and Epoch AI benchmark scores."
 ---
 {#- One page per model in site/_data/models.json. Same sources and rules as

@@ -259,4 +259,105 @@ await render(
 );
 made++;
 
+// One card per model page, laid out like a repository card: the lab and the
+// name, the description, a row of facts, the lab's tile, and its colour as a
+// strip along the bottom. Same data as the page: site/_data/models.json.
+const css = readFileSync("site/css/main.css", "utf8");
+const labColours = Object.fromEntries([...css.matchAll(/\.lab-tile\[data-lab="([^"]+)"\] \{ background-color: (#[0-9a-f]{6})/g)].map((match) => [match[1], match[2]]));
+const labSlug = (lab) => String(lab).replace(/\(.*\)/, "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const labInitials = (lab) => {
+  const words = String(lab).replace(/\(.*\)/, "").trim().split(/[\s.]+/).filter(Boolean);
+  return (words.length > 1 ? words[0][0] + words[1][0] : words[0].slice(0, 2)).toUpperCase();
+};
+// Same rounding as the "usd" filter in eleventy.config.js, so the card matches the page.
+const usd = (value) => (value == null ? "–" : value === 0 ? "$0" : value < 0.1 ? "$" + +value.toPrecision(2) : "$" + (value < 1 || value % 1 ? value.toFixed(2) : String(value)));
+const tokens = (value) => (!value ? "–" : value >= 1e6 ? `${Math.round(value / 1e5) / 10}M` : `${Math.round(value / 1e3)}K`);
+const modelData = JSON.parse(readFileSync("site/_data/models.json", "utf8"));
+const benchName = Object.fromEntries(modelData.benchmarks.map((bench) => [bench.key, bench.name]));
+const logoCache = new Map();
+function labLogo(labId) {
+  if (logoCache.has(labId)) return logoCache.get(labId);
+  const file = join("public/images/labs", `${labId}.svg`);
+  const uri = existsSync(file)
+    ? `data:image/svg+xml;base64,${Buffer.from(readFileSync(file, "utf8").replace(/currentColor/g, "#ffffff")).toString("base64")}`
+    : null;
+  logoCache.set(labId, uri);
+  return uri;
+}
+
+function stat(value, label) {
+  return {
+    type: "div",
+    props: {
+      style: { display: "flex", flexDirection: "column", marginRight: 64 },
+      children: [
+        text(value, { fontSize: 40, color: INK, lineHeight: 1.1 }),
+        text(label, { fontSize: 22, color: MUTED, marginTop: 8 }),
+      ],
+    },
+  };
+}
+
+function modelCard(model) {
+  const colour = labColours[labSlug(model.lab)] || ACCENT;
+  const logo = labLogo(model.labId);
+  const best = Object.entries(model.scores || {}).sort(([, a], [, b]) => a.rank / a.of - b.rank / b.of)[0];
+  const stats = [
+    stat(`${usd(model.input)} / ${usd(model.out)}`, "per million tokens, in / out"),
+    stat(tokens(model.context), "context"),
+  ];
+  if (best) stats.push(stat(`#${best[1].rank} of ${best[1].of}`, `on ${benchName[best[0]] || best[0]}`));
+  else if (model.released) stats.push(stat(monthYear(model.released), "released"));
+  const nameSize = model.name.length > 28 ? 58 : model.name.length > 20 ? 68 : 78;
+  return {
+    type: "div",
+    props: {
+      style: { width: "100%", height: "100%", display: "flex", flexDirection: "column", backgroundColor: "#ffffff", fontFamily: "Inter" },
+      children: [
+        row(
+          [
+            {
+              type: "div",
+              props: {
+                style: { display: "flex", flexDirection: "column", flexGrow: 1, maxWidth: 820 },
+                children: [
+                  text(`${model.lab} /`, { fontSize: 40, color: MUTED }),
+                  text(model.name, { fontSize: nameSize, color: INK, lineHeight: 1.1, marginTop: 6, letterSpacing: -1 }),
+                  ...(model.description ? [text(truncate(model.description, 110), { fontSize: 28, lineHeight: 1.4, color: MUTED, marginTop: 24 })] : []),
+                ],
+              },
+            },
+            {
+              type: "div",
+              props: {
+                style: { display: "flex", alignItems: "center", justifyContent: "center", width: 168, height: 168, borderRadius: 32, backgroundColor: colour, flexShrink: 0 },
+                children: logo
+                  ? [{ type: "img", props: { src: logo, width: 100, height: 100 } }]
+                  : [text(labInitials(model.lab), { fontSize: 64, color: "#ffffff" })],
+              },
+            },
+          ],
+          { padding: "76px 84px 0", justifyContent: "space-between", alignItems: "flex-start", flexGrow: 1 }
+        ),
+        row(stats, { padding: "0 84px 52px", alignItems: "flex-end" }),
+        row(
+          [
+            text("aymen.co/experiments/models", { fontSize: 22, color: MUTED }),
+            text(model.open ? "Open weights" : "", { fontSize: 22, color: MUTED }),
+          ],
+          { padding: "0 84px 26px", justifyContent: "space-between" }
+        ),
+        row([], { height: 18, backgroundColor: colour, flexShrink: 0 }),
+      ],
+    },
+  };
+}
+
+for (const model of modelData.models) {
+  const file = join(OUT_DIR, "models", `${model.id}.png`);
+  mkdirSync(join(file, ".."), { recursive: true });
+  await render(modelCard(model), file);
+  made++;
+}
+
 console.log(`✓ ${made} share cards written to ${OUT_DIR}`);
