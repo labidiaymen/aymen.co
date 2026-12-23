@@ -4,6 +4,7 @@ date: 2026-12-11
 categories: ["ai"]
 description: "If I am not satisfied with what the agent wrote, I should update the skill. I should not judge the code and say that it is not worth it."
 permalink: "/ai/fix-the-skill-not-the-code/"
+cover: "/images/fix-the-skill-cover.png"
 unlisted: true
 ---
 At a client I work with, a small team is building a shared component library. Every team in the company will use it.
