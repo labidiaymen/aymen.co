@@ -101,6 +101,40 @@ eleventyComputed:
     {%- endif %}
   </section>
 
+  {#- Shown only when bench/tool-calls/run.mjs has written a full report for
+      this model to site/_data/toolBench/<lab>/<model>.json. #}
+  {%- set bench = toolBench | toolBenchFor(m.id) %}
+  {%- if bench %}
+  {%- set benchAbout = {
+    "right-tool": "One request, several tools: the right one, with the right arguments.",
+    "multi-step": "Several calls in order, each using what the last one returned.",
+    "no-call": "No call when none is needed, and no made-up tool when none fits."
+  } %}
+  <section aria-labelledby="mp-bench-h">
+    <h2 class="mp-h2" id="mp-bench-h">Tool calls, measured here</h2>
+    <ul class="mp-scores">
+      <li class="mp-bench-all">
+        <div class="mp-sc-name"><b>All tasks</b><span>{{ bench.taskCount }} tasks, each run {{ bench.repeat }} times, scored by code.</span></div>
+        <div class="mp-sc-val"><b>{{ (bench.overall.passRate * 100) | round(1) }}%</b><span>{{ bench.overall.passed }} of {{ bench.overall.attempts }} passed</span></div>
+        <div class="mp-sc-bar"><i style="width:{{ (bench.overall.passRate * 100) | round(1) }}%"></i></div>
+      </li>
+      {%- for g in bench.groups %}
+      <li>
+        <div class="mp-sc-name"><b>{{ g.title }}</b><span>{{ benchAbout[g.id] }}</span></div>
+        <div class="mp-sc-val"><b>{{ (g.passRate * 100) | round(1) }}%</b><span>{{ g.passed }} of {{ g.attempts }} passed</span></div>
+        <div class="mp-sc-bar"><i style="width:{{ (g.passRate * 100) | round(1) }}%"></i></div>
+      </li>
+      {%- endfor %}
+      <li>
+        <div class="mp-sc-name"><b>Speed and cost</b><span>Wall-clock time and the list price of every token in the run.</span></div>
+        <div class="mp-sc-val"><b>{{ (bench.speed.medianTaskMs / 1000) | round(1) }} s</b><span>median per task</span></div>
+        <p class="mp-sc-meta">{{ bench.cost.totalUsd | usd }} for the whole run, {{ bench.usage.inputTokens.toLocaleString("en-US") }} input and {{ bench.usage.outputTokens.toLocaleString("en-US") }} output tokens.</p>
+      </li>
+    </ul>
+    <p class="mp-muted">Run on {{ bench.runDate.slice(0, 10) | fullDate }} against {{ bench.providerModelsReturned | join(", ") if bench.providerModelsReturned.length else bench.providerModelRequested }}, runner {{ bench.runnerVersion }}. A small task set: results move between runs. <a href="https://github.com/labidiaymen/aymen.co/blob/master/bench/tool-calls/README.md">How it is measured ↗</a></p>
+  </section>
+  {%- endif %}
+
   <section aria-labelledby="mp-hist-h">
     <h2 class="mp-h2" id="mp-hist-h">History</h2>
     <ol class="mp-hist">

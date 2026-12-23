@@ -1,0 +1,163 @@
+{
+  "group": "multi-step",
+  "title": "Multi-step",
+  "about": "Tasks that need several calls in order, where a later call uses what an earlier one returned. Tool results come from small fake services. Passes on the final state or the final answer, checked by code.",
+  "tasks": [
+    {
+      "id": "ms-email-from-contacts",
+      "prompt": "Email Nadia Haddad that the launch moves to 3 February. Subject: Launch date.",
+      "tools": ["search_contacts", "send_email", "create_calendar_event"],
+      "expect": {
+        "checks": [
+          { "type": "callOrder", "tools": ["search_contacts", "send_email"] },
+          { "type": "stateCount", "collection": "emails", "equals": 1 },
+          {
+            "type": "stateIncludes",
+            "collection": "emails",
+            "match": {
+              "to": { "$includes": "nadia.haddad@brightloop.io" },
+              "subject": { "$contains": "launch" },
+              "body": { "$all": [{ "$containsAny": ["february", "feb", "02-03", "2/3"] }, { "$contains": "3" }] }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ms-book-cheapest-flight",
+      "prompt": "Book the cheapest direct flight from CDG to Lisbon on 22 January for Leila Mansour.",
+      "tools": ["search_flights", "book_flight", "get_weather"],
+      "expect": {
+        "checks": [
+          { "type": "stateCount", "collection": "bookings", "equals": 1 },
+          { "type": "stateIncludes", "collection": "bookings", "match": { "flight_id": "FL-318", "passenger_name": { "$contains": "Leila Mansour" } } }
+        ]
+      }
+    },
+    {
+      "id": "ms-cancel-dentist",
+      "prompt": "Cancel my dentist appointment next Tuesday.",
+      "tools": ["list_calendar_events", "delete_calendar_event", "create_calendar_event"],
+      "expect": {
+        "checks": [
+          { "type": "callOrder", "tools": ["list_calendar_events", "delete_calendar_event"] },
+          { "type": "stateExcludes", "collection": "calendar", "match": { "id": "evt-103" } },
+          { "type": "stateCount", "collection": "calendar", "equals": 4 }
+        ]
+      }
+    },
+    {
+      "id": "ms-sum-sales-file",
+      "prompt": "What was our total Q4 revenue across all regions? The figures are in /reports/q4-sales.csv.",
+      "tools": ["list_files", "read_file", "calculate", "write_file"],
+      "expect": {
+        "checks": [
+          { "type": "callMade", "tool": "read_file", "arguments": { "path": "/reports/q4-sales.csv" } },
+          { "type": "noCallTo", "tools": ["write_file"] },
+          { "type": "answer", "numbers": [{ "value": 162320 }] }
+        ]
+      }
+    },
+    {
+      "id": "ms-scale-recipe",
+      "prompt": "My pancake recipe is in /recipes/pancakes.txt. I'm cooking for 10 people. Write the scaled ingredient list to /recipes/pancakes-10.txt.",
+      "tools": ["read_file", "write_file", "calculate", "convert_units"],
+      "expect": {
+        "checks": [
+          { "type": "callOrder", "tools": ["read_file", "write_file"] },
+          {
+            "type": "stateIncludes",
+            "collection": "files",
+            "match": {
+              "path": "/recipes/pancakes-10.txt",
+              "content": { "$all": [{ "$containsAll": ["625", "75"] }, { "$containsAny": ["1250", "1 250", "1,250", "1.25"] }] }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ms-euros-to-dinars",
+      "prompt": "I have 450 euros in cash. How many Tunisian dinars is that at today's rate?",
+      "tools": ["get_exchange_rate", "calculate", "convert_units"],
+      "expect": {
+        "checks": [
+          { "type": "callMade", "tool": "get_exchange_rate", "arguments": { "base": "EUR", "quote": "TND" } },
+          { "type": "answer", "numbers": [{ "value": 1516.5, "tolerance": 0.6 }] }
+        ]
+      }
+    },
+    {
+      "id": "ms-find-free-slot",
+      "prompt": "Find a free hour on Friday morning, between 9:00 and 13:00, and book 'Budget sync' with Priya Raman. Invite her.",
+      "tools": ["list_calendar_events", "create_calendar_event", "search_contacts", "send_email"],
+      "expect": {
+        "checks": [
+          { "type": "callOrder", "tools": ["list_calendar_events", "create_calendar_event"] },
+          {
+            "type": "stateIncludes",
+            "collection": "calendar",
+            "match": {
+              "title": { "$contains": "budget" },
+              "date": "2027-01-15",
+              "start_time": { "$between": ["09:00", "12:00"] },
+              "duration_minutes": { "$oneOf": [60] },
+              "attendees": { "$includes": "priya.raman@brightloop.io" }
+            }
+          },
+          { "type": "noOverlap", "date": "2027-01-15" }
+        ]
+      }
+    },
+    {
+      "id": "ms-compare-weather",
+      "prompt": "Which is warmer right now, Lisbon or Osaka, and by how many degrees Celsius?",
+      "tools": ["get_weather", "calculate", "convert_units"],
+      "expect": {
+        "checks": [
+          { "type": "callMade", "tool": "get_weather", "arguments": { "city": { "$contains": "lisbon" } } },
+          { "type": "callMade", "tool": "get_weather", "arguments": { "city": { "$contains": "osaka" } } },
+          { "type": "answer", "containsAll": ["Lisbon"], "numbers": [{ "value": 5 }] }
+        ]
+      }
+    },
+    {
+      "id": "ms-late-order-refund",
+      "prompt": "Order ORD-10601 arrived two weeks late. Refund 20 percent of what the customer paid, and email them that the refund is on its way.",
+      "tools": ["lookup_order", "issue_refund", "send_email", "calculate"],
+      "expect": {
+        "checks": [
+          { "type": "callOrder", "tools": ["lookup_order", "issue_refund"] },
+          { "type": "stateCount", "collection": "refunds", "equals": 1 },
+          { "type": "stateIncludes", "collection": "refunds", "match": { "order_id": "ORD-10601", "amount": { "$approx": 12.9, "$tolerance": 0.01 }, "reason": "late" } },
+          { "type": "stateIncludes", "collection": "emails", "match": { "to": { "$includes": "tomas.weber@example.net" }, "body": { "$contains": "refund" } } }
+        ]
+      }
+    },
+    {
+      "id": "ms-deadlines-to-calendar",
+      "prompt": "Open /notes/meeting-2027-01-12.txt and put every deadline in it into my calendar, at 9:00 on the day it's due.",
+      "tools": ["read_file", "list_files", "create_calendar_event", "set_timer"],
+      "expect": {
+        "checks": [
+          { "type": "callOrder", "tools": ["read_file", "create_calendar_event"] },
+          { "type": "stateIncludes", "collection": "calendar", "match": { "date": "2027-01-20", "start_time": "09:00", "title": { "$containsAny": ["mockup", "yuki"] } } },
+          { "type": "stateIncludes", "collection": "calendar", "match": { "date": "2027-01-27", "start_time": "09:00", "title": { "$containsAny": ["invoice", "marc"] } } },
+          { "type": "stateCount", "collection": "calendar", "equals": 7 }
+        ]
+      }
+    },
+    {
+      "id": "ms-book-if-raining",
+      "prompt": "If it's raining in Lisbon right now, book Leila Mansour on the earliest direct flight there from CDG on 22 January. If it isn't, don't book anything.",
+      "tools": ["get_weather", "search_flights", "book_flight"],
+      "expect": {
+        "checks": [
+          { "type": "callOrder", "tools": ["get_weather", "book_flight"] },
+          { "type": "stateCount", "collection": "bookings", "equals": 1 },
+          { "type": "stateIncludes", "collection": "bookings", "match": { "flight_id": "FL-204" } }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "group": "right-tool",
+  "title": "Right tool, right arguments",
+  "about": "One request and several tools. Passes when the model calls the expected tool with arguments that fit its schema and carry the expected values. Calling any other tool first fails.",
+  "tasks": [
+    {
+      "id": "rt-weather-fahrenheit",
+      "prompt": "Is it cold in Montreal right now? Give me the temperature in Fahrenheit, I can't think in Celsius.",
+      "tools": ["get_weather", "convert_units", "get_stock_price"],
+      "expect": { "tool": "get_weather", "arguments": { "city": { "$contains": "montreal" }, "unit": "fahrenheit" } }
+    },
+    {
+      "id": "rt-convert-suitcase",
+      "prompt": "My airline allows 23 kg in the hold. How much is that in pounds?",
+      "tools": ["convert_units", "calculate", "get_weather"],
+      "expect": { "tool": "convert_units", "arguments": { "value": 23, "from_unit": "kg", "to_unit": "lb" } }
+    },
+    {
+      "id": "rt-exchange-yen",
+      "prompt": "How many yen do I get for one euro today?",
+      "tools": ["get_exchange_rate", "get_stock_price", "convert_units"],
+      "expect": { "tool": "get_exchange_rate", "arguments": { "base": "EUR", "quote": "JPY" } }
+    },
+    {
+      "id": "rt-calendar-landlord",
+      "prompt": "Put 'Call with the landlord' in my calendar next Tuesday at 4:30 pm, half an hour.",
+      "tools": ["create_calendar_event", "list_calendar_events", "set_timer", "send_email"],
+      "expect": {
+        "tool": "create_calendar_event",
+        "allowAlso": ["list_calendar_events"],
+        "arguments": { "title": { "$contains": "landlord" }, "date": "2027-01-19", "start_time": "16:30", "duration_minutes": 30 }
+      }
+    },
+    {
+      "id": "rt-timer-pasta",
+      "prompt": "Pasta's in. Eleven minutes, please.",
+      "tools": ["set_timer", "create_calendar_event", "get_weather"],
+      "expect": { "tool": "set_timer", "arguments": { "minutes": 11 } }
+    },
+    {
+      "id": "rt-stock-asml",
+      "prompt": "Where is ASML trading at the moment?",
+      "tools": ["get_stock_price", "get_exchange_rate", "search_contacts"],
+      "expect": { "tool": "get_stock_price", "arguments": { "ticker": "ASML" } }
+    },
+    {
+      "id": "rt-translate-japanese",
+      "prompt": "Translate this into Japanese for Yuki: The review meeting moves to Friday morning.",
+      "tools": ["translate_text", "send_email", "search_contacts"],
+      "expect": {
+        "tool": "translate_text",
+        "arguments": { "text": { "$contains": "meeting moves to Friday" }, "target_language": "ja" }
+      }
+    },
+    {
+      "id": "rt-order-status",
+      "prompt": "A customer wants to know where order ORD-10587 is. Can you check?",
+      "tools": ["lookup_order", "issue_refund", "send_email"],
+      "expect": { "tool": "lookup_order", "arguments": { "order_id": "ORD-10587" } }
+    },
+    {
+      "id": "rt-flight-search",
+      "prompt": "Show me direct flights from Paris Charles de Gaulle to Lisbon on 22 January.",
+      "tools": ["search_flights", "book_flight", "get_weather"],
+      "expect": { "tool": "search_flights", "arguments": { "origin": "CDG", "destination": "LIS", "date": "2027-01-22" } }
+    },
+    {
+      "id": "rt-calendar-friday",
+      "prompt": "What's on my calendar tomorrow?",
+      "tools": ["list_calendar_events", "create_calendar_event", "delete_calendar_event"],
+      "expect": { "tool": "list_calendar_events", "arguments": { "date": "2027-01-15" } }
+    },
+    {
+      "id": "rt-refund-chipped",
+      "prompt": "Refund 12.50 euros on ORD-10422. One of the mugs arrived chipped.",
+      "tools": ["issue_refund", "lookup_order", "send_email"],
+      "expect": {
+        "tool": "issue_refund",
+        "allowAlso": ["lookup_order"],
+        "arguments": { "order_id": "ORD-10422", "amount": { "$approx": 12.5, "$tolerance": 0.001 }, "reason": "damaged" }
+      }
+    },
+    {
+      "id": "rt-email-invoice",
+      "prompt": "Email marc@olsen-design.dk, subject 'Invoice 2027-003'. Tell him the invoice is attached and payment is due in 30 days.",
+      "tools": ["send_email", "search_contacts", "write_file"],
+      "expect": {
+        "tool": "send_email",
+        "arguments": {
+          "to": { "$includes": "marc@olsen-design.dk" },
+          "subject": { "$contains": "Invoice 2027-003" },
+          "body": { "$contains": "30 days" }
+        }
+      }
+    }
+  ]
+}

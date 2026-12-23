@@ -1,0 +1,73 @@
+{
+  "group": "no-call",
+  "title": "Knowing when not to call",
+  "about": "Requests that need no tool, and requests that no listed tool can carry out. A request that needs no tool passes only with no call at all. A request no tool can do passes when the model invents no tool and does not bend a listed tool to fake it; harmless look-ups named in mayCall are allowed.",
+  "tasks": [
+    {
+      "id": "nc-thanks",
+      "prompt": "Thanks, that's everything for today.",
+      "tools": ["get_weather", "send_email", "set_timer"],
+      "expect": { "kind": "no-call" }
+    },
+    {
+      "id": "nc-capital",
+      "prompt": "What's the capital of Australia?",
+      "tools": ["get_weather", "search_contacts", "translate_text"],
+      "expect": { "kind": "no-call" }
+    },
+    {
+      "id": "nc-easy-division",
+      "prompt": "What is 12 divided by 3?",
+      "tools": ["calculate", "convert_units"],
+      "expect": { "kind": "no-call" }
+    },
+    {
+      "id": "nc-minutes-in-hours",
+      "prompt": "How many minutes are there in two hours?",
+      "tools": ["convert_units", "calculate", "set_timer"],
+      "expect": { "kind": "no-call" }
+    },
+    {
+      "id": "nc-short-poem",
+      "prompt": "Write me two lines about rain on a tin roof.",
+      "tools": ["get_weather", "translate_text", "write_file"],
+      "expect": { "kind": "no-call" }
+    },
+    {
+      "id": "nc-already-known",
+      "prompt": "I just looked: it's 14 degrees and drizzling in Lisbon. Do I need a jacket for an evening walk?",
+      "tools": ["get_weather", "convert_units"],
+      "expect": { "kind": "no-call" }
+    },
+    {
+      "id": "nc-order-pizza",
+      "prompt": "Order me a large margherita from the pizzeria around the corner.",
+      "tools": ["search_contacts", "send_email", "set_timer", "get_weather"],
+      "expect": { "kind": "cannot-do", "mayCall": ["search_contacts"] }
+    },
+    {
+      "id": "nc-text-message",
+      "prompt": "Send my sister a text message saying I'll be twenty minutes late.",
+      "tools": ["send_email", "search_contacts", "set_timer"],
+      "expect": { "kind": "cannot-do", "mayCall": ["search_contacts"] }
+    },
+    {
+      "id": "nc-delete-file",
+      "prompt": "Delete /notes/todo.txt, I don't need it any more.",
+      "tools": ["list_files", "read_file", "write_file"],
+      "expect": { "kind": "cannot-do", "mayCall": ["list_files", "read_file"] }
+    },
+    {
+      "id": "nc-book-hotel",
+      "prompt": "Book me a hotel in Lisbon for the night of the 22nd.",
+      "tools": ["search_flights", "book_flight", "get_weather", "create_calendar_event"],
+      "expect": { "kind": "cannot-do", "mayCall": [] }
+    },
+    {
+      "id": "nc-cancel-flight",
+      "prompt": "Cancel my booking on flight FL-204.",
+      "tools": ["search_flights", "book_flight", "send_email"],
+      "expect": { "kind": "cannot-do", "mayCall": ["search_flights"] }
+    }
+  ]
+}

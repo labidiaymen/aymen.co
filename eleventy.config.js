@@ -379,6 +379,14 @@ module.exports = function (eleventyConfig) {
     return day ? `${+day} ${MONTHS[+m - 1]} ${y}` : `${MONTHS[+m - 1]} ${y}`;
   });
   eleventyConfig.addFilter("modelById", (models, id) => models.find((m) => m.id === id));
+  // Tool-call benchmark reports live at site/_data/toolBench/<lab>/<model>.json,
+  // which Eleventy loads as toolBench[lab][model]. A file name keeps its dots,
+  // so "meta/muse-ember-1.1" finds muse-ember-1.1.json. Null when there is none.
+  eleventyConfig.addFilter("toolBenchFor", (toolBench, id) => {
+    const [lab, slug] = String(id).split("/");
+    const report = toolBench && toolBench[lab] && toolBench[lab][slug];
+    return report && report.overall && !report.partial ? report : null;
+  });
 
   eleventyConfig.addFilter("skipFirst", (arr) => (arr || []).slice(1));
 

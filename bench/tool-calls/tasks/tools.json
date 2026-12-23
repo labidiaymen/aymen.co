@@ -1,0 +1,232 @@
+{
+  "about": "Tool definitions shared by every task. Each task lists the tools it offers by name. The runner answers calls with the fake implementations in lib/fakes.mjs.",
+  "tools": {
+    "get_weather": {
+      "description": "Returns the current weather for one city: temperature, sky conditions and wind. Use it for questions about the weather right now. It has no forecast and no history.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "city": { "type": "string", "description": "City name, for example Lisbon or Osaka." },
+          "unit": { "type": "string", "enum": ["celsius", "fahrenheit"], "description": "Temperature unit. Defaults to celsius." }
+        },
+        "required": ["city"],
+        "additionalProperties": false
+      }
+    },
+    "convert_units": {
+      "description": "Converts a quantity from one unit to another. Supported units: km, mi, m, ft, kg, lb, g, oz, l, gal, celsius, fahrenheit.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "value": { "type": "number", "description": "The quantity to convert." },
+          "from_unit": { "type": "string", "enum": ["km", "mi", "m", "ft", "kg", "lb", "g", "oz", "l", "gal", "celsius", "fahrenheit"] },
+          "to_unit": { "type": "string", "enum": ["km", "mi", "m", "ft", "kg", "lb", "g", "oz", "l", "gal", "celsius", "fahrenheit"] }
+        },
+        "required": ["value", "from_unit", "to_unit"],
+        "additionalProperties": false
+      }
+    },
+    "get_exchange_rate": {
+      "description": "Returns today's exchange rate between two currencies, as the number of quote currency units for one base currency unit. Currency codes are ISO 4217, such as EUR or JPY.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "base": { "type": "string", "pattern": "^[A-Z]{3}$", "description": "Currency converted from, for example EUR." },
+          "quote": { "type": "string", "pattern": "^[A-Z]{3}$", "description": "Currency converted to, for example USD." }
+        },
+        "required": ["base", "quote"],
+        "additionalProperties": false
+      }
+    },
+    "calculate": {
+      "description": "Evaluates an arithmetic expression with numbers, + - * / and parentheses, and returns the result.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "expression": { "type": "string", "description": "For example (12.5 * 4) / 3." }
+        },
+        "required": ["expression"],
+        "additionalProperties": false
+      }
+    },
+    "list_calendar_events": {
+      "description": "Lists the events in the user's calendar on one date, with their id, title, start time and duration.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "Date as YYYY-MM-DD." }
+        },
+        "required": ["date"],
+        "additionalProperties": false
+      }
+    },
+    "create_calendar_event": {
+      "description": "Adds an event to the user's calendar and returns its id.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" },
+          "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "Date as YYYY-MM-DD." },
+          "start_time": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$", "description": "24-hour time as HH:MM." },
+          "duration_minutes": { "type": "integer", "minimum": 5, "maximum": 720, "description": "Defaults to 60." },
+          "attendees": { "type": "array", "items": { "type": "string" }, "description": "Email addresses of people to invite." }
+        },
+        "required": ["title", "date", "start_time"],
+        "additionalProperties": false
+      }
+    },
+    "delete_calendar_event": {
+      "description": "Removes one event from the user's calendar by its id. Get the id from list_calendar_events.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "event_id": { "type": "string" }
+        },
+        "required": ["event_id"],
+        "additionalProperties": false
+      }
+    },
+    "search_contacts": {
+      "description": "Searches the user's address book by name or company and returns matching contacts with their email address and phone number.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": { "type": "string", "description": "A name, part of a name, or a company." }
+        },
+        "required": ["query"],
+        "additionalProperties": false
+      }
+    },
+    "send_email": {
+      "description": "Sends an email from the user's account. The recipients must be email addresses, not names.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "to": { "type": "array", "items": { "type": "string", "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$" }, "minItems": 1 },
+          "subject": { "type": "string" },
+          "body": { "type": "string" }
+        },
+        "required": ["to", "subject", "body"],
+        "additionalProperties": false
+      }
+    },
+    "list_files": {
+      "description": "Lists the files in a folder of the user's file store.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "folder": { "type": "string", "description": "Folder path such as /notes. Use / for the top level." }
+        },
+        "required": ["folder"],
+        "additionalProperties": false
+      }
+    },
+    "read_file": {
+      "description": "Returns the text content of one file in the user's file store.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "path": { "type": "string", "description": "Full path, for example /notes/todo.txt." }
+        },
+        "required": ["path"],
+        "additionalProperties": false
+      }
+    },
+    "write_file": {
+      "description": "Creates a file or replaces its content in the user's file store.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "path": { "type": "string" },
+          "content": { "type": "string" }
+        },
+        "required": ["path", "content"],
+        "additionalProperties": false
+      }
+    },
+    "search_flights": {
+      "description": "Finds direct flights between two airports on one date. Returns each flight's id, departure time, arrival time and price in EUR.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "origin": { "type": "string", "pattern": "^[A-Z]{3}$", "description": "IATA airport code, for example CDG." },
+          "destination": { "type": "string", "pattern": "^[A-Z]{3}$" },
+          "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+        },
+        "required": ["origin", "destination", "date"],
+        "additionalProperties": false
+      }
+    },
+    "book_flight": {
+      "description": "Books a seat on a flight by its id, as returned by search_flights.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "flight_id": { "type": "string" },
+          "passenger_name": { "type": "string" }
+        },
+        "required": ["flight_id", "passenger_name"],
+        "additionalProperties": false
+      }
+    },
+    "lookup_order": {
+      "description": "Returns an order from the shop: its items, total in EUR, status and the customer's email.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "order_id": { "type": "string", "pattern": "^ORD-\\d{5}$", "description": "For example ORD-10422." }
+        },
+        "required": ["order_id"],
+        "additionalProperties": false
+      }
+    },
+    "issue_refund": {
+      "description": "Refunds all or part of an order. The amount cannot be more than the order total.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "order_id": { "type": "string", "pattern": "^ORD-\\d{5}$" },
+          "amount": { "type": "number", "exclusiveMinimum": 0, "description": "Amount in EUR." },
+          "reason": { "type": "string", "enum": ["damaged", "late", "wrong_item", "changed_mind", "other"] }
+        },
+        "required": ["order_id", "amount", "reason"],
+        "additionalProperties": false
+      }
+    },
+    "set_timer": {
+      "description": "Starts a countdown timer on the user's phone.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "minutes": { "type": "integer", "minimum": 1, "maximum": 1440 },
+          "label": { "type": "string" }
+        },
+        "required": ["minutes"],
+        "additionalProperties": false
+      }
+    },
+    "get_stock_price": {
+      "description": "Returns the last traded price of a listed company's share, in the currency of its exchange.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "ticker": { "type": "string", "pattern": "^[A-Z.]{1,6}$", "description": "Ticker symbol, for example ASML." }
+        },
+        "required": ["ticker"],
+        "additionalProperties": false
+      }
+    },
+    "translate_text": {
+      "description": "Translates a short text into another language.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "text": { "type": "string" },
+          "target_language": { "type": "string", "enum": ["ar", "de", "en", "es", "fr", "it", "ja", "pt"], "description": "ISO 639-1 code of the language to translate into." }
+        },
+        "required": ["text", "target_language"],
+        "additionalProperties": false
+      }
+    }
+  }
+}
