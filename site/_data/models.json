@@ -83,6 +83,13 @@
      "of": 75
     }
    },
+   "eci": {
+    "v": 174.7,
+    "lo": 169.98,
+    "hi": 180.18,
+    "rank": 1,
+    "of": 80
+   },
    "sameLab": [
     "anthropic/claude-sonnet-5-6",
     "anthropic/claude-fable-5-2",
@@ -90,10 +97,10 @@
     "anthropic/claude-sonnet-5-5"
    ],
    "similar": [
-    "google/gemini-4-carbon",
-    "moonshotai/kimi-k3.1-pro-highspeed",
-    "meta/muse-wonder-1.0",
-    "google/gemini-4-neon"
+    "openai/gpt-6.3-astra",
+    "openai/gpt-6.2-astra",
+    "google/gemini-4-neon",
+    "google/gemini-4-carbon"
    ]
   },
   {
@@ -137,6 +144,13 @@
      "of": 75
     }
    },
+   "eci": {
+    "v": 168.94,
+    "lo": 165.36,
+    "hi": 172.79,
+    "rank": 9,
+    "of": 80
+   },
    "sameLab": [
     "anthropic/claude-opus-5-6",
     "anthropic/claude-fable-5-2",
@@ -144,10 +158,10 @@
     "anthropic/claude-sonnet-5-5"
    ],
    "similar": [
-    "openai/gpt-6.1-sol-healthcare",
-    "openai/gpt-6.2-sol-healthcare",
     "openai/gpt-6.2-sol",
-    "moonshotai/kimi-k3.1-pro"
+    "openai/gpt-6-astra",
+    "google/gemini-4-carbon",
+    "openai/gpt-6.1-sol"
    ]
   },
   {
@@ -207,6 +221,13 @@
      "of": 75
     }
    },
+   "eci": {
+    "v": 166.72,
+    "lo": 163.64,
+    "hi": 170.2,
+    "rank": 13,
+    "of": 80
+   },
    "sameLab": [
     "google/gemini-4-neon",
     "google/gemini-4-hydrogen",
@@ -214,10 +235,10 @@
     "google/gemini-3.8-flash"
    ],
    "similar": [
-    "alibaba/qwen3.5-omni-plus",
-    "alibaba/qwen-mt-plus",
-    "alibaba/qwen3.7-max",
-    "xai/grok-4.7"
+    "anthropic/claude-fable-5-1",
+    "anthropic/claude-sonnet-5-5",
+    "openai/gpt-6.1-terra",
+    "openai/gpt-6.1-sol"
    ]
   },
   {
@@ -276,11 +297,11 @@
     }
    },
    "eci": {
-    "v": 160.2,
-    "lo": 157.77,
-    "hi": 162.98,
-    "rank": 24,
-    "of": 77
+    "v": 160.13,
+    "lo": 157.7,
+    "hi": 162.71,
+    "rank": 28,
+    "of": 80
    },
    "sameLab": [
     "mistral/mistral-5-nano",
@@ -289,10 +310,10 @@
     "mistral/ministral-14b-2512"
    ],
    "similar": [
-    "meta/muse-ember-1.1",
     "openai/gpt-5.5",
-    "openai/gpt-5.4-pro",
-    "anthropic/claude-haiku-5-5"
+    "anthropic/claude-haiku-5-5",
+    "meta/muse-ember-1.1",
+    "openai/gpt-5.4-pro"
    ]
   },
   {
@@ -351,11 +372,11 @@
     }
    },
    "eci": {
-    "v": 157.19,
-    "lo": 154.69,
+    "v": 157.43,
+    "lo": 155.23,
     "hi": 159.89,
-    "rank": 37,
-    "of": 77
+    "rank": 39,
+    "of": 80
    },
    "sameLab": [
     "mistral/mistral-5-flash",
@@ -364,10 +385,10 @@
     "mistral/ministral-14b-2512"
    ],
    "similar": [
-    "openai/gpt-5.2-pro",
     "alibaba/qwen3.8-max",
-    "anthropic/claude-opus-4-7",
-    "zai/glm-5.4"
+    "zai/glm-5.4",
+    "xai/grok-4.6",
+    "openai/gpt-5.2-pro"
    ]
   },
   {
@@ -578,11 +599,11 @@
     }
    },
    "eci": {
-    "v": 174.75,
-    "lo": 170.83,
-    "hi": 179.36,
-    "rank": 1,
-    "of": 77
+    "v": 174.66,
+    "lo": 170.54,
+    "hi": 179.24,
+    "rank": 2,
+    "of": 80
    },
    "sameLab": [
     "openai/gpt-6-luna-healthcare",
@@ -591,10 +612,10 @@
     "openai/gpt-6-astra-healthcare"
    ],
    "similar": [
+    "anthropic/claude-opus-5-6",
     "anthropic/claude-fable-5-2",
     "google/gemini-4-neon",
-    "google/gemini-4-carbon",
-    "anthropic/claude-opus-5-5"
+    "google/gemini-4-carbon"
    ]
   },
   {
@@ -695,11 +716,11 @@
     }
    },
    "eci": {
-    "v": 160.23,
-    "lo": 157.82,
-    "hi": 162.92,
-    "rank": 23,
-    "of": 77
+    "v": 160.28,
+    "lo": 157.86,
+    "hi": 162.97,
+    "rank": 26,
+    "of": 80
    },
    "sameLab": [
     "meta/muse-ember-1.0",
@@ -709,8 +730,8 @@
    ],
    "similar": [
     "openai/gpt-5.4-pro",
-    "mistral/mistral-5-flash",
     "openai/gpt-5.5",
+    "mistral/mistral-5-flash",
     "anthropic/claude-haiku-5-5"
    ]
   },
@@ -770,11 +791,11 @@
     }
    },
    "eci": {
-    "v": 150.89,
-    "lo": 148.88,
-    "hi": 153.02,
-    "rank": 59,
-    "of": 77
+    "v": 150.88,
+    "lo": 148.81,
+    "hi": 152.96,
+    "rank": 62,
+    "of": 80
    },
    "sameLab": [
     "alibaba/qwen4-max",
@@ -1040,11 +1061,11 @@
     }
    },
    "eci": {
-    "v": 157.54,
-    "lo": 155.42,
-    "hi": 159.88,
-    "rank": 35,
-    "of": 77
+    "v": 157.52,
+    "lo": 155.23,
+    "hi": 159.91,
+    "rank": 38,
+    "of": 80
    },
    "sameLab": [
     "zai/glm-5.3-flashx-legal",
@@ -1053,10 +1074,10 @@
     "zai/glm-5.3"
    ],
    "similar": [
+    "mistral/mistral-5-nano",
     "xai/grok-4.6",
-    "openai/gpt-5.4",
     "alibaba/qwen3.8-max",
-    "mistral/mistral-5-nano"
+    "openai/gpt-5.4"
    ]
   },
   {
@@ -1117,11 +1138,11 @@
     }
    },
    "eci": {
-    "v": 170.9,
-    "lo": 167.74,
-    "hi": 174.39,
-    "rank": 4,
-    "of": 77
+    "v": 170.89,
+    "lo": 167.62,
+    "hi": 174.55,
+    "rank": 5,
+    "of": 80
    },
    "sameLab": [
     "google/gemini-helium",
@@ -1192,11 +1213,11 @@
     }
    },
    "eci": {
-    "v": 171.07,
-    "lo": 167.85,
-    "hi": 174.76,
-    "rank": 3,
-    "of": 77
+    "v": 171.04,
+    "lo": 167.78,
+    "hi": 174.69,
+    "rank": 4,
+    "of": 80
    },
    "sameLab": [
     "openai/gpt-6-luna-healthcare",
@@ -1208,7 +1229,7 @@
     "google/gemini-4-neon",
     "anthropic/claude-fable-5-2",
     "google/gemini-4-carbon",
-    "anthropic/claude-opus-5-5"
+    "anthropic/claude-sonnet-5-6"
    ]
   },
   {
@@ -1267,11 +1288,11 @@
     }
    },
    "eci": {
-    "v": 169.37,
-    "lo": 166.35,
-    "hi": 172.78,
-    "rank": 7,
-    "of": 77
+    "v": 169.33,
+    "lo": 166.13,
+    "hi": 172.89,
+    "rank": 8,
+    "of": 80
    },
    "sameLab": [
     "openai/gpt-6-luna-healthcare",
@@ -1281,9 +1302,9 @@
    ],
    "similar": [
     "google/gemini-4-carbon",
+    "anthropic/claude-sonnet-5-6",
     "anthropic/claude-opus-5-5",
-    "google/gemini-4-neon",
-    "anthropic/claude-fable-5-2"
+    "google/gemini-4-neon"
    ]
   },
   {
@@ -1344,10 +1365,10 @@
    },
    "eci": {
     "v": 159.55,
-    "lo": 157.41,
-    "hi": 161.95,
-    "rank": 28,
-    "of": 77
+    "lo": 157.32,
+    "hi": 162.06,
+    "rank": 31,
+    "of": 80
    },
    "sameLab": [
     "alibaba/qwen4-35b-a3b",
@@ -1358,8 +1379,8 @@
    "similar": [
     "anthropic/claude-opus-4-8",
     "anthropic/claude-haiku-5-5",
-    "openai/gpt-5.5",
-    "mistral/mistral-5-flash"
+    "mistral/mistral-5-flash",
+    "openai/gpt-5.5"
    ]
   },
   {
@@ -1420,11 +1441,11 @@
     }
    },
    "eci": {
-    "v": 165.64,
-    "lo": 163.1,
-    "hi": 168.57,
-    "rank": 13,
-    "of": 77
+    "v": 165.63,
+    "lo": 162.99,
+    "hi": 168.51,
+    "rank": 16,
+    "of": 80
    },
    "sameLab": [
     "google/gemini-helium",
@@ -1497,11 +1518,11 @@
     }
    },
    "eci": {
-    "v": 169.62,
-    "lo": 166.61,
-    "hi": 172.99,
-    "rank": 5,
-    "of": 77
+    "v": 169.61,
+    "lo": 166.55,
+    "hi": 173.11,
+    "rank": 6,
+    "of": 80
    },
    "sameLab": [
     "google/gemini-helium",
@@ -1512,8 +1533,8 @@
    "similar": [
     "openai/gpt-6-astra",
     "openai/gpt-6.2-sol",
-    "anthropic/claude-opus-5-5",
-    "openai/gpt-6.2-astra"
+    "anthropic/claude-sonnet-5-6",
+    "anthropic/claude-opus-5-5"
    ]
   },
   {
@@ -1572,11 +1593,11 @@
     }
    },
    "eci": {
-    "v": 172.11,
-    "lo": 168.85,
-    "hi": 175.93,
-    "rank": 2,
-    "of": 77
+    "v": 172.09,
+    "lo": 168.64,
+    "hi": 175.92,
+    "rank": 3,
+    "of": 80
    },
    "sameLab": [
     "anthropic/claude-opus-5-6",
@@ -1635,11 +1656,11 @@
     }
    },
    "eci": {
-    "v": 158.07,
-    "lo": 155.95,
-    "hi": 160.39,
-    "rank": 32,
-    "of": 77
+    "v": 158.09,
+    "lo": 155.96,
+    "hi": 160.36,
+    "rank": 35,
+    "of": 80
    },
    "sameLab": [
     "meta/muse-ember-1.1",
@@ -1750,11 +1771,11 @@
     }
    },
    "eci": {
-    "v": 167.51,
-    "lo": 164.66,
-    "hi": 170.75,
-    "rank": 10,
-    "of": 77
+    "v": 167.52,
+    "lo": 164.51,
+    "hi": 170.79,
+    "rank": 12,
+    "of": 80
    },
    "sameLab": [
     "openai/gpt-6-luna-healthcare",
@@ -1764,9 +1785,9 @@
    ],
    "similar": [
     "anthropic/claude-opus-5-5",
+    "google/gemini-helium",
     "anthropic/claude-fable-5-1",
-    "anthropic/claude-sonnet-5-5",
-    "google/gemini-4-hydrogen"
+    "anthropic/claude-sonnet-5-6"
    ]
   },
   {
@@ -1796,11 +1817,11 @@
    ],
    "scores": {},
    "eci": {
-    "v": 161.07,
-    "lo": 158.94,
-    "hi": 163.5,
-    "rank": 20,
-    "of": 77
+    "v": 161.08,
+    "lo": 158.81,
+    "hi": 163.6,
+    "rank": 23,
+    "of": 80
    },
    "sameLab": [
     "moonshotai/kimi-k3.1-pro-highspeed",
@@ -1932,11 +1953,11 @@
     }
    },
    "eci": {
-    "v": 161.67,
-    "lo": 159.47,
-    "hi": 164.09,
-    "rank": 19,
-    "of": 77
+    "v": 161.66,
+    "lo": 159.39,
+    "hi": 164.2,
+    "rank": 22,
+    "of": 80
    },
    "sameLab": [
     "meta/muse-ember-1.1",
@@ -2008,10 +2029,10 @@
    },
    "eci": {
     "v": 160.05,
-    "lo": 157.97,
-    "hi": 162.32,
-    "rank": 26,
-    "of": 77
+    "lo": 157.88,
+    "hi": 162.42,
+    "rank": 29,
+    "of": 80
    },
    "sameLab": [
     "anthropic/claude-opus-5-6",
@@ -2020,8 +2041,8 @@
     "anthropic/claude-sonnet-5-5"
    ],
    "similar": [
-    "openai/gpt-5.5",
     "mistral/mistral-5-flash",
+    "openai/gpt-5.5",
     "meta/muse-ember-1.1",
     "openai/gpt-5.4-pro"
    ]
@@ -2076,10 +2097,10 @@
    },
    "eci": {
     "v": 153.9,
-    "lo": 151.3,
-    "hi": 156.53,
-    "rank": 53,
-    "of": 77
+    "lo": 151.34,
+    "hi": 156.51,
+    "rank": 56,
+    "of": 80
    },
    "sameLab": [
     "mistral/mistral-5-flash",
@@ -2088,9 +2109,9 @@
     "mistral/ministral-14b-2512"
    ],
    "similar": [
-    "zai/glm-5.3-flash",
     "openai/gpt-5.2",
     "alibaba/qwen3.7-max",
+    "zai/glm-5.3-flash",
     "meta/muse-spark-1.1"
    ]
   },
@@ -2150,11 +2171,11 @@
     }
    },
    "eci": {
-    "v": 168.02,
-    "lo": 165.2,
-    "hi": 171.22,
-    "rank": 9,
-    "of": 77
+    "v": 168,
+    "lo": 165.1,
+    "hi": 171.29,
+    "rank": 11,
+    "of": 80
    },
    "sameLab": [
     "openai/gpt-6-luna-healthcare",
@@ -2164,9 +2185,9 @@
    ],
    "similar": [
     "anthropic/claude-opus-5-5",
-    "google/gemini-4-carbon",
-    "anthropic/claude-fable-5-1",
-    "anthropic/claude-sonnet-5-5"
+    "anthropic/claude-sonnet-5-6",
+    "google/gemini-helium",
+    "google/gemini-4-carbon"
    ]
   },
   {
@@ -2225,11 +2246,11 @@
     }
    },
    "eci": {
-    "v": 165.92,
-    "lo": 163.32,
-    "hi": 168.8,
-    "rank": 12,
-    "of": 77
+    "v": 165.94,
+    "lo": 163.25,
+    "hi": 168.92,
+    "rank": 15,
+    "of": 80
    },
    "sameLab": [
     "anthropic/claude-opus-5-6",
@@ -2239,9 +2260,9 @@
    ],
    "similar": [
     "google/gemini-4-hydrogen",
+    "google/gemini-helium",
     "openai/gpt-6.1-terra",
-    "openai/gpt-6.1-sol",
-    "openai/gpt-6-sol"
+    "openai/gpt-6.1-sol"
    ]
   },
   {
@@ -2301,10 +2322,10 @@
    },
    "eci": {
     "v": 168.29,
-    "lo": 165.48,
-    "hi": 171.56,
-    "rank": 8,
-    "of": 77
+    "lo": 165.35,
+    "hi": 171.53,
+    "rank": 10,
+    "of": 80
    },
    "sameLab": [
     "anthropic/claude-opus-5-6",
@@ -2375,11 +2396,11 @@
     }
    },
    "eci": {
-    "v": 156.81,
-    "lo": 155.05,
-    "hi": 158.75,
-    "rank": 41,
-    "of": 77
+    "v": 156.86,
+    "lo": 154.96,
+    "hi": 158.83,
+    "rank": 43,
+    "of": 80
    },
    "sameLab": [
     "openai/gpt-6-luna-healthcare",
@@ -2389,9 +2410,9 @@
    ],
    "similar": [
     "zai/glm-5.3",
-    "anthropic/claude-sonnet-5",
     "anthropic/claude-opus-4-7",
-    "mistral/mistral-5-nano"
+    "anthropic/claude-sonnet-5",
+    "alibaba/qwen3.8-max"
    ]
   },
   {
@@ -2450,11 +2471,11 @@
     }
    },
    "eci": {
-    "v": 163.79,
-    "lo": 161.42,
-    "hi": 166.43,
-    "rank": 15,
-    "of": 77
+    "v": 163.85,
+    "lo": 161.35,
+    "hi": 166.57,
+    "rank": 18,
+    "of": 80
    },
    "sameLab": [
     "openai/gpt-6-luna-healthcare",
@@ -2466,7 +2487,7 @@
     "anthropic/claude-fable-5",
     "anthropic/claude-opus-5",
     "google/gemini-4-hydrogen",
-    "meta/muse-wonder-1.0"
+    "anthropic/claude-sonnet-5-5"
    ]
   },
   {
@@ -2639,11 +2660,11 @@
     }
    },
    "eci": {
-    "v": 156.23,
-    "lo": 154.37,
-    "hi": 158.26,
-    "rank": 44,
-    "of": 77
+    "v": 156.2,
+    "lo": 154.32,
+    "hi": 158.23,
+    "rank": 47,
+    "of": 80
    },
    "sameLab": [
     "xai/grok-4.6",
@@ -2653,9 +2674,9 @@
    ],
    "similar": [
     "anthropic/claude-opus-4-6",
-    "openai/gpt-5.6-luna",
     "google/gemini-3.1-pro-preview",
-    "anthropic/claude-sonnet-5"
+    "anthropic/claude-sonnet-5",
+    "openai/gpt-5.6-luna"
    ]
   },
   {
@@ -2764,8 +2785,8 @@
    "scores": {},
    "sameLab": [
     "cohere/north-small-translate-09-2026",
-    "cohere/north-mini-code-1-0",
     "cohere/north-mini-code-1.0",
+    "cohere/north-mini-code-1-0",
     "cohere/command-a-plus-05-2026"
    ],
    "similar": [
@@ -2801,8 +2822,8 @@
    "scores": {},
    "sameLab": [
     "cohere/north-small-translate-1.0",
-    "cohere/north-mini-code-1-0",
     "cohere/north-mini-code-1.0",
+    "cohere/north-mini-code-1-0",
     "cohere/command-a-plus-05-2026"
    ],
    "similar": [
@@ -2869,10 +2890,10 @@
    },
    "eci": {
     "v": 169.43,
-    "lo": 166.54,
-    "hi": 172.73,
-    "rank": 6,
-    "of": 77
+    "lo": 166.37,
+    "hi": 172.84,
+    "rank": 7,
+    "of": 80
    },
    "sameLab": [
     "openai/gpt-6-luna-healthcare",
@@ -2882,9 +2903,9 @@
    ],
    "similar": [
     "google/gemini-4-carbon",
+    "anthropic/claude-sonnet-5-6",
     "anthropic/claude-opus-5-5",
-    "google/gemini-4-neon",
-    "anthropic/claude-fable-5-2"
+    "google/gemini-4-neon"
    ]
   },
   {
@@ -2945,11 +2966,11 @@
     }
    },
    "eci": {
-    "v": 158.2,
-    "lo": 156.35,
-    "hi": 160.32,
-    "rank": 30,
-    "of": 77
+    "v": 158.17,
+    "lo": 156.17,
+    "hi": 160.26,
+    "rank": 33,
+    "of": 80
    },
    "sameLab": [
     "google/gemini-helium",
@@ -3009,10 +3030,10 @@
    },
    "eci": {
     "v": 158.15,
-    "lo": 156.22,
-    "hi": 160.27,
-    "rank": 31,
-    "of": 77
+    "lo": 156.19,
+    "hi": 160.35,
+    "rank": 34,
+    "of": 80
    },
    "sameLab": [
     "meta/muse-ember-1.1",
@@ -3076,11 +3097,11 @@
     }
    },
    "eci": {
-    "v": 166.24,
-    "lo": 163.63,
-    "hi": 169.19,
-    "rank": 11,
-    "of": 77
+    "v": 166.26,
+    "lo": 163.52,
+    "hi": 169.16,
+    "rank": 14,
+    "of": 80
    },
    "sameLab": [
     "anthropic/claude-opus-5-6",
@@ -3089,10 +3110,10 @@
     "anthropic/claude-haiku-5-5"
    ],
    "similar": [
+    "google/gemini-helium",
     "google/gemini-4-hydrogen",
     "openai/gpt-6.1-terra",
-    "openai/gpt-6.1-sol",
-    "openai/gpt-6-sol"
+    "openai/gpt-6.1-sol"
    ]
   },
   {
@@ -3145,11 +3166,11 @@
     }
    },
    "eci": {
-    "v": 153.45,
-    "lo": 151.72,
-    "hi": 155.28,
-    "rank": 54,
-    "of": 77
+    "v": 153.42,
+    "lo": 151.68,
+    "hi": 155.32,
+    "rank": 57,
+    "of": 80
    },
    "sameLab": [
     "zai/glm-5.4",
@@ -3257,11 +3278,11 @@
     }
    },
    "eci": {
-    "v": 156.82,
-    "lo": 154.91,
-    "hi": 158.95,
-    "rank": 40,
-    "of": 77
+    "v": 156.81,
+    "lo": 154.83,
+    "hi": 159.01,
+    "rank": 44,
+    "of": 80
    },
    "sameLab": [
     "zai/glm-5.4",
@@ -3271,9 +3292,9 @@
    ],
    "similar": [
     "openai/gpt-6-luna",
-    "anthropic/claude-sonnet-5",
+    "openai/gpt-5.6-luna",
     "anthropic/claude-opus-4-7",
-    "openai/gpt-5.6-luna"
+    "anthropic/claude-sonnet-5"
    ]
   },
   {
@@ -3337,11 +3358,11 @@
     }
    },
    "eci": {
-    "v": 149.95,
-    "lo": 148.25,
-    "hi": 151.76,
-    "rank": 61,
-    "of": 77
+    "v": 149.94,
+    "lo": 148.26,
+    "hi": 151.7,
+    "rank": 64,
+    "of": 80
    },
    "sameLab": [
     "deepseek/deepseek-flash"
@@ -3410,10 +3431,10 @@
    },
    "eci": {
     "v": 157.62,
-    "lo": 155.72,
-    "hi": 159.73,
-    "rank": 34,
-    "of": 77
+    "lo": 155.66,
+    "hi": 159.79,
+    "rank": 37,
+    "of": 80
    },
    "sameLab": [
     "xai/grok-4.7",
@@ -3424,8 +3445,8 @@
    "similar": [
     "openai/gpt-5.4",
     "zai/glm-5.4",
-    "alibaba/qwen3.8-max",
-    "mistral/mistral-5-nano"
+    "mistral/mistral-5-nano",
+    "alibaba/qwen3.8-max"
    ]
   },
   {
@@ -3465,11 +3486,11 @@
     }
    },
    "eci": {
-    "v": 154.68,
-    "lo": 152.45,
-    "hi": 157.04,
-    "rank": 49,
-    "of": 77
+    "v": 154.69,
+    "lo": 152.41,
+    "hi": 157.12,
+    "rank": 52,
+    "of": 80
    },
    "sameLab": [
     "meta/muse-ember-1.1",
@@ -3541,11 +3562,11 @@
     }
    },
    "eci": {
-    "v": 157.39,
-    "lo": 155.42,
-    "hi": 159.5,
-    "rank": 36,
-    "of": 77
+    "v": 157.4,
+    "lo": 155.3,
+    "hi": 159.59,
+    "rank": 40,
+    "of": 80
    },
    "sameLab": [
     "alibaba/qwen4-35b-a3b",
@@ -3554,10 +3575,10 @@
     "alibaba/qwen3.8-flash"
    ],
    "similar": [
-    "zai/glm-5.4",
     "mistral/mistral-5-nano",
-    "xai/grok-4.6",
-    "openai/gpt-5.2-pro"
+    "zai/glm-5.4",
+    "openai/gpt-5.2-pro",
+    "xai/grok-4.6"
    ]
   },
   {
@@ -3616,11 +3637,11 @@
     }
    },
    "eci": {
-    "v": 164.25,
-    "lo": 161.77,
-    "hi": 166.97,
-    "rank": 14,
-    "of": 77
+    "v": 164.26,
+    "lo": 161.76,
+    "hi": 166.94,
+    "rank": 17,
+    "of": 80
    },
    "sameLab": [
     "anthropic/claude-opus-5-6",
@@ -3686,11 +3707,11 @@
     }
    },
    "eci": {
-    "v": 145.57,
-    "lo": 143.95,
+    "v": 145.51,
+    "lo": 143.87,
     "hi": 147.2,
-    "rank": 70,
-    "of": 77
+    "rank": 73,
+    "of": 80
    },
    "sameLab": [
     "google/gemini-helium",
@@ -3763,11 +3784,11 @@
     }
    },
    "eci": {
-    "v": 154.85,
-    "lo": 153.11,
-    "hi": 156.79,
-    "rank": 47,
-    "of": 77
+    "v": 154.83,
+    "lo": 153.04,
+    "hi": 156.74,
+    "rank": 50,
+    "of": 80
    },
    "sameLab": [
     "google/gemini-helium",
@@ -3838,11 +3859,11 @@
     }
    },
    "eci": {
-    "v": 158.37,
-    "lo": 156.53,
-    "hi": 160.5,
-    "rank": 29,
-    "of": 77
+    "v": 158.36,
+    "lo": 156.4,
+    "hi": 160.52,
+    "rank": 32,
+    "of": 80
    },
    "sameLab": [
     "moonshotai/kimi-k3.1-pro",
@@ -3904,11 +3925,11 @@
     }
    },
    "eci": {
-    "v": 144.45,
-    "lo": 142.1,
+    "v": 144.41,
+    "lo": 142.08,
     "hi": 146.73,
-    "rank": 71,
-    "of": 77
+    "rank": 74,
+    "of": 80
    },
    "sameLab": [
     "alibaba/qwen4-35b-a3b",
@@ -4018,11 +4039,11 @@
     }
    },
    "eci": {
-    "v": 156.63,
-    "lo": 154.88,
-    "hi": 158.57,
-    "rank": 43,
-    "of": 77
+    "v": 156.71,
+    "lo": 154.85,
+    "hi": 158.73,
+    "rank": 45,
+    "of": 80
    },
    "sameLab": [
     "openai/gpt-6-luna-healthcare",
@@ -4093,11 +4114,11 @@
     }
    },
    "eci": {
-    "v": 162.89,
-    "lo": 160.66,
-    "hi": 165.4,
-    "rank": 18,
-    "of": 77
+    "v": 162.92,
+    "lo": 160.6,
+    "hi": 165.55,
+    "rank": 21,
+    "of": 80
    },
    "sameLab": [
     "openai/gpt-6-luna-healthcare",
@@ -4168,11 +4189,11 @@
     }
    },
    "eci": {
-    "v": 160.52,
-    "lo": 158.37,
-    "hi": 162.84,
-    "rank": 21,
-    "of": 77
+    "v": 160.56,
+    "lo": 158.35,
+    "hi": 163.09,
+    "rank": 24,
+    "of": 80
    },
    "sameLab": [
     "openai/gpt-6-luna-healthcare",
@@ -4243,11 +4264,11 @@
     }
    },
    "eci": {
-    "v": 154.73,
-    "lo": 152.98,
-    "hi": 156.69,
-    "rank": 48,
-    "of": 77
+    "v": 154.74,
+    "lo": 152.99,
+    "hi": 156.67,
+    "rank": 51,
+    "of": 80
    },
    "sameLab": [
     "xai/grok-4.7",
@@ -4318,11 +4339,11 @@
     }
    },
    "eci": {
-    "v": 156.73,
-    "lo": 154.88,
-    "hi": 158.76,
-    "rank": 42,
-    "of": 77
+    "v": 156.7,
+    "lo": 154.79,
+    "hi": 158.81,
+    "rank": 46,
+    "of": 80
    },
    "sameLab": [
     "anthropic/claude-opus-5-6",
@@ -4331,10 +4352,10 @@
     "anthropic/claude-haiku-5-5"
    ],
    "similar": [
-    "openai/gpt-6-luna",
-    "zai/glm-5.3",
     "openai/gpt-5.6-luna",
-    "openai/gpt-5.2-pro"
+    "zai/glm-5.3",
+    "openai/gpt-6-luna",
+    "xai/grok-4.7"
    ]
   },
   {
@@ -4398,11 +4419,11 @@
     }
    },
    "eci": {
-    "v": 152.97,
-    "lo": 151.39,
-    "hi": 154.68,
-    "rank": 55,
-    "of": 77
+    "v": 153,
+    "lo": 151.3,
+    "hi": 154.85,
+    "rank": 58,
+    "of": 80
    },
    "sameLab": [
     "zai/glm-5.4",
@@ -4415,43 +4436,6 @@
     "mistral/mistral-large-4",
     "anthropic/claude-sonnet-4-6",
     "xai/grok-4.20-0309-reasoning"
-   ]
-  },
-  {
-   "id": "cohere/north-mini-code-1-0",
-   "name": "North Mini Code",
-   "url": "/experiments/models/cohere/north-mini-code-1-0/",
-   "description": "Cohere coding model for practical software engineering and agentic edits",
-   "lab": "Cohere",
-   "labId": "cohere",
-   "doc": "https://docs.cohere.com/docs/models",
-   "released": "2026-06-09",
-   "knowledge": "2025-09-23",
-   "context": 256000,
-   "output": 64000,
-   "input": 0,
-   "out": 0,
-   "cache": null,
-   "tools": true,
-   "reasoning": true,
-   "structured": false,
-   "open": true,
-   "beta": false,
-   "modalities": [
-    "text"
-   ],
-   "scores": {},
-   "sameLab": [
-    "cohere/north-small-translate-1.0",
-    "cohere/north-small-translate-09-2026",
-    "cohere/north-mini-code-1.0",
-    "cohere/command-a-plus-05-2026"
-   ],
-   "similar": [
-    "google/gemma-4-26b-a4b-it",
-    "google/gemma-4-31b-it",
-    "zai/glm-4.7-flash",
-    "zai/glm-4.6v-flash"
    ]
   },
   {
@@ -4482,6 +4466,43 @@
     "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
     "cohere/north-mini-code-1-0",
+    "cohere/command-a-plus-05-2026"
+   ],
+   "similar": [
+    "google/gemma-4-26b-a4b-it",
+    "google/gemma-4-31b-it",
+    "zai/glm-4.7-flash",
+    "zai/glm-4.6v-flash"
+   ]
+  },
+  {
+   "id": "cohere/north-mini-code-1-0",
+   "name": "North Mini Code",
+   "url": "/experiments/models/cohere/north-mini-code-1-0/",
+   "description": "Cohere coding model for practical software engineering and agentic edits",
+   "lab": "Cohere",
+   "labId": "cohere",
+   "doc": "https://docs.cohere.com/docs/models",
+   "released": "2026-06-09",
+   "knowledge": "2025-09-23",
+   "context": 256000,
+   "output": 64000,
+   "input": 0,
+   "out": 0,
+   "cache": null,
+   "tools": true,
+   "reasoning": true,
+   "structured": false,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text"
+   ],
+   "scores": {},
+   "sameLab": [
+    "cohere/north-small-translate-1.0",
+    "cohere/north-small-translate-09-2026",
+    "cohere/north-mini-code-1.0",
     "cohere/command-a-plus-05-2026"
    ],
    "similar": [
@@ -4547,11 +4568,11 @@
     }
    },
    "eci": {
-    "v": 163.64,
-    "lo": 161.35,
-    "hi": 166.24,
-    "rank": 16,
-    "of": 77
+    "v": 163.62,
+    "lo": 161.18,
+    "hi": 166.31,
+    "rank": 19,
+    "of": 80
    },
    "sameLab": [
     "anthropic/claude-opus-5-6",
@@ -4615,11 +4636,11 @@
     }
    },
    "eci": {
-    "v": 147.59,
-    "lo": 145.57,
-    "hi": 149.54,
-    "rank": 66,
-    "of": 77
+    "v": 147.6,
+    "lo": 145.6,
+    "hi": 149.7,
+    "rank": 69,
+    "of": 80
    },
    "sameLab": [
     "alibaba/qwen4-35b-a3b",
@@ -4676,11 +4697,11 @@
     }
    },
    "eci": {
-    "v": 148.79,
-    "lo": 146.74,
-    "hi": 150.82,
-    "rank": 64,
-    "of": 77
+    "v": 148.75,
+    "lo": 146.67,
+    "hi": 150.86,
+    "rank": 67,
+    "of": 80
    },
    "sameLab": [
     "minimax/MiniMax-M4-Highspeed",
@@ -4691,7 +4712,7 @@
     "alibaba/qwen3.6-plus",
     "openai/gpt-5.4-mini",
     "xai/grok-4.3",
-    "deepseek/deepseek-v4-pro"
+    "alibaba/qwen3.7-plus"
    ]
   },
   {
@@ -4750,11 +4771,11 @@
     }
    },
    "eci": {
-    "v": 159.58,
-    "lo": 157.57,
-    "hi": 161.83,
-    "rank": 27,
-    "of": 77
+    "v": 159.6,
+    "lo": 157.59,
+    "hi": 161.84,
+    "rank": 30,
+    "of": 80
    },
    "sameLab": [
     "anthropic/claude-opus-5-6",
@@ -4764,8 +4785,8 @@
    ],
    "similar": [
     "alibaba/qwen4-max",
-    "openai/gpt-5.5",
     "mistral/mistral-5-flash",
+    "openai/gpt-5.5",
     "meta/muse-ember-1.1"
    ]
   },
@@ -4830,11 +4851,11 @@
     }
    },
    "eci": {
-    "v": 154.37,
+    "v": 154.38,
     "lo": 152.49,
-    "hi": 156.39,
-    "rank": 51,
-    "of": 77
+    "hi": 156.32,
+    "rank": 54,
+    "of": 80
    },
    "sameLab": [
     "alibaba/qwen4-35b-a3b",
@@ -4877,8 +4898,8 @@
    "sameLab": [
     "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
-    "cohere/north-mini-code-1-0",
-    "cohere/north-mini-code-1.0"
+    "cohere/north-mini-code-1.0",
+    "cohere/north-mini-code-1-0"
    ],
    "similar": [
     "google/gemma-4-26b-a4b-it",
@@ -4938,11 +4959,11 @@
     }
    },
    "eci": {
-    "v": 144.29,
-    "lo": 142.35,
-    "hi": 146.17,
-    "rank": 72,
-    "of": 77
+    "v": 144.2,
+    "lo": 142.21,
+    "hi": 146.19,
+    "rank": 75,
+    "of": 80
    },
    "sameLab": [
     "google/gemini-helium",
@@ -5013,11 +5034,11 @@
     }
    },
    "eci": {
-    "v": 144.02,
-    "lo": 141.95,
-    "hi": 145.98,
-    "rank": 73,
-    "of": 77
+    "v": 143.98,
+    "lo": 142,
+    "hi": 145.99,
+    "rank": 76,
+    "of": 80
    },
    "sameLab": [
     "alibaba/qwen4-35b-a3b",
@@ -5088,11 +5109,11 @@
     }
    },
    "eci": {
-    "v": 160.15,
-    "lo": 158.16,
-    "hi": 162.34,
-    "rank": 25,
-    "of": 77
+    "v": 160.16,
+    "lo": 158.06,
+    "hi": 162.5,
+    "rank": 27,
+    "of": 80
    },
    "sameLab": [
     "openai/gpt-6-luna-healthcare",
@@ -5102,8 +5123,8 @@
    ],
    "similar": [
     "mistral/mistral-5-flash",
-    "meta/muse-ember-1.1",
     "anthropic/claude-haiku-5-5",
+    "meta/muse-ember-1.1",
     "anthropic/claude-opus-4-8"
    ]
   },
@@ -5142,11 +5163,11 @@
     }
    },
    "eci": {
-    "v": 162.96,
-    "lo": 160.2,
-    "hi": 166.06,
-    "rank": 17,
-    "of": 77
+    "v": 163.01,
+    "lo": 160.22,
+    "hi": 166.08,
+    "rank": 20,
+    "of": 80
    },
    "sameLab": [
     "openai/gpt-6-luna-healthcare",
@@ -5210,11 +5231,11 @@
     }
    },
    "eci": {
-    "v": 146.71,
-    "lo": 144.57,
-    "hi": 148.88,
-    "rank": 67,
-    "of": 77
+    "v": 146.67,
+    "lo": 144.55,
+    "hi": 148.83,
+    "rank": 70,
+    "of": 80
    },
    "sameLab": [
     "alibaba/qwen4-35b-a3b",
@@ -5367,11 +5388,11 @@
     }
    },
    "eci": {
-    "v": 149.59,
-    "lo": 147.74,
-    "hi": 151.49,
-    "rank": 62,
-    "of": 77
+    "v": 149.62,
+    "lo": 147.82,
+    "hi": 151.55,
+    "rank": 65,
+    "of": 80
    },
    "sameLab": [
     "xai/grok-4.7",
@@ -5380,10 +5401,10 @@
     "xai/grok-4.20-0309-non-reasoning"
    ],
    "similar": [
-    "openai/gpt-5.4-mini",
     "deepseek/deepseek-v4-pro",
-    "minimax/MiniMax-M3",
-    "zai/glm-5.1"
+    "openai/gpt-5.4-mini",
+    "zai/glm-5.1",
+    "minimax/MiniMax-M3"
    ]
   },
   {
@@ -5435,11 +5456,11 @@
     }
    },
    "eci": {
-    "v": 143.89,
-    "lo": 142.04,
-    "hi": 145.73,
-    "rank": 74,
-    "of": 77
+    "v": 143.91,
+    "lo": 142.05,
+    "hi": 145.77,
+    "rank": 77,
+    "of": 80
    },
    "sameLab": [
     "alibaba/qwen4-35b-a3b",
@@ -5451,7 +5472,7 @@
     "zai/glm-4.7",
     "google/gemini-3.1-flash-lite",
     "google/gemini-3.5-flash-lite",
-    "anthropic/claude-haiku-4-5-20251001"
+    "google/gemma-4-31b-it"
    ]
   },
   {
@@ -5518,10 +5539,10 @@
    },
    "eci": {
     "v": 156.92,
-    "lo": 155.2,
+    "lo": 155.07,
     "hi": 158.92,
-    "rank": 39,
-    "of": 77
+    "rank": 42,
+    "of": 80
    },
    "sameLab": [
     "anthropic/claude-opus-5-6",
@@ -5530,10 +5551,10 @@
     "anthropic/claude-haiku-5-5"
    ],
    "similar": [
-    "zai/glm-5.3",
     "openai/gpt-6-luna",
-    "openai/gpt-5.2-pro",
-    "mistral/mistral-5-nano"
+    "zai/glm-5.3",
+    "openai/gpt-5.6-luna",
+    "openai/gpt-5.2-pro"
    ]
   },
   {
@@ -5574,10 +5595,10 @@
    },
    "eci": {
     "v": 154.59,
-    "lo": 152.09,
-    "hi": 157.26,
-    "rank": 50,
-    "of": 77
+    "lo": 152.13,
+    "hi": 157.27,
+    "rank": 53,
+    "of": 80
    },
    "sameLab": [
     "meta/muse-ember-1.1",
@@ -5653,11 +5674,11 @@
     }
    },
    "eci": {
-    "v": 150.4,
-    "lo": 148.51,
-    "hi": 152.32,
-    "rank": 60,
-    "of": 77
+    "v": 150.35,
+    "lo": 148.46,
+    "hi": 152.23,
+    "rank": 63,
+    "of": 80
    },
    "sameLab": [
     "zai/glm-5.4",
@@ -5713,11 +5734,11 @@
     }
    },
    "eci": {
-    "v": 141.23,
-    "lo": 138.98,
-    "hi": 143.44,
-    "rank": 77,
-    "of": 77
+    "v": 141.17,
+    "lo": 138.9,
+    "hi": 143.41,
+    "rank": 80,
+    "of": 80
    },
    "sameLab": [
     "google/gemini-helium",
@@ -5773,11 +5794,11 @@
     }
    },
    "eci": {
-    "v": 145.89,
-    "lo": 144,
-    "hi": 147.74,
-    "rank": 69,
-    "of": 77
+    "v": 145.85,
+    "lo": 144.02,
+    "hi": 147.66,
+    "rank": 72,
+    "of": 80
    },
    "sameLab": [
     "google/gemini-helium",
@@ -5895,11 +5916,11 @@
     }
    },
    "eci": {
-    "v": 148.54,
-    "lo": 146.67,
-    "hi": 150.38,
-    "rank": 65,
-    "of": 77
+    "v": 148.59,
+    "lo": 146.69,
+    "hi": 150.51,
+    "rank": 68,
+    "of": 80
    },
    "sameLab": [
     "alibaba/qwen4-35b-a3b",
@@ -6049,11 +6070,11 @@
     }
    },
    "eci": {
-    "v": 149.24,
-    "lo": 147.57,
-    "hi": 150.97,
-    "rank": 63,
-    "of": 77
+    "v": 149.23,
+    "lo": 147.53,
+    "hi": 150.89,
+    "rank": 66,
+    "of": 80
    },
    "sameLab": [
     "openai/gpt-6-luna-healthcare",
@@ -6239,11 +6260,11 @@
     }
    },
    "eci": {
-    "v": 151.73,
-    "lo": 150.16,
-    "hi": 153.44,
-    "rank": 58,
-    "of": 77
+    "v": 151.69,
+    "lo": 150.01,
+    "hi": 153.42,
+    "rank": 61,
+    "of": 80
    },
    "sameLab": [
     "xai/grok-4.7",
@@ -6360,11 +6381,11 @@
     }
    },
    "eci": {
-    "v": 157.68,
-    "lo": 155.89,
-    "hi": 159.63,
-    "rank": 33,
-    "of": 77
+    "v": 157.69,
+    "lo": 155.85,
+    "hi": 159.75,
+    "rank": 36,
+    "of": 80
    },
    "sameLab": [
     "openai/gpt-6-luna-healthcare",
@@ -6375,8 +6396,8 @@
    "similar": [
     "xai/grok-4.6",
     "zai/glm-5.4",
-    "alibaba/qwen3.8-max",
-    "meta/muse-ember-1.0"
+    "mistral/mistral-5-nano",
+    "alibaba/qwen3.8-max"
    ]
   },
   {
@@ -6427,11 +6448,11 @@
     }
    },
    "eci": {
-    "v": 160.25,
-    "lo": 157.81,
-    "hi": 162.97,
-    "rank": 22,
-    "of": 77
+    "v": 160.3,
+    "lo": 157.78,
+    "hi": 163.12,
+    "rank": 25,
+    "of": 80
    },
    "sameLab": [
     "openai/gpt-6-luna-healthcare",
@@ -6505,10 +6526,10 @@
    },
    "eci": {
     "v": 155.75,
-    "lo": 154.09,
-    "hi": 157.56,
-    "rank": 46,
-    "of": 77
+    "lo": 154.06,
+    "hi": 157.61,
+    "rank": 49,
+    "of": 80
    },
    "sameLab": [
     "google/gemini-helium",
@@ -6519,8 +6540,8 @@
    "similar": [
     "anthropic/claude-opus-4-6",
     "xai/grok-4.7",
-    "openai/gpt-5.6-luna",
-    "anthropic/claude-sonnet-5"
+    "anthropic/claude-sonnet-5",
+    "openai/gpt-5.6-luna"
    ]
   },
   {
@@ -6630,9 +6651,9 @@
    "eci": {
     "v": 151.88,
     "lo": 150.28,
-    "hi": 153.6,
-    "rank": 57,
-    "of": 77
+    "hi": 153.66,
+    "rank": 60,
+    "of": 80
    },
    "sameLab": [
     "anthropic/claude-opus-5-6",
@@ -6695,10 +6716,10 @@
    },
    "eci": {
     "v": 146.32,
-    "lo": 144.67,
-    "hi": 147.93,
-    "rank": 68,
-    "of": 77
+    "lo": 144.62,
+    "hi": 147.99,
+    "rank": 71,
+    "of": 80
    },
    "sameLab": [
     "zai/glm-5.4",
@@ -6776,11 +6797,11 @@
     }
    },
    "eci": {
-    "v": 155.99,
-    "lo": 154.31,
+    "v": 155.96,
+    "lo": 154.23,
     "hi": 157.84,
-    "rank": 45,
-    "of": 77
+    "rank": 48,
+    "of": 80
    },
    "sameLab": [
     "anthropic/claude-opus-5-6",
@@ -6789,10 +6810,10 @@
     "anthropic/claude-haiku-5-5"
    ],
    "similar": [
-    "xai/grok-4.7",
     "google/gemini-3.1-pro-preview",
+    "xai/grok-4.7",
     "openai/gpt-5.6-luna",
-    "openai/gpt-6-luna"
+    "zai/glm-5.3"
    ]
   },
   {
@@ -6880,8 +6901,8 @@
    "similar": [
     "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
-    "cohere/north-mini-code-1-0",
-    "cohere/north-mini-code-1.0"
+    "cohere/north-mini-code-1.0",
+    "cohere/north-mini-code-1-0"
    ]
   },
   {
@@ -7005,11 +7026,11 @@
     }
    },
    "eci": {
-    "v": 143.85,
-    "lo": 142.02,
-    "hi": 145.73,
-    "rank": 75,
-    "of": 77
+    "v": 143.81,
+    "lo": 141.84,
+    "hi": 145.82,
+    "rank": 78,
+    "of": 80
    },
    "sameLab": [
     "zai/glm-5.4",
@@ -7090,10 +7111,10 @@
    },
    "eci": {
     "v": 152.17,
-    "lo": 150.66,
-    "hi": 153.81,
-    "rank": 56,
-    "of": 77
+    "lo": 150.64,
+    "hi": 153.79,
+    "rank": 59,
+    "of": 80
    },
    "sameLab": [
     "google/gemini-helium",
@@ -7105,7 +7126,7 @@
     "anthropic/claude-sonnet-4-6",
     "xai/grok-4.20-0309-reasoning",
     "zai/glm-5.2",
-    "alibaba/qwen4-35b-a3b"
+    "zai/glm-5.3-flash"
    ]
   },
   {
@@ -7170,11 +7191,11 @@
     }
    },
    "eci": {
-    "v": 154.36,
+    "v": 154.37,
     "lo": 152.76,
-    "hi": 156.09,
-    "rank": 52,
-    "of": 77
+    "hi": 156.16,
+    "rank": 55,
+    "of": 80
    },
    "sameLab": [
     "openai/gpt-6-luna-healthcare",
@@ -7223,11 +7244,11 @@
     }
    },
    "eci": {
-    "v": 157.15,
-    "lo": 154.98,
-    "hi": 159.53,
-    "rank": 38,
-    "of": 77
+    "v": 157.21,
+    "lo": 154.89,
+    "hi": 159.72,
+    "rank": 41,
+    "of": 80
    },
    "sameLab": [
     "openai/gpt-6-luna-healthcare",
@@ -7236,10 +7257,10 @@
     "openai/gpt-6.3-astra-healthcare"
    ],
    "similar": [
+    "alibaba/qwen3.8-max",
     "mistral/mistral-5-nano",
     "anthropic/claude-opus-4-7",
-    "alibaba/qwen3.8-max",
-    "zai/glm-5.3"
+    "zai/glm-5.4"
    ]
   },
   {
@@ -7316,8 +7337,8 @@
    "similar": [
     "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
-    "cohere/north-mini-code-1-0",
-    "cohere/north-mini-code-1.0"
+    "cohere/north-mini-code-1.0",
+    "cohere/north-mini-code-1-0"
    ]
   },
   {
@@ -7560,11 +7581,11 @@
     }
    },
    "eci": {
-    "v": 141.92,
-    "lo": 140.14,
-    "hi": 143.58,
-    "rank": 76,
-    "of": 77
+    "v": 141.9,
+    "lo": 140.08,
+    "hi": 143.65,
+    "rank": 79,
+    "of": 80
    },
    "sameLab": [
     "anthropic/claude-opus-5-6",
@@ -7682,8 +7703,8 @@
    "sameLab": [
     "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
-    "cohere/north-mini-code-1-0",
-    "cohere/north-mini-code-1.0"
+    "cohere/north-mini-code-1.0",
+    "cohere/north-mini-code-1-0"
    ],
    "similar": [
     "anthropic/claude-sonnet-5-6",
@@ -7719,8 +7740,8 @@
    "sameLab": [
     "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
-    "cohere/north-mini-code-1-0",
-    "cohere/north-mini-code-1.0"
+    "cohere/north-mini-code-1.0",
+    "cohere/north-mini-code-1-0"
    ],
    "similar": [
     "anthropic/claude-sonnet-5-6",
@@ -7796,8 +7817,8 @@
    "sameLab": [
     "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
-    "cohere/north-mini-code-1-0",
-    "cohere/north-mini-code-1.0"
+    "cohere/north-mini-code-1.0",
+    "cohere/north-mini-code-1-0"
    ],
    "similar": [
     "anthropic/claude-sonnet-5-6",
@@ -7913,8 +7934,8 @@
    "similar": [
     "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
-    "cohere/north-mini-code-1-0",
-    "cohere/north-mini-code-1.0"
+    "cohere/north-mini-code-1.0",
+    "cohere/north-mini-code-1-0"
    ]
   },
   {
@@ -8061,8 +8082,8 @@
    "sameLab": [
     "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
-    "cohere/north-mini-code-1-0",
-    "cohere/north-mini-code-1.0"
+    "cohere/north-mini-code-1.0",
+    "cohere/north-mini-code-1-0"
    ],
    "similar": [
     "anthropic/claude-sonnet-5-6",
@@ -8098,8 +8119,8 @@
    "sameLab": [
     "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
-    "cohere/north-mini-code-1-0",
-    "cohere/north-mini-code-1.0"
+    "cohere/north-mini-code-1.0",
+    "cohere/north-mini-code-1-0"
    ],
    "similar": [
     "mistral/ministral-3b-2512",
@@ -8172,8 +8193,8 @@
    "sameLab": [
     "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
-    "cohere/north-mini-code-1-0",
-    "cohere/north-mini-code-1.0"
+    "cohere/north-mini-code-1.0",
+    "cohere/north-mini-code-1-0"
    ],
    "similar": [
     "mistral/ministral-3b-2512",
@@ -8247,8 +8268,8 @@
    "sameLab": [
     "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
-    "cohere/north-mini-code-1-0",
-    "cohere/north-mini-code-1.0"
+    "cohere/north-mini-code-1.0",
+    "cohere/north-mini-code-1-0"
    ],
    "similar": [
     "alibaba/qwen-plus-character",
@@ -8284,8 +8305,8 @@
    "sameLab": [
     "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
-    "cohere/north-mini-code-1-0",
-    "cohere/north-mini-code-1.0"
+    "cohere/north-mini-code-1.0",
+    "cohere/north-mini-code-1-0"
    ],
    "similar": [
     "deepseek/deepseek-flash",
@@ -8321,8 +8342,8 @@
    "sameLab": [
     "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
-    "cohere/north-mini-code-1-0",
-    "cohere/north-mini-code-1.0"
+    "cohere/north-mini-code-1.0",
+    "cohere/north-mini-code-1-0"
    ],
    "similar": [
     "anthropic/claude-sonnet-5-6",

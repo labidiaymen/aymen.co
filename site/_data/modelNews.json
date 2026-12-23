@@ -206,5 +206,32 @@
   "id": "google/gemini-3.1-flash-lite",
   "name": "Gemini 3.1 Flash Lite",
   "lab": "Google"
+ },
+ {
+  "date": "2026-12-23",
+  "type": "score",
+  "id": "anthropic/claude-opus-5-6",
+  "name": "Claude Opus 5.6",
+  "lab": "Anthropic",
+  "bench": "Epoch Capabilities Index",
+  "value": 174.7
+ },
+ {
+  "date": "2026-12-23",
+  "type": "score",
+  "id": "anthropic/claude-sonnet-5-6",
+  "name": "Claude Sonnet 5.6",
+  "lab": "Anthropic",
+  "bench": "Epoch Capabilities Index",
+  "value": 168.94
+ },
+ {
+  "date": "2026-12-23",
+  "type": "score",
+  "id": "google/gemini-helium",
+  "name": "Gemini Helium",
+  "lab": "Google",
+  "bench": "Epoch Capabilities Index",
+  "value": 166.72
  }
 ]
