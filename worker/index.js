@@ -6,12 +6,15 @@
 // GET  /api/maze/runs       the latest runs that got out of the maze
 // GET  /api/maze/runs/<id>  one run, with every move and its chances
 // POST /api/maze/runs       a run that got out, to keep for replays
+// /api/poker/*              planning poker rooms, see poker.js
 //
 // Scores and runs come from the browser, so a determined person can fake
 // one. The checks below only stop the obvious cases. A maze run is replayed
 // here from its seed, so a saved run always takes open ways and gets out.
 
 import { DurableObject } from "cloudflare:workers";
+import { poker } from "./poker.js";
+export { PokerRoom } from "./poker.js";
 import { verifyRun, SIZE, MODEL_KEYS, MAZE_VERSION } from "../scripts/experiments/maze-core.js";
 
 // A drift scores at most about 650 points a second (90 degrees at full speed),
@@ -88,6 +91,11 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname.startsWith("/api/maze/runs")) return maze(request, url, env);
+    if (url.pathname.startsWith("/api/poker/")) {
+      // A room page on aymen.co only: the WebSocket checks where it was opened from.
+      if (url.pathname.endsWith("/ws") && !fromSite(request)) return json({ error: "origin" }, 403);
+      return poker(request, url, env);
+    }
     if (url.pathname !== "/api/coupe/best") return env.ASSETS.fetch(request);
     try {
       const best = env.COUPE_BEST.get(env.COUPE_BEST.idFromName("world"));

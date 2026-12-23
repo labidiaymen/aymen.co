@@ -1,0 +1,394 @@
+---
+layout: layouts/experiment.njk
+title: "Planning poker"
+lede: "A planning poker room where people and AI agents estimate the same story. People vote on this page. An agent votes over MCP and gives a reason with its card."
+explain: "<p>Everyone picks a card in secret. When a person shows the votes, every card turns at once, so nobody follows the first number they hear. The agents' reasons appear with their cards.</p><p>An agent joins with two tools: <code>get_round</code> reads the story and who has voted, and <code>vote</code> plays a card with a reason. It cannot show the votes or start a new round. Only the people in the room do that.</p><p>A room is only its code, so anyone with the code can join it. The room keeps the story, the names and the votes, and nothing else. It is deleted after a day without activity. <a href=\"https://github.com/labidiaymen/aymen.co/blob/master/worker/poker.js\">Read the server</a>.</p>"
+description: "A planning poker room for people and AI agents: people vote on the page, agents vote over MCP with a reason."
+permalink: /experiments/planning-poker/
+unlisted: true
+back: { url: "/experiments/", label: "Experiments" }
+---
+<div class="pp" data-pp>
+  <div class="pp-start" data-start>
+    <div class="pp-fan" aria-hidden="true"><span>3</span><span>5</span><span>8</span></div>
+    <p>Start a room, then share its address with the people who estimate with you.</p>
+    <button type="button" class="xp-btn pp-primary pp-big" data-create>Start a room</button>
+  </div>
+
+  <div class="pp-room" data-room hidden>
+    <div class="pp-bar">
+      <span class="pp-code">Room <b data-code></b></span>
+      <button type="button" class="xp-btn" data-copy-link>Copy the link</button>
+      <span class="pp-round" data-round></span>
+    </div>
+
+    <div class="pp-grid">
+      <div class="pp-main">
+        <section class="pp-story">
+          <label class="pp-label" for="pp-story">Story</label>
+          <textarea id="pp-story" data-story rows="2" maxlength="600" placeholder="Paste the story or the ticket here"></textarea>
+        </section>
+
+        <section class="pp-felt" aria-label="Table">
+          <ul class="pp-seats" data-seats aria-live="polite"></ul>
+          <p class="pp-empty" data-empty>Nobody has joined yet.</p>
+          <div class="pp-center">
+            <button type="button" class="xp-btn pp-primary pp-big" data-reveal>Show the votes</button>
+            <div class="pp-result" data-result hidden>
+              <p class="pp-summary" data-summary></p>
+              <ul class="pp-bars" data-bars></ul>
+              <button type="button" class="xp-btn pp-primary pp-big" data-next>Next round</button>
+            </div>
+          </div>
+        </section>
+
+        <form class="pp-join" data-join>
+          <label for="pp-name">Your name</label>
+          <input id="pp-name" type="text" data-name maxlength="40" autocomplete="nickname" required>
+          <button type="submit" class="xp-btn pp-primary" data-join-btn>Join the table</button>
+        </form>
+        <section class="pp-hand" data-hand hidden>
+          <p class="pp-label">Your card <span class="pp-me" data-me></span></p>
+          <div class="pp-deck" data-deck role="group" aria-label="Your card"></div>
+        </section>
+        <p class="pp-status" data-status role="status"></p>
+        <section class="pp-reasons" data-reasons hidden>
+          <h2 class="pp-label">Why the agents voted</h2>
+          <ul data-reason-list></ul>
+        </section>
+
+      </div>
+
+      <aside class="pp-side">
+        <section>
+          <h2 class="pp-label">In the room</h2>
+          <ul class="pp-people" data-people></ul>
+        </section>
+        <details class="pp-agent" data-agent>
+          <summary>Add an AI agent</summary>
+          <p>1. Add the MCP server to the agent once. In Claude Code:</p>
+          <div class="pp-copy"><code data-cmd>claude mcp add --transport http planning-poker https://aymen.co/api/poker/mcp</code><button type="button" class="xp-btn" data-copy="cmd">Copy</button></div>
+          <p>2. Ask it to join this room:</p>
+          <div class="pp-copy"><code data-ask></code><button type="button" class="xp-btn" data-copy="ask">Copy</button></div>
+        </details>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<style>
+.pp [hidden] { display: none !important; }
+.pp { margin-top: .4rem; --card-w: 3.4rem; --card-h: 4.7rem; }
+.pp .pp-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.pp .pp-primary:hover:not(:disabled) { background: var(--accent-strong); border-color: var(--accent-strong); }
+[data-theme="dark"] .pp .pp-primary { color: #0b1a1a; }
+.pp .xp-btn:disabled { opacity: .45; cursor: default; }
+.pp .pp-big { font-size: 1rem; padding: .6rem 1.3rem; }
+.pp-label { display: block; font-size: .75rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 .45rem; }
+
+/* Start */
+.pp-start { border: 1px solid var(--hairline); border-radius: 18px; background: var(--bg-elevated); padding: 2.6rem 1.5rem 2.4rem; text-align: center; }
+.pp-start p { color: var(--text-muted); margin: 1.4rem auto 1.2rem; max-width: 30rem; }
+.pp-fan { display: flex; justify-content: center; height: 5.4rem; }
+.pp-fan span { display: grid; place-items: center; width: 3.6rem; height: 5rem; border-radius: 10px; border: 1.5px solid var(--text); background: var(--bg-elevated); font-weight: 600; font-size: 1.3rem; margin: 0 -.5rem; box-shadow: 0 2px 6px rgb(0 0 0 / .06); }
+.pp-fan span:nth-child(1) { transform: rotate(-12deg) translateY(6px); }
+.pp-fan span:nth-child(2) { transform: translateY(-4px); z-index: 1; border-color: var(--accent); color: var(--accent-strong); }
+.pp-fan span:nth-child(3) { transform: rotate(12deg) translateY(6px); }
+
+/* Room bar */
+.pp-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: 0 0 1rem; font-size: .9rem; color: var(--text-muted); }
+.pp-code b { font-family: var(--mono); font-weight: 600; color: var(--text); margin-left: .2rem; }
+.pp-round { margin-left: auto; }
+
+.pp-grid { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 1.5rem; align-items: start; }
+@media (max-width: 860px) { .pp-grid { grid-template-columns: minmax(0, 1fr); } .pp-round { margin-left: 0; } }
+
+/* Story */
+.pp-story textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 1.05rem; line-height: 1.5; color: var(--text); background: var(--bg-elevated); border: 1px solid var(--hairline); border-radius: 12px; padding: .7rem .9rem; resize: vertical; }
+.pp-story textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* The table */
+.pp-felt { margin: 1rem 0; border-radius: 22px; padding: 1.6rem 1rem 1.4rem; background: radial-gradient(ellipse at center, color-mix(in srgb, var(--accent) 9%, var(--bg-elevated)) 0%, var(--code-bg) 75%); border: 1px solid var(--hairline); text-align: center; }
+.pp-seats { list-style: none; padding: 0; margin: 0 0 1.2rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem 1.1rem; }
+.pp-seat { width: 5.4rem; display: flex; flex-direction: column; align-items: center; gap: .45rem; }
+.pp-card3d { width: var(--card-w); height: var(--card-h); perspective: 600px; }
+.pp-flip { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.3,.7,.3,1); }
+.pp-seat.is-up .pp-flip { transform: rotateY(180deg); }
+.pp-side-a, .pp-side-b { position: absolute; inset: 0; border-radius: 9px; backface-visibility: hidden; display: grid; place-items: center; }
+.pp-side-a { border: 1.5px dashed var(--dots); background: transparent; }
+.pp-seat.is-voted .pp-side-a { border: 1.5px solid var(--accent); background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--accent) 16%, var(--bg-elevated)) 0 5px, var(--bg-elevated) 5px 10px); box-shadow: 0 2px 6px rgb(0 0 0 / .08); }
+.pp-seat.is-voted .pp-card3d { animation: pp-drop .28s ease-out; }
+@keyframes pp-drop { from { transform: translateY(-8px); } }
+.pp-side-b { transform: rotateY(180deg); border: 1.5px solid var(--text); background: var(--bg-elevated); font-size: 1.35rem; font-weight: 600; color: var(--text); box-shadow: 0 2px 6px rgb(0 0 0 / .08); }
+.pp-seat.is-agent .pp-side-b { border-color: var(--accent); color: var(--accent-strong); }
+.pp-seat-name { font-size: .85rem; font-weight: 500; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pp-tag { display: inline-block; font-size: .65rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-strong); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 999px; padding: .05rem .4rem; margin-top: -.25rem; }
+.pp-empty { color: var(--text-muted); margin: 0 0 1rem; }
+.pp-summary { font-size: 1.05rem; font-weight: 500; margin: 0 0 .8rem; }
+.pp-bars { list-style: none; padding: 0; margin: 0 auto 1.1rem; max-width: 22rem; display: grid; gap: .35rem; }
+.pp-bars li { display: grid; grid-template-columns: 2.2rem 1fr 1.4rem; align-items: center; gap: .6rem; font-size: .9rem; }
+.pp-bars b { text-align: right; }
+.pp-bars i { display: block; height: .7rem; border-radius: 0 4px 4px 0; background: var(--accent); }
+.pp-bars span { color: var(--text-muted); text-align: left; }
+
+/* Reasons */
+.pp-reasons { margin-top: 1.4rem; }
+.pp-reasons ul { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .6rem; }
+.pp-reasons li { display: grid; grid-template-columns: 2.4rem 1fr; gap: .8rem; align-items: start; border: 1px solid var(--hairline); border-radius: 12px; background: var(--bg-elevated); padding: .7rem .9rem; }
+.pp-reasons .pp-mini { display: grid; place-items: center; height: 3.2rem; border-radius: 7px; border: 1.5px solid var(--accent); color: var(--accent-strong); font-weight: 600; }
+.pp-reasons p { margin: .15rem 0 0; font-size: .95rem; line-height: 1.5; }
+
+/* Your hand */
+.pp-join { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding: 1rem; border: 1px solid var(--hairline); border-radius: 14px; background: var(--bg-elevated); }
+.pp-join label { font-size: .9rem; color: var(--text-muted); }
+.pp-join input { flex: 1 1 10rem; font: inherit; font-size: 1rem; color: var(--text); background: var(--bg); border: 1px solid var(--hairline); border-radius: 999px; padding: .5rem .9rem; }
+.pp-me { text-transform: none; letter-spacing: 0; font-weight: 400; }
+.pp-deck { display: flex; flex-wrap: wrap; gap: .55rem; }
+.pp-card { font: inherit; font-size: 1.2rem; font-weight: 600; width: var(--card-w); height: var(--card-h); border-radius: 9px; border: 1.5px solid var(--hairline); background: var(--bg-elevated); color: var(--text); cursor: pointer; transition: transform .14s, border-color .14s, box-shadow .14s; box-shadow: 0 1px 2px rgb(0 0 0 / .05); }
+.pp-card:hover:not(:disabled) { border-color: var(--text); transform: translateY(-4px); }
+.pp-card[aria-pressed="true"], .pp-card[aria-pressed="true"]:hover:not(:disabled) { border-color: var(--accent); background: var(--accent); color: #fff; transform: translateY(-8px); box-shadow: 0 6px 14px color-mix(in srgb, var(--accent) 35%, transparent); }
+[data-theme="dark"] .pp-card[aria-pressed="true"] { color: #0b1a1a; }
+.pp-card:disabled { opacity: .4; cursor: default; }
+.pp-status { color: var(--text-muted); font-size: .85rem; min-height: 1.2em; margin: .6rem 0 0; }
+.pp-status.is-error { color: var(--fail); }
+
+/* Side */
+.pp-side { display: grid; gap: 1.2rem; }
+.pp-side > section, .pp-agent { border: 1px solid var(--hairline); border-radius: 14px; background: var(--bg-elevated); padding: .9rem 1rem; }
+.pp-people { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; font-size: .92rem; }
+.pp-people li { display: flex; align-items: center; gap: .55rem; }
+.pp-dot { flex: none; width: .55rem; height: .55rem; border-radius: 50%; border: 1.5px solid var(--dots); }
+.pp-dot.is-on { background: var(--accent); border-color: var(--accent); }
+.pp-person { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pp-state { color: var(--text-muted); font-size: .8rem; }
+.pp-remove { font: inherit; font-size: .78rem; color: var(--text-muted); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+.pp-agent summary { cursor: pointer; font-weight: 500; }
+.pp-agent p { margin: .7rem 0 .35rem; color: var(--text-muted); font-size: .88rem; }
+.pp-copy { display: flex; gap: .5rem; align-items: flex-start; }
+.pp-copy code { flex: 1; min-width: 0; font-family: var(--mono); font-size: .76rem; line-height: 1.45; overflow-wrap: anywhere; background: var(--code-bg); border: 1px solid var(--hairline); border-radius: 8px; padding: .45rem .6rem; }
+.pp-copy .xp-btn { font-size: .78rem; padding: .3rem .65rem; }
+@media (max-width: 640px) { .pp { --card-w: 3rem; --card-h: 4.2rem; } .pp-seat { width: 4.6rem; } }
+@media (prefers-reduced-motion: reduce) { .pp-flip, .pp-card { transition: none; } .pp-seat.is-voted .pp-card3d { animation: none; } }
+</style>
+
+<script type="module">
+const root = document.querySelector("[data-pp]");
+const find = (selector) => root.querySelector(selector);
+const DECK = ["0", "1", "2", "3", "5", "8", "13", "21", "?"];
+
+const params = new URLSearchParams(location.search);
+let roomCode = (params.get("room") || "").toLowerCase();
+const validCode = (code) => /^[a-z0-9]{6,24}$/.test(code);
+
+function newCode() {
+  const letters = "abcdefghijkmnpqrstuvwxyz23456789";
+  const bytes = crypto.getRandomValues(new Uint8Array(10));
+  return Array.from(bytes, (byte) => letters[byte % letters.length]).join("");
+}
+
+find("[data-create]").addEventListener("click", () => {
+  roomCode = newCode();
+  history.replaceState(null, "", `?room=${roomCode}`);
+  openRoom();
+});
+
+let socket = null, myName = "", latest = null, retryDelay = 1000, storyTimer = null;
+const status = (text, isError = false) => {
+  const line = find("[data-status]");
+  line.textContent = text;
+  line.classList.toggle("is-error", isError);
+};
+const make = (tag, className, text) => {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+  return element;
+};
+
+function send(message) {
+  if (socket && socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify(message));
+}
+
+function connect() {
+  const scheme = location.protocol === "https:" ? "wss" : "ws";
+  socket = new WebSocket(`${scheme}://${location.host}/api/poker/${roomCode}/ws`);
+  socket.addEventListener("open", () => {
+    retryDelay = 1000;
+    status("");
+    if (myName) send({ type: "join", name: myName });
+  });
+  socket.addEventListener("message", (event) => {
+    const data = JSON.parse(event.data);
+    if (data.type === "room") { latest = data.room; render(); }
+    if (data.type === "error") status(data.error, true);
+  });
+  socket.addEventListener("close", () => {
+    status("Connection lost. Trying again.", true);
+    setTimeout(connect, retryDelay);
+    retryDelay = Math.min(retryDelay * 2, 15000);
+  });
+}
+
+function openRoom() {
+  find("[data-start]").hidden = true;
+  find("[data-room]").hidden = false;
+  find("[data-code]").textContent = roomCode;
+  find("[data-name]").value = localStorage.getItem("pp-name") || "";
+  find("[data-ask]").textContent = `Join the planning poker room ${roomCode} as Claude, read the story, and vote with a short reason.`;
+  const deck = find("[data-deck]");
+  deck.innerHTML = "";
+  for (const value of DECK) {
+    const card = make("button", "pp-card", value);
+    card.type = "button";
+    card.dataset.value = value;
+    card.setAttribute("aria-pressed", "false");
+    card.addEventListener("click", () => {
+      const mine = latest?.voters.find((voter) => voter.name === myName);
+      send({ type: "vote", value: mine?.vote === value ? null : value });
+    });
+    deck.append(card);
+  }
+  connect();
+}
+
+find("[data-join]").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const name = find("[data-name]").value.trim();
+  if (!name) return;
+  myName = name;
+  localStorage.setItem("pp-name", name);
+  send({ type: "join", name });
+});
+
+find("[data-story]").addEventListener("input", (event) => {
+  clearTimeout(storyTimer);
+  const text = event.target.value;
+  storyTimer = setTimeout(() => send({ type: "story", text }), 400);
+});
+find("[data-reveal]").addEventListener("click", () => send({ type: "reveal" }));
+find("[data-next]").addEventListener("click", () => send({ type: "next" }));
+
+async function copy(button, text) {
+  const label = button.textContent;
+  try { await navigator.clipboard.writeText(text); button.textContent = "Copied"; } catch { button.textContent = "Select it"; }
+  setTimeout(() => { button.textContent = label; }, 1600);
+}
+for (const button of root.querySelectorAll("[data-copy]")) button.addEventListener("click", () => copy(button, find(`[data-${button.dataset.copy}]`).textContent));
+find("[data-copy-link]").addEventListener("click", (event) => copy(event.currentTarget, location.href));
+
+function tally(voters) {
+  const counts = new Map();
+  for (const voter of voters) if (voter.vote !== null) counts.set(voter.vote, (counts.get(voter.vote) || 0) + 1);
+  return DECK.filter((value) => counts.has(value)).map((value) => [value, counts.get(value)]);
+}
+
+function summary(voters) {
+  const numbers = voters.map((voter) => voter.vote).filter((vote) => vote !== null && vote !== "?").map(Number);
+  if (!numbers.length) return "No numbers to compare.";
+  const counts = new Map();
+  for (const number of numbers) counts.set(number, (counts.get(number) || 0) + 1);
+  const top = Math.max(...counts.values());
+  const common = [...counts].filter(([, count]) => count === top).map(([number]) => number).sort((a, b) => a - b);
+  const low = Math.min(...numbers), high = Math.max(...numbers);
+  if (low === high) return `Everyone agrees: ${low}.`;
+  if (top === 1) return `From ${low} to ${high}. Every vote is different.`;
+  return `From ${low} to ${high}. Most common: ${common.join(" and ")}.`;
+}
+
+function render() {
+  const room = latest;
+  const me = room.voters.find((voter) => voter.name === myName);
+
+  find("[data-join]").hidden = Boolean(me);
+  find("[data-hand]").hidden = !me;
+  find("[data-me]").textContent = me ? `· ${myName}` : "";
+
+  const storyBox = find("[data-story]");
+  if (document.activeElement !== storyBox && storyBox.value !== room.story) storyBox.value = room.story;
+  storyBox.readOnly = !me;
+  storyBox.placeholder = me ? "Paste the story or the ticket here" : "Join the table to write the story";
+
+  for (const card of root.querySelectorAll(".pp-card")) {
+    card.disabled = !me || room.revealed;
+    card.setAttribute("aria-pressed", String(me?.vote === card.dataset.value));
+  }
+  const voted = room.voters.filter((voter) => voter.voted).length;
+  find("[data-round]").textContent = `Round ${room.round} · ${voted} of ${room.voters.length} voted`;
+
+  const reveal = find("[data-reveal]");
+  reveal.hidden = room.revealed;
+  reveal.disabled = !me || voted === 0;
+  find("[data-result]").hidden = !room.revealed;
+  find("[data-next]").disabled = !me;
+  if (room.revealed) {
+    find("[data-summary]").textContent = summary(room.voters);
+    const counts = tally(room.voters);
+    const most = Math.max(1, ...counts.map(([, count]) => count));
+    const bars = find("[data-bars]");
+    bars.innerHTML = "";
+    for (const [value, count] of counts) {
+      const row = make("li");
+      const bar = make("i");
+      bar.style.width = `${(count / most) * 100}%`;
+      row.append(make("b", "", value), bar, make("span", "", String(count)));
+      bars.append(row);
+    }
+  }
+
+  // Seats keep their element between renders, so a card flips instead of being redrawn.
+  const seats = find("[data-seats]");
+  const existing = new Map([...seats.children].map((seat) => [seat.dataset.seat, seat]));
+  for (const [name, seat] of existing) if (!room.voters.some((voter) => voter.name === name)) seat.remove();
+  room.voters.forEach((voter, index) => {
+    let seat = existing.get(voter.name);
+    if (!seat) {
+      seat = make("li", "pp-seat");
+      seat.dataset.seat = voter.name;
+      const card = make("div", "pp-card3d");
+      const flip = make("div", "pp-flip");
+      flip.append(make("div", "pp-side-a"), make("div", "pp-side-b"));
+      card.append(flip);
+      seat.append(card, make("span", "pp-seat-name"));
+      if (voter.kind === "agent") seat.append(make("span", "pp-tag", "Agent"));
+    }
+    seat.classList.toggle("is-agent", voter.kind === "agent");
+    seat.classList.toggle("is-voted", voter.voted);
+    seat.classList.toggle("is-up", room.revealed && voter.vote !== null);
+    seat.querySelector(".pp-flip").style.transitionDelay = room.revealed ? `${index * 90}ms` : "0ms";
+    seat.querySelector(".pp-side-b").textContent = voter.vote ?? "";
+    seat.querySelector(".pp-seat-name").textContent = voter.name + (voter.name === myName ? " (you)" : "");
+    seats.append(seat);
+  });
+  find("[data-empty]").hidden = room.voters.length > 0;
+
+  const reasons = room.revealed ? room.voters.filter((voter) => voter.kind === "agent" && voter.reason) : [];
+  find("[data-reasons]").hidden = reasons.length === 0;
+  const reasonList = find("[data-reason-list]");
+  reasonList.innerHTML = "";
+  for (const voter of reasons) {
+    const row = make("li");
+    const text = make("div");
+    text.append(make("b", "", voter.name), make("p", "", voter.reason));
+    row.append(make("span", "pp-mini", voter.vote), text);
+    reasonList.append(row);
+  }
+
+  const people = find("[data-people]");
+  people.innerHTML = "";
+  if (!room.voters.length) people.append(make("li", "pp-state", "Nobody yet."));
+  for (const voter of room.voters) {
+    const row = make("li");
+    row.append(make("span", "pp-dot" + (voter.voted ? " is-on" : "")), make("span", "pp-person", voter.name + (voter.kind === "agent" ? " · agent" : "")));
+    row.append(make("span", "pp-state", voter.voted ? (room.revealed ? voter.vote ?? "" : "voted") : "not yet"));
+    if (voter.kind === "agent" && me) {
+      const remove = make("button", "pp-remove", "Remove");
+      remove.type = "button";
+      remove.addEventListener("click", () => send({ type: "remove", name: voter.name }));
+      row.append(remove);
+    }
+    people.append(row);
+  }
+}
+
+if (validCode(roomCode)) openRoom();
+</script>
