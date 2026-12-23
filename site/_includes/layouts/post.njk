@@ -144,7 +144,7 @@ layout: layouts/base.njk
     {%- if description %}
     "description": {{ description | dump | safe }},
     {%- endif %}
-    {%- set structuredImage = cover or thumb %}
+    {%- set structuredImage = cover or thumb or og or ogCard %}
     {%- if structuredImage %}
     "image": "{{ structuredImage | absoluteUrl(site.url) }}",
     {%- endif %}
