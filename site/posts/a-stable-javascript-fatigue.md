@@ -3,6 +3,7 @@ title: "A Stable JavaScript (fatigue)"
 date: 2019-10-30
 categories: ["javascript"]
 cover: "/images/state-of-javascript.png"
+description: "Following everything is the perfect option to lose focus."
 permalink: "/javascript/a-stable-javascript-fatigue/"
 ---
 

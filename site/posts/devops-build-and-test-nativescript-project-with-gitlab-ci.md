@@ -3,6 +3,7 @@ title: "[DevOps] Build and Test  Nativescript Project with Gitlab-CI"
 date: 2018-05-19
 categories: ["devops", "javascript"]
 cover: "/images/devops-gitlab-ci-nativescript-aymen.co_-2.png"
+description: "In the build process of NativeScript we pass by the unit tests, if there's an error it will be thrown with an Exception."
 permalink: "/devops/devops-build-and-test-nativescript-project-with-gitlab-ci/"
 ---
 

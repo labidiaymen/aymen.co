@@ -3,6 +3,7 @@ title: "Cypress as Frontend developer"
 date: 2018-09-09
 categories: ["javascript", "angular"]
 cover: "/images/cypress.jpg"
+description: "With the (e2e) end to end testing, you stop worrying about regression and focusing on the new functionalities that need to implement."
 permalink: "/javascript/cypress-as-frontend-developer/"
 ---
 

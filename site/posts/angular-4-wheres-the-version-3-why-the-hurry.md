@@ -3,6 +3,7 @@ title: "Angular4 ? Where’s the version 3 ? why the hurry ?"
 date: 2016-12-24
 categories: ["angular", "javascript"]
 cover: "/images/angular4.png"
+description: "The team has confirmed that Angular 4 will be a backwards compatible upgrade from Angular."
 permalink: "/angular/angular-4-wheres-the-version-3-why-the-hurry/"
 ---
 

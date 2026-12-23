@@ -3,6 +3,7 @@ title: "Docker, where have you been ?"
 date: 2018-07-29
 categories: ["javascript", "labs"]
 cover: "/images/docker.png"
+description: "And to keep it up without loses I need to isolate each thing from the other things."
 permalink: "/javascript/docker-where-have-you-been/"
 ---
 
