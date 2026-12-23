@@ -75,5 +75,136 @@
   "lab": "Mistral",
   "bench": "OTIS Mock AIME",
   "value": 0.994
+ },
+ {
+  "date": "2026-12-23",
+  "type": "added",
+  "id": "anthropic/claude-opus-5-6",
+  "name": "Claude Opus 5.6",
+  "lab": "Anthropic"
+ },
+ {
+  "date": "2026-12-23",
+  "type": "added",
+  "id": "anthropic/claude-sonnet-5-6",
+  "name": "Claude Sonnet 5.6",
+  "lab": "Anthropic"
+ },
+ {
+  "date": "2026-12-23",
+  "type": "added",
+  "id": "google/gemini-helium",
+  "name": "Gemini Helium",
+  "lab": "Google"
+ },
+ {
+  "date": "2026-12-23",
+  "type": "score",
+  "id": "mistral/mistral-5-flash",
+  "name": "Mistral 5 Flash",
+  "lab": "Mistral",
+  "bench": "Epoch Capabilities Index",
+  "value": 160.2
+ },
+ {
+  "date": "2026-12-23",
+  "type": "score",
+  "id": "mistral/mistral-5-nano",
+  "name": "Mistral 5 Nano",
+  "lab": "Mistral",
+  "bench": "Epoch Capabilities Index",
+  "value": 157.19
+ },
+ {
+  "date": "2026-12-23",
+  "type": "score",
+  "id": "mistral/mistral-5-nano",
+  "name": "Mistral 5 Nano",
+  "lab": "Mistral",
+  "bench": "GPQA Diamond",
+  "value": 0.914
+ },
+ {
+  "date": "2026-12-23",
+  "type": "score",
+  "id": "mistral/mistral-5-nano",
+  "name": "Mistral 5 Nano",
+  "lab": "Mistral",
+  "bench": "FrontierMath 1-3",
+  "value": 0.775
+ },
+ {
+  "date": "2026-12-23",
+  "type": "score",
+  "id": "mistral/mistral-5-nano",
+  "name": "Mistral 5 Nano",
+  "lab": "Mistral",
+  "bench": "SimpleQA Verified",
+  "value": 0.147
+ },
+ {
+  "date": "2026-12-23",
+  "type": "score",
+  "id": "mistral/mistral-5-nano",
+  "name": "Mistral 5 Nano",
+  "lab": "Mistral",
+  "bench": "OTIS Mock AIME",
+  "value": 1
+ },
+ {
+  "date": "2026-12-23",
+  "type": "price",
+  "id": "google/gemini-3.8-flash",
+  "name": "Gemini 3.8 Flash",
+  "lab": "Google",
+  "which": "input",
+  "from": 0.75,
+  "to": 1.5
+ },
+ {
+  "date": "2026-12-23",
+  "type": "price",
+  "id": "google/gemini-3.8-flash",
+  "name": "Gemini 3.8 Flash",
+  "lab": "Google",
+  "which": "output",
+  "from": 3.75,
+  "to": 7.5
+ },
+ {
+  "date": "2026-12-23",
+  "type": "price",
+  "id": "google/gemini-3.6-flash",
+  "name": "Gemini 3.6 Flash",
+  "lab": "Google",
+  "which": "input",
+  "from": 0.75,
+  "to": 1.5
+ },
+ {
+  "date": "2026-12-23",
+  "type": "price",
+  "id": "google/gemini-3.6-flash",
+  "name": "Gemini 3.6 Flash",
+  "lab": "Google",
+  "which": "output",
+  "from": 3.75,
+  "to": 7.5
+ },
+ {
+  "date": "2026-12-23",
+  "type": "score",
+  "id": "alibaba/qwen3.7-flash",
+  "name": "Qwen3.7 Flash",
+  "lab": "Alibaba",
+  "bench": "Epoch Capabilities Index",
+  "value": 144.45
+ },
+ {
+  "date": "2026-12-23",
+  "type": "added",
+  "id": "google/gemini-3.1-flash-lite",
+  "name": "Gemini 3.1 Flash Lite",
+  "lab": "Google"
  }
 ]
