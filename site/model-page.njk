@@ -172,7 +172,7 @@ eleventyComputed:
         </tbody>
       </table>
     </div>
-    <p class="mp-muted">One run per ticket and language, on {{ ticketRuns[0].date | fullDate }}. Cost is what Claude Code reported for the run. One run is weak evidence for time and cost. <a href="{{ ticketBench.source }}">The tickets and the runner ↗</a></p>
+    <p class="mp-muted">One run per ticket and language, on {{ ticketRuns[0].date | fullDate }}. Cost is what Claude Code reported for the run. <a href="{{ ticketBench.source }}">The tickets and the runner ↗</a></p>
     <script type="application/json" data-tk-data>{{ { names: ticketBench.names, tickets: ticketBench.tickets, models: ticketBench.models } | dump | safe }}</script>
     <script>
     (() => {
