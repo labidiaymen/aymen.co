@@ -51,6 +51,10 @@ for (const list of Object.values(models)) {
   list.sort((a, b) => a.ticket.localeCompare(b.ticket) || languageOrder.indexOf(a.lang) - languageOrder.indexOf(b.lang) || a.date.localeCompare(b.date));
 }
 
+// Display names from the site's own model list, for the "Compare with" menu.
+const siteModels = JSON.parse(readFileSync("site/_data/models.json", "utf8")).models;
+const names = Object.fromEntries(Object.keys(models).map((id) => [id, siteModels.find((model) => model.id === id)?.name || id]));
+
 const tickets = Object.fromEntries([...ticketIds].sort().map((id) => [id, { title: ticketTitle(id) }]));
-writeFileSync("site/_data/ticketBench.json", JSON.stringify({ source: "https://github.com/labidiaymen/agent-ticket-bench", tickets, models }, null, 2) + "\n");
+writeFileSync("site/_data/ticketBench.json", JSON.stringify({ source: "https://github.com/labidiaymen/agent-ticket-bench", tickets, names, models }, null, 2) + "\n");
 console.log(`${runs.length} runs, ${Object.keys(models).length} models, ${ticketIds.size} tickets written to site/_data/ticketBench.json`);

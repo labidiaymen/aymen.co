@@ -141,10 +141,22 @@ eleventyComputed:
   {%- if ticketRuns %}
   {%- set langName = { "java": "Java", "dotnet": ".NET", "node": "Node" } %}
   <section aria-labelledby="mp-tk-h">
-    <h2 class="mp-h2" id="mp-tk-h">Tickets, measured here</h2>
+    <div class="mp-tk-top">
+      <h2 class="mp-h2" id="mp-tk-h">Tickets, measured here</h2>
+      {%- if ticketBench.names | length > 1 %}
+      <label class="mp-tk-pick">Compare with
+        <select data-tk-other>
+          <option value="">No other model</option>
+          {%- for id, name in ticketBench.names %}{% if id != m.id %}
+          <option value="{{ id }}">{{ name }}</option>
+          {%- endif %}{% endfor %}
+        </select>
+      </label>
+      {%- endif %}
+    </div>
     <p class="mp-tk-lead">The model works a ticket through Claude Code on a real project, then hidden tests it never saw decide whether the fix is right. The project's own tests run too, so a fix that breaks something else fails.</p>
     <div class="mp-tk-wrap">
-      <table class="mp-tk">
+      <table class="mp-tk" data-tk data-self="{{ m.id }}" data-self-name="{{ m.name }}">
         <thead><tr><th scope="col">Ticket</th><th scope="col">Language</th><th scope="col">Hidden tests</th><th scope="col">Existing tests</th><th scope="col">Time</th><th scope="col">Cost</th></tr></thead>
         <tbody>
         {%- for run in ticketRuns %}
@@ -161,6 +173,61 @@ eleventyComputed:
       </table>
     </div>
     <p class="mp-muted">One run per ticket and language, on {{ ticketRuns[0].date | fullDate }}. Cost is what Claude Code reported for the run. One run is weak evidence for time and cost. <a href="{{ ticketBench.source }}">The tickets and the runner ↗</a></p>
+    <script type="application/json" data-tk-data>{{ { names: ticketBench.names, tickets: ticketBench.tickets, models: ticketBench.models } | dump | safe }}</script>
+    <script>
+    (() => {
+      const table = document.querySelector("[data-tk]");
+      const picker = document.querySelector("[data-tk-other]");
+      if (!table || !picker) return;
+      const data = JSON.parse(document.querySelector("[data-tk-data]").textContent);
+      const langName = { java: "Java", dotnet: ".NET", node: "Node" };
+      const selfId = table.dataset.self;
+      const original = table.innerHTML;
+      const usd = (value) => value == null ? "–" : value < 0.1 ? "$" + +value.toPrecision(2) : "$" + value.toFixed(2);
+      const cell = (text, className) => { const td = document.createElement("td"); td.textContent = text; if (className) td.className = className; return td; };
+      const shortName = (id) => (data.names[id] || id).replace(/^Claude /, "");
+      function render() {
+        const otherId = picker.value;
+        if (!otherId) { table.innerHTML = original; table.classList.remove("is-cmp"); return; }
+        table.classList.add("is-cmp");
+        const selfRuns = data.models[selfId] || [];
+        const otherRuns = data.models[otherId] || [];
+        const thead = document.createElement("thead");
+        const top = document.createElement("tr");
+        const sub = document.createElement("tr");
+        for (const label of ["Ticket", "Language"]) { const th = document.createElement("th"); th.scope = "col"; th.rowSpan = 2; th.textContent = label; top.append(th); }
+        for (const label of ["Hidden tests", "Time", "Cost"]) {
+          const th = document.createElement("th"); th.scope = "colgroup"; th.colSpan = 2; th.textContent = label; th.className = "mp-tk-group"; top.append(th);
+          for (const id of [selfId, otherId]) { const s = document.createElement("th"); s.scope = "col"; s.textContent = shortName(id); s.className = id === selfId ? "mp-tk-self" : ""; sub.append(s); }
+        }
+        thead.append(top, sub);
+        const tbody = document.createElement("tbody");
+        let lastTicket = null;
+        for (const run of selfRuns) {
+          const other = otherRuns.filter((o) => o.ticket === run.ticket && o.lang === run.lang).at(-1);
+          const tr = document.createElement("tr");
+          const ticketCell = document.createElement("td");
+          if (run.ticket !== lastTicket) { const b = document.createElement("b"); b.textContent = run.ticket; const span = document.createElement("span"); span.textContent = data.tickets[run.ticket]?.title || ""; ticketCell.append(b, " ", span); }
+          lastTicket = run.ticket;
+          tr.append(ticketCell, cell(langName[run.lang] || run.lang));
+          const pair = (mine, theirs, format, better) => {
+            const winMine = theirs != null && mine != null && better(mine, theirs);
+            const winTheirs = theirs != null && mine != null && better(theirs, mine);
+            tr.append(cell(mine == null ? "–" : format(mine), "mp-tk-self" + (winMine ? " win" : "")), cell(theirs == null ? "–" : format(theirs), winTheirs ? "win" : ""));
+          };
+          const rate = (r) => r && r.hidden.total ? r.hidden.passed / r.hidden.total : null;
+          const shown = (r) => r ? `${r.hidden.passed}/${r.hidden.total}` : "–";
+          const mineRate = rate(run), theirRate = rate(other);
+          tr.append(cell(shown(run), "mp-tk-self" + (theirRate != null && mineRate > theirRate ? " win" : "")), cell(shown(other), mineRate != null && theirRate > mineRate ? "win" : ""));
+          pair(run.seconds, other?.seconds, (v) => Math.round(v) + " s", (a, b) => a < b);
+          pair(run.costUsd, other?.costUsd, usd, (a, b) => a < b);
+          tbody.append(tr);
+        }
+        table.replaceChildren(thead, tbody);
+      }
+      picker.addEventListener("change", render);
+    })();
+    </script>
   </section>
   {%- endif %}
 
@@ -204,6 +271,16 @@ eleventyComputed:
 </article>
 
 <style>
+.mp-tk-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; margin: 2.5rem 0 1rem; }
+.mp-tk-top .mp-h2 { margin: 0; }
+.mp-tk-pick { font-size: .85rem; color: var(--text-muted); display: inline-flex; align-items: center; gap: .5rem; }
+.mp-tk-pick select { font: inherit; color: var(--text); background: var(--bg-elevated); border: 1px solid var(--hairline); border-radius: 8px; padding: .3rem .5rem; }
+.mp-tk.is-cmp th.mp-tk-group { text-align: center; border-bottom: 0; padding-bottom: .2rem; }
+.mp-tk.is-cmp thead tr + tr th { text-transform: none; letter-spacing: 0; font-size: .75rem; padding-top: .2rem; }
+.mp-tk.is-cmp td.mp-tk-self, .mp-tk.is-cmp th.mp-tk-self { background: color-mix(in srgb, var(--accent-strong) 6%, transparent); }
+.mp-tk.is-cmp th, .mp-tk.is-cmp td { padding-left: .55rem; padding-right: .55rem; }
+.mp-tk.is-cmp td:first-child { min-width: 8.5rem; }
+.mp-tk td.win { font-weight: 600; color: var(--accent-strong); }
 .mp-tk-lead { font-size: .92rem; line-height: 1.55; color: var(--text-muted); margin: -.4rem 0 1rem; max-width: 40rem; }
 .mp-tk-wrap { overflow-x: auto; border: 1px solid var(--hairline); border-radius: 14px; background: var(--bg-elevated); }
 .mp-tk { width: 100%; border-collapse: collapse; font-size: .88rem; font-variant-numeric: tabular-nums; }
