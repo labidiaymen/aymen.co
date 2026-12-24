@@ -1,5 +1,5 @@
 {
- "pulled": "2026-12-23",
+ "pulled": "2026-12-24",
  "sources": {
   "modelsdev": {
    "name": "models.dev",
@@ -173,7 +173,7 @@
    "labId": "google",
    "doc": "https://ai.google.dev/gemini-api/docs/models",
    "released": "2026-12-18",
-   "knowledge": null,
+   "knowledge": "2026-03",
    "context": 1048576,
    "output": 65536,
    "input": 1.5,
@@ -1022,7 +1022,7 @@
    "tools": true,
    "reasoning": true,
    "structured": true,
-   "open": false,
+   "open": true,
    "beta": false,
    "modalities": [
     "text",
@@ -2760,43 +2760,6 @@
    ]
   },
   {
-   "id": "cohere/north-small-translate-1.0",
-   "name": "North Small Translate",
-   "url": "/experiments/models/cohere/north-small-translate-1.0/",
-   "description": "Open-weight translation model for more than 50 languages and locale variants",
-   "lab": "Cohere",
-   "labId": "cohere",
-   "doc": "https://docs.cohere.com/docs/models",
-   "released": "2026-09-09",
-   "knowledge": null,
-   "context": 32768,
-   "output": 16000,
-   "input": 0,
-   "out": 0,
-   "cache": null,
-   "tools": false,
-   "reasoning": false,
-   "structured": false,
-   "open": true,
-   "beta": false,
-   "modalities": [
-    "text"
-   ],
-   "scores": {},
-   "sameLab": [
-    "cohere/north-small-translate-09-2026",
-    "cohere/north-mini-code-1.0",
-    "cohere/north-mini-code-1-0",
-    "cohere/command-a-plus-05-2026"
-   ],
-   "similar": [
-    "google/gemma-4-26b-a4b-it",
-    "google/gemma-4-31b-it",
-    "zai/glm-4.7-flash",
-    "zai/glm-4.6v-flash"
-   ]
-  },
-  {
    "id": "cohere/north-small-translate-09-2026",
    "name": "North Small Translate",
    "url": "/experiments/models/cohere/north-small-translate-09-2026/",
@@ -2822,6 +2785,43 @@
    "scores": {},
    "sameLab": [
     "cohere/north-small-translate-1.0",
+    "cohere/north-mini-code-1.0",
+    "cohere/north-mini-code-1-0",
+    "cohere/command-a-plus-05-2026"
+   ],
+   "similar": [
+    "google/gemma-4-26b-a4b-it",
+    "google/gemma-4-31b-it",
+    "zai/glm-4.7-flash",
+    "zai/glm-4.6v-flash"
+   ]
+  },
+  {
+   "id": "cohere/north-small-translate-1.0",
+   "name": "North Small Translate",
+   "url": "/experiments/models/cohere/north-small-translate-1.0/",
+   "description": "Open-weight translation model for more than 50 languages and locale variants",
+   "lab": "Cohere",
+   "labId": "cohere",
+   "doc": "https://docs.cohere.com/docs/models",
+   "released": "2026-09-09",
+   "knowledge": null,
+   "context": 32768,
+   "output": 16000,
+   "input": 0,
+   "out": 0,
+   "cache": null,
+   "tools": false,
+   "reasoning": false,
+   "structured": false,
+   "open": true,
+   "beta": false,
+   "modalities": [
+    "text"
+   ],
+   "scores": {},
+   "sameLab": [
+    "cohere/north-small-translate-09-2026",
     "cohere/north-mini-code-1.0",
     "cohere/north-mini-code-1-0",
     "cohere/command-a-plus-05-2026"
@@ -2917,7 +2917,7 @@
    "labId": "google",
    "doc": "https://ai.google.dev/gemini-api/docs/models",
    "released": "2026-09-02",
-   "knowledge": null,
+   "knowledge": "2026-03",
    "context": 1048576,
    "output": 65536,
    "input": 1.5,
@@ -4463,8 +4463,8 @@
    ],
    "scores": {},
    "sameLab": [
-    "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
+    "cohere/north-small-translate-1.0",
     "cohere/north-mini-code-1-0",
     "cohere/command-a-plus-05-2026"
    ],
@@ -4500,8 +4500,8 @@
    ],
    "scores": {},
    "sameLab": [
-    "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
+    "cohere/north-small-translate-1.0",
     "cohere/north-mini-code-1.0",
     "cohere/command-a-plus-05-2026"
    ],
@@ -4896,8 +4896,8 @@
    ],
    "scores": {},
    "sameLab": [
-    "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
+    "cohere/north-small-translate-1.0",
     "cohere/north-mini-code-1.0",
     "cohere/north-mini-code-1-0"
    ],
@@ -6899,8 +6899,8 @@
     "zai/glm-5.3-flash"
    ],
    "similar": [
-    "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
+    "cohere/north-small-translate-1.0",
     "cohere/north-mini-code-1.0",
     "cohere/north-mini-code-1-0"
    ]
@@ -7335,8 +7335,8 @@
     "zai/glm-5.3-flash"
    ],
    "similar": [
-    "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
+    "cohere/north-small-translate-1.0",
     "cohere/north-mini-code-1.0",
     "cohere/north-mini-code-1-0"
    ]
@@ -7701,8 +7701,8 @@
    ],
    "scores": {},
    "sameLab": [
-    "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
+    "cohere/north-small-translate-1.0",
     "cohere/north-mini-code-1.0",
     "cohere/north-mini-code-1-0"
    ],
@@ -7738,8 +7738,8 @@
    ],
    "scores": {},
    "sameLab": [
-    "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
+    "cohere/north-small-translate-1.0",
     "cohere/north-mini-code-1.0",
     "cohere/north-mini-code-1-0"
    ],
@@ -7815,8 +7815,8 @@
    ],
    "scores": {},
    "sameLab": [
-    "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
+    "cohere/north-small-translate-1.0",
     "cohere/north-mini-code-1.0",
     "cohere/north-mini-code-1-0"
    ],
@@ -7932,8 +7932,8 @@
     "zai/glm-5.3-flash"
    ],
    "similar": [
-    "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
+    "cohere/north-small-translate-1.0",
     "cohere/north-mini-code-1.0",
     "cohere/north-mini-code-1-0"
    ]
@@ -8080,8 +8080,8 @@
    ],
    "scores": {},
    "sameLab": [
-    "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
+    "cohere/north-small-translate-1.0",
     "cohere/north-mini-code-1.0",
     "cohere/north-mini-code-1-0"
    ],
@@ -8117,8 +8117,8 @@
    ],
    "scores": {},
    "sameLab": [
-    "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
+    "cohere/north-small-translate-1.0",
     "cohere/north-mini-code-1.0",
     "cohere/north-mini-code-1-0"
    ],
@@ -8191,8 +8191,8 @@
    ],
    "scores": {},
    "sameLab": [
-    "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
+    "cohere/north-small-translate-1.0",
     "cohere/north-mini-code-1.0",
     "cohere/north-mini-code-1-0"
    ],
@@ -8266,8 +8266,8 @@
    ],
    "scores": {},
    "sameLab": [
-    "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
+    "cohere/north-small-translate-1.0",
     "cohere/north-mini-code-1.0",
     "cohere/north-mini-code-1-0"
    ],
@@ -8303,8 +8303,8 @@
    ],
    "scores": {},
    "sameLab": [
-    "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
+    "cohere/north-small-translate-1.0",
     "cohere/north-mini-code-1.0",
     "cohere/north-mini-code-1-0"
    ],
@@ -8340,8 +8340,8 @@
    ],
    "scores": {},
    "sameLab": [
-    "cohere/north-small-translate-1.0",
     "cohere/north-small-translate-09-2026",
+    "cohere/north-small-translate-1.0",
     "cohere/north-mini-code-1.0",
     "cohere/north-mini-code-1-0"
    ],
