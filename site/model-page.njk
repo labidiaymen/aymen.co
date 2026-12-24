@@ -226,6 +226,20 @@ eleventyComputed:
         table.replaceChildren(thead, tbody);
       }
       picker.addEventListener("change", render);
+      // Start compared with the previous version of the same family, when it has runs:
+      // Claude Opus 5.6 opens next to Claude Opus 5.5.
+      const split = (name) => { const match = String(name).match(/^(.*?)\s+(\d+(?:\.\d+)*)$/); return match ? { family: match[1], version: match[2].split(".").map(Number) } : null; };
+      const older = (a, b) => { for (let i = 0; i < Math.max(a.length, b.length); i++) { const d = (a[i] || 0) - (b[i] || 0); if (d) return d < 0; } return false; };
+      const self = split(data.names[selfId]);
+      if (self) {
+        let previous = null;
+        for (const [id, name] of Object.entries(data.names)) {
+          const other = split(name);
+          if (id === selfId || !other || other.family !== self.family || !older(other.version, self.version)) continue;
+          if (!previous || older(previous.version, other.version)) previous = { id, version: other.version };
+        }
+        if (previous) { picker.value = previous.id; render(); }
+      }
     })();
     </script>
   </section>
