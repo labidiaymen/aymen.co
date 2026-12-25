@@ -53,6 +53,33 @@ client names, nothing about the job search or the employer.
   Evidence: https://aymen.co/experiments/town/ and its share image,
   https://aymen.co/images/experiments/town.png. Both load, checked 2026-12-23.
   Proposed 2026-12-23.
+- **P-005** Every model passed the same tickets. Format: post.
+  Why: Four models worked the same two tickets through Claude Code, in Java, .NET and
+  Node. Every run passed the hidden tests and the project's own tests. The smallest
+  model had the lowest cost on each one, and it was slower than the two newest models
+  on the bigger ticket. When every model passes, the tests cannot rank them, and cost
+  and time decide. The post can say how to choose a model on your own tickets.
+  Evidence: `site/_data/ticketBench.json`, commits ec163b2 and 0673a1e, and the ticket
+  table on https://aymen.co/experiments/models/anthropic/claude-haiku-5-5/
+  It is two tickets, one run per language, and models from one lab. The post must say so.
+  Proposed 2026-12-25.
+- **P-006** Test an agent on requests it should not act on. Format: post.
+  Why: The tool-call benchmark in this repo has a group of tasks where the right answer
+  is no call, or saying that no tool can do it. One asks to delete a file when the agent
+  can only list, read and write. Writing an empty file is a fail there. The post can
+  show how plain code checks this, with no model as a judge. P-003 is about actions that
+  repeat and fail. This one is about actions that should not start.
+  Evidence: `bench/tool-calls/README.md`, `bench/tool-calls/tasks/no-call.json`,
+  `bench/tool-calls/lib/scoring.mjs` and commit 743ac4a. No model results are in the
+  repo yet, so the post covers the method only, unless Aymen runs it first.
+  Proposed 2026-12-25.
+- **P-007** We do not need more tools. Format: share (LinkedIn).
+  Why: It is listed since 2026-12-20 and it is first in Start here on the home page. It
+  says how a company can choose its tools together now that a coding agent can adapt
+  the ones it has.
+  Evidence: https://aymen.co/ai/we-do-not-need-more-tools/ and its share image,
+  https://aymen.co/images/more-tools-cover.png. Both load, checked 2026-12-25.
+  Proposed 2026-12-25.
 
 ## Approved
 
