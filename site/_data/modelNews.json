@@ -233,5 +233,12 @@
   "lab": "Google",
   "bench": "Epoch Capabilities Index",
   "value": 166.72
+ },
+ {
+  "date": "2026-12-29",
+  "type": "added",
+  "id": "moonshotai/kimi-k3.2-flash",
+  "name": "Kimi K3.2 Flash",
+  "lab": "Moonshot AI"
  }
 ]
