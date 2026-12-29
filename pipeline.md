@@ -80,6 +80,35 @@ client names, nothing about the job search or the employer.
   Evidence: https://aymen.co/ai/we-do-not-need-more-tools/ and its share image,
   https://aymen.co/images/more-tools-cover.png. Both load, checked 2026-12-25.
   Proposed 2026-12-25.
+- **P-008** The same model costs double on January 1. Format: post.
+  Why: Google lists Gemini 3.8 Flash and Gemini 3.6 Flash at one price through
+  December 31, 2026, and at twice that price from January 1, 2027. The model id stays
+  the same. An agent that runs on one of them gets a bigger bill with no change in its
+  code. The post can say to record the price and its end date next to the model id, and
+  to check the cost of a run when the price moves. It fits best in the first days of
+  January.
+  Evidence: https://ai.google.dev/gemini-api/docs/pricing, read 2026-12-29, and the
+  price entries in `site/_data/modelNews.json`. Those entries are dated 2026-12-23,
+  because models.dev already lists the January price. The post must use Google's date.
+  Proposed 2026-12-29.
+- **P-009** What is prompt injection. Format: course.
+  Why: No explainer covers it. The agent identity one gives it a single slide, where a
+  hidden instruction in an email makes an agent forward the inbox. The course can show
+  how text an agent reads becomes an instruction, why the model cannot tell the two
+  apart reliably, and what the program around the model can block.
+  Evidence: https://aymen.co/explain/agent-identity/ slide 6, and two public papers,
+  https://arxiv.org/abs/2302.12173 (indirect prompt injection) and
+  https://arxiv.org/abs/2503.18813 (CaMeL, a defense outside the model). Only the
+  abstracts were read for this proposal.
+  Proposed 2026-12-29.
+- **P-010** Containing AI agents: a breakout experiment. Format: share (LinkedIn).
+  Why: Two agents were locked in containers and told to get out. The containers held.
+  A local tool on the same machine did not, and one agent read his mail through it.
+  It is a real failure from his own setup, and the post shows how each claim was checked.
+  Evidence: https://aymen.co/ai/containing-ai-agents-a-breakout-experiment/ and its
+  share image, https://aymen.co/images/escape-room-cover-type.png. Both load, checked
+  2026-12-29.
+  Proposed 2026-12-29.
 
 ## Approved
 
