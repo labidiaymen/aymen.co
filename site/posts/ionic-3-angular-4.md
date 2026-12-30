@@ -3,6 +3,7 @@ title: "Ionic 3 / Angular 4"
 date: 2017-04-13
 categories: ["ionic", "javascript"]
 cover: "/images/aymen-co-ionic-3-thumb.jpg"
+description: "Lazy Loading: This change affects the file structure and navigation of your application, but they will ultimately speed the application up"
 permalink: "/ionic/ionic-3-angular-4/"
 ---
 

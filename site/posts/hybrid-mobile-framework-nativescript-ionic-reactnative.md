@@ -2,6 +2,7 @@
 title: "Hybrid mobile framework - NativeScript, Ionic, ReactNative"
 date: 2018-01-15
 categories: ["angular", "ionic", "javascript", "nativescript"]
+description: "Let's talk about why I choose Nativescript and talk about my experience."
 permalink: "/angular/hybrid-mobile-framework-nativescript-ionic-reactnative/"
 ---
 
@@ -33,7 +34,7 @@ So how this plugin made?
 
 This plugin adds some **dependencies** with Gradle in Android And CocoaPods in iOS, and with **The bridge,** we can immediately start using them in plain Javascript code without any tweaks,(_**that's the main part**_ why I love Nativescript over all other platforms/frameworks) then we have the implementations parts wich done with javascript, no other languages or skills required .
 
-### **My Experience**
+## **My Experience**
 
 **The Garbage collector**: I wrote two application with NativeScript one of them is in production right now, with iOS always works like charm but the Android version with google machine V8 I've got some lags, and that because the synchronisation between garbage collector of the JavaScript and the garbage collector of Java (GC), they announce a fix for that on the version 3.2 of Nativescript ([Announcing the Release of NativeScript 3.2 & New Experimental GC Mode for Android](https://www.nativescript.org/blog/announcing-the-release-of-nativescript-3.2)), they add an experimental flag and it solves the lags for now.
 

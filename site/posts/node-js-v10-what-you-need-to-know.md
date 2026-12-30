@@ -3,6 +3,7 @@ title: "Node.js v10 What you need to know"
 date: 2018-05-23
 categories: ["javascript", "node-js"]
 cover: "/images/node.js-10-aymen.co_-1.png"
+description: "ECMAScript 6 brought us a module system to JavaScript and Node.js 10 support it."
 permalink: "/javascript/node-js-v10-what-you-need-to-know/"
 ---
 

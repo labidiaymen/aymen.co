@@ -2,6 +2,7 @@
 title: "Node.js Events"
 date: 2016-01-27
 categories: ["log"]
+description: "When the EventEmitter object emits an event, all of the Functions attached to that specific event are called synchronously."
 permalink: "/log/node-js-events/"
 ---
 

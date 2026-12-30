@@ -3,6 +3,7 @@ title: "[My experience] The marriage of Angular and NativeScript"
 date: 2018-05-25
 categories: ["angular", "javascript", "nativescript"]
 cover: "/images/angular-nativescript-aymen.co_.png"
+description: "I found that NativeScript and Angular is a successful marriage and I hope it continues."
 permalink: "/angular/my-experience-the-marriage-of-angular-and-nativescript/"
 ---
 
