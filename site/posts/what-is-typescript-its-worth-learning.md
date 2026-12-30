@@ -27,7 +27,7 @@ How do you think ? it's worth learning ?
 
 If you have any more questions, news or contribution, comment below.
 
-See also** [Angular4 ? Where’s the version 3 ? why the hurry ?](https://aymen.co/javascript/angular-4-wheres-the-version-3-why-the-hurry/ "Angular4 ? Where’s the version 3 ? why the hurry ?")**
+See also** [Angular4 ? Where’s the version 3 ? why the hurry ?](https://aymen.co/angular/angular-4-wheres-the-version-3-why-the-hurry/ "Angular4 ? Where’s the version 3 ? why the hurry ?")**
 
  
 
