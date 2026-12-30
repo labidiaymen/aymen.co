@@ -240,5 +240,41 @@
   "id": "moonshotai/kimi-k3.2-flash",
   "name": "Kimi K3.2 Flash",
   "lab": "Moonshot AI"
+ },
+ {
+  "date": "2026-12-30",
+  "type": "score",
+  "id": "moonshotai/kimi-k3.2-flash",
+  "name": "Kimi K3.2 Flash",
+  "lab": "Moonshot AI",
+  "bench": "GPQA Diamond",
+  "value": 0.921
+ },
+ {
+  "date": "2026-12-30",
+  "type": "score",
+  "id": "moonshotai/kimi-k3.2-flash",
+  "name": "Kimi K3.2 Flash",
+  "lab": "Moonshot AI",
+  "bench": "SimpleQA Verified",
+  "value": 0.348
+ },
+ {
+  "date": "2026-12-30",
+  "type": "score",
+  "id": "deepseek/deepseek-flash",
+  "name": "DeepSeek V4.1 Flash 1214",
+  "lab": "DeepSeek",
+  "bench": "Epoch Capabilities Index",
+  "value": 160.33
+ },
+ {
+  "date": "2026-12-30",
+  "type": "score",
+  "id": "xiaomi/mimo-v2.6-pro",
+  "name": "MiMo-V2.6-Pro",
+  "lab": "Xiaomi",
+  "bench": "Epoch Capabilities Index",
+  "value": 158.24
  }
 ]
