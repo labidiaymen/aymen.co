@@ -101,6 +101,13 @@ client names, nothing about the job search or the employer.
   https://arxiv.org/abs/2503.18813 (CaMeL, a defense outside the model). Only the
   abstracts were read for this proposal.
   Proposed 2026-12-29.
+
+## Approved
+
+## Drafted
+
+## Published
+
 - **P-010** Containing AI agents: a breakout experiment. Format: share (LinkedIn).
   Why: Two agents were locked in containers and told to get out. The containers held.
   A local tool on the same machine did not, and one agent read his mail through it.
@@ -109,12 +116,7 @@ client names, nothing about the job search or the employer.
   share image, https://aymen.co/images/escape-room-cover-type.png. Both load, checked
   2026-12-29.
   Proposed 2026-12-29.
-
-## Approved
-
-## Drafted
-
-## Published
+  Shared on LinkedIn. Aymen said so on 2026-12-31.
 
 ## Later
 
