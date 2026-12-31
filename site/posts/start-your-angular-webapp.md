@@ -301,12 +301,12 @@ live-server
 
 ### Source on
 
-###  [![github](/images/github.jpg)](http://aymen.co/l/wwSpWa)
+###  [![github](/images/github.jpg)](https://github.com/labidiaymen/aymen.co_angular_hello)
 
  
 
  
 
-**Lazy ? try [Angular CLI](http://aymen.co/l/IKMiYd)**
+**Lazy ? try [Angular CLI](https://aymen.co/angular/angular-cli/)**
 
 If you have any corrections you can pull a request on GitHub : [Start your Angular WebApp on GitHub](https://github.com/labidiaymen/aymen.co/blob/master/javascript/start-your-angular-webapp.md)

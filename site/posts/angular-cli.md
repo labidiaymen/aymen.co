@@ -78,6 +78,6 @@ You should see you app working :
 
 ### Source on
 
-###  [![github](/images/github.jpg)](http://aymen.co/l/4GRQcB)
+###  [![github](/images/github.jpg)](https://github.com/labidiaymen/aymen.co_angular_cli_app)
 
-**Wanna know more details, check : [Start your Angular WebApp](http://aymen.co/l/sbd431)**
+**Wanna know more details, check : [Start your Angular WebApp](https://aymen.co/angular/start-your-angular-webapp/)**
